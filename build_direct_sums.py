@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-r"""Build both editions of direct_sums.tex with pdfLaTeX and qpdf (JSON v2).
+r"""Build both editions of tex/direct_sums.tex with pdfLaTeX and qpdf (JSON v2).
 
 The short edition is ordinary LaTeX. For the collected edition, the \record
 lines in the same source give the order of the papers. Assemble the original
@@ -17,7 +17,9 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 NAME = "direct_sums"
 FULL = NAME + "_collected"
-SOURCE = ROOT / (NAME + ".tex")
+TEX = ROOT / "tex"
+PDF = ROOT / "pdf"
+SOURCE = TEX / (NAME + ".tex")
 
 
 def run(*args, cwd=ROOT, env=None):
@@ -246,12 +248,44 @@ def collect(temp, front, papers, guide_pages):
     return result
 
 
+def paper_index(source):
+    """Pair papers with sources in the order of the master catalogue."""
+    lines = [
+        "<!-- Generated from tex/direct_sums.tex by build_direct_sums.py. -->",
+        "# Direct sums in learning theory",
+        "",
+        "[Overview](direct_sums.pdf) · [Collected papers](direct_sums_collected.pdf) · "
+        "[Master source](../tex/direct_sums.tex) · [Project guide](../README.md)",
+        "",
+        "The numbering follows the collected edition. Each title opens the PDF.",
+    ]
+    n = 0
+    for line in source.splitlines():
+        section = re.match(r"^\\pg(?:\[0\])?\{[^}]+\}\{Paper catalogue\}\{(.+)\}$", line)
+        if section:
+            lines.extend(["", "## " + section[1], "", "| No. | Paper | Source |", "| ---: | --- | --- |"])
+        paper = re.match(r"^\\record\{([a-z0-9_]+)\}\{([^{}]*)", line)
+        if paper:
+            n += 1
+            stem, title = paper.groups()
+            title = title.replace("--", "–").replace("|", r"\|")
+            link = f"[TeX](../tex/{stem}.tex)" if (TEX / (stem + ".tex")).exists() else "—"
+            lines.append(f"| {n} | [{title}]({stem}.pdf) | {link} |")
+    lines.extend(["", "## Other documents", ""])
+    if (PDF / "opencode_review.pdf").exists():
+        lines.append("- [Review from 24 December 2026](opencode_review.pdf) "
+                     "([source](../tex/opencode_review.tex))")
+    if (PDF / "colt2024.pdf").exists():
+        lines.append("- [Original COLT 2024 questions](colt2024.pdf)")
+    return "\n".join(lines) + "\n"
+
+
 def main():
     source = SOURCE.read_text()
     stems = re.findall(r"^\\record\{([a-z0-9_]+)\}", source, re.M)
     require(stems and len(stems) == len(set(stems)), "Missing or duplicate catalogue entries")
-    omitted = {p.stem for p in ROOT.glob("*.tex") if p.stem != NAME and
-               p.with_suffix(".pdf").exists()} - set(stems)
+    omitted = {p.stem for p in TEX.glob("*.tex") if p.stem != NAME and
+               (PDF / (p.stem + ".pdf")).exists()} - set(stems)
     if omitted:
         print("Outside catalogue", ", ".join(sorted(omitted)))
     with tempfile.TemporaryDirectory(prefix=".direct-sums-", dir=ROOT) as folder:
@@ -265,7 +299,7 @@ def main():
         first = n+1
         with (temp / "starts.tex").open("w") as out:
             for stem in stems:
-                path = ROOT / (stem+".pdf")
+                path = PDF / (stem+".pdf")
                 size = int(run("qpdf", "--show-npages", path))
                 papers.append((path, size))
                 print(r"\expandafter\def\csname first-"+stem+r"\endcsname{"+str(first)+"}", file=out)
@@ -274,9 +308,11 @@ def main():
         front = compile_master(temp, collected=True)
         require(int(run("qpdf", "--show-npages", front)) == n, "Front matter changed length")
         full = collect(temp, front, papers, n)
+        index = temp / "README.md"
+        index.write_text(paper_index(source), encoding="utf-8")
         # No publication until both editions pass all checks.
-        os.replace(short, ROOT / short.name)
-        os.replace(full, ROOT / full.name)
+        for item in (short, full, index):
+            os.replace(item, PDF / item.name)
 
 
 if __name__ == "__main__":

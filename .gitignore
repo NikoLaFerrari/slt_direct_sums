@@ -18,8 +18,11 @@ __pycache__/
 .env.*
 .DS_Store
 
-# The identical copy in the offline replay has a portable filename.
-/open problem: direct sums in learning theory.pdf
+# Temporary typesetting files
+/.direct-sums-*/
+/tex/*.log
+/tex/*.pdf
+/pdf/*.log
 
 # Large verification inputs live in a private release.
 /search/*.tar.xz

@@ -1,10 +1,10 @@
 # The earlier 1,280-row bound for the eight-input case
 
-The [four-label theorem](four_label_bound.pdf) now forces at least five joint symbols at some input. Together with the [factor-four bound](volume_four.pdf) it gives **2,560 rows** without an alphabet cap. The [search record](laptop_search.md) and [consolidated note](ds_product_witnesses.pdf) give the current proof. The intermediate counts below remain available for reproduction.
+The [four-label theorem](pdf/four_label_bound.pdf) now forces at least five joint symbols at some input. Together with the [factor-four bound](pdf/volume_four.pdf) it gives **2,560 rows** without an alphabet cap. The [search record](laptop_search.md) and [consolidated note](pdf/ds_product_witnesses.pdf) give the current proof. The intermediate counts below remain available for reproduction.
 
 For two classes of ordinary Daniely–Shalev-Shwartz dimension at most three, a product witness on eight inputs would require at least **1,280 distinct rows**. If it uses five joint labels anywhere, it requires at least **1,600**. Thus the regime below 1,600 has a finite alphabet bound. At least four of the eight inputs must each use four or more joint labels, even if labels at the other inputs are unrestricted. The extremal dimension is still either seven or eight. [Wang, Theorems 6.2 and 7.1](https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf)
 
-The argument builds on the joint-label theorem in the [preceding note](ds_product_witnesses.pdf). A witness is a finite nonempty set of rows in which each row can change in each coordinate while preserving all others. A nonempty slice obtained by fixing coordinates remains a witness on the others. If the dimension exceeds the sum of the factor dimensions by one, the preceding theorem forces at least two positions with four or more distinct joint labels.
+The argument builds on the joint-label theorem in the [preceding note](pdf/ds_product_witnesses.pdf). A witness is a finite nonempty set of rows in which each row can change in each coordinate while preserving all others. A nonempty slice obtained by fixing coordinates remains a witness on the others. If the dimension exceeds the sum of the factor dimensions by one, the preceding theorem forces at least two positions with four or more distinct joint labels.
 
 ## Why seven-input slices need at least 320 rows
 

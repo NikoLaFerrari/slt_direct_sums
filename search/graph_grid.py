@@ -28,7 +28,7 @@ def submasks(x):
 
 
 def source_check():
-    tex = Path(__file__).resolve().parents[1] / "graph_grid.tex"
+    tex = Path(__file__).resolve().parents[1] / "tex" / "graph_grid.tex"
     if not tex.exists():
         print("Source unavailable. Checking embedded tables alone.")
         return
