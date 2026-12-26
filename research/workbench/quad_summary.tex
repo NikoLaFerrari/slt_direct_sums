@@ -1,0 +1,20 @@
+\newpage
+\section*{A twelfth power of dimension 29}\label{pg:four-color-pairs}
+For a single class $H$ of ordinary DS dimension two, the exact set of possible values of $P_r=\DS(H^{\otimes r})$ is now known in this project for every $2\le r\le13$. It is
+\[
+                     \{r,r+1\}\cup[2r,3r-1]_{\mathbb Z}.
+\]
+The remaining value at $r=12$ was $P_{12}=29$. The construction in \texttt{four\_color\_pairs.pdf} attains it with 196 functions on 18 inputs using twelve labels.
+
+\paragraph{Four vertex colors.}
+Take the complete graph on four vertices and double the two edges of a perfect matching. Use the paired inputs from \texttt{gated\_pairs.pdf}, one pair per edge. Eight occupied pairs and three spares with distinct vertex colors suffice for 27 positions on eleven factors. Append one square to obtain 29 positions on twelve factors.
+
+\paragraph{A general bound.}
+For a loopless multigraph with maximum degree $d$ and maximum edge multiplicity $p$ suppose $a=d+p+2\ge6$. For the loss $\lambda=3r-P_r$ one has
+\[
+            2r\le a\lfloor\lambda/2\rfloor+3(\lambda\bmod 2).
+\]
+Every isolated occupied pair needs a blank with an aligned pair of ordinary positions. Changing the color of a private blank preserves all its unique assignments, so at most $p$ such assignments are possible. Equality in $\lambda\ge4r/a$ is impossible when $a>6$, $d>p$ and each vertex of maximum degree has at most one neighbor joined to it by $p$ edges. In the example $a=8$, so $\lambda>r/2$ and both stated witnesses are optimal.
+
+\paragraph{Checks.}
+The independent program \texttt{search/four\_color\_pairs.py} checks all 816 triple projections and 110,592 local moves that lift to the full eleven-factor witness. The twelfth factor gives a product table of $70\,301\,668\,814\,408\,908\,800$ rows. The upper bound is a written proof.

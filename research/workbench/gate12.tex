@@ -1,0 +1,12 @@
+\secpage{Overlaps at a color position}\label{colorhit}
+Fix a minimum row. Denote the two actors in the double component by $X,Y$ and the blank by $J$. Freeze the other $k$ actors at these rows. Only the five positions in the double component and the color of $J$ will be used. The frozen actors have no move there. Consider the nonempty set $\mathcal R$ of minimum rows with $X,Y$ still on their original pairs and $J$ blank. We require all entries off the six positions to be fixed as well.
+
+\head{Choosing $J$.}
+For any position $u$ of the double component we can choose the blank color of $J$ in $\mathcal R$ so that it cannot activate a pair covering $u$. Indeed an activation requires a pair with both inputs uniquely queried, hence at most one pair can cover $u$. By Lemma~\ref{bank} a pair incident to both available colors is already used on an isolated triple. We refer to this choice as blocking $u$. The choice may be made anew at any row of $\mathcal R$.
+
+Suppose $w$ is the color position of $X$. Both ordinary moves of $X$ must occur internally in $\mathcal R$. Its tag move cannot leave it blank with $J$ occupied, by privacy. If it leaves both blank, its slot is uncovered. Only $J$ can activate there, leading to the same contradiction. If $w$ is also the color of $Y$, the same argument applies to $Y$. Every move within the five positions then stays in $\mathcal R$, violating Lemma~\ref{square}.
+
+Otherwise $Y$ has one ordinary position $u$ off $w$. We show that each $X$ row occurring in $\mathcal R$ can change color within the projection of $\mathcal R$ to $X$. Suppose this fails at one such row. Hold $X$ there and choose $J$ to block $u$. Any release by $Y$ leaves $u$ uncovered. If $u$ is its slot this is impossible, since no actor can move there. If $u$ is its tag, request a move at $w$ just after the release. The blank $Y$ cannot move its slot, and $J$ cannot activate since $u$ would still be uncovered in a minimum row. Thus $X$ changes color. A move at $u$ now returns $Y$ to its pair, giving the desired row of $\mathcal R$.
+
+Hence no release can occur. All moves on the triple of $Y$ must be its own since a color change of $X$ was excluded. This gives a three-position pseudocube for $Y$, impossible. The projection to $X$ therefore has all three moves, again impossible.
+

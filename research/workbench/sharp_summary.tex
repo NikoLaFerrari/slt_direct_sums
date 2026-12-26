@@ -1,0 +1,24 @@
+\newpage
+\section*{The sharp product formula}\label{pg:sharp}
+
+\begin{theorem}
+For ordinary DS dimensions $a,b\ge1$ finite, the largest product dimension is
+\[
+                 M(a,b)=a+b+\min(a,b)-1.
+\]
+Every integer from $\max(a,b,a+b-2)$ through $M(a,b)$ is attained by finite classes. In particular a class of dimension three has a square of dimension eight.
+\end{theorem}
+
+See \texttt{sharp\_ds\_products.pdf} for the full proof, including the upper bound of \wang{Theorem 6.2}. We sketch the construction here.
+
+Use $k$ rooted multigraphs and a table of edge tuples with a color. At fixed color and fixed other edges, the choices in each nonempty fiber must use the root and have degree at least two at every used nonroot vertex. On any two entries, take the color if present as a graph of parallel edges. Require that the projection empties on deleting pairs lacking an alternative at any endpoint of either edge with the other edge fixed, including tests at roots. Finally require at least two colors at every full edge tuple.
+
+Use one switch as on page~\pageref{pg:shar} per graph and the color as a private input. This gives dimension $k+1$. Indeed the chosen slots and the color give a binary cube. A larger pseudocube would use two tag--slot pairs, or one pair and the color, contradicting a peeling test. Opposite bits give $3k+2$ moves in the square. Take $k=a-1$ and append $b-a$ free bits on the larger side when $a\le b$.
+
+\paragraph{Induction.}
+Begin with two colors on the empty tuple. Each time the full color requirement holds, turn the color into a new graph of parallel edges. Take two copies meeting only at the roots and give them different new colors. We must now extend the two-color property from the empty projection to all projections.
+
+List the $d$ uncolored tuples. Use disjoint copies indexed by $(\mathbb Z/3\mathbb Z)^d$. From $A$ draw an arc of type $t$ to $A+\delta_t$ for each unit vector $\delta_t$. In each graph add a path from a new root to the old root of each copy $B$. The path traverses the actual edge of tuple $t$ in copy $B-\delta_t$, for all $t$ in order, with fresh connecting edges. At color $(B,z)$ take any old tuple in $B$ of color $z$ and replace any entries independently by edges of the respective paths.
+
+If two colors were available after fixing at most $r$ entries, they are now available after fixing $r+1$. A replacement leaves at most $r$ retained entries. Without a replacement use the target of the arc of the original tuple, where all its entries are available as path edges. Page 8 of the proof shows why the pair projections still peel.
+

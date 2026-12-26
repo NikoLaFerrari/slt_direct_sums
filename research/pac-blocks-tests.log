@@ -1,0 +1,4 @@
+Tasks 4 {'polynomials': 6, 'splits': 40, 'positive': 46}
+Tasks 5 {'polynomials': 7, 'splits': 47, 'positive': 54}
+Tasks 3 {'polynomials': 62, 'splits': 3347, 'positive': 3339, 'local': 70}
+All polynomial certificates passed.

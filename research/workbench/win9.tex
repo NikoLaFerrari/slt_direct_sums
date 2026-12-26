@@ -1,0 +1,28 @@
+\clearpage
+\head{How many isolated supports can one factor meet?}
+A nonfull factor $j$ has at most $t\delta_j-1$ movable positions outside its support, for the following reasons.
+\begin{itemize}
+\item If $\delta_j=1$, a color and a tag allow at most $t-1$ new slots. A color and a slot cannot gain a new tag, since the nonblank slot names its owner and that tag must already be occupied if queried. A tag and slot without a unique color cannot gain another ordinary position.
+\item If $\delta_j\ge2$, use the total of $2t-1$ ordinary positions in the domain, each movable at most once in the query list. The color cannot move outside the support.
+\end{itemize}
+The isolated full supports are disjoint, so counting all factors gives
+\[
+             r\le 2e+\sum_{j:\delta_j>0}t\delta_j
+                  \le t\left(e+\sum_j\delta_j\right)=t(3r-n).
+\]
+Thus $n\le3r-\lceil r/t\rceil$, proving Theorem~\ref{top}.\hfill$\square$
+
+\section{A stronger bound for every class of radius three}\label{cost}
+Suppose every function differs from a common reference on at most three inputs. Call this the radius-three condition. At most $N$ inputs, or at most $N$ functions, give the following improvement on the rate bound $3-1/(N-2)$ of~\cite[Theorem 7]{sparse}.
+
+\begin{theorem}\label{general}
+Let $N\ge4$ and let $F$ have radius at most three and $\DS(F)\le2$. If $|X|\le N$ or $|F|\le N$, set
+\[
+                        c_N=\frac{N-1+\lfloor(N-2)/2\rfloor}{2}.
+\]
+For every $r$ with $P_r(F)>N$,
+\[
+                     P_r(F)\le (3-1/c_N)r .
+\]
+In particular this bounds the limiting rate. Under the input budget $N=2t+1$ the class $A_t$ attains $3-2/(N-1)$. Taking $t=\lfloor(N-1)/2\rfloor$ bounds the least possible loss under the input budget between $(4/3+o(1))/N$ and $(2+o(1))/N$.
+\end{theorem}

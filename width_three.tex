@@ -1,0 +1,651 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={The full compression spectrum},
+pdfsubject={Width three for independent factors}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}The full compression spectrum}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 23 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Width three for independent factors\\[2pt]and the full compression spectrum\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\cube}{\{-1,1\}}
+\newcommand{\ok}{\mathcal W}
+\newcommand{\hole}{\mathcal K}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\col}{\operatorname{col}}
+
+A compression message consists of a bounded number of labeled training records and a state from a fixed finite set. Write $B(F)$ for the least list size with which some decoder can cover the training labels of every finite realizable sample. For the product $F\otimes G$ the two targets are chosen independently. The learner sees the paired inputs and their paired labels.
+
+\begin{theorem}\label{main}
+For prescribed finite positive widths $B(F)=a$ and $B(G)=b$, the possible widths $B(F\otimes G)$ are exactly
+\[
+           \boxed{\quad\max\{a,b\},\ \max\{a,b\}+1,\ \ldots,\ ab.\quad}
+\]
+Every such $w$ occurs for countable partial classes on $a,b$ labels. The examples can satisfy, simultaneously for all $r,s\ge1$,
+\[
+ B(F^{\otimes r})=a,\qquad B(G^{\otimes s})=b,\qquad
+ B(F^{\otimes r}\otimes G^{\otimes s})=w .
+\]
+The same assertions hold for total classes if arbitrary alphabets are allowed.
+\end{theorem}
+
+\begin{corollary}\label{square}
+For each $a\le w\le a^2$ there is one partial class $H$ on $a$ labels with
+\[
+                  B(H)=a,\qquad B(H^{\otimes r})=w
+                     \quad\text{for all }r\ge2.
+\]
+There is also a total class with these widths.
+\end{corollary}
+
+In particular two independent binary partial classes of width two can require a list of exactly three. Even a single binary partial class can have widths $2,3,3,3,\ldots$ on its powers. These examples can have VC dimension one and linear single-label covers on finite restrictions.
+
+\head{Background.}
+Hanneke, Moran and Waknine pose the product question in~\cite[Appendix C]{list}. Wang~\cite[Section 5 and Appendix C]{wang} gives the endpoints, asks about the intermediate value three, and exhibits three for a restricted relation between the two targets. Our construction uses Wang's ordered templates and transmission of a finite index by two training records. The new ingredient is a pair of graphs separating three corners from four.
+\secpage{Records, lists and independent powers}\label{defs}
+A partial concept on $X$ gives one label at each point of some subset of $X$. A sample is a finite set of labeled points on which one concept gives all the indicated answers. We consider classes with at least one defined value. In a product an input is a tuple, its label is the tuple of answers and all the answers must be defined. A sample need not fill the Cartesian product of its projections.
+
+A decoder receives an ordered sequence of at most $d$ actual records from the sample, with repetitions allowed, and a state in a fixed finite set. It returns a set of at most $w$ labels at every query. Every realizable sample must have a message for which all its labels belong to the respective sets. The constants $d$, the states and the decoder are chosen once for the class. The least such positive $w$ is $B$. The encoder may choose any successful message.
+
+\head{Immediate bounds.}
+Fixing one valid record on the unused side and projecting outputs proves the lower endpoint inequality. To combine two schemes, project the sample, run both encoders and retain an actual product record for each requested marginal record. The state specifies the layout and the two states. Taking the Cartesian product of the lists proves the upper endpoint inequality. The same device sends records requested by any fixed number of subproducts.
+
+\head{A functional relation.}
+A list of pairs is functional in one direction if one of its two coordinates determines the other. We allow this direction to depend on the message and the query. A list contained in one row or one column has this property.
+
+\begin{lemma}\label{tournament}
+Suppose each pair of copies of $F$ can be compressed with functional lists, and likewise for $G$. On finite alphabets of sizes $a,b$, any width-$w$ scheme for $F\otimes G$ then gives width at most $w$ for every mixed power with both multiplicities positive. The pure powers have widths at most $a,b$ respectively.
+\end{lemma}
+\begin{proof}
+Run the appropriate schemes on every pair. At a query keep only words satisfying all pair lists. Within a group orient each edge from the coordinate determining the other, breaking ties arbitrarily. In a tournament some vertex reaches all others. Indeed a vertex of largest outdegree reaches every vertex in at most two steps, since otherwise a vertex would beat it and all its out-neighbors. Its label determines the group's whole word. In two nonempty groups the two determining labels form a pair with at most $w$ choices. This argument includes groups of size one.
+\end{proof}
+\secpage{Two finite coloring results}\label{two}
+In an ordered $q$-tuple of vertices of a hypergraph all entries are distinct. We allow specified orderings of the edges. For graphs we use both orders. A monochromatic edge means all its vertices have one color.
+
+\begin{theorem}[Three corners]\label{corners}
+For every positive integer $p$ there are finite simple graphs on $U,V$ with the following properties.
+\begin{enumerate}
+\item Some four-coloring of $U\times V$ is nonconstant on every product of two edges.
+\item Every $p$-coloring of $U\times V$ admits edges $u_0u_1,v_0v_1$ with
+\[
+           (u_0,v_0),\quad (u_1,v_0),\quad (u_0,v_1)
+\]
+all of one color. In particular any $p$-coloring of either graph has a monochromatic edge.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Diagonals]\label{diagonals}
+For each $q\ge1$ there is a number $c(q)$ independent of $p$ with the following property. For every $p\ge1$ there are finite sets $U,V$ and systems of ordered $q$-tuples on them such that
+\begin{enumerate}
+\item Some $c(q)$-coloring of $U\times V$ has functional color classes on every product of two such tuples.
+\item For every $p$-coloring there are tuples $(u_h)_{h=1}^q,(v_h)_{h=1}^q$ for which $(u_h,v_h)$ all have the same color. In particular every $p$-coloring on either side has a monochromatic tuple.
+\end{enumerate}
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=6.5mm,y=5.5mm,font=\footnotesize]
+\foreach \x/\title in {0/Three equal,7/Four equal,14/Functional} {
+ \begin{scope}[shift={(\x,0)}]
+ \fill[teal!18] (0,0) rectangle (2,2);
+ \ifnum\x=0 \fill[copper!23] (1,0) rectangle (2,1); \fi
+ \ifnum\x=14 \fill[copper!23] (0,0) rectangle (1,1);
+             \fill[copper!23] (1,1) rectangle (2,2); \fi
+ \draw[navy!80] (0,0) rectangle (2,2) (0,1) -- (2,1) (1,0) -- (1,2);
+ \foreach \i/\j/\t in {0/1/00,0/0/10,1/1/01,1/0/11}
+    \node[navy] at (\i+.5,\j+.5) {\t};
+ \node[navy] at (1,-.65) {\title};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+The entries denote true label pairs. If colors encode decoder answers, three equal colors require one list to contain three different pairs. Preventing four equal colors allows a table with lists of size at most three.
+
+We will use the first theorem between two different classes, and the second within each class. The second can be omitted for Theorem~\ref{main} restricted to the two factors and their product. Both results are proved below. Theorem~\ref{corners} uses sparse graphs and resampling on the discrete cube. Theorem~\ref{diagonals} uses a cyclic action on a sphere.
+
+\head{Why the two palettes differ.}
+The small fixed palette supplies information to the decoder. The arbitrary larger palette accounts for every possible answer of a proposed competing decoder to a finite family of queries. It can be chosen after the size of the first palette is known.
+\secpage{A pattern of any required size}\label{pattern}
+Write $[m]=\{1,\ldots,m\}$. By symmetry suppose $a\le b$ and fix an integer $b\le w\le ab$. Choose
+\[
+          m=\min\{a,\lceil\sqrt w\rceil\},\qquad
+          n=\lceil w/m\rceil,\qquad k=mn-w.
+\]
+Then $m\le a$, $n\le b$ and $0\le k<\min\{m,n\}$. Indeed $k<m$ by rounding. If $m=a<\lceil\sqrt w\rceil$ then $m\le n\le b$. Otherwise $(m-1)^2<w\le m^2$, hence $n=m$ or $n=m-1$ and $n\le m\le b$. When $n=m-1$, the strict lower bound on $w$ gives $k<m-1$.
+
+Delete an arbitrary set $\hole$ of $k$ cells from $[m]\times[n]$ and write $\ok$ for the remaining $w$ cells. For each $(u,v)\in\hole$ use the map
+\[
+                (h,l)\longmapsto
+                (\ind_{h=u},\ind_{l=v}).
+\]
+Its image on $\ok$ is contained in the three corners $00,10,01$.
+
+\begin{lemma}\label{holes}
+If a set of cells avoids having all four images under each of these maps, its size is at most $w$.
+\end{lemma}
+\begin{proof}
+The bound holds if the set is contained in $\ok$. Otherwise take a deleted cell $(u,v)$ present in the set. Its image is $11$, so the set omits a whole other part of the partition. The three sizes are $n-1$, $m-1$ and $(m-1)(n-1)$. Each is at least $k$ since now $k\ge1$.
+\end{proof}
+
+\head{Example.}
+For widths $5,5$ and target $22$, take the $5$-by-$5$ grid and delete three cells. Use three four-colorings, one per deletion. A fixed vector of three observed colors cannot contain all four images for any deletion. At most $22$ label pairs share this vector. For the lower bound we arrange that a competing decoder must give one answer on all $22$ selected cells.
+
+\begin{center}
+\begin{tikzpicture}[x=4.8mm,y=4.8mm,font=\small]
+\fill[teal!12] (0,0) rectangle (5,5);
+\foreach \x/\y in {0/4,2/2,4/1}{
+  \fill[copper!20] (\x,\y) rectangle (\x+1,\y+1);
+  \node[copper] at (\x+.5,\y+.5) {$\times$};
+}
+\foreach \i in {0,...,5}
+ \draw[navy!70] (\i,0) -- (\i,5) (0,\i) -- (5,\i);
+\draw[->,teal,thick] (6,2.5) -- (10,2.5);
+\node[navy] at (8,3.3) {test $(3,3)$};
+\fill[teal!10] (11,0) rectangle (18,5);
+\fill[copper!20] (11,3.5) rectangle (12.8,5);
+\draw[navy] (11,0) rectangle (18,5);
+\draw[navy] (11,3.5) -- (18,3.5) (12.8,0) -- (12.8,5);
+\node at (11.9,4.25) {$1$};
+\node at (15.4,4.25) {$4$};
+\node at (11.9,1.75) {$4$};
+\node at (15.4,1.75) {$16$};
+\end{tikzpicture}
+
+{\small The $22$ desired cells and the sizes of the four parts for one test.}
+\end{center}
+
+\head{No deletions.}
+The case $k=0$ uses an empty vector of colors with one possible value. We will also use this case with $(m,n)=(a,1)$ or $(1,b)$ to force the marginal widths.
+\secpage{Symbols for positions in a sample}\label{symbols}
+Fix two tracks, left and right, with labels $[m]$ and $[n]$. A finite directed graph $D$ without loops or opposite arcs has sites $i\in[L]$. Both tracks use every site. At site $i$ there is one left symbol $X_i^h$ per label $h$ and one right symbol $Z_i^l$ per label $l$. A symbol is a vector of public entries. The label indexing that vector is hidden. Symbols with different indices need not be distinct.
+
+We specify the entries by a finite collection of choices. Each choice uses its own pair of structures from Section~\ref{two}. The large palette size $p$ may differ between choices. A configuration chooses one ordered tuple in each of the two structures for every choice, independently.
+
+\head{Between tracks.}
+For each ordered pair of sites $i,j$, including $i=j$, and each $(u,v)\in\hole$, use Theorem~\ref{corners}. From chosen edges $(x_0,x_1)$ and $(z_0,z_1)$ put
+\[
+             x_{\ind_{h=u}}\ \text{in }X_i^h,
+             \qquad z_{\ind_{l=v}}\ \text{in }Z_j^l .
+\]
+These entries appear nowhere else. For inputs at sites $i,j$ the $k$ associated four-colorings give a vector of at most $4^k$ possible values. Even when the left and right configurations are independent, the label pairs sharing one vector have size at most $w$ by Lemma~\ref{holes} and the absence of a monochromatic rectangle.
+
+\head{Within each track.}
+For a track with $q$ labels and each ordered pair $i,j$, use Theorem~\ref{diagonals}. For the left track put $u_h$ in $X_i^h$ and $v_h$ in $X_j^h$ from the chosen tuples $(u_h),(v_h)$. Use two separate entries even if $i=j$. Do the same on the right. When two concepts on this track are selected independently, read the first entry at $i$ in the first concept and the second entry at $j$ in the second concept. On the resulting grid of label pairs every fixed color gives a functional list.
+
+\head{Cost.}
+The table of allowed pairs for all site pairs and small colors can be specified by one index from $[M]$, where it suffices to take
+\[
+           M\ge 2^{L^2\max\{mn\,4^k,\ m^2c(m),\ n^2c(n)\}} .
+\]
+This choice does not involve any of the large palette sizes.
+\secpage{Making three corners persist under stored records}\label{persist}
+For a site $i$ let $P_i=\{j:j\to i\}$ be its set of predecessors. A coloring at $i$ takes as arguments one left symbol, one right symbol at $i$, and the entire arrays of symbols on both tracks at the sites in $P_i$. The two query arguments are just vectors of entries. Their label indices are not supplied.
+
+\begin{lemma}\label{simultaneous}
+Fix any bound $p_0$ on the number of colors at each site. The structures of Section~\ref{symbols} can be chosen so that for every family of such colorings $C_i$ there is one configuration for which, at every $i$,
+\[
+           C_i\big(X_i^h,Z_i^l\,;\ (X_j,Z_j)_{j\in P_i}\big)
+                 \quad\text{is constant over }(h,l)\in\ok .
+\]
+Here $X_j,Z_j$ without a superscript denote the full indexed arrays.
+\end{lemma}
+\begin{proof}
+Extend each coloring arbitrarily to all vectors of entries, including combinations never realized. Order the choices of Section~\ref{symbols}. Construct the structures in this order and select the tuples in reverse order.
+
+Use a fixed reference cell of $\ok$ for later query entries and the selected tuples for later predecessor entries. For a coloring whose query uses a current entry, demand equality as this entry is varied through the indicated options, with every other query entry and all predecessor entries held fixed. Include in one vector of colors all possible assignments of the earlier entries. Their alphabets are known when constructing the current structures. The number of later fixed entries has no effect on the vector length. The only current entries that can occur as parameters at this step are treated just below.
+
+If both ends are at one site, the choice occurs in no predecessor there. Between tracks use a monochromatic three-corner pattern. Within a track use a monochromatic diagonal. Each yields equality of the entire color vector on the needed pairs of current entries.
+
+Suppose the ends are at distinct sites $i,j$. If $j\to i$, first choose a monochromatic tuple at $j$ for its vector. This is possible since $i\notin P_j$. Next choose a tuple at $i$, including the now fixed entries of $j$ in its predecessor parameters. The reverse order handles $i\to j$. With neither arc the two selections are separate. The one-side conclusions of both finite theorems suffice. In each case the number of colors to handle is bounded by $p_0$ raised to a finite power known before constructing these structures.
+
+At the end, change any cell of $\ok$ to the reference cell in reverse order, keeping the final predecessor arrays fixed. For each intermediate query the corresponding equality was imposed. The two answers therefore agree.
+\end{proof}
+\secpage{A finite stage of the construction}\label{stage}
+The next argument uses the ordered templates of Wang~\cite[Appendix C]{wang}. Fix a record budget $d\ge1$ and $2^d$ auxiliary states to defeat. Fix also a lower bound on $M$ so that it can encode individual concepts of earlier stages.
+
+\head{Two directed graphs.}
+Choose $D$ as in Section~\ref{symbols} so that any at most $2d$ sites have a common out-neighbor. For example, take a sufficiently large tournament. For a fixed set of $t\le2d$ sites the probability of no common out-neighbor is $(1-2^{-t})^{L-t}$, and the sum of these bounds over the sets tends to zero. Now choose $M$ satisfying all its bounds.
+
+Take a second finite digraph $D'$ with a common out-neighbor for any at most $2d$ vertices and directed girth exceeding $\max\{2M,2d+2\}$. This follows by reversing the arcs in~\cite[Theorem 11]{digraph}. We call its vertices blocks. A common out-neighbor is always outside the specified set.
+
+Give each pair of distinct blocks the smaller of the two directed distances if this is in $[M]$, and color one otherwise. Use color one within a block. Every directed cycle exhibits all $M$ colors. Starting at a block of the cycle, its forward distance increases by at most one at each step and is at least the girth minus one at its predecessor. Hence it hits each $c\le M$. At that point the reverse distance exceeds $c$ by the girth bound.
+
+\head{Positions.}
+Each configuration from Section~\ref{symbols} gives an ordered template. For every block $b$, site $i$ and track, include one position for each of the labels of that track. Give it the corresponding symbol $X_i^h$ or $Z_i^l$ and mark its intended label. Order by block, site, track and then label, fixing orders of these finite sets. Only the order, track, site, block and symbol are public unary or order data. The mark is omitted.
+
+On each pair of distinct positions of the same track record the block-pair color and both predictions
+\[
+       \lambda(y,y')=
+       \begin{cases}
+       1 &\text{if the block of }y\text{ points to that of }y',\\
+       \text{mark of }y' &\text{otherwise.}
+       \end{cases}
+\]
+The cross-track pair data are constant. All these relations are public.
+\secpage{A host for all configurations}\label{host}
+A record here consists of a left position, a right position and their two marks. To decide the size $p_0$ in Lemma~\ref{simultaneous}, enumerate all of the following specifications.
+\begin{itemize}
+\item Choose an ordered sequence of at most $d$ records. For each of its two positions specify the block, site and label. Repetitions are allowed.
+\item Specify a state in $[2^d]$ and one block for a query.
+\end{itemize}
+If there are $R$ specifications, $p_0=2^{mnR}$ suffices to describe a table of lists. The count involves no symbols. Now choose the structures of Lemma~\ref{simultaneous} for this bound.
+
+Form one finite ordered structure $J$ by concatenating \emph{all} the resulting templates, one per configuration. Give pairs from different templates any fixed default pair data. The public signature is finite and relational. No unary mark is included. Each position of $J$ still has its intended mark for use when assigning concepts.
+
+\head{Ramsey host.}
+There is a finite ordered host $E$ with the following property. For each public induced type of at most $2d+2$ points, color its occurrences in $E$ with any prescribed finite number of colors. Then some induced copy of $J$ has all occurrences of each type in a single color. This is the ordered relational Ramsey theorem of Ne\v{s}et\v{r}il and R\"odl~\cite[Theorem 1.1]{ramsey}. Iterate the binary statement for the finite color bounds and the finitely many types and pass back through the extensions in reverse order. We use color bounds large enough to hold all decoder outputs on that type, as specified next.
+
+An induced copy of $J$ inherits the marks via the order. For each template in it and each track include the concept supported on that track of that template with the indicated labels. We include all restrictions. There is one class per track, and every combination of left and right concepts is permitted. Points without legal unary data can be discarded. Give unused or malformed pairs default predictions and colors. All the indicated template copies retain their data.
+
+\head{Decoder colors.}
+A proposed decoder of width less than $|\ok|$ colors each occurrence by all its lists for all layouts of at most $d$ records and one query on those points, specifying positions by order index. Include all record labels, repetitions, orderings and states. This takes finitely many colors, bounded before the host was chosen. Undefined or irrelevant layouts can receive fixed default answers.
+\secpage{Why every shorter list fails}\label{lower}
+Fix the proposed decoder and a homogeneous induced copy of $J$. We now produce the colorings $C_i$ for Lemma~\ref{simultaneous}. The use of a \emph{single} copy containing every configuration ensures the colorings are meaningful before we choose the configuration.
+
+For query site $i$ and fixed predecessor arrays use the specifications in Section~\ref{host}. Consider one in which every recorded site belongs to $P_i$ and the query block is a common out-neighbor of the recorded blocks. Both query positions are in that block at site $i$, one in each track. Take their two symbols as the query arguments of $C_i$.
+
+\begin{lemma}\label{table}
+Given these arguments and arrays, the answer for this specification is determined whenever the data occur in a template of the copy.
+\end{lemma}
+\begin{proof}
+The specification determines all recorded marks, within-block orders and repetitions of the recorded positions. Their symbols are entries of the predecessor arrays. All relations among them are therefore known. Both query positions are outside all recorded blocks, so their order relative to the records is fixed. Their mutual order is fixed by track. The same-track predictions from the records to either query are one. In reverse they are the recorded marks, since two opposite arcs are impossible. Pair colors depend only on blocks. Cross-track relations are constant.
+
+Consequently the induced type and the layout within it are fixed. There are at most $2d+2$ points. Homogeneity gives the same answer wherever such data occur.
+\end{proof}
+
+Define $C_i$ to be the vector of all these answers, with defaults for inapplicable or unrealized data. By Lemma~\ref{simultaneous}, choose a configuration witnessing the required equalities. Use as the sample the full grid of its two tracks in the chosen copy, with their intended marks.
+
+Every message from this sample touches at most $2d$ sites and at most $2d$ blocks. Take a common out-neighbor $i$ of the former in $D$ and a common out-neighbor of the latter in $D'$. The corresponding specification is applicable. On the queries indexed by $\ok$ in that site and block, the answer is constant. The true label pairs are the $|\ok|$ distinct members of $\ok$. Thus every permitted message misses at least one training label.
+
+This proves the finite lower bound even on the particular matched grids. Independence makes the remaining direction harder, because the upper bound must cover arbitrary combinations of concepts.
+\secpage{Decoding arbitrary pairs of concepts}\label{upper}
+Consider a nonempty sample in a single track at a single stage. Draw a directed edge $y\to y'$ between distinct training inputs if the prediction $\lambda(y,y')$ is wrong at $y'$. Every such error projects to an arc of $D'$. In particular two opposite errors cannot occur.
+
+\begin{lemma}\label{send}
+Either one actual record suffices to predict the sample exactly, or two actual records can transmit any desired integer in $[M]$.
+\end{lemma}
+\begin{proof}
+In the absence of a directed cycle choose a sink, retain its record and predict its own label there and $\lambda$ elsewhere. Otherwise a directed cycle projects to a directed closed walk containing a cycle in $D'$. Its vertices supply every required pair color by Section~\ref{stage}. The decoder reads this color from the two retained inputs.
+\end{proof}
+
+\head{At one stage.}
+Take any two concepts, on the same or different tracks. If either projected sample has the first option of the lemma, use the predicted label in this projection and the whole track alphabet in the other. The resulting list is functional. Otherwise use the second option to communicate one table for the two configurations supporting the samples.
+
+For different tracks the table gives, for each pair of sites and each vector of four-colors, the set of label pairs having that vector in these configurations. By Section~\ref{symbols} each list has size at most $|\ok|$. The decoder evaluates the vector from the two query symbols and reads the list. For the same track it uses the corresponding one color of Theorem~\ref{diagonals} and a functional table, even on two independently chosen configurations. The bound on $M$ permits either table. A record used in one projection is always sent using an actual paired record.
+
+\head{At distinct stages.}
+Keep the stages disjoint and choose $M$ at each stage at least the total number of concepts on both tracks in earlier stages. Apply Lemma~\ref{send} on the later side. Predict that side exactly in the first case. In the second case use the transmitted integer to identify one earlier concept consistent with its sample. In both cases use the entire alphabet on the remaining side.
+
+Only a bounded state is needed to indicate the case, order and transmitting track. The input positions identify stages and tracks. Use empty lists for unused queries or malformed data, clipping any invalid table or entry to meet the claimed bounds. This gives a uniform scheme with at most two records for pairs.
+\secpage{Combining the stages}\label{assembly}
+For each $d=1,2,\ldots$ use three consecutive finite stages. One has the pattern $\ok$ of Section~\ref{pattern}. The other two have the full rectangles $[a]\times[1]$ and $[1]\times[b]$. Choose $M$ separately before constructing each stage. Put the disjoint union of the left tracks in $F$ and of the right tracks in $G$. A concept is supported in a single stage. Each partial class is countable.
+
+\begin{proof}[Proof of Theorem~\ref{main} given the two coloring theorems]
+Section~\ref{upper} gives width $w$ between the tracks and functional pair schemes within each. Section~\ref{lower} rules out any smaller width on the joint stages, since any fixed record and state budgets are covered for large $d$. On a stage with a constant right side, a left marginal scheme would give a product scheme of the same width by supplying the constant on the right. Thus the stages of sizes $a$ and $b$ force the respective marginal widths. The alphabets give the matching upper bounds. Lemma~\ref{tournament} and projection give all asserted powers.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{square} for partial classes]
+Use $a=b$ and take $H$ to be the disjoint union of the two kinds of tracks, keeping the alphabet $[a]$. A nonempty sample indicates its kind. For a fixed number of copies each projected sample has one kind throughout, indicated by a bounded state. Use the proof of Lemma~\ref{tournament}, grouping copies by kind. The lower bound for two or more copies follows by restricting two coordinates to the two different kinds and fixing valid records in the others.
+\end{proof}
+
+\head{Total classes.}
+As in Wang~\cite[Lemma C.1]{wang}, give each partial concept an exclusive new label at all its undefined inputs. This preserves $B$ of every fixed product. Restricting to ordinary labels gives the lower bound. If a private label appears in a coordinate, send one actual record exhibiting it. This identifies the whole concept in that coordinate. For the other coordinates, compress the ordinary subproduct. Its width is at most that of the original partial product by projection. A bounded state specifies the affected coordinates. If all have been identified a singleton list suffices. This proves the total-class assertions.
+
+The construction uses no relationship between the independently chosen target functions. In particular at the joint stages the two configurations which define the small-color table can come from different copies of $J$.
+\secpage{An optional bound on local covers}\label{sparse}
+For a partial class on $q$ labels, let $C(t)$ be the largest minimum number of total single-label maps needed on any $t$ inputs so that every partial concept agrees with one map wherever defined on those inputs. The partial examples above can satisfy
+\[
+             C(t)\le 1+(q-1)t+o(t).
+\]
+Here $q$ is the alphabet size of the class. We give the modification for completeness. It uses sparse selection as in~\cite{sparse}.
+
+\head{Preparing the stages.}
+Use the following version of the error graph in Section~\ref{upper}. Keep only inputs with labels different from one. All predictions into labels one are correct, so a sink in a nonempty such graph predicts every other input correctly. If there are no vertices, use the constant one predictor. Choose the directed girth also greater than a threshold $T$ below. Any sample of at most $T$ points thus uses the default or one of at most $(q-1)t$ sink rules on $t$ inputs.
+
+Fix a stage, let $e=2d+2$, and choose a tolerance $\eta>0$. Choose $T>e$ with $\eta(T+1/2-e)>1$ before constructing $D'$. Let $B$ be the number of positions of a single template on both tracks and $E$ the finite host from Section~\ref{host}. Each template in a copy of $J$ gives a marked $B$-set. Replace every point of $E$ by $N$ clones. A lift of a marked set chooses one clone for every point in it. Copy all data on distinct underlying points. Impose a fixed order on the clones.
+
+\head{Retaining a lower bound.}
+For each candidate width-$(|\ok|-1)$ decoder with the stated budgets, every transversal of the clone groups contains a lift on which it fails. Indeed pull the decoder back to $E$ along that transversal and apply Section~\ref{lower}. A width zero decoder here means the empty list. Thus at least $N^B$ distinct lifts defeat a given decoder, since each lift extends to $N^{|E|-B}$ transversals. There are at most $\exp(O(N^e))$ decoders on the finite tracks.
+
+Select lifts independently with probability $N^{e+1/2-B}$, choosing $T$ large enough that $B>e+1/2$. The probability of losing any decoder obstruction is at most
+\[
+                    \exp\big(O(N^e)-N^{e+1/2}\big)=o(1).
+\]
+We will keep only the partial concepts and restrictions from selected lifts. The upper schemes still apply to every pair of them.
+\secpage{Counting the additional predictors}
+Fix a finite cutoff $T_0\ge T$. With probability tending to one, every set of $t\le T_0$ inputs meets at most $\eta t$ selected lifts in more than $T$ points each. To see this, fix the set. At most $O(N^{B-T-1})$ candidate lifts have such an intersection, since $T+1$ of their clone choices are prescribed from a bounded set. The implied constant may depend on the stage and $T_0$.
+
+For $b_0=\lfloor\eta t\rfloor+1$, the probability of at least $b_0$ such selections is
+\[
+                 O\big(N^{-(T+1/2-e)b_0}\big).
+\]
+There are $O(N^t)$ sets to consider. Our choice of $T$ makes the sum tend to zero over the fixed range of $t$. Choose a realization with this property and all the decoder obstructions.
+
+On $t\le T_0$ points of one track, take the constant one predictor, the $(q-1)t$ sink rules and an arbitrary extension on those points of each of the at most $\eta t$ exceptional lifts. They cover the track. For larger sets a simpler argument suffices. For $q\ge2$ the probability that $t$ independent uniform random maps miss any partial pattern of support size at most $B$ is at most
+\[
+                     (B+1)(qt)^B \exp(-t/q^B).
+\]
+Take $T_0$ large enough before selecting the lifts to make this less than one for all $t>T_0$. The one-label case is immediate. The width witnesses and the decoding schemes all persist.
+
+Use tolerances tending to zero over the stages. On disjoint stages and tracks we can share the default predictor and extend all other maps by one outside their own part. Any fixed finite initial collection of stages adds at most a constant to the cover size. This proves the claimed bound, including for the disjoint union in the corollary.
+
+\head{Dimension.}
+On any two co-occurring inputs at least one of the opposing predictions is correct for every target defined there, by the absence of opposite arcs in $D'$. Given two proposed labels on each input, select one avoiding each prediction. That pair cannot occur. This proves Natarajan dimension at most one. For a class of width greater than one it is exactly one, since a unique label per covered input would permit a fixed single-label prediction. In the binary case this is VC dimension one.
+\secpage{Constructing the graphs for three corners}\label{constructgraph}
+We now prove Theorem~\ref{corners}. A second, finite proof appears in \texttt{three\_corners.pdf}. Both arguments are independent of the compression model. Throughout, graphs are finite, simple and undirected unless a limit is specified. The independence ratio is the maximum size of an independent set divided by the number of vertices.
+
+\begin{proposition}\label{ratio}
+For every $0<\delta<1/4$ there are graphs $A,H$ each of independence ratio less than $\delta$, and a four-coloring of $V(A)\times V(H)$ without a monochromatic product of two edges.
+\end{proposition}
+
+\begin{proof}[Deduction of Theorem~\ref{corners}]
+Choose $2p\delta<1$. If a $p$-coloring has no monochromatic three corners, then every cell has no same-color neighbor in its column or has no same-color neighbor in its row. Within one color the cells of the first kind occupy less than a $\delta$ fraction of each column by independence in $A$. The second kind have the analogous bound in every row by $H$. Summing over the colors leaves fewer cells than the whole grid, a contradiction.
+\end{proof}
+
+\head{Strategy for Proposition~\ref{ratio}.}
+First choose a graph $H$ with a finite family of bit assignments such that each edge rarely has equal endpoint bits. Each vertex of $A$ will give two bits per vertex of $H$, one from this family and one from an arbitrary bit string. We put an edge in $A$ whenever the two resulting rows do not give a four-corner coincidence on any edge of $H$.
+
+If a large independent set exists in $A$, it gives dense families of bit strings. Between two such families, every two strings must agree on both endpoints of some edge in a specified subgraph. We resample a random independent set of coordinates. This turns the agreement condition into many zeros of a function on the cube.
+
+The key is to retain these zeros in a limit of large graphs. The coordinates with substantial influence can be ordered first. The remaining coordinates can contribute random variation, but the resampling gives sufficient Fourier decay to show they cannot create a new atom at zero. In the limit only a forest remains on the ordered coordinates. Orienting that forest lets an entropy estimate rule out the required mass of zeros.
+\secpage{Graphs with infrequent monochromatic edges}\label{highgirth}
+\begin{lemma}\label{hseq}
+For $0<\delta<1/4$ and $0<\epsilon<1$ there are integers $m_0,\Delta$ and graphs $H_j$ of increasing order, maximum degree at most $\Delta$, girth tending to infinity and independence ratio below $\delta$. Each has sign assignments $P_1,\ldots,P_{m_0}$ such that on every edge at most an $\epsilon$ fraction of the assignments are constant.
+\end{lemma}
+\begin{proof}
+First take the graph on $\cube^{m_0}$ joining strings with at most $\epsilon m_0$ agreements. Use the coordinate signs as the assignments. Its independence ratio is below $\delta/4$ for large $m_0$. Indeed, let $S$ be independent of relative size $\alpha\ge\delta/4$. The Hamming distance $D$ of a uniform string to $S$ has variance at most $m_0$ by exposing successive signs. The conditional expectation changes by at most one at a step and the martingale increments are orthogonal. On $S$ the distance is zero and on $-S$ it exceeds $\epsilon m_0$. Comparing two independent copies gives variance at least $\alpha^2\epsilon^2 m_0^2$, which is too large.
+
+Replace each vertex of this fixed graph by $N$ clones. On each edge take $D_0$ independent uniform perfect matchings between its two clone sets. Keep an edge if any matching contains it. For fixed subsets of at least $\gamma N$ clones on each side, $\gamma=\delta/4$, the chance of no edge is at most
+\[
+                        (1-\gamma)^{D_0\gamma N}.
+\]
+Choose $D_0$ large enough to sum this over $4^N$ choices and the fixed base edges. With high probability the heavy clone groups of any independent set, meaning those with at least $\gamma N$ points of it, lie over an independent base set. The lifted independence ratio is then below $\delta/2$.
+
+For each fixed $g$ the expected number of simple cycles of lengths $3$ to $g$ is bounded independently of large $N$. For length $l$ there are $O_g(N^l)$ choices of vertices and matching indices. Distinct edge requirements in a matching either conflict or prescribe distinct images, so each choice has probability $O_g(N^{-l})$. Delete one vertex per short cycle, losing $o(N)$ vertices for suitable realizations. Degrees are bounded by $D_0$ times the base maximum degree. Let $g$ grow, choosing $N$ afresh each time. The inherited signs retain the required property.
+\end{proof}
+\secpage{From rows to zeros on the cube}\label{fromrows}
+Fix $\delta$ and take $0<\epsilon<1$ so small that
+\[
+                    \epsilon\log(1/\delta)<\delta^2/4 .
+\]
+Use Lemma~\ref{hseq}. For each graph $H_j$ write $V_j=V(H_j)$. Use as rows all pairs $(s,x)$ with $s\in[m_0]$ and $x\in\cube^{V_j}$. The color at column $v$ is
+\[
+                             (P_s(v),x_v).
+\]
+Join two rows in $A_j$ if no edge of $H_j$ gives four identical colors on them. A row is never joined to itself, since a proper four-coloring of $H_j$ would contradict its independence ratio. This automatically gives the desired rectangle avoidance.
+
+Suppose along a subsequence that $A_j$ has an independent set of relative size at least $\delta$. At each index $s$ write $E_{j,s}$ for the section of that set in the sign cube. By passing to a further subsequence we can fix $s$ and $T\subseteq[m_0]$ with
+\[
+        \Pr(E_{j,s})\ge\delta,\qquad
+        |T|\ge(\delta/2)m_0,\qquad
+        \Pr(E_{j,t})\ge\delta/2\quad(t\in T),
+\]
+where the measure is uniform. This follows by averaging and finiteness of $m_0$.
+
+For every $t\in[m_0]$ let $L_{j,t}\subseteq H_j$ contain just the edges $uv$ for which
+\[
+                   P_s(u)=P_s(v)=P_t(u)=P_t(v).
+\]
+For each edge the fraction of $t$ retaining it is at most $\epsilon$. For $x\in E_{j,s}$ and $y\in E_{j,t}$ there must be an edge of $L_{j,t}$ where $x,y$ agree at both endpoints. This includes coincident rows by the no-loop observation.
+
+Let $I$ be a random independent set of $L_{j,t}$, chosen independently of the input. Define $T_{j,t}$ to average the input function after the signs on $I$ are resampled independently and uniformly. Put $f_j=\ind_{E_{j,s}}$ and $g_{j,t}=T_{j,t}f_j$. Starting at $-y$ we can agree with $y$ only on $I$, which contains no edge. Thus $g_{j,t}(-y)=0$ for every $y\in E_{j,t}$, proving
+\[
+                      \Pr(g_{j,t}=0)\ge\delta/2\qquad(t\in T).
+                      \tag{1}\label{zero}
+\]
+\secpage{Resampling and its limit}\label{limit}
+Use independent fair marks $0,1$ on the vertices of $L_{j,t}$. Put $v$ in $I$ exactly when it is marked one and all its neighbors are marked zero. For any independent finite set $J$,
+\[
+                     \Pr(J\subseteq I)\ge 2^{-(1+\Delta)|J|}.
+\]
+For a set $U$ one can greedily choose at least $|U|/(1+\Delta^2)$ of its vertices with disjoint closed neighborhoods. Each is selected with probability at least $2^{-(1+\Delta)}$. Consequently for a fixed $0<\rho<1$,
+\[
+              \lambda_{j,t}(U)=\Pr(I\cap U=\varnothing)\le \rho^{|U|}.
+\]
+The characters $\chi_U(x)=\prod_{i\in U}x_i$ form an orthonormal basis under the uniform measure. Resampling gives
+\[
+             \widehat g_{j,t}(U)=\lambda_{j,t}(U)\widehat f_j(U),
+             \qquad
+             \sum_U \rho^{-2|U|}\widehat g_{j,t}(U)^2\le 1 .
+\]
+
+Order the vertices by decreasing values of
+\[
+          d_i(j)=\sum_{U\ni i}\rho^{2|U|}\widehat f_j(U)^2 .
+\]
+Their sum is at most $C_\rho=\sup_{l\ge1}l\rho^{2l}$, so for every $t$ the Fourier influence $\sum_{U\ni i}\widehat g_{j,t}(U)^2$ is at most $C_\rho/i$. This order is common to all $t$.
+
+Take a diagonal subsequence along which all finite Fourier coefficients of $f_j$, all adjacencies on finite initial segments, and all finite-dimensional laws of $I$ converge for every $t$. Identify the ordered coordinates with initial segments of $\N$. The limit graph $H$ is a forest by the girth condition. The limiting subgraphs $L_t$ retain each edge for at most an $\epsilon$ fraction of $t$. The consistent limiting laws give random independent sets $I_t$ of $L_t$ and still give positive probability to containing each finite independent set.
+
+On the countable fair sign cube the limiting coefficients define $0\le f\le1$ with $\alpha=\E f\ge\delta$. Indeed the finite conditional means are limits of the corresponding finite means and form a bounded martingale, converging in $L^2$. The limiting coefficients of $g_{j,t}$ are those of $g_t=T_t f$, resampling on $I_t$. We next justify passing~\eqref{zero} to these functions.
+\secpage{Can zeros disappear into the other coordinates?}\label{transfer}
+\begin{lemma}[Transfer of zeros]\label{transferlemma}
+Let $g_j$ take values in $[0,1]$ on finite sign cubes of increasing dimension. Suppose its Fourier coefficients converge on every fixed finite set to those of $g$ on the countable sign cube. For constants $0<\rho<1$ and $C<\infty$ assume
+\[
+        \sum_U \rho^{-2|U|}\widehat g_j(U)^2\le1,\qquad
+        \sum_{U\ni i}\widehat g_j(U)^2\le C/i .
+\]
+Then $\displaystyle\limsup_j\Pr(g_j=0)\le\Pr(g=0)$.
+\end{lemma}
+
+\begin{proof}
+Work on a subsequence realizing the upper limit. Choose $k_j\to\infty$ sufficiently slowly that
+\[
+               m_j=\E[g_j\mid x_1,\ldots,x_{k_j}]
+                          \longrightarrow g\quad\text{in }L^2
+\]
+on the common sign cube. This is possible since every fixed truncation in the first coordinates converges and those of $g$ converge to $g$.
+
+Replace all variables after $k_j$ in the multilinear Fourier expansion by independent standard Gaussians to obtain a random variable $Q_j$. We claim that for any bounded smooth test function $\phi$ with bounded first three derivatives,
+\[
+                     \E\phi(g_j)-\E\phi(Q_j)\longrightarrow0 .
+                     \tag{2}\label{inv}
+\]
+Here is the low-influence replacement argument, in the spirit of~\cite{moo}. First truncate to degree $D$. On either distribution the $L^2$ norm discarded is at most $\rho^{D+1}$, by orthogonality of the multilinear monomials. For a replacement at coordinate $i$ write the truncated polynomial as $A+x_i B$. The constant, linear and quadratic terms of Taylor expansion around $A$ agree in expectation, since $x_i$ is independent of $(A,B)$ and both laws have the same first two moments. The difference is at most a constant times $\E|B|^3$.
+
+Under any mixture of independent standard Gaussians and fair signs, a multilinear polynomial $B$ of degree at most $D$ satisfies
+\[
+                 \|B\|_4^2\le \sum_U 3^{|U|}\widehat B(U)^2
+                              \le 3^D\|B\|_2^2 .
+\]
+\clearpage
+To verify this bound, write $B=A_0+x_i B_0$. The conditional fourth moment is at most $(A_0^2+3B_0^2)^2$. Take the square root after averaging, use the triangle inequality in $L^2$, and induct on the number of variables. In the Taylor estimate $\|B\|_2^2$ is the truncated influence at $i$. These influences sum to at most $D$, and among the variables replaced their maximum is at most $C/(k_j+1)$. The total error for fixed $D$ therefore tends to zero. Now let $D$ grow to obtain~\eqref{inv}.
+
+\head{A random rotation.}
+With the first $k_j$ signs unchanged, evaluate the full multilinear polynomial on the remaining inputs
+\[
+                        X\cos\theta+Y\sin\theta ,
+\]
+where $X,Y$ are independent standard Gaussian vectors, independent also of the signs. Write $Q_j(\theta)$ for this trigonometric polynomial. It is stationary in $\theta$ by rotation invariance. The two values at $0,\pi/2$ are conditionally independent given the signs, both with conditional mean $m_j$. Each has second moment at most one.
+
+Write $Q_j(\theta)=\sum_l a_{j,l}\exp(\mathrm i l\theta)$. For any fixed $1<r<1/\rho$ we have
+\[
+                        \E\sum_l r^{2|l|}|a_{j,l}|^2\le 1 .
+                        \tag{3}\label{strip}
+\]
+Indeed a monomial on $U$ contributes only frequencies $|l|\le |U|$. Its random coefficients are orthogonal in expectation to those from any other monomial at each frequency. A variable in the symmetric difference contributes a centered sign or a centered linear combination of its two Gaussian entries, independently of all other coordinates. The expected sum of squared Fourier coefficients of the single monomial is one by integration in $\theta$. Now use the weighted bound of the lemma.
+
+\head{A uniform analytic observation.}
+For each $B<\infty$ the trigonometric polynomials with $\sum_l r^{2|l|}|a_l|^2\le B$ have subsequences converging uniformly on the real circle and locally uniformly in the complex strip $|\operatorname{Im}\theta|<\log r$. This follows by diagonal selection of coefficients and the geometric tail bound from Cauchy--Schwarz. In particular every limit is analytic in the strip.
+\clearpage
+For fixed $\tau>0$ the normalized measure of the set
+\[
+ \big\{\theta:\ |Q(\theta)|\le u,\quad |Q(\theta+\pi/2)|\ge\tau\big\}
+\]
+tends to zero as $u\downarrow0$, uniformly over the polynomials with bound $B$. Otherwise take a convergent subsequence. If the limit is identically zero the second inequality eventually fails everywhere. Otherwise its zeros on the circle have measure zero, and uniform convergence makes the first set have vanishing measure.
+
+By stationarity, the probability for $Q_j$ at angle zero equals the expectation of the normalized measure of this set. Use~\eqref{strip} and Markov's inequality to discard an event of probability at most $1/B$, then let $B$ tend to infinity. Thus
+\[
+             \lim_{u\downarrow0}\sup_j
+             \Pr\big(|Q_j(0)|\le u,\ |Q_j(\pi/2)|\ge\tau\big)=0 .
+\]
+Conditional independence now gives
+\begin{align*}
+  \E[m_j\ind_{\{|Q_j(0)|\le u\}}]
+     &= \E[Q_j(\pi/2)\ind_{\{|Q_j(0)|\le u\}}]\\
+     &\le \tau+\Pr\big(|Q_j(0)|\le u,\ |Q_j(\pi/2)|\ge\tau\big)^{1/2}.
+\end{align*}
+The upper bound uses Cauchy--Schwarz. The left side tends to zero uniformly in $j$, by taking $u$ small and then letting $\tau$ decrease.
+
+\head{Returning to signs.}
+Fix $v>0$ and use a smooth function between zero and one supported on $[-u,u]$ and equal to one at zero. Equation~\eqref{inv} gives
+\begin{align*}
+   \limsup_j\Pr(g_j=0)
+       &\le \limsup_j\Pr(|Q_j(0)|\le u)\\
+       &\le \limsup_j\Pr(m_j<v)
+                    +v^{-1}\sup_j\E[m_j\ind_{\{|Q_j(0)|\le u\}}].
+\end{align*}
+Here we used $m_j\ge0$. Since $m_j\to g$ in probability, the first term on the last line is at most $\Pr(g\le 2v)$. Letting $u$ and then $v$ go to zero proves the lemma.
+\end{proof}
+
+All hypotheses apply in Section~\ref{limit}. For every $t\in T$ we have
+\[
+                         \Pr(T_t f=0)\ge\delta/2.
+                         \tag{4}\label{limitzeros}
+\]
+\secpage{Independent sets and support of the limit}\label{support}
+For a set $S\subseteq\N$ let $\E_S f$ denote the conditional mean given the signs in $S$. We use the notation $\Pr$ also for the countable fair sign measure.
+
+\begin{lemma}\label{resample}
+Let $C$ be a vertex cover of $L_t$, meaning it meets every edge. Then
+\[
+                        \Pr(T_t f=0)\le\Pr(\E_C f=0).
+\]
+\end{lemma}
+\begin{proof}
+Put $B=\{T_t f=0\}$. By averaging over the independent resampling set,
+\[
+  0=\E[\ind_B T_t f]
+    =\E_{I_t}\E\big[(\E_{\N\setminus I_t}\ind_B)
+                              (\E_{\N\setminus I_t}f)\big].
+\]
+The integrands are nonnegative. Let $J$ be any finite subset of $\N\setminus C$. Since it is independent, a positive fraction of the sets $I_t$ contain $J$. Choose one such $I$ for which the inner expectation is zero. Then $\E_{\N\setminus I} f$ vanishes almost everywhere on $B$. Indeed, condition on the coordinates outside $I$ and use the displayed identity for this $I$.
+
+The set where $\E_{\N\setminus I} f=0$ is measurable in the signs outside $I$, and $f$ vanishes almost everywhere on it. It follows that $\E_{\N\setminus J} f$ also vanishes there, since the signs outside $J$ include those outside $I$. Thus it vanishes almost everywhere on $B$.
+
+Let $J$ increase through finite sets exhausting $\N\setminus C$. The conditional means $\E_{\N\setminus J} f$ converge in $L^2$ to $\E_C f$. For example, on each Fourier character the conditional expectations eventually agree with the limit and the characters span $L^2$. The conclusion follows.
+\end{proof}
+
+\head{Why finite resampling suffices.}
+We only used positive probability of including a specified \emph{finite} independent set. There is no assumption that resampling the entire complement of a cover has positive probability.
+
+\head{The forest.}
+Root each component of the countable forest $H$ at its least vertex. For each $t\in[m_0]$ take as $C_t$ the child endpoint of each edge in $L_t$. This is a vertex cover, and each vertex occurs in at most $\epsilon m_0$ of the covers because it has at most one parent edge.
+\secpage{The entropy contradiction}\label{entropy}
+Let $\nu$ be the probability measure with density $f/\alpha$ relative to the fair sign measure, where $\alpha=\E f\ge\delta$. Write $D(S)$ for the relative entropy of the marginal of $\nu$ on $S$ relative to fair signs. Thus
+\[
+                  D(S)=\E\!\left[\frac{\E_S f}{\alpha}
+                                      \log\frac{\E_S f}{\alpha}\right]
+\]
+with $0\log 0=0$. Since $0\le f\le1$, we have $0\le D(S)\le \log(1/\alpha)$. For any $S$, the quantities $D(S\cap[l])$ tend to $D(S)$ by $L^2$ convergence and continuity of $x\log x$ on the bounded interval of densities.
+
+On finite initial segments write $Y_i$ for the signs with law $\nu$. For any $S\subseteq[l]$ the chain rule gives
+\[
+             D(S)=\sum_{i\in S}\big(\log2-
+                              \operatorname{Ent}(Y_i\mid Y_{S\cap[i-1]})\big).
+\]
+The summands are nonnegative. Conditioning on all earlier coordinates only decreases the conditional entropy. Since each vertex is in at most an $\epsilon$ fraction of the covers, summing over them yields
+\[
+            \frac{1}{m_0}\sum_{t=1}^{m_0} D(C_t\cap[l])
+                    \le \epsilon D([l])\le\epsilon\log(1/\delta).
+\]
+Passing to the limit gives the same bound on the average of $D(C_t)$.
+
+For $t\in T$, Lemma~\ref{resample} and~\eqref{limitzeros} imply that the density on $C_t$ vanishes on a set of fair measure at least $\delta/2$. A probability density supported on a set of measure $u$ has relative entropy at least $\log(1/u)$ by Jensen's inequality on that set. Consequently
+\[
+       D(C_t)\ge -\log(1-\delta/2)\ge\delta/2\qquad (t\in T).
+\]
+Since $|T|\ge\delta m_0/2$, the average is at least $\delta^2/4$, contradicting the choice of $\epsilon$.
+
+This proves Proposition~\ref{ratio} and Theorem~\ref{corners}. Together with the between-track part of the construction it already yields all widths for two prescribed factors. The last ingredient gives control of the powers of each factor separately.
+\secpage{Functional colors for two copies of one track}\label{geometry}
+We prove Theorem~\ref{diagonals}. For $q=1$ use one point on each side. Suppose $q\ge2$ and let $\ell\ge q$ be prime. Put $\zeta=\exp(2\pi\mathrm i/\ell)$. For the given palette $p$ choose an integer $d$ with $2d-2\ge p(\ell-1)-1$. Use the unit sphere $S$ of $\CC^d$.
+
+\begin{lemma}\label{sphere}
+For any sufficiently small $r>0$ there is a finite $U\subset S$ such that in every $p$-coloring of $U$ some ordered tuple of $q$ distinct points has one color and satisfies
+\[
+                        \|u_h-\zeta^h x\|<r\qquad (h\in[q])
+\]
+for a common $x\in S$.
+\end{lemma}
+\begin{proof}
+Use a finite $r/2$-net. Given the coloring, at each $x$ assign to each point $u$ weight proportional to $\max(0,r-\|u-x\|)$. The vector $F(x)\in\R^p$ of total weights by color is continuous and sums to one.
+
+There is an $x$ with $F(\zeta^i x)$ identical for $i=0,\ldots,\ell-1$. Otherwise concatenate these vectors, subtract their mean from each and normalize. This gives an equivariant map for the cyclic action from $S$ to the sphere of the space of $\ell$ vectors of sum zero. Its dimension as a sphere is $p(\ell-1)-1$. The action on this sphere by cyclic permutation is free since $\ell$ is prime. The domain sphere is $(2d-2)$-connected and the scalar action is free. This contradicts Dold's theorem~\cite{dold}. For the simplicial formulation both representation spheres can be triangulated equivariantly by radially projecting the barycentric subdivision of the boundary of an invariant full-dimensional polytope containing zero in its interior.
+
+A color of positive common weight gives the required points. For $r$ less than half the minimum distance between distinct $\ell$-th roots of unity the points are distinct.
+\end{proof}
+
+We will use all such ordered tuples, choosing $r$ after constructing the other side. The dimension $d$ depends on $p$, but the number of small colors will depend only on $q$ and the chosen prime $\ell$.
+\secpage{The other side and the small colors}
+There is a finite $q$-uniform hypergraph on a set $V$ whose incidence graph has girth greater than $2d$, and such that any $q$ sets $V_h\subseteq V$ of size at least $|V|/p$ admit distinct representatives forming an edge. Take every ordering of each edge.
+
+\begin{proof}[Construction]
+Choose each $q$-set of an $N$-point set independently with probability $K N^{1-q}$ for a sufficiently large constant $K$. For any fixed $q$ sets each of size at least $N/(2p)$ there are at least $(N/(3p))^q/q!$ candidate edges for large $N$. The probability of missing them all is at most $\exp(-KN/((3p)^q q!))$. Sum over at most $2^{Nq}$ choices.
+
+The expected number of incidence cycles of length $2l$, $2\le l\le d$, is bounded in $N$. Choose the $l$ vertices and at most $q-2$ further vertices per distinct edge, then multiply by $(K N^{1-q})^l$. Delete one vertex of $V$ per such cycle, losing $o(N)$ vertices in a suitable realization. The claimed representative property persists since the remaining set has size at least $N/2$.
+\end{proof}
+
+Choose complex linear functionals $\lambda_v$ of norm one on $\CC^d$, any $d$ linearly independent. There is a $\gamma>0$ such that for every $u\in S$ fewer than $d$ indices $v$ have $|\lambda_v(u)|<\gamma$, by compactness applied to each $d$-set. Take $r$ sufficiently small compared with $\gamma/\ell$ in Lemma~\ref{sphere}.
+
+For each $u\in U$, give its exceptional indices $|\lambda_v(u)|<\gamma$ one of $q$ colors so that co-members of any hyperedge receive distinct colors. Indeed restrict the incidence graph to the exceptional vertices and edges meeting at least two of them. It is a forest by the girth condition. Root each component at a vertex and give all child vertices of each edge different colors avoiding its parent's color. This defines the exceptional colors separately at each $u$.
+
+For all other pairs use $4\ell$ different colors given by equal half-open arcs of the unit circle containing the phase of $\lambda_v(u)$. These colors are disjoint from the exceptional palette.
+\secpage{Verifying the diagonal property}
+For a fixed $v$ and a tuple from Lemma~\ref{sphere}, each nonexceptional value $\lambda_v(u_h)$ differs from $\zeta^h\lambda_v(x)$ by less than $r$ and has modulus at least $\gamma$. For instance take $r<\gamma\sin(\pi/(4\ell))$. Its phase then differs from the phase of $\zeta^h\lambda_v(x)$ by less than $\pi/(4\ell)$, as follows by considering the disk of radius $r$ about $\lambda_v(u_h)$. Distinct ideal phases are at least $2\pi/\ell$ apart. Two ordinary colors in this column coming from distinct tuple entries must therefore be different. For an exceptional color each row has at most one entry of that color on the chosen hyperedge in $V$. This proves functionality with $c(q)=q+4\ell$.
+
+Now give $U\times V$ any $p$-coloring. For each $u$ choose its most frequent color on $V$. By Lemma~\ref{sphere} there is an ordered $q$-tuple of points with the same chosen color. The corresponding $q$ sets of columns having this color in the respective rows each have size at least $|V|/p$. The representative property gives the required ordered edge on $V$. This proves Theorem~\ref{diagonals} and completes the compression results.
+
+\head{Scope.}
+The integer interval concerns the classical record model. A polynomial-size family of lists on each known input set is a different resource, for which Wang~\cite[Theorem 5.2]{wang} gives a product spectrum of integer products. The examples here can have linear single-label covers on both margins. The large finite hosts are existence constructions. The arguments do not give practical estimates for their sizes.
+
+\begingroup\footnotesize\raggedright
+\begin{thebibliography}{9}
+\bibitem{digraph} Y.~Anbalagan, H.~Huang, S.~Lovett, S.~Norin, A.~Vetta and H.~Wu.
+\href{https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2015.78}{Large Supports are Required for Well-Supported Nash Equilibria}.
+APPROX/RANDOM, 2015. Theorem 11.
+\bibitem{ramsey} D.~M.~Evans, J.~Hubi\v{c}ka and J.~Ne\v{s}et\v{r}il.
+\href{https://arxiv.org/abs/1705.02379}{Ramsey properties and extending partial automorphisms for classes of finite structures}. Theorem 1.1.
+\bibitem{dold} B.~Hanke, R.~Sanyal, C.~Schultz and G.~M.~Ziegler.
+\href{https://arxiv.org/abs/0710.0050}{Combinatorial Stokes formulas via minimal resolutions}.
+\bibitem{list} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24b.html}{List Sample Compression and Uniform Convergence}. COLT, 2024. Appendix C.
+\bibitem{moo} E.~Mossel, R.~O'Donnell and K.~Oleszkiewicz.
+\href{https://arxiv.org/abs/math/0503503}{Noise stability of functions with low influences: Invariance and optimality}.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. Preprint, December 2026.
+\bibitem{sparse} \emph{Compression rates for products and linear local covers}. Companion draft, \texttt{sparse\_compression.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}

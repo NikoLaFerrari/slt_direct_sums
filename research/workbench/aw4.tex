@@ -1,0 +1,16 @@
+\secpage{Relations on a common set of marks}\label{relations}
+For a finite set $\Omega$, say $R\subseteq\Omega\times\Omega$ passes the tests if it satisfies~\eqref{cuts}. A matching means that each row and each column has at most one entry. A double star means a subset of the union of one row and one column.
+
+\begin{lemma}\label{matching}
+Every relation passing the tests is a matching or a double star. A matching passing the tests and having at least five entries is contained in the diagonal.
+\end{lemma}
+\begin{proof}
+Suppose row $x$ has at least two entries. Use $A=\{x\}$. If the union of the columns used by all other rows has size at least two, a subset $B$ of columns splits both that union and the columns in row $x$. To see this, take a common point of the two sets if there is one and otherwise take one point from each. Complement $B$ if necessary to avoid $x$. Now all four images occur. So all entries off row $x$ belong to a single column. The transpose argument covers a branching column. The only remaining case is a matching.
+
+Suppose a matching with at least five entries contains $(x,y)$ with $x\ne y$. Choose a used row $z$ different from $x,y$ and put $A=\{x,z\}$. The columns of the two rows in $A$ form a set of size two containing $y\notin A$. The other rows use at least three columns, none in the first set. Choose $B$ to consist of $y$ and a column outside $A$ from the other rows. It is disjoint from $A$ and splits both column sets. Again all four images occur.
+\end{proof}
+
+\head{Sharpness of the threshold.}
+On four marks the permutation interchanging $1,2$ and $3,4$ gives a matching passing every test. Indeed four images would require $A$ and $B$ to be disjoint pairs, hence complements of one another. The permutation sends $A$ to $A$ or its complement, leaving only two images. Thus an argument assuming unconditional equality of the marks would fail.
+
+We next show that the small matchings cause no problem after projecting the marks to observed letters.

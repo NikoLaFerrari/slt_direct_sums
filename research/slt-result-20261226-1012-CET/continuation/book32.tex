@@ -1,0 +1,17 @@
+\pg{assembly}{List compression}{One class for all products}
+Let $\mathcal D$ be a countable family of finite word sets on tracks of prescribed types. Assume bounded letter counts, with every type represented. The construction gives the profile
+\band{\centering$\displaystyle
+ V(n)=\max\{|\pi_S D|:D\in\mathcal D,\ S\subseteq\mathrm{tracks}(D),\
+                                             n(S)\le n\}.$}
+
+\hd{How the stages combine}
+Use separate finite stages for all nonempty projections, revisiting each with arbitrarily large budgets. A partial concept is supported in one track at one stage. The finite constructions ensure that for each proposed smaller decoder some stage defeats its record and state budgets.
+
+For the upper bound, a sample projection whose directed graph has a sink can be decoded using a sink record. At the latest stage with a cyclic projection, two records can encode an index for earlier concepts and the needed pair tables of that stage. Later occurrences need at most one record each. When only one occurrence at or before that stage remains, its whole alphabet suffices. The small initial stages are finite and can be handled by the state. Each requested marginal record lifts to an actual full record.
+
+The resulting scheme uses at most $m$ records for a product of $m$ factors. Choosing $\mathcal D=\{D_n:n\ne0\}$ gives $V(n)=b(n)$ by the projection bounds and monotonicity.
+
+\hd{Partial versus total concepts}
+Countable partial classes need only $a_i$ labels for type $i$. To obtain countable total classes, give each partial concept an exclusive new label where it was undefined. A single record carrying that label identifies the concept, and the remaining positions can use the appropriate subproduct decoder. Ordinary samples still give the lower bound. This extension can use countably many labels, a distinction that matters for \go{total}{finite-alphabet total classes}.
+\seealso{\paper{compression_by_diagonals}{Combining stages and totalization, pp.\ 11--13}}
+

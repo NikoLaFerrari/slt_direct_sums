@@ -1,0 +1,39 @@
+\secpage{Finishing the zero estimate}\label{conclude}
+\begin{proof}[Proof of Lemma~\ref{zeros}]
+Return to the random $Q(\theta)$. By stationarity and integration in $\theta$, for each $\tau>0$ the probability
+\[
+             \Pr\big(|Q(0)|\le u,\ |Q(\pi/2)|\ge\tau\big)
+\]
+tends to zero uniformly in $g,n,K$ as $u\downarrow0$. Indeed discard the event where the weighted square-sum exceeds $B$, of probability at most $1/B$ by~\eqref{weighted}. Apply Lemma~\ref{continuation} on its complement with any prescribed $\sigma>0$ to bound the probability by $1/B+\sigma$ once $u$ is sufficiently small.
+
+Now conditional independence and Cauchy--Schwarz give
+\begin{align*}
+ \E[m\ind_{\{|Q(0)|\le u\}}]
+    &=\E[Q(\pi/2)\ind_{\{|Q(0)|\le u\}}]\\
+    &\le \tau+
+            \Pr\big(|Q(0)|\le u,\ |Q(\pi/2)|\ge\tau\big)^{1/2}.
+\end{align*}
+Choose $\tau$ and then $u$ so the right side is at most $v\eta/2$. This works for every $K$. Since $m\ge0$,
+\[
+                     \Pr(|Q(0)|\le u)\le\Pr(m<v)+\eta/2.
+\]
+Use the function $\phi(x)=(1-x^2/u^2)_+^4$, three times continuously differentiable with bounded derivatives through order three. Choose $K$ by Lemma~\ref{smooth} with $\xi=\eta/2$. Then
+\[
+                   \Pr(g=0)\le\E\phi(g)
+                    \le\E\phi(Q(0))+\eta/2\le\Pr(m<v)+\eta.
+\]
+This completes the proof.
+\end{proof}
+
+\head{Finite checks.}
+The independent tests in \texttt{search/three\_corners.py} cover all $2\,048$ hypergraphs on four vertices with edges of size at least two, $1\,769\,472$ restrictions of resampling sets and $196\,608$ instances of Lemma~\ref{reverse} on three signs. They also test the exact agreement inequality for $10\,420\,224$ instances with forests on four vertices.
+
+\begingroup\footnotesize\raggedright
+\begin{thebibliography}{9}
+\bibitem{moo} E.~Mossel, R.~O'Donnell and K.~Oleszkiewicz.
+\href{https://arxiv.org/abs/math/0503503}{Noise stability of functions with low influences: Invariance and optimality}.
+\bibitem{width} \emph{Width three for independent factors and the full compression spectrum}. Companion draft, \texttt{width\_three.pdf}, Theorem 4.
+\bibitem{all} \emph{All compression widths of independent products}. Companion draft, \texttt{all\_widths.pdf}, Sections 6--11.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,7 @@
+Optimal three-bit coupling has 82 positive cells
+0.70995 < optimum cost < 0.70996, 0.759 < scalar allowance < 0.760
+Retention 0 to 1/5 with tangent at 1/5 minimum Bernstein coefficient times 10^6 exceeds 16717
+Retention 1/5 to 3/5 with tangent at 43/100 minimum Bernstein coefficient times 10^6 exceeds 298
+Retention 3/5 to 1 with tangent at 7/10 minimum Bernstein coefficient times 10^6 exceeds 3418
+Two-bit rational determinant and derivative tests 2304
+Scalar root and endpoint comparisons for n=2 through n=40

@@ -1,0 +1,32 @@
+\secpage{A sharp power bound}\label{powers}
+\begin{corollary}\label{power}
+If $B(F)=a$ then for $r\ge1$
+\[
+        \boxed{\quad 1+(2^r-1)a
+                  \ \le\ B((\starred F)^{\otimes r})\ \le\ (a+1)^r.\quad}
+\]
+Each endpoint can hold at all powers simultaneously. At the lower endpoint the partial class can have $B(F^{\otimes r})=a$ for every $r$.
+\end{corollary}
+\begin{proof}
+Repeat a singleton in Theorem~\ref{necessary}. Every nonempty projection reads that same position and has size $a$. Theorem~\ref{exact} with a single one-track diagram attains the lower bound. Multiplication of lists gives the upper bound, attained by all ordinary words on every number of positions.
+\end{proof}
+
+\head{A stronger lower bound when a power is prescribed.}
+Take any positive $m$, write $w=B(F^{\otimes m})$, and take a diagram $D$ of size $w$ in Theorem~\ref{necessary}. Map $t_i\ge1$ occurrences to its $i$th position. For $r=\sum_i t_i$,
+\[
+   B((\starred F)^{\otimes r})\ \ge\
+        \sum_{S\subseteq[m]}|\pr_S D|\prod_{i\in S}(2^{t_i}-1).
+\]
+The coefficient counts nonempty choices of retained occurrences in the indicated groups. The \emph{same} diagram works for every repetition vector $t$. For example, at $m=2$, if the two projections have sizes $x,y$, the bound reads
+\[
+         1+(2^{t_1}-1)x+(2^{t_2}-1)y
+                        +(2^{t_1}-1)(2^{t_2}-1)w .
+\]
+
+\head{A universal upper bound.}
+For a general mixed product,
+\[
+                          e(n)\le\sum_{S\subseteq I_n} b(n(S)).
+\]
+Run the ordinary scheme separately on each subset of occurrences using just those training rows with nonzero labels in that subset. Ignore copy indices. Restore zeros in the other positions at prediction time. The empty subset covers the all-zero case. At a training query its exact set of nonzero positions supplies a successful list.
+

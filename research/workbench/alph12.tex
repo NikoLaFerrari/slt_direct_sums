@@ -1,0 +1,20 @@
+\secpage{The alphabet bound with no designated color}\label{generalb}
+Assume only radius at most three. Work within one participating marginal with at most $L$ labels per input. Let $\mathcal S$ be its family of possible spare supports, so $|\mathcal S|\ge r$. Count incidences $(S,e)$ where $S=\{p,q\}\in\mathcal S$ and $S\cup\{e\}$ is a full support in the marginal. Each $S$ gives at least $r-1$ incidences.
+
+Call an incidence exceptional if some occurring pair of labels on $S$ never occurs with $e=0$. Per $S$ there are at most $L^2+2L$ exceptions. Indeed if a given pair has $h$ nonzero entries, it forces at most $3-h$ other positions to be nonzero. Sum one per pair and one extra per zero entry. There are at most $L^2$ pairs and at most $2L$ zero entries among them.
+
+\begin{lemma}
+For each nonexceptional incidence, choose $y\ne0$ at $e$ from one of its full rows. Every row at $e=y$ has a nonzero entry on $S$. Also, each of $p,q$ is zero in some such row.
+\end{lemma}
+\begin{proof}
+At $e=y$ draw the bipartite graph of label pairs on $p,q$. This is a forest. Any cycle occurs also at $e=0$ by nonexceptionality, giving a three-input pseudocube.
+
+Take the edges with both entries nonzero. Include also their incident edges with exactly one zero. Each nonzero vertex in this subgraph has degree at least two by the moves of a full row. There is an edge with both entries nonzero. Its tree must have at least two leaves, so the two zero vertices are both present in this tree. Thus each coordinate can vanish. An edge $(0,0)$ in the original forest would close a cycle, so they cannot vanish together.
+\end{proof}
+
+For fixed $(e,y)$ the spare supports charged to it intersect pairwise. Indeed a full row on $S\cup\{e\}$ must meet every other charged pair away from $e$. Four distinct pairwise intersecting pairs would have a common vertex. At a row with that vertex zero the four distinct other vertices must all be nonzero, impossible. Hence each $(e,y)$ receives at most three charges. We obtain
+\[
+  |\mathcal S|(r-1)\le|\mathcal S|(L^2+2L)+3(3r-1)L,\qquad
+                   r-1<L^2+11L .
+\]
+This gives the same order of alphabet growth without the color condition.

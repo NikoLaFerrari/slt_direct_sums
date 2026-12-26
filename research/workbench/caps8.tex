@@ -1,0 +1,22 @@
+\clearpage
+As $\log(1-1/(2q))\le-1/(2q)$ and $\log 2\le1$, we obtain
+\[
+             \frac{m}{4q}\le\log\sum_{j=0}^{\min(v,m)}\binom mj A^j.
+\]
+If $v=0$ this contradicts $m>0$. If $v\ge m$ the asserted bound already holds. Otherwise the sum is at most $(\e A m/v)^v$, by the binomial theorem with parameter $v/m$ and $A\ge1$. With $y=m/(8qv)$,
+\[
+           2y\le\log(8\e q A)+\log y\le\log(8\e q A)+y .
+\]
+Adding back $\ell$ proves the bound.
+\end{proof}
+
+\head{An equivalent criterion for a finite rank.}
+There is a finite-dimensional DS rank if and only if, for some $d\ge0$, there is a finite-width decoder using $d$ records which works on samples of size $d+1$. The reverse implication was the first argument of Lemma~\ref{short}. For the forward one, take $\DS_k\le d$. On every set of $d+1$ inputs, any finite subtable has a line of length at most $k$. Assign the rows of that line to the coordinate it varies and delete them. No point of that line remains. Repeat to obtain a choice of one omitted coordinate for each row, with at most $k$ assignments per line. By compactness the same holds for the full, possibly infinite table. Retain the other $d$ records. At the missing input the query supplies the final input, so the decoder knows the table and the line. It predicts the at most $k$ assigned values and reproduces the retained labels on their inputs.
+
+\head{Consequence for arbitrary labels.}
+If the class has a finite-dimensional DS rank, its minimum PAC list size under the characterization of~\cite{cp,hmw} is
+\[
+              K(H)=\min\{s\ge1:\Nat_s(H)<\infty\}.
+\]
+The qualification matters for infinite alphabets. If no rank is finite then $K(H)=\infty$ even when the ordinary Natarajan dimension is one. The example of Brukhim et al.~\cite{bcd} has this property by Theorem~\ref{ranks}.
+

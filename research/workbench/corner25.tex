@@ -1,0 +1,27 @@
+\secpage{Verifying the diagonal property}
+For a fixed $v$ and a tuple from Lemma~\ref{sphere}, each nonexceptional value $\lambda_v(u_h)$ differs from $\zeta^h\lambda_v(x)$ by less than $r$ and has modulus at least $\gamma$. For instance take $r<\gamma\sin(\pi/(4\ell))$. Its phase then differs from the phase of $\zeta^h\lambda_v(x)$ by less than $\pi/(4\ell)$, as follows by considering the disk of radius $r$ about $\lambda_v(u_h)$. Distinct ideal phases are at least $2\pi/\ell$ apart. Two ordinary colors in this column coming from distinct tuple entries must therefore be different. For an exceptional color each row has at most one entry of that color on the chosen hyperedge in $V$. This proves functionality with $c(q)=q+4\ell$.
+
+Now give $U\times V$ any $p$-coloring. For each $u$ choose its most frequent color on $V$. By Lemma~\ref{sphere} there is an ordered $q$-tuple of points with the same chosen color. The corresponding $q$ sets of columns having this color in the respective rows each have size at least $|V|/p$. The representative property gives the required ordered edge on $V$. This proves Theorem~\ref{diagonals} and completes the compression results.
+
+\head{Scope.}
+The integer interval concerns the classical record model. A polynomial-size family of lists on each known input set is a different resource, for which Wang~\cite[Theorem 5.2]{wang} gives a product spectrum of integer products. The examples here can have linear single-label covers on both margins. The large finite hosts are existence constructions. The arguments do not give practical estimates for their sizes.
+
+\begingroup\footnotesize\raggedright
+\begin{thebibliography}{9}
+\bibitem{digraph} Y.~Anbalagan, H.~Huang, S.~Lovett, S.~Norin, A.~Vetta and H.~Wu.
+\href{https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2015.78}{Large Supports are Required for Well-Supported Nash Equilibria}.
+APPROX/RANDOM, 2015. Theorem 11.
+\bibitem{ramsey} D.~M.~Evans, J.~Hubi\v{c}ka and J.~Ne\v{s}et\v{r}il.
+\href{https://arxiv.org/abs/1705.02379}{Ramsey properties and extending partial automorphisms for classes of finite structures}. Theorem 1.1.
+\bibitem{dold} B.~Hanke, R.~Sanyal, C.~Schultz and G.~M.~Ziegler.
+\href{https://arxiv.org/abs/0710.0050}{Combinatorial Stokes formulas via minimal resolutions}.
+\bibitem{list} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24b.html}{List Sample Compression and Uniform Convergence}. COLT, 2024. Appendix C.
+\bibitem{moo} E.~Mossel, R.~O'Donnell and K.~Oleszkiewicz.
+\href{https://arxiv.org/abs/math/0503503}{Noise stability of functions with low influences: Invariance and optimality}.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. Preprint, December 2026.
+\bibitem{sparse} \emph{Compression rates for products and linear local covers}. Companion draft, \texttt{sparse\_compression.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}

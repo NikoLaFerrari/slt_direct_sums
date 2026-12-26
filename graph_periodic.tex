@@ -1,0 +1,498 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Periodic scores in graph products},
+pdfsubject={The unequal-dimension bound with a common walk}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Periodic scores in graph products}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 25 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Periodic scores in graph products\par}
+\vspace{3mm}
+\newcommand{\GD}{\operatorname{Gdim}}
+\newcommand{\VC}{\operatorname{VC}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\FA}{\mathcal A}
+\newcommand{\FB}{\mathcal B}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ber}{\operatorname{Bernoulli}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ind}{\mathbf 1}
+\newcommand{\sr}{\sqrt{ab}}
+\newcommand{\ca}{\mathcal C}
+Let $M(a,b)$ be the largest graph dimension of a product of two classes with graph dimensions $a,b$. The linear order is known~\cite{wang}. When $1\le a\le b$ and $a/b\to0$, the leading term is $2b$. We study the next term in this part of COLT 2024 Question 6~\cite{colt}.
+
+\begin{theorem}\label{top}
+Let $a/b\to0$ and $a/\sqrt b\to\infty$. Then
+\[
+           \boxed{\quad M(a,b)\ge 2b+(2\sqrt2-o(1))\sr .\quad}
+\]
+More precisely, for each $\eta>0$ the lower bound with coefficient $2\sqrt2-\eta$ holds when $a/b$ is sufficiently small and $a^2/b\ge C_\eta$, for a sufficiently large constant $C_\eta$.
+\end{theorem}
+
+\begin{corollary}\label{all}
+For an absolute $c>0$ and all integers $1\le a\le b$,
+\[
+           M(a,b)\ge 2b+c\min\{\sr,a^{3/2}\}.
+\]
+Both results hold for finite binary classes.
+\end{corollary}
+
+\head{What changed.}
+The earlier construction~\cite{prior} obtains the same coefficient for $b(a/b)^{7/2}\gg\log(b/a)$, where $\gg$ here means a ratio tending to infinity. We use a periodic prediction table. Its cost cannot increase very much when we delete one extra bit. That deletion enforces a single constraint common to every layout, reducing the cost in VC dimension of using many layouts at once. A tail estimate allows a variable number of deletions.
+
+\head{Limits.}
+Counting gives an upper excess of $(2+o(1))\sqrt{ab\log(b/a)}$ for $a/b\to0$. There is still a logarithm under that square root. The threshold $a$ of order $\sqrt b$ is sufficient for our construction. We have no matching necessity result.
+
+\secpage{Graph dimension as a covering problem}\label{cover}
+
+For $F\subseteq Y^X$, its graph dimension is the supremum of the VC dimensions of its error families over finite labeled lists,
+\[
+      \FA=\big\{\{i:f(x_i)\ne y_i\}:f\in F\big\}.
+\]
+A set is shattered if all its subsets occur as traces. The VC dimension is the largest size of a shattered set. For binary classes graph dimension equals VC dimension.
+
+In a product, hypotheses predict $(f(x),g(z))$. The error sets are unions of the two error sets. Thus $M(a,b)$ is the largest $m$ admitting two families on $[m]=\{1,\ldots,m\}$ with
+\[
+             \VC(\FA)\le a,\qquad \VC(\FB)\le b,\qquad
+             \{X\cup Y:X\in\FA,\ Y\in\FB\}=\Pow([m]).
+\]
+For the converse use binary indicators on $[m]$, with diagonal queries and reference $(0,0)$. Extra independent coordinates can increase marginal dimensions to equality. Placing two constructions on disjoint positions and taking all combinations adds lengths and budgets.
+
+\head{The choice of the smaller family.}
+Use every subset of size at most $a$ for $\FA$. It suffices that every target $T\subseteq[m]$ can be reduced to some $Y\in\FB$ by removing at most $a$ elements. In word notation a deletion changes a one to a zero. All positions are retained.
+
+\head{The upper comparison.}
+For $m>2b$, the two Sauer bounds give
+\[
+  2^m\le \sum_{i\le a}\binom mi\sum_{j\le b}\binom mj
+       \le(em/a)^a 2^m \exp\big(-(m-2b)^2/(2m)\big).
+\]
+Here the second sum was bounded by a fair binomial tail. Also $m=O(b)$ by bounding both sums by $(em/b)^b$. Thus as $a/b\to0$ we obtain $m\le(2+o(1))b$ and then
+\[
+                 m-2b\le(2+o(1))\sqrt{ab\log(b/a)} .
+\]
+This bound applies to arbitrary families.
+
+\secpage{A common constraint on one group}\label{walk}
+
+On $H$ positions there is a family $\ca_H$ of VC dimension at most $\lfloor H/2\rfloor$ to which any target can be reduced by at most one deletion. We recall the construction from~\cite{walk}.
+
+\head{The walk.}
+First let $H=2d+1$. Start at height zero. Predict bit one at nonnegative heights and bit zero at negative heights. On a match increase the height by one, otherwise decrease it by one. Use all words finishing at negative height, equivalently with at most $d$ matches.
+
+If a word finishes positive, find its last visit to zero. The next bit must be one. Delete this one. From there the new path stays the reflection of the old one since their heights are opposite, nonzero and give opposite predictions. This proves the deletion assertion. For even $H$, append a zero and use the odd construction at $H+1$ with last bit fixed to zero, then remove the last position.
+
+\head{The VC bound for a general prediction table.}
+At step $i$ allow any prediction $P(i,z)$ depending on $i$ and the number $z$ of matches so far. The score of a word is its final number of matches. On any $j$ positions $i_1<\cdots<i_j$, prescribe bit $P(i_h,h-1)$ at $i_h$. There are at least $h-1$ matches before that position by induction. At equality the prescribed bit forces another. Thus any extension scores at least $j$.
+
+The odd walk has this form since the height before step $i$ is $2z-(i-1)$. The bound for even length follows by restriction.
+
+\head{Admitting the empty set at zero cost.}
+For later tables write $s(Y)$ for their score, and define
+\[
+             c(Y)=
+            \begin{cases}
+               s(Y)+1&Y\ne\varnothing,\\
+               0&Y=\varnothing.
+            \end{cases}
+\]
+On $j\ge1$ positions force a one at one position and $j-1$ matches on the others. Therefore a cap $B$ on a sum of such costs on disjoint blocks gives VC dimension at most $\lfloor B\rfloor$ by prescribing the patterns independently.
+
+\secpage{The estimate from the earlier path argument}\label{path}
+
+Our probabilistic input is the following estimate from~\cite[pp.\ 4--10]{prior}. The parameter $k$ will be large but fixed throughout the construction. Write $S_j(t)$ for the minimum score through step $t$ using at most $j$ deletions.
+
+\begin{lemma}[Independent table estimate]\label{old}
+For each $\eps>0$, all sufficiently large fixed $k$ and all sufficiently large $n$ depending on $\eps,k$, one has
+\[
+                   \EE S_k(n)\le n/2-(1-\eps)\sqrt{kn}
+\]
+when the predictions are independent fair bits at every time and score and the target has independent $\Ber(1/16)$ bits.
+\end{lemma}
+
+\head{Where the coefficient comes from.}
+The earlier argument compares the $k+1$ minimum scores with paths through $k+1$ independent rows of fair bits. Two scores at the same value use the same prediction. For fixed $k$, the expected number of contacts between successive layers is $O_k(\sqrt n)$. The error in replacing centered increments there by independent ones is $O_k(n^{1/4})$ in expected maximum absolute deviation. The reflected recursion for the scores transfers this error through the layers.
+
+Consequently $\EE S_k(n)=n-\EE L(n,k)+O_k(n^{1/4})$, where $L(n,k)$ is the maximum sum of one bit per column along a path with nondecreasing row indices. The bound proved in~\cite{prior} is
+\[
+ \EE L(n,k)\ \ge\ n/2+\sqrt{kn}-k/2-O(k^{-1/4}\sqrt{kn})
+\]
+with absolute implied constant for $k\ge16$, $n\ge4k$. It compares the maximum with three versions having stationary increments at the boundaries. First choosing $k$ large and then $n$ proves the stated estimate.
+
+\head{Where we need more.}
+The independent table has no useful deterministic bound here on the effect of deleting an extra one. The target will also be fixed in advance with only its order randomized. We handle both points below.
+
+\secpage{Periodicity and deletion opportunities}\label{periodic}
+
+For an integer $W\ge1$ sample independent fair predictions for each pair of a time and a residue modulo $W$. At score $z$ use the entry for $z\bmod W$. We can also start the score at an arbitrary nonnegative offset and measure the number of additional matches. Given the starting value, the law is the same by translation of residues if all rows of the table are fresh.
+
+\head{Deterministic stability.}
+For a fixed bit $x$ the map
+\[
+    f_i(z)=z+\Ind_{\{P(i,z)=x\}}
+\]
+is nondecreasing on the integers and satisfies $f_i(z+W)=f_i(z)+W$. Two starting scores at distance at most $W$ therefore remain within $W$ on any common suffix. Changing one bit of the word alters the score by at most $W$.
+
+\head{Random bits for matches.}
+Write $T_i$ for the original target bit and use
+\[
+                    \xi_{i,z}=\Ind_{\{P(i,z)=T_i\}} .
+\]
+Conditional on the entire target these are independent fair bits across times and residues. Their conditional law is independent of the target. For a current minimum $s_j=S_j(i-1)$ the next value is the smaller of
+\[
+     s_j+\xi_{i,s_j},\qquad s_{j-1}+1-\xi_{i,s_{j-1}},
+\]
+where the second option is available only if $j\ge1$ and $T_i=1$. Both maps from the starting score are nondecreasing. This proves the recursion even when many histories can attain a score.
+
+\head{A useful order.}
+Hold the match bits $\xi$ fixed while increasing some target bits from zero to one. The new options can only lower the minima, by induction. This comparison couples different prediction tables for different targets. It is valid in distribution because the match bits have a common law. The order also holds if a separate deletion allowance is imposed on each of several successive intervals, carrying the minimum score from one to the next.
+
+\secpage{A tail bound independent of the period}\label{tails}
+
+The following estimates are conditional on any fixed target. They also hold in the independent table model, with a different independent bit at each score. Start at zero, or subtract a common starting offset.
+
+\begin{lemma}\label{uniform}
+For fixed $k$ there are constants $C_k,c_k>0$ such that
+\[
+ \Pr\left\{\max_{j\le k,\ t\le n}|S_j(t)-t/2|>v\sqrt n\right\}
+                         \le C_k e^{-c_k v^2}\qquad(v\ge0).
+\]
+\end{lemma}
+\begin{proof}
+With $s_j=S_j(i-1)$ the ordinary increment would be $\xi_{i,s_j}$. If $s_j<s_{j-1}$, the second option on page~\pageref{periodic} cannot improve this. If $s_j=s_{j-1}$ and $T_i=1$ the minimum increment is zero for $j\ge1$. Thus
+\[
+ \begin{split}
+        M_j(t)&=\sum_{i=1}^t(\xi_{i,S_j(i-1)}-1/2),\\
+        Q_j(t)&=S_j(t)-t/2=M_j(t)-R_j(t)
+ \end{split}
+\]
+where $R_0=0$ and $R_j$ counts suppressed increments. Write $\|Q\|=\max_{t\le n}|Q(t)|$. At the last increase of $R_j$, the preceding scores of the two layers were equal and the increase was one. Consequently
+\[
+         R_j(n)\le 1+\|M_j\|+\|Q_{j-1}\|,\qquad
+         \|Q_j\|\le1+2\|M_j\|+\|Q_{j-1}\| .
+\]
+The bound also holds when there was no increase. Each $M_j$ is a martingale with increments bounded by one, since the current row of bits is fresh. The maximal Azuma bound gives $\Pr\{\|M_j\|>x\}\le2e^{-x^2/(2n)}$. Induction from $Q_0=M_0$ and a union bound give the result.
+\end{proof}
+
+Independence between different layers was never used. In particular coincidences of residues cause no loss in this bound.
+
+\secpage{Preserving the expected gain}\label{couple}
+
+Fix $0<\eps<1/100$ and a sufficiently large $k$ from Lemma~\ref{old}. Use the same $k$ hereafter.
+
+\begin{lemma}\label{emean}
+There exist constants $M,n_0$ such that for every $n\ge n_0$ and $W\ge M\sqrt n$ the periodic table on an independent $\Ber(1/16)$ target satisfies
+\[
+                 \EE S_k(n)\le n/2-(1-2\eps)\sqrt{kn}.
+\]
+\end{lemma}
+\begin{proof}
+Couple the independent and periodic tables with the same target by sampling the match bits in each new time row as needed. While both score vectors agree and their spread is strictly below $W$, distinct occupied scores have distinct residues. Supply identical fair bits to the two processes at those occupied scores. Complete unused entries with independent bits in either model.
+
+The two processes agree to the end unless the independent score vector reaches spread at least $W$. By Lemma~\ref{uniform} the probability of this event is at most $C_k e^{-c_k W^2/(4n)}$. Integrating that lemma in either model gives
+\[
+                    \EE |S_k(n)-n/2|^2=O_k(n).
+\]
+By Cauchy--Schwarz the means differ by at most $O_k(\sqrt n)\exp(-c_k W^2/(8n))$. Take $M$ large enough that this is at most $\eps\sqrt{kn}$, then use Lemma~\ref{old}.
+\end{proof}
+
+\head{Two uses of the same estimate.}
+A block of total length $N$ will have $W=\lceil M\sqrt N\rceil$. Lemma~\ref{emean} works on any fresh interval of length between $n_0$ and $N$. With independent bits in the target, splitting into deterministic intervals and allowing $k$ deletions in each gives independent additional minimum scores. Indeed conditional on the past, the starting score only shifts the residues of fresh rows. Each interval's conditional law is constant.
+\secpage{The prefix of a uniformly permuted target}\label{prefix}
+
+Take $s=\lfloor \rho N\rfloor$, $0<\rho\le1/64$, and $n=N-2s$. The entire table has length $N$. Use the following predictions.
+\begin{itemize}
+\item On the first $s$ bits predict one.
+\item On the next $s$ bits predict one if the current score is below $s/3$, and zero otherwise.
+\item On the last $n$ bits use the periodic table of page~\pageref{couple} with the current score.
+\end{itemize}
+Deleting a one in the prefix when the prediction was one can only reduce the score at that step. All subsequent score maps are nondecreasing. When the prediction was zero, the score was already at least $s/3$, and both words continue predicting zero for the rest of the prefix. Their scores enter the main table at distance at most one. Thus \emph{every} extra deletion increases the final score by at most $W$, even in the prefix.
+
+Now fix the target and permute the $N$ positions uniformly. Let $p$ be the original fraction of ones, $U_t$ the number of ones up to time $t$ and
+\[
+                  A=\max_{0\le t\le2s}|U_t-pt|.
+\]
+For $s\ge1$ we have $\Pr\{A>x\}\le2e^{-x^2/(16s)}$. Indeed $N(U_t-pt)/(N-t)$ is a martingale up to time $2s$, as follows by conditioning on the next draw without replacement. Its increments have absolute value at most two. Apply the maximal Azuma bound.
+
+\head{Prefix cost $P$.}
+Leave the prefix unchanged. Its predictions consist of $\ell$ ones followed by $2s-\ell$ zeros, with $s\le\ell\le2s$. Thus
+\[
+ P=U_\ell+(2s-\ell)-(U_{2s}-U_\ell)
+                    \le p\ell+(1-p)(2s-\ell)+3A.
+\]
+The first two terms sum to at most $s$ if $p\le1/2$ or $\ell=s$. Otherwise $U_s<s/3$ forces $A>s/6$. Hence $P\le s+9A$ in every case. If $p\le1/8$ then $P\le s/3$ except with probability $O(e^{-c s})$, by $U_{2s}\le s/4+A$.
+\secpage{A block with a fixed number of ones}\label{fixed}
+
+For a uniformly permuted fixed target, leave the first $2s$ bits alone and use up to $k$ deletions in the remaining $n$ bits to minimize the score. Denote the raw final score by $Z$, including the prefix. Set
+\[
+                        B=N/2-(1-4\eps)\sqrt{kN}.
+\]
+We claim that for sufficiently small fixed $\rho>0$, then all sufficiently large $N$, there are $\theta>0$, $q<1$ independent of $N$ and the target with
+\[
+             \EE\exp\{\theta (Z-B)/\sqrt N\}\le q .       \tag{1}
+\]
+
+\head{A target with $p\ge1/8$.}
+Conditional on any prefix the remaining target is uniform of its remaining weight. Its density is at least
+\[
+           (1/8-2\rho)/(1-2\rho)\ge 3/32>1/16 .
+\]
+Use a common random ordering of the remaining positions. Take an initial segment for this remaining target and an initial segment of independent binomial length with parameters $n,1/16$ for a comparison target. The latter is independent Bernoulli and is contained in the former except with probability $O(e^{-c n})$, by a binomial tail bound.
+
+Use common match bits with the starting score after the prefix. By monotonicity on page~\pageref{periodic}, except on that exceptional event the additional minimum score on the actual target is no larger than on the comparison target. It is always at most $n$. Therefore
+\[
+          \EE[Z-P\mid\text{prefix}]
+              \le n/2-(1-2\eps)\sqrt{kn}+O(ne^{-cn}).
+\]
+Using $\EE A=O(\sqrt s)$ we get
+\[
+              \EE Z\le N/2-(1-3\eps)\sqrt{kN}
+\]
+by taking $\rho$ sufficiently small after $\eps,k$. All bounds are uniform in the target.
+
+\secpage{Uniform exponential moments}\label{mgf}
+
+We finish (1). In the case $p\ge1/8$, replace the prefix contribution $P$ only in the reported cost by $s+9A$. The starting score of the main process still equals $P$. The estimate at the end of page~\pageref{fixed} already used this upper bound. Denote the new upper estimate of $Z$ by $\widehat Z$.
+
+\head{A target with $p<1/8$.}
+Report $\max(P,s-2\sqrt{kN})$ for the prefix instead. For all sufficiently large $N$, $s-2\sqrt{kN}\ge s/3$. Thus the expected reported prefix cost is at most
+\[
+                    s-2\sqrt{kN}+O(s e^{-cs}).
+\]
+The remaining expected cost is at most $n/2$, by making no changes on fresh fair predictions. In this case too we have
+\[
+          Z\le\widehat Z,\qquad
+          \EE(\widehat Z-B)\le-\eps\sqrt{kN}.
+\]
+
+\head{The two-sided bound after reporting.}
+In both cases the absolute difference of the reported prefix from $s$ is at most $2\sqrt{kN}+9A$. Conditional on the entire permuted target, the tail estimate on page~\pageref{tails} applies to the main score with its starting offset subtracted. Together these bounds show that
+\[
+           V=(\widehat Z-B)/\sqrt N
+        \qquad\text{satisfies}\qquad
+           \sup_{N,T}\EE\exp(2|V|)<\infty
+\]
+over sufficiently large $N$. With $0<\theta\le1$ the Taylor remainder is bounded above by $\theta^2 V^2 e^{|V|}/2$. Hence
+\[
+          \EE e^{\theta V}\le 1-\theta\eps\sqrt k+O(\theta^2).
+\]
+This proves (1) with a fixed sufficiently small $\theta$. In particular, if $R$ blocks use independent permutations and tables, even for different original targets, the probability their raw scores sum to more than $RB$ is at most $q^R$.
+
+\secpage{Allowing more deletions in a difficult block}\label{extra}
+
+Let $D$ be the least number of deletions required on the same permuted target to reach raw score at most $B$ or the empty word. In particular $0\le D\le N$. Recall that the empty word has modified cost zero.
+
+\begin{lemma}\label{tailD}
+There are positive constants $C,c$ independent of the target and $N$ such that $\Pr\{D>t\}\le Ce^{-ct}$ for every integer $t\ge0$ and all sufficiently large $N$.
+\end{lemma}
+
+\begin{proof}
+For $p<1/8$, with probability $1-O(e^{-c_1N})$ the prefix score is at most $s/3$ and the main score increment with no deletions is at most $n/2+s/3$. The latter uses a fair binomial tail. This already gives the result since $s/3$ eventually exceeds $(1-4\eps)\sqrt{kN}$.
+
+Let $p\ge1/8$ and $t\le N$. Put
+\[
+           J=\min\{\lfloor t/k\rfloor,\ \lfloor n/n_0\rfloor\}.
+\]
+For large $t$ we have $J\ge c_2t$ with $c_2>0$ depending only on the fixed parameters. Split the main part into $J$ intervals with lengths $l_i$ differing by at most one. All $l_i\ge n_0$. Use $k$ deletions per interval at most, leaving the prefix unchanged.
+
+First apply this rule to the independent comparison target of page~\pageref{fixed}. Write $Q_i$ for the additional minimum score on interval $i$. They are independent by page~\pageref{couple}. The centered variables
+\[
+                V_i=(Q_i-l_i/2)/\sqrt{n/J}
+\]
+have uniformly bounded exponential moments of their absolute values by Lemma~\ref{uniform}. By Lemma~\ref{emean} their means are at most $-c_3<0$, using $l_i\ge n/(2J)$. Consequently, except with probability $O(e^{-c_4 J})$,
+\[
+              \sum_i Q_i\le n/2-(c_3/2)\sqrt{Jn}.
+\]
+\clearpage
+\head{Proof of Lemma~\ref{tailD}, continued.}
+For the last probability estimate apply the Taylor bound from page~\pageref{mgf} to $V_i+c_3/2$ and multiply expectations. The comparison by containment fails with probability $O(e^{-c_5 n})$. When it holds, the actual main score is bounded by the score from the independent comparison, since the order holds through the consecutive intervals.
+
+The prefix bound $P\le s+9A$ gives $P\le s+(c_3/4)\sqrt{Jn}$ except with probability $O(e^{-c_6J})$. Combining the estimates gives total score at most
+\[
+                        N/2-(c_3/4)\sqrt{Jn}.
+\]
+For $J$ sufficiently large this is at most $B$. As $J\ge c_2t$ in the range considered, the claimed tail follows by increasing $C$ for the bounded remaining values of $t$.
+\end{proof}
+
+\section{A group with a common walk}\label{group}
+
+Take $R$ independent blocks of length $N$ on one group of length $H=RN$. The targets are fixed on each block. Let $F$ be the event that the sum of the $R$ scores $Z_i$ exceeds $RB$. On $F^c$ use their planned deletions. On $F$ use the $D_i$ deletions on each block from Lemma~\ref{tailD}. In either case the sum of the modified costs is at most $R(B+1)$.
+
+Undo the permutations and use one more deletion if needed to place the group word in the walk family $\ca_H$ of page~\pageref{walk}, in the same fixed order for all layouts. The changed block's cost increases by at most $W$ by page~\pageref{prefix}, including the possibility of reaching zero cost. Thus we can impose on this group the two simultaneous requirements
+\[
+   \boxed{\quad Y\in\ca_H,\qquad
+       \sum_{i=1}^R c_i(Y_i)\le L:=\lfloor R(B+1)+W\rfloor .\quad}
+\]
+Here $Y_i$ is read in its permuted order. The group family has VC dimension at most $L$ by the cost argument and lies inside the common walk family.
+
+\secpage{How many layouts are needed?}\label{layouts}
+
+Choose $R$ large and fixed after $\eps,k,M,\rho$ and the estimates so far. The number of deletions on a group is at most
+\[
+                        U=kR+1+\Ind_F\sum_{i=1}^R D_i .
+\]
+No independence between $F$ and $D_i$ is assumed. By Cauchy--Schwarz, (1) and Lemma~\ref{tailD},
+\[
+          \EE U\le kR+1+C R q^{R/2}\le(1+2\eps)kR.
+\]
+Also $\EE e^{cU}$ is bounded uniformly in $N$ and the target for sufficiently small $c>0$, since $R$ is fixed. Finally take $R$ large enough that for all large $N$,
+\[
+               L\le H/2-(1-5\eps)R\sqrt{kN}.
+\]
+Indeed $R+W\le\eps R\sqrt{kN}$ because $W=\lceil M\sqrt N\rceil$.
+
+\head{From a fixed target to the entire cube.}
+On $m=rH$ positions use independent groups with fixed boundaries. One layout consists of the independently chosen tables and permutations in all the blocks. For each fixed target, the $r$ group bounds $U$ are independent. Using the exponential moment and the strict gap in the mean once more gives
+\[
+              \Pr\{\text{more than }(1+3\eps)kRr
+                      \text{ deletions needed}\}\le e^{-c' r}
+\]
+for a constant $c'>0$ independent of $N,r$ and the target.
+
+Take $K=\lceil C' N\rceil$ independent layouts with $C'c'>R\log 2$. The chance that some target fails in every layout is bounded by
+\[
+                2^{rRN}\exp(-c'rK)<1.
+\]
+Fix a successful choice and let $\FB$ be the union over these layouts of their products of group families. Then all targets can be reduced to $\FB$ with at most $(1+3\eps)mk/N$ deletions.
+
+\secpage{Charging only the gap below half}\label{charge}
+
+Write $G=\lfloor H/2\rfloor-L$. This is positive for large $N$ and is $O(\sqrt N)$ with all earlier parameters fixed.
+
+\begin{lemma}\label{vc}
+The union of the $K$ product families satisfies
+\[
+                         \VC(\FB)\le r L+(K-1)G .
+\]
+\end{lemma}
+\begin{proof}
+Suppose $S$ is shattered. In every group it has at most $\lfloor H/2\rfloor$ positions because each group projection of the union is inside the same walk family. If it has more than $L$ positions in at least $K$ groups, assign a different such group to each layout. There is a missing pattern on its queried positions in the assigned group by the layout's cap. These patterns can be prescribed simultaneously, contradicting shattering. Thus at most $K-1$ groups can contribute more than $L$, and their individual excesses are at most $G$.
+\end{proof}
+
+\head{Orders of magnitude.}
+For $H=RN$ and $K=O(N)$ this yields
+\[
+ \begin{split}
+       \text{deletions}&\le (1+3\eps)\frac{k}{N}m,\\
+       \VC(\FB)&\le
+          m\left(\frac12-(1-5\eps)\sqrt{k/N}\right)
+                 +O(N^{3/2}).
+ \end{split}                                                    \tag{2}
+\]
+The bound holds for every multiple $m$ of $H$ and for all sufficiently large $N$.
+
+Without the common constraint, the same count of exceptional groups would charge up to $H-L$ positions per group. The resulting order would be $N^2$. The extra deletion controls the union for every possible query set, including sets concentrated in a small number of groups.
+
+\secpage{Selecting the parameters}\label{end}
+
+We finish Theorem~\ref{top}. Fix $0<\eps<1/100$ and make the choices in the preceding proof. For $\lambda=a/b$ take
+\[
+  N=\left\lceil\frac{2k}{(1-8\eps)\lambda}\right\rceil,\qquad
+  m=H\left\lfloor
+         \frac{2b+2\sqrt2(1-12\eps)\sr}{H}\right\rfloor .
+\]
+Then $N\asymp H\asymp 1/\lambda$ and $N\to\infty$ as $\lambda\to0$. In particular the group parameters of (2) apply. The ratio of $H$ to $\sr$ is $O(\sqrt\lambda/(b\lambda^2))$. Rounding is therefore negligible if $b\lambda^2$ is bounded below by a positive constant.
+
+\head{First budget.}
+The deletion bound in (2) divided by $a$ is at most
+\[
+            (1+3\eps)(1-8\eps)(1+O(\sqrt\lambda))<1
+\]
+for sufficiently small $\lambda$. The smaller family of all sets up to size $a$ covers every set of deleted positions.
+
+\head{Second budget.}
+The leading part of the second bound in (2) is at most
+\[
+ b+\sqrt2\sr\left[
+          1-12\eps-(1-5\eps)\sqrt{1-8\eps}+o(1)\right].
+\]
+This follows by substituting the unrounded upper estimate of $m$ and using $k/N=(1-8\eps)\lambda/2+O(\lambda^2)$. The constant in brackets before the $o(1)$ is strictly negative. For example $\sqrt{1-8\eps}\ge1-5\eps$ throughout the specified range. The remaining error in (2), divided by $\sr$, is
+\[
+                       O(1/(b\lambda^2)).
+\]
+It fits inside this slack whenever $a^2/b=b\lambda^2$ is sufficiently large, depending on $\eps$. Thus the second budget is at most $b$.
+
+Taking $2\sqrt2\cdot12\eps<\eta$ and allowing for rounding proves the quantitative form, and then the limit follows.
+
+\secpage{All relative sizes of the two dimensions}\label{padding}
+
+We prove Corollary~\ref{all}. First, for $a=1$ the walk gives $M(1,b)\ge2b+1$. For $a,b\ge2$ juxtapose the walks at $(1,b-1)$ and $(a-1,1)$. This gives
+\[
+                         M(a,b)\ge 2b+2a-2.
+\]
+In particular $M(a,b)\ge2b+a$ throughout $1\le a\le b$.
+
+Use Theorem~\ref{top} with a fixed loss giving coefficient at least one. There exist $\lambda_0>0$ and $C\ge1$ such that
+\[
+       a/b\le\lambda_0,\quad a^2/b\ge C
+        \quad\Longrightarrow\quad M(a,b)\ge2b+\sr .
+\]
+If $a/b>\lambda_0$ the elementary bound already gives an excess at least $\sqrt{\lambda_0}\sr$.
+
+\head{When $b$ is very large.}
+It remains to consider $a^2/b<C$. For sufficiently large $a$, set
+\[
+                     a'=a-1,\qquad b'=\lfloor (a')^2/C\rfloor .
+\]
+Then $a'\le b'<b$, $a'/b'\le\lambda_0$ and $(a')^2/b'\ge C$. Use the theorem at these smaller dimensions and put a walk on the remaining budgets $(1,b-b')$. We obtain
+\[
+      M(a,b)\ge 2b'+\sqrt{a'b'}+2(b-b')+1
+                       \ge 2b+c_0 a^{3/2}
+\]
+for some absolute $c_0>0$. For bounded $a$ reduce the constant and use the elementary excess $a$. This proves the corollary.
+
+\head{Examples.}
+With $a=\lceil b^{3/5}\rceil$ the coefficient $2\sqrt2-o(1)$ applies. With $a=\lfloor b^{1/3}\rfloor$ the guaranteed excess is of order at least $b^{1/2}$. The theorem alone does not determine the sharp exponent in the second example.
+
+\secpage{Verification and references}\label{checks}
+
+\head{Replay.}
+From the project directory run
+\begin{verbatim}
+python3 -B search/graph_periodic.py
+\end{verbatim}
+The standard-library checks cover the deletion recursion with and without shifts, monotonicity at fixed match bits, changing one bit in the prefix or periodic part, the fixed-weight coupling and the common walk. They also test the union estimate with small group families. Output is stored in \texttt{research/graph-periodic-tests.log}.
+
+\head{Status of the proof.}
+The probability estimates and passage to the limit are written arguments. Their input Lemma~\ref{old} uses the path comparison of~\cite{prior}. The script checks finite identities and examples. These experiments cannot prove an asymptotic constant or establish an optimal threshold.
+
+\head{Remaining questions.}
+Is the upper excess $O(\sqrt{ab\log(b/a)})$ of the right order? Does the coefficient in Theorem~\ref{top} remain valid when $a$ tends to infinity arbitrarily slowly? For fixed $a\ge2$, is $M(a,b)-2b$ bounded as $b$ grows? The one-deletion case is exceptional in that the exact maximum is known~\cite{walk}.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024. Question 6.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint, Theorem 4.1.
+\bibitem{walk} \emph{Graph dimension with one factor fixed}. Companion note, 24 December 2026. Sections 1--4.
+\bibitem{prior} \emph{Graph dimension with unequal factors}. Companion note, 24 December 2026. In particular pages 4--10.
+\end{thebibliography}
+\endgroup
+\end{document}
+

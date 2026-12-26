@@ -1,0 +1,12 @@
+\secpage{How to compress an arbitrary paired sample}
+Let $R=\sum_k r_k$ be fixed. Take any nonempty realizable sample. One actual product record identifies the track or the extra set in each coordinate. Every instruction to keep a projected record is implemented by retaining a whole product record that projects to it. A bounded auxiliary state specifies which retained records serve which roles.
+
+Compress the extra sets exactly and likewise any finite-stage projections with acyclic error graphs, using Lemma~\ref{local}. For the remaining coordinates let $j$ be the latest stage present. If there are no such coordinates we are done. If $j<R$, all remaining supports belong to a fixed finite collection, so one may specify consistent concepts in the bounded state.
+
+If $j\ge R$, choose one cyclic projection from stage $j$. For every remaining coordinate of strictly earlier stage choose a consistent partial concept in its track. Encode this tuple in the agreed order of the coordinates, by an index in $[M]$ for stage $j$. The cyclic projection has two sample points of this color. Retain two product records giving this pair of points. The decoder recovers the index from the public pair data and therefore predicts the earlier labels exactly. Undefined values of a recovered concept may be filled arbitrarily.
+
+Only the remaining coordinates of stage $j$ need nonsingleton lists. Give them their entire track alphabets. If stage $j$ uses row $i$, multiplying the resulting lists gives width at most $\prod_k a_{ik}^{r_k}$ since every unused factor contributes at least one to this bound. At most $R+3$ product records are needed and the state set is finite for fixed $r$. The empty sample needs no record. This proves Theorem~\ref{general}.
+
+\head{Total classes.}
+The same formula for $B$ holds for total classes on countable alphabets by private completion~\cite[Lemma C.1]{wang}. Fill each concept's undefined entries with a label unique to that concept. On a sample containing any such label, one record identifies that coordinate's concept. Use the partial scheme on the remaining coordinates. The reverse bound follows by restricting to ordinary samples. The linear cover assertion concerns the partial classes.
+

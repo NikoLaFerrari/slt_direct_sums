@@ -1,0 +1,501 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Two-coordinate blocks and the coverage exponent},
+pdfsubject={Finite optimizers in the agnostic problem}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Two-coordinate blocks and the coverage exponent}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 25 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Two-coordinate blocks and the\\[2pt]coverage exponent\par}
+\vspace{2mm}
+{\large\color{navy}Finite optimizers in the agnostic problem\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mathL}{\mathcal L}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\Info}{\mathsf I}
+\newcommand{\Zz}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+A test asks for an assignment on some subset of the tasks. Each training row reveals an assignment on another subset. The harder product in an equal-curve problem for Question 3 of Hanneke, Moran and Waknine~\cite{colt,powers} leads to an optimization over probability laws on blocks of tasks. Can dependence within a block change the exponential rate?
+
+Fix $n\ge2$ training examples and $2\le m\le\infty$ names, with $a=1/m$, $b=1-a$ and $0^0=1$. For a law $B$ on subsets of $[s]$ define
+\[
+  H(x)=\E_{Y_1,\ldots,Y_n\ {\rm iid}\ B}\,a^{|x\setminus\bigcup_iY_i|},
+  \qquad
+  \Phi_s(B)=\sum_{x:B(x)>0}B(x)H(x)^{-1/n}.
+\]
+Let $\Lambda$ be the maximum of $\lambda(q)=q+(1-q)(1-bq^n)^{-1/n}$ for $0<q<1$, attained uniquely at $q_*$. Write $\beta=\Lambda^{-n}$.
+
+\begin{theorem}\label{top}
+For every law on two coordinates,
+\[
+                 \boxed{\quad\Phi_2(B)\le\Lambda^2.\quad}
+\]
+Equality requires the independent law with absence probability $q_*$ on both coordinates, which attains equality.
+\end{theorem}
+
+The one-coordinate answer therefore survives arbitrary dependence in the first nontrivial block. We also prove a restriction in every dimension. If any finite block attains the best possible exponential rate and gives positive mass to every subset, it must already have the independent form. Finally a three-task example separates two approaches to constructing optimal joint laws. The unrestricted exponent for all block lengths remains open.
+
+\secpage{How the optimization arises}\label{problem}
+Write $d=n+1$ and $K(x,y_1,\ldots,y_n)=a^{|x\setminus\bigcup_i y_i|}$. In the realizable partial-assignment experiment a word specifies all answers. A row gives its values on a subset. For a common subset law $\mu$, independent across training and test rows, optimal success with private randomness is
+\[
+               g(\mu)=\E_{\mu^{\otimes d}} K.
+\]
+Copy seen names and guess the others uniformly. For the upper bound against every learner use a uniform hidden word. At infinity take arbitrarily large finite priors and use any completion in the lower bound.
+
+In the agnostic experiment each row can have arbitrary labels and the learner competes against the best fixed word. Let $E_r$ be the minimax expected excess risk for $r$ tasks. The near-one comparison and the block formula of~\cite{sat} give, for fixed $n,m$,
+\[
+  \alpha=\lim_r (1-E_r)^{1/r}
+         =\lim_r \left(\min_{\mu\text{ on }2^{[r]}}g(\mu)\right)^{1/r}
+         =\inf_{s\ge1}\left(\max_B\Phi_s(B)\right)^{-n/s}.
+\]
+Both private randomness and ordered deterministic prediction give this same rate. In particular $\alpha\le\beta$. A single block with $\Phi_s(B)>\Lambda^s$ would give strict inequality. Theorem~\ref{top} rules this out for $s=2$.
+
+\head{Finite block maxima exist.}
+Since $H(x)\ge B(x)$ from a match with the first training set, the contribution of a positive atom is at most $B(x)^{1-1/n}$. Each term extends continuously by zero as its mass vanishes. Thus $\Phi_s$ is continuous on the simplex. This argument uses $n\ge2$.
+
+\head{Products.}
+For independent block laws $B_1,B_2$ on disjoint coordinates, $H$ and $\Phi$ factor. In particular the independent one-coordinate maximizers give $\Lambda^s$ for every $s$. We next give a finite-dimensional dual description. It will distinguish a law for testing the block formula from the distribution of rows in a block with fixed frequencies.
+
+\secpage{A finite duality with common marginals}\label{dual}
+For $\mu$ on the subsets of $[s]$ define
+\[
+ \mathL_s(\mu)=\max_Q\{\E_Q\log K-\KL(Q\Vert\mu^{\otimes d})\},
+\]
+where $Q$ ranges over joint laws with every row marginal $\mu$ and no mass on $K=0$. A diagonal coupling is feasible. Write $H_B$ for $H$ when indicating the training law.
+
+\begin{theorem}\label{finite}
+If $S=\supp\mu$, then
+\[
+ \mathL_s(\mu)=\min_{B:\,\supp B=S}
+           \left(\sum_x\mu(x)\log H_B(x)+n\KL(\mu\Vert B)\right).
+\]
+In particular
+\[
+            \boxed{\quad \min_\mu\mathL_s(\mu)=-n\log\max_B\Phi_s(B).\quad}
+\]
+\end{theorem}
+\begin{proof}\renewcommand{\qedsymbol}{}
+For each $B$ of the indicated support, given test $x$ use the reference law on training rows
+\[
+       \Prb_B(y_1,\ldots,y_n\mid x)=
+       \frac{K(x,y_1,\ldots,y_n)}{H_B(x)}\prod_{i=1}^n B(y_i).
+\]
+The right side inside the minimum minus the objective at $Q$ equals the mean conditional divergence of the training rows to this reference. This follows by splitting the likelihood ratio and using their common marginal $\mu$. It remains to produce $B$ such that the reference law with test marginal $\mu$ already gives every training row marginal $\mu$.
+
+Use scores $z_y$ on $S$ with $B(y)$ proportional to $e^{z_y}$. The function to minimize, up to a constant independent of $z$, is
+\[
+       \sum_{x\in S}\mu(x)\log\!\!
+       \sum_{(y_i)\in S^n} K(x,y_1,\ldots,y_n)e^{\sum_i z_{y_i}}
+              - n\sum_{x\in S}\mu(x) z_x.
+\]
+It is unchanged by a common additive shift of all scores.
+\end{proof}
+
+\secpage{Existence and the form of the optimal coupling}\label{coupling}
+\begin{proof}[Conclusion of Theorem~\ref{finite}]
+Center the scores at $\max z=0$. For test $x$, take one training row equal to $x$ and all others equal to a maximizer of the score. That tuple has $K=1$, so the function on page~\pageref{dual} is bounded below by
+\[
+                      -(n-1)\sum_{x\in S}\mu(x) z_x.
+\]
+This diverges whenever a centered score tends to $-\infty$. A minimum exists and is an unconstrained minimum by shift invariance. Its gradient is $n$ times the difference between the one-training-row marginal of the reference experiment and $\mu$. This proves the first assertion. It also shows that the optimal coupling is unique and positive at every allowed tuple in $S^d$, by the conditional divergence formula.
+
+For a fixed $B$ of support $S$, the expression in the theorem equals
+\[
+    -n\log\Phi_s(B)+n\KL(\mu\Vert P_B),
+          \qquad P_B(x)=\frac{B(x)H_B(x)^{-1/n}}{\Phi_s(B)} .
+\]
+Minimizing over $\mu$ of the same support chooses $P_B$. Minimizing over all common supports and $B$ proves the second assertion, with attainment by page~\pageref{problem}.
+\end{proof}
+
+\head{Consequences.}
+The two-coordinate formula is equivalent to $\mathL_2(\mu)\ge2\log\beta$ for every joint law of two bits, with equality only at $P_{B_*}$ for the independent maximizing $B_*$. This law is independent as well, but has different bit means.
+
+The entropy formula of~\cite{ent} now also follows by minimizing these finite costs over block lengths. The variational identity distinguishes the independent training law $B$ used to define $\Phi_s$ from the common row marginal of its optimal coupling. Confusing the two leads to incorrect stationarity equations.
+
+In particular, to verify an exact value of $\mathL_s$ at a particular $\mu$, it suffices to give a positive $B$ on its support and check the training marginal of the conditional formula. The example on page~\pageref{example} will use this test.
+
+\secpage{The scalar derivative and a bound on its root}\label{root}
+For one coordinate with absence probability $q$, $\Phi_1(B)=\lambda(q)$. The sign of $\lambda'(q)$ is that of
+\[
+ (1-bq^n)^{1+1/n}-(1-bq^{n-1})
+       =bq^{n-1}(1-q J(bq^n)),\qquad
+ J(x)=\frac{1-(1-x)^{1+1/n}}{x}.
+\]
+Indeed $\lambda'=1-(1-bq^{n-1})(1-bq^n)^{-1-1/n}$. The function
+$J(x)=(1+1/n)\int_0^1(1-tx)^{1/n}\,\dd t$ is decreasing and concave. Hence $qJ(bq^n)$ is strictly concave, starts at zero and ends above one for $b<1$. For $b=1$ it ends at one with left derivative $1-n<0$. There is one crossing of one in the interior, at $q_*$. Thus $\lambda$ increases up to $q_*$ and decreases afterwards. Its endpoint limits are one.
+
+\begin{lemma}\label{qlimit}
+For $n\ge2$ and $0<b\le1$,
+\[
+                 q_*<\frac{3n}{3n+1}.
+\]
+\end{lemma}
+\begin{proof}
+Put $q_0=3n/(3n+1)$. Since $J$ is decreasing, it suffices to prove $q_0 J(q_0^n)>1$. Let $x=q_0^n/(1-q_0^n)$. The binomial expansion gives
+\[
+        0<x\le\frac1{1/3+(n-1)/(18n)}\le\frac{36}{13}.
+\]
+The desired inequality is equivalent to $(1+x)(1-x/(3n))^n>1$. The left side is at least $(1+x)(1-x/6)^2$ since $(1-t/n)^n$ increases in $n>t$ by differentiation. The log of this latter expression is strictly concave, zero at $x=0$ and positive at $36/13$, where the expression equals $2401/2197$. This proves the claim.
+\end{proof}
+
+\secpage{First order conditions on and off the support}\label{stat}
+Use $H_j(x)$ for the mean guessing probability given $x$ with $j$ independent training rows of law $B$. Write $H=H_n$ and $h=H_{n-1}$. Define
+\[
+  L_x=H(x)^{-1/n},\quad F_x=L_x^{n+1},
+   \quad U_x=B(x) F_x,\quad G(y)=\sum_x U_x h(x\setminus y).
+\]
+
+\begin{lemma}\label{gradient}
+At any maximizing law $B$, $H$ is positive everywhere and
+\[
+                   G(y)\ge L_y,\qquad
+                   G(y)=L_y\quad\text{if }B(y)>0.
+\]
+Thus $H(y)G(y)^n\ge1$ with equality on the support.
+\end{lemma}
+\begin{proof}
+Suppose $H(y)=0$. Then $B(y)=0$. Give $y$ probability $\eps$ by mixing with its point mass. The new value of $H(y)$ is at most $n\eps$, since a changed training row is needed, and is at least $\eps$. The new term in $\Phi_s$ is at least $\eps(n\eps)^{-1/n}$. The old positive terms vary by $O(\eps)$ since their denominators stay positive. This contradicts maximality for small $\eps$.
+
+Extend $\Phi_s$ to positive total masses using unnormalized weights in each draw. Scaling all weights by the same number does not change it. Differentiating with respect to the mass at $y$ gives $L_y-G(y)$, since fixing one training row at $y$ leaves cost $h(x\setminus y)$ and there are $n$ choices of that row. The derivative vanishes on the support and is nonpositive elsewhere.
+\end{proof}
+
+\head{A balance identity.}
+The numbers
+\[
+                  J_{xy}=B(x)B(y)F_x h(x\setminus y)
+\]
+have equal row and column sums at each state $x$ in the support. These sums are $B(x)L_x$ and $B(x)G(x)$ respectively. After division by $\Phi_s(B)$ they describe the test and one training row of the coupling on page~\pageref{dual}.
+\secpage{The two-coordinate determinant test}\label{det}
+Use the following table of probabilities. The row is the first bit and the column is the second.
+\[
+ \begin{array}{c|cc}
+     &0&1\\\hline
+   0&s&v\\
+   1&u&w
+ \end{array}
+ \qquad
+ q_1=s+v,\quad q_2=s+u,\quad \delta=sw-uv=s-q_1q_2 .
+\]
+In this calculation $s$ denotes the mass of the empty subset. A constant bit contributes a factor one to $\Phi_2$ and cannot occur at a maximum since $\Lambda^2>\Lambda$. Hence $0<q_i<1$.
+
+Put $D_i=1-b q_i^n$ and $h_i=1-b q_i^{n-1}$. On the two singletons $H$ has values $D_i$ and $h$ has values $h_i$. Inclusion-exclusion gives
+\[
+ H(11)=D_1D_2+b^2(s^n-(q_1q_2)^n),
+ \qquad h(11)=h_1h_2+b^2(s^{n-1}-(q_1q_2)^{n-1}).
+\]
+In particular the determinant of the table $H$ has sign $\delta$.
+
+\head{A second determinant.}
+Write $U=\sum_x U_x$. We have $G(11)=U$, and
+$G(01)=U-bq_1^{n-1}(U_{10}+U_{11})$ with the other singleton given by exchange. Expanding $G(00)$ in the same way yields
+\[
+ \frac{\det G}{b^2}=s^{n-1}U U_{11}
+     -(q_1q_2)^{n-1}(U_{10}+U_{11})(U_{01}+U_{11}) .
+\]
+Since $U U_{11}-(U_{10}+U_{11})(U_{01}+U_{11})=\det(U_x)$, if $\det(U_x)$ and $\delta$ have the same strict sign so do $\det G$ and $\det H$.
+
+This is impossible at a maximum. When $\delta>0$ the two diagonal cells have positive mass. The two diagonal entries of $HG^n$ must be one and the other entries at least one, contradicting positive determinants for $H$ and $G$. For $\delta<0$ exchange the roles of the diagonals. Products and powers of tables in $HG^n$ are entrywise.
+
+\secpage{A balance argument for positive association}\label{balance}
+If a cell has zero mass and $\delta\ne0$, then $\det(U_x)$ already has the same strict sign as $\delta$, since multiplying positive cells by positive numbers preserves that sign at a missing cell. Thus we need only consider a strictly positive table. For the case $\delta>0$ we need a restriction on the two absence probabilities.
+
+\begin{lemma}\label{flow}
+At a strictly positive maximizing table with $\delta>0$, both $q_i<q_*$.
+\end{lemma}
+\begin{proof}
+Define numbers $V_x=F_x\prod_{i\in x}h_i$. In particular $V_{00}=1$. For two different cells $x,y$ the flow $J_{xy}$ of page~\pageref{stat} is
+\[
+                 J_{xy}=c_{xy}V_x,\qquad
+       c_{xy}=B(x)B(y)\left(\prod_{i\in x\cap y}h_i\right)^{-1}
+\]
+except in the direction $11\to00$. The coefficients $c_{xy}$ are positive and symmetric. The exceptional flow has the extra factor $h(11)/(h_1h_2)>1$.
+
+At each singleton $x$ the balance identity says $\sum_{y\ne x}c_{xy}(V_x-V_y)=0$. Thus $V_x$ is a strict weighted average of the other values unless all values coincide. They cannot all coincide because of the exceptional flow. At $11$ this same sum is strictly negative to compensate for the extra outgoing flow. At $00$ it is strictly positive. Consequently $00$ is the unique maximum and $11$ the unique minimum.
+
+In particular for each singleton $i$ we obtain
+\[
+           V_{\{i\}}=\frac{1-bq_i^{n-1}}{(1-bq_i^n)^{1+1/n}}<1.
+\]
+The derivative calculation on page~\pageref{root} gives $q_i<q_*$.
+\end{proof}
+
+The proof of the opposite sign case will require no bound on $q_i$. The next calculation is along a segment of tables with fixed marginals, and uses the lemma only for those marginals at the proposed optimum.
+
+\secpage{How changing the weights affects the odds ratio}\label{odds}
+Keep the two marginals fixed and vary $s$ on the segment from the independent table $s=q_1q_2$ to a proposed strictly positive maximizing table. Then $u=q_2-s$, $v=q_1-s$, $w=1-q_1-q_2+s$. All four entries stay positive.
+
+We need to know the sign of the log odds ratio of the table $U_x$. It equals
+\[
+       R(s)=\log\frac{sw}{uv}
+           -\left(1+\frac1n\right)\log\frac{H(11)}{D_1D_2}.
+\]
+It vanishes at independence. Differentiating gives
+\[
+       R'(s)=\frac1s+\frac1u+\frac1v+\frac1w
+                       -\frac{(n+1)b^2s^{n-1}}{H(11)} .
+\]
+Thus $R'(s)>0$ will follow from
+\[
+ \frac{H(11)}{nws^{n-1}}
+                 \left(1+\frac wu+\frac wv+\frac ws\right)>1+\frac1n,
+                                                        \tag{1}
+\]
+as $b\le1$.
+
+\head{A lower bound from just two types of events.}
+Whenever the union of the training sets covers both coordinates the contribution to $H(11)$ is one. Count events with exactly one or two nonempty training sets. In the first case the single nonempty set must be $11$. In the second case either one of the two sets is $11$ or there are two different singletons. This gives
+\[
+ \frac{H(11)}{nws^{n-1}}\ \ge\
+         1+(n-1)\left(\frac{u+v+w/2}{s}+\frac{uv}{ws}\right).
+                                                        \tag{2}
+\]
+When $\delta\le0$, the fraction $uv/(ws)$ is at least one, so the first factor of (1) is at least $n$. This proves (1) along the whole segment to a negatively associated table. We conclude that $R(s)<0$ at any such endpoint.
+
+\secpage{Finishing the two-coordinate proof}\label{finish}
+When the proposed optimum has $\delta>0$, Lemmas~\ref{flow} and~\ref{qlimit} imply $(1-q_i)/q_i>1/(3n)$ for both coordinates. Write $t=1/(3n)$ and $x=w/s$. Along the segment we have $s\ge q_1q_2$. Therefore
+\[
+ \frac wu\ge\frac{1-q_1}{q_1}>t,\qquad
+ \frac wv\ge\frac{1-q_2}{q_2}>t,\qquad
+ \frac{1-s}{s}>t.
+\]
+Also $(1-s)/s\ge x$. Inserting these inequalities in (2) bounds the left side of (1) below by
+\[
+       \left[1+(n-1)\left(\max(t,x)-\frac x2\right)\right]
+                    (1+2t+x).
+\]
+On $[0,t]$ this is concave in $x$ and on $[t,\infty)$ it increases. Its two endpoint values are
+\[
+                 (1+(n-1)t)(1+2t),\qquad
+                 (1+(n-1)t/2)(1+3t).
+\]
+Both exceed $1+1/n$ since $3t=1/n$ and $n\ge2$. This proves (1) and hence $R(s)>0$ at the proposed optimum.
+
+\begin{proof}[Conclusion of Theorem~\ref{top}]
+For either strict sign of $\delta$, the table $U_x$ has the same determinant sign as the original probability table. Page~\pageref{det} rules out both signs at a maximum, including missing cells as explained on page~\pageref{balance}. Thus $\delta=0$, so the coordinates are independent. The scalar derivative calculation and factorization of $\Phi$ prove the sharp value and uniqueness.
+\end{proof}
+
+The proof permits all real $0<b\le1$ with $a=1-b$. It bounds the block functional that determines the exponential rate. It does not assert that a two-task experiment with a finite number of examples has its worst input law at independent bits.
+
+\secpage{What repetition forces in any dimension}\label{repetition}
+Return to an arbitrary block length $s$. Suppose $B$ realizes the unrestricted rate, meaning $\Phi_s(B)^{-n/s}=\alpha$. Each product $B^{\otimes k}$ on $ks$ coordinates must then be a global maximizer at its own length. The following restriction uses only local optimality within its support after repetition.
+
+At a maximizing $B$ take the joint law $Q$ given by
+\[
+ Q(x,y_1,\ldots,y_n)=
+      \frac{B(x)F_x}{\Phi_s(B)}K(x,y_1,\ldots,y_n)\prod_iB(y_i).
+\]
+By Lemma~\ref{gradient} all its marginals equal $\mu=P_B$. On functions of a single row in $S=\supp B$, define two operators
+\[
+             P f(x)=\E_Q[f(Y_1)\mid X=x],\qquad
+             T f(y)=\E_Q[f(Y_2)\mid Y_1=y] .
+\]
+The inner product uses $\mu$. The second operator is self-adjoint by exchangeability of training rows.
+
+\begin{theorem}\label{repeat}
+If $B$ attains $\alpha$, then $P$ is self-adjoint and positive semidefinite. In addition $-P\preceq T\preceq P$ in quadratic form order. In particular
+\[
+         F_x h(x\setminus y)=F_y h(y\setminus x)
+                    \quad\text{for all }x,y\in S.          \tag{3}
+\]
+If $S$ is the whole cube, this forces $B=\Ber(1-q_*)^{\otimes s}$ and $\alpha=\beta$.
+\end{theorem}
+
+The symmetry in (3) concerns the law of the test paired with one training row under the indicated coupling. The test and the training rows play different roles in $K$, so equality of their marginals alone would not give (3). The proof uses all tensor powers of a necessary second derivative inequality.
+
+\secpage{Second derivatives at every power}\label{second}
+Perturb the trial weights $B$ by multiplying by $1+\eps f$ for a real function $f$ on $S$. There is no need to renormalize them. The objective divided by its unperturbed value is exactly
+\[
+         \E_Q\left[(1+\eps f(X))
+                    \left(\E_Q\left[\prod_{i=1}^n (1+\eps f(Y_i))
+                          \mid X\right]\right)^{-1/n}\right].
+\]
+The inner expression before taking its negative power has linear term $n P f$ and quadratic term $\binom n2\E_Q[f(Y_1)f(Y_2)\mid X]$. Expanding the power gives a vanishing first derivative and the second derivative
+\[
+       (n+1)\|P f\|^2 -2\langle f,P f\rangle
+                                  -(n-1)\langle f,T f\rangle .
+\]
+It must be nonpositive. Apply this inequality to real and imaginary parts separately, using the complex inner product conjugate linear in the first position. Under repetition the reference coupling factors. Thus for every $k\ge1$ and every complex $f$ on $S^k$,
+\[
+ 2\operatorname{Re}\langle f,P^{\otimes k}f\rangle+
+ (n-1)\langle f,T^{\otimes k}f\rangle
+                      \ge(n+1)\|P^{\otimes k}f\|^2 .       \tag{4}
+\]
+
+\head{A direction separating the two operators.}
+There is $x\in S$ with $H(x)<1$, since $\Phi_s(B)\ge\Lambda^s>1$. Given $X=x$, training row one can equal $x$ with probability $P(x,x)=B(x)/H(x)>B(x)$. Here $P(x,x)$ denotes a transition probability. In contrast $T(y,y)\le B(y)$ for every $y\in S$. Once training row one equals $y$, repeating it cannot increase coverage compared to any other second row. More explicitly the numerator in this conditional probability uses $B(y)H_{n-2}(X\setminus y)$ and the denominator uses $H_{n-1}(X\setminus y)$, with the same averaging weights on $X$. Thus for $e=\one_{\{x\}}$,
+\[
+                0\le\langle e,T e\rangle<\langle e,P e\rangle .
+\]
+
+\secpage{Symmetry and positive semidefiniteness}\label{positive}
+\begin{proof}[Proof of Theorem~\ref{repeat}, first part]
+For fixed $k$ use (4) at power $k+j$ with $f\otimes e^{\otimes j}$. Drop the nonnegative right side and divide by $\langle e,P e\rangle^j$. The second term tends to zero as $j\to\infty$ by the strict inequality on page~\pageref{second}. Hence
+\[
+           \operatorname{Re}\langle f,P^{\otimes k}f\rangle\ge0
+                   \quad\text{for all }f,k .
+\]
+For $f=z^{\otimes k}$ this says that every positive integer power of $\langle z,Pz\rangle$ has nonnegative real part. This is possible only for a nonnegative real number. Indeed for any nonzero argument in $[-\pi,\pi]$, take the first positive multiple of its absolute value strictly above $\pi/2$. This multiple is at most $\pi$ if the original angle is at most $\pi/2$, and the first multiple already works otherwise. Thus $P$ is positive semidefinite and self-adjoint by polarization. In the conditional probability formula, self-adjointness is exactly (3).
+
+To compare $T$ with $P$, there is also a direction $v$ with $\langle v,Tv\rangle<0$. The trace of $T$ is strictly less than one. Indeed choose $y,x$ in the support with $x\setminus y\ne\varnothing$, possible since $\Phi_s(B)>1$. In the ratio defining $T(y,y)$ the inequality for $X=x$ is strict. Training rows three through $n$ can all equal $y$, and an extra row equal to $x$ then strictly improves coverage. Hence $T(y,y)<B(y)$. The constant vector has eigenvalue one, so some eigenvalue is negative.
+
+If $|\langle z,Tz\rangle|>\langle z,Pz\rangle$, use (4) with $z^{\otimes 2k}\otimes v$. For large $k$ the negative term dominates, a contradiction. This proves both quadratic form bounds.
+\end{proof}
+
+\secpage{All positive trial weights force independence}\label{rigid}
+\begin{proof}[Conclusion of Theorem~\ref{repeat}]
+Assume that every subset has positive mass. With $y=\varnothing$ in (3) we get $F_x h(x)=1$. With $y\subseteq x$, we also have $F_x h(x\setminus y)=F_y$. Thus $F_x=F_y F_{x\setminus y}$ whenever $y\subseteq x$. In particular $F$ and $H$ factor over coordinates.
+
+For $A\subseteq[s]$ write $q_A=\Prb_B(Y\cap A=\varnothing)$. Direct expansion gives
+\[
+                 H(x)=\sum_{A\subseteq x}(-b)^{|A|}q_A^n.
+\]
+If $H$ factors, the same expansion using singleton values gives the coefficients $(-b)^{|A|}\prod_{i\in A}q_{\{i\}}^n$. Coefficients in a subset sum are unique by induction on the size of the subset. Taking nonnegative roots gives $q_A=\prod_{i\in A}q_{\{i\}}$. These probabilities determine the law of the absence bits by inclusion-exclusion. Thus $B$ is a product. Scalar optimality and the existence of the independent competitor at this length force every factor to have absence probability $q_*$.
+\end{proof}
+
+\begin{corollary}
+If $\alpha<\beta$, no finite trial law with all masses positive attains $\alpha$. Every finite maximizer with all masses positive and value strictly larger than $\Lambda^s$ admits a strictly better trial per coordinate at some multiple of its length.
+\end{corollary}
+\begin{proof}
+If none of its repetitions could be improved, (4) would hold at every power. The proof of Theorem~\ref{repeat} then applies verbatim.
+\end{proof}
+
+This excludes a class of finite attaining laws. It does not exclude strict lower bounds from finite trials that can be improved further. Nor does it require that the infimum over lengths be attained. These distinctions are essential in interpreting a search for a counterexample.
+
+\secpage{A three-task test for proposed coupling proofs}\label{example}
+Here $n=2$ and $m=\infty$. The cost $-\mathL_s(\mu)$ is the least divergence to the independent row law among couplings with marginals $\mu$ and $X\subseteq Y_1\cup Y_2$ surely. To prove the single-coordinate exponent by constructing a coupling one would need a cost of at most $-s\log\beta$ for every $\mu$.
+
+Consider the following trial law $B$ and common row law $\mu$. The middle column lists the mass of \emph{each} singleton. The three pairs have probability zero.
+\[
+ \begin{array}{c|ccc}
+          &\varnothing&\{i\}&[3]\\\hline
+    100\,B&46&17&3\\
+    404989\,\mu&128800&76500&46689
+ \end{array}
+\]
+
+\begin{proposition}\label{gap}
+For this $\mu$ we have
+\[
+    0.70995<-\mathL_3(\mu)<0.70996,\qquad
+    0.759<-3\log\beta<0.760 .
+\]
+The following more restrictive sequential construction has cost greater than $0.780$ for \emph{every} common retention probability $t\in[0,1]$.
+\end{proposition}
+First draw $X$ with law $\mu$. Retain each of its elements independently with probability $t$ to form $Z$. Given $Z$, draw $Y$ independently from the posterior law of $X$ given $Z$. Let $W=X\setminus Y$. Given $W$, draw the last row from the posterior law of $X$ given $W$, independently of the past. This is the form of the construction of~\cite{ent} for two observations at equal bit means and $m=\infty$, here allowing $t$ to be chosen arbitrarily. All three marginals are $\mu$ and the two training rows always cover $X$.
+
+Thus a bound proved by this construction with a total correlation penalty cannot simply discard that penalty by tuning $t$. The example is a test of the proof strategy. It satisfies the conjectured inequality with room to spare.
+
+\secpage{Verifying the better coupling}\label{better}
+For the $B$ on page~\pageref{example} the probabilities $H_B$ on the empty set, each singleton and the full set are $1,0.36,0.0591$ respectively. Given the test $x$ use the joint law of two independent draws from $B$ conditioned on covering $x$. Its first training transition probabilities are
+\[
+                  P(x,y)=B(y)H_{1,B}(x\setminus y)/H_B(x).
+\]
+Aggregating the three singletons into one state, in the order empty, singleton, full the matrix is
+\[
+       \begin{pmatrix}
+          46/100&51/100&3/100\\
+          23/90&119/180&1/12\\
+          46/197&51/197&100/197
+       \end{pmatrix}.
+\]
+Multiplication by $(128800,229500,46689)/404989$ leaves this row vector invariant. Symmetry gives equality of the individual singleton masses as well. Hence with test marginal $\mu$ the constructed law has the required two training marginals. By Theorem~\ref{finite} its cost is exactly
+\[
+               -\sum_x\mu(x)\log H_B(x)-2\KL(\mu\Vert B).
+\]
+The rational enclosures on page~\pageref{checks} give the first comparison of Proposition~\ref{gap}.
+
+\head{The allowance from three single coordinates.}
+At $n=2$ and $b=1$ the equation on page~\pageref{root} gives $q_*^3+2q_*^2-2=0$. The polynomial has opposite signs at $0.83928675$ and $0.83928676$ and is strictly increasing on this interval. Bounding the two terms in
+\[
+            \Lambda=q_*+\sqrt{(1-q_*)/(1+q_*)}
+\]
+separately gives $1.13488<\Lambda<1.13489$. The same logarithm enclosures yield $0.759<6\log\Lambda<0.760$.
+
+The conditional reference law used here arises from a trial distribution with weights different from the required marginal. The next calculation bounds the cost of the sequential posterior rule without numerical optimization.
+
+\secpage{A lower bound for all retention probabilities}\label{posterior}
+Let $P_t$ be the joint law of $X,Y$ in the sequential construction and $R_t$ that of $X,W$. By the entropy chain rule the full cost is
+\[
+                        \Info(X;Y)+\Info(X;W).
+\]
+Indeed the last row is drawn conditionally only on $W$ and has the same joint distribution with $W$ as $X$ does. Thus the last conditional divergence is $\Info(X;W)$.
+
+For any fixed $t_0\in(0,1)$ put $w=x\setminus y$ and define
+\[
+ a_{xy}=\log\frac{P_{t_0}(x,y)}{\mu(x)\mu(y)}
+           +\log\frac{R_{t_0}(x,w)}{\mu(x)R_{t_0}(W=w)} .
+\]
+Then the cost at every $t$ is at least $\sum_{x,y}P_t(x,y)a_{xy}$. For the first information this follows by subtracting $\KL(P_t\Vert P_{t_0})$. For the second, subtract the mean divergence of $X$ given $W$ to the corresponding conditional law at $t_0$. All the displayed ratios are positive on the required pairs.
+
+\head{A polynomial of bounded degree.}
+Put $z=1-t$ and $D_A(z)=\sum_{x\supseteq A}\mu(x)z^{|x|-|A|}$. Summing over the retained set gives
+\[
+   P_t(x,y)=\mu(x)\mu(y)
+        \sum_{A\subseteq x\cap y}
+            \frac{t^{|A|}z^{|x|+|y|-2|A|}}{D_A(z)} .
+\]
+Interpret endpoints by continuity. For $|A|\ge2$ only $x=y=[3]$ contributes and the apparent powers in the denominator cancel. The other denominators are $D_\varnothing=\mu(\varnothing)+3\mu(\{1\})z+\mu([3])z^3$ and $D_{\{1\}}=\mu(\{1\})+\mu([3])z^2$ by symmetry. Thus $D_\varnothing D_{\{1\}}P_t(x,y)$ is a polynomial in $t$ of degree at most eight, including at the endpoints. Both factors in this multiplier stay strictly positive.
+
+\secpage{Exact checks and sources}\label{checks}
+Use a rational lower bound $\underline a_{xy}$ for $a_{xy}$ by taking the log of the product inside the two logs on page~\pageref{posterior} with outward rounding. On each interval the following degree-eight polynomial is strictly positive,
+\[
+       D_\varnothing D_{\{1\}}\left(
+            \sum_{x,y}P_t(x,y)\underline a_{xy}-0.780\right).
+\]
+Map the interval linearly onto $[0,1]$ and write this polynomial in the basis $\binom8j u^j(1-u)^{8-j}$, $0\le j\le8$. The following lower bounds on the coefficients suffice, since the basis is nonnegative and sums to one.
+\[
+ \begin{array}{c|c|r}
+    \text{interval}&t_0&\text{each coefficient exceeds}\\ \hline
+    {[0,1/5]}&1/5&16717/10^6\\
+    {[1/5,3/5]}&43/100&298/10^6\\
+    {[3/5,1]}&7/10&3418/10^6
+ \end{array}
+\]
+This completes Proposition~\ref{gap}. For reproduction run
+\begin{verbatim}
+python3 -B search/coverage_blocks.py
+\end{verbatim}
+The program solves the nine linear equations at equally spaced points using fractions. For a log, reduce by powers of two to $1\le x\le2$. Put $z=(x-1)/(x+1)$ and sum $2\sum_{j=0}^{17} z^{2j+1}/(2j+1)$. The positive remainder is at most $2z^{37}/(37(1-z^2))$. Enclose $\log 2$ in the same manner. Round the combined lower bounds for the polynomial down to multiples of $10^{-4}$. The finite checks also exercise the determinant and derivative identities on small tables. Theorems~\ref{top} and~\ref{repeat} use no computed inequalities.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, Question 3.
+\bibitem{powers} \emph{Agnostic learning curves under powers}. Companion draft, pp.~14--17.
+\bibitem{sat} \emph{Agnostic excess risk near one}. Companion draft, pp.~3, 18--20.
+\bibitem{ent} \emph{An entropy bound for the coverage exponent}. Companion draft, pp.~3--11 and 16--20.
+\end{thebibliography}
+\endgroup
+\end{document}

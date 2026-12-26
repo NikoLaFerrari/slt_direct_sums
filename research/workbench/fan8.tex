@@ -1,0 +1,25 @@
+\secpage{A small-degree application}\label{small}
+\begin{proof}[Proof of Theorem~\ref{gap}]
+Take $k=2$ and $t=4$ or $5$. The full graph uses $L=3t+1$ factors at loss $2t$. Appending one more factor gives $r=3t+2$ at loss $2t+1$. Suppose instead that loss at most $2t$ is possible.
+
+Remove $h$ factors as on page~\pageref{bridge}, reaching $r'=3t+2-h$ factors with loss at most $2t-h$. In particular $r'>0$. Write $o$ for the number of nonprivate blanks at the chosen row. By Theorem~\ref{fan},
+\[
+  S\le 2(b-o)+\fl{(b-o)/t},\qquad e\le 2(t-b)-h.
+\]
+If $b=t$, then $h=e=0$ and $r'\le3t+1$, impossible. Thus $b<t$. Substitution in the component bound gives
+\[
+          3t+2-h\le b+2(b-o)+\tfrac32(2t-2b-h)+D/2,
+          \qquad D\ge4+h+4o.
+\]
+If $o>0$, then $D\ge8$ and $e\ge D+1$ since some overlap is outside the double components. But $e\le2(t-b)\le8$. Hence all blanks are private.
+
+Choose a path color at each blank, changing it if necessary. This can be done in succession since every blank has an alternative and only $H$ is outside the path. Each then has at most three possible tag activations. Every double component needs such a contact within its positions, since otherwise freezing the other factors would leave five positions in a square. Each isolated actor also needs a contact. Distinct components use distinct positions, so $S+D\le3b$. Using $S\le2b$ gives
+\[
+         r'\le b+\tfrac32e+\tfrac12(S+3b)
+                \le3t+\tfrac12b-\tfrac32h .
+\]
+Thus $b\ge4+h$. Yet $e\ge4+h$ and $e\le2(t-b)-h$ give $b\le t-2-h$, impossible for $t\le5$.
+
+The earlier spectrum through $r=13$ is in~\cite{four}. For $r=14,17$ the previous formulas supply all gains except $5,6$ respectively, as checked on page~\pageref{tests}. This proves the assertion.
+\end{proof}
+

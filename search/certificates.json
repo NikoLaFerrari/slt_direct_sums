@@ -1,0 +1,167 @@
+[
+  {
+    "proof": "support-TTBB-239.drat",
+    "shape": "TTBB",
+    "support": 239,
+    "strengthen": false,
+    "binary_cap": null,
+    "variables": 330,
+    "clauses": 1864,
+    "cnf_sha256": "0c48a1d2bb92d66b0c6337ebe600095fe5aff4ff0220f8ea3215dd0e83083b4c",
+    "drat_sha256": "f90433384b857e305571e85a9d422bab7c0b068f054c5a6cb9122cbadb87611f",
+    "checker": [
+      "",
+      "c verification time: 0.062 seconds"
+    ]
+  },
+  {
+    "proof": "support-TTTB-239.drat",
+    "shape": "TTTB",
+    "support": 239,
+    "strengthen": false,
+    "binary_cap": null,
+    "variables": 432,
+    "clauses": 2903,
+    "cnf_sha256": "82654dcdb183fbd7d1de270791883dc303fd2693bb2bb1cc4a6d6893a2b66fe7",
+    "drat_sha256": "6f6755e44430b53ae301784daa0761cfee88daa0ebadafe9b6c8f41fc5119fe6",
+    "checker": [
+      "",
+      "c verification time: 0.471 seconds"
+    ]
+  },
+  {
+    "proof": "support-TTTT-239.drat",
+    "shape": "TTTT",
+    "support": 239,
+    "strengthen": false,
+    "binary_cap": null,
+    "variables": 567,
+    "clauses": 4497,
+    "cnf_sha256": "55eb60bb1f52c7ebe92244f8f8bd50aa2698c6a1d87f80d2b9de52e0c64a3538",
+    "drat_sha256": "b16a77fa053f59eed29ddec78c0a1f9f3767c648a027b97e66828e46f45fd0e8",
+    "checker": [
+      "",
+      "c verification time: 2.308 seconds"
+    ]
+  },
+  {
+    "proof": "support-TBBQ-239.drat",
+    "shape": "TBBQ",
+    "support": 239,
+    "strengthen": false,
+    "binary_cap": null,
+    "variables": 408,
+    "clauses": 2585,
+    "cnf_sha256": "e12d624e098e02ef05b01135f5c9297365f609dfc8fad9503e04f31713cc0c3b",
+    "drat_sha256": "8c9cd272adeab96c576da37cc411408e510b9dfb9945a9b174d2c1dadbeca56e",
+    "checker": [
+      "",
+      "c verification time: 0.158 seconds"
+    ]
+  },
+  {
+    "proof": "support-TTBQ-239.drat",
+    "shape": "TTBQ",
+    "support": 239,
+    "strengthen": false,
+    "binary_cap": null,
+    "variables": 534,
+    "clauses": 4035,
+    "cnf_sha256": "e48a6f918e96cab74dd8aa62229cb9c1e2e463429202bd406a978ad72383a1ee",
+    "drat_sha256": "a13795cd250e7be4165556ff51e710d9f6d450da37c578ccd73e88d6fb3d4a71",
+    "checker": [
+      "",
+      "c verification time: 1.361 seconds"
+    ]
+  },
+  {
+    "proof": "support-TTTQ-239.drat",
+    "shape": "TTTQ",
+    "support": 239,
+    "strengthen": false,
+    "binary_cap": null,
+    "variables": 702,
+    "clauses": 6226,
+    "cnf_sha256": "e1d1c7f7080a6116a92c065a1abb5a696a24116776ecd776e80fde4dc9208be0",
+    "drat_sha256": "788180ccd7ccb90150f5679ae0a5b736d96ad87aa0b5db1ee7b9f9d5743f5d03",
+    "checker": [
+      "",
+      "c verification time: 6.011 seconds"
+    ]
+  },
+  {
+    "proof": "dense-TTBB-255.drat",
+    "shape": "TTBB",
+    "support": 255,
+    "strengthen": true,
+    "binary_cap": null,
+    "variables": 1389,
+    "clauses": 9790,
+    "cnf_sha256": "a1986fb821ee6648306cb82b58fc07fc5f83d6dc93aa2fd820565b5bb798930f",
+    "drat_sha256": "3f46491af985bcb7764fe367c12cdf1f6168dd61adaf61a21f79cb034cb12fb6",
+    "checker": [
+      "",
+      "c verification time: 0.144 seconds"
+    ]
+  },
+  {
+    "proof": "dense-TTTB-255.drat",
+    "shape": "TTTB",
+    "support": 255,
+    "strengthen": true,
+    "binary_cap": null,
+    "variables": 1809,
+    "clauses": 21089,
+    "cnf_sha256": "bcf5f12efec4d4ec6bebf3d7642e08ad4b7d04cb6feb752daeafb6cbe0637629",
+    "drat_sha256": "1b61832d46e480ca495be2e00454b08005ff1c53288bd2aba0fa8c61f8c61445",
+    "checker": [
+      "",
+      "c verification time: 1.083 seconds"
+    ]
+  },
+  {
+    "proof": "dense-TTTT-255.drat",
+    "shape": "TTTT",
+    "support": 255,
+    "strengthen": true,
+    "binary_cap": null,
+    "variables": 2349,
+    "clauses": 45603,
+    "cnf_sha256": "83c043bc0a72bd77646b789bfbc0bc7e41a379c5435cbff88bf4ddbca94b65f4",
+    "drat_sha256": "6eed5396e9c639a7c2b986aaeb54906c530d32c8225f603ac8a132dcf12e2bcd",
+    "checker": [
+      "",
+      "c verification time: 11.484 seconds"
+    ]
+  },
+  {
+    "proof": "dense-TBBQ-255.drat",
+    "shape": "TBBQ",
+    "support": 255,
+    "strengthen": true,
+    "binary_cap": null,
+    "variables": 1716,
+    "clauses": 17367,
+    "cnf_sha256": "6923a95f28aaa0acffad46b44665ab2d3a73d305d6ef869953d183a4c6962bfb",
+    "drat_sha256": "32d8524d6dffff88d42e562317be27a4b2ea507e585cbd76c4e539c9a68a2820",
+    "checker": [
+      "",
+      "c verification time: 58.212 seconds"
+    ]
+  },
+  {
+    "proof": "lift-9-False.drat",
+    "shape": "TTBB",
+    "support": 511,
+    "strengthen": true,
+    "binary_cap": 9,
+    "variables": 7878,
+    "clauses": 32016,
+    "cnf_sha256": "8ef322d8f718c6c40f62e7718c015bfb4bd8cf2110d7042b18a6fdb0e5cdda7f",
+    "drat_sha256": "09a9f1588e99f3c3b74f4af4d2e03ec00a6b11730b0b8feb4047d137a253547f",
+    "checker": [
+      "",
+      "c verification time: 103.485 seconds"
+    ]
+  }
+]

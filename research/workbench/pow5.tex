@@ -1,0 +1,27 @@
+\secpage{Fixing one label and the limiting rate}\label{slices}
+For any class $G$ define its anchored dimension $A(G)$ to be the maximum dimension of a nonempty slice
+\[
+                         G_{x,y}=\{g\in G:g(x)=y\}.
+\]
+We allow an input constant on the entire class. Put $A_r=A(F^{\otimes r})$ and $b=A_1$. Pinning any one entry of a largest pseudocube gives
+\[
+                    P_r-1\le A_r\le P_r .
+\]
+An anchored witness in each of two groups of factors can be placed on disjoint positions by querying the fixed input in the other group. The resulting product witness is itself anchored at the pair of fixed inputs. Thus $A_{r+s}\ge A_r+A_s$.
+
+\begin{proposition}\label{rate}
+The limit $\rho(F)=\lim_{r\to\infty}P_r/r$ exists and is $\sup_s A_s/s$. If $b=0$ then $P_r=1$ for every $r$. If $b\ge1$ then
+\[
+  rb\le P_r\le\min\{M_d(r),\,1+M_b(r)\},\qquad b\le\rho(F)\le 2b-1 .
+\]
+\end{proposition}
+\begin{proof}
+For fixed $s$ we have $A_r\ge\lfloor r/s\rfloor A_s$, since a leftover group contributes at least zero. Dividing by $r$ and using $P_r-A_r\le1$ gives the limit formula. Every anchored slice of a product is the product of the corresponding slices of all factors. When $b\ge1$ the upper bound on page~\pageref{upper} gives $A_r\le M_b(r)$. When $b=0$, each nonempty slice of each factor contains just one function, so $A_r=0$. Since $P_r\ge d\ge1$, this gives $P_r=1$.
+\end{proof}
+
+\head{A gap already in dimension two.}
+Now $b$ is either one or two. In the first case $P_r\in\{r,r+1\}$ and $\rho(F)=1$. In the second $2r\le P_r\le 3r-1$ and $2\le\rho(F)\le3$. Thus the interval theorem for arbitrary factors need not hold when the factors must be identical. Three copies cannot give five, although three different dimension-two factors can give five.
+
+\head{At dimension one.}
+The alternatives are $P_r=1$ and $P_r=r$, realized by the two binary functions on a singleton and by adding a constant input to those functions, respectively.
+

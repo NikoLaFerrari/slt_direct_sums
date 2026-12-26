@@ -1,0 +1,18 @@
+\secpage{Prediction from a random restriction}\label{density}
+We include the finite density argument to specify exactly which list bound we use. It is the density inequality in Pabbaraju~\cite[Theorem 1]{pab}.
+
+\begin{lemma}\label{weight}
+Let $V$ be a finite table of rank-$k$ dimension at most $d$. Give each row $v$ a nonnegative integer weight $w_v$. On every line predict the $k$ labels of greatest weight, using all of them if fewer occur. Summed over the coordinates, the total weight missed by these predictions is at most $d\sum_v w_v$.
+\end{lemma}
+\begin{proof}
+First take unit weights. Assign distinct real numbers to the labels at each coordinate. On $V$, monomials with at most $d$ exponents at least $k$ span all real row functions. To see this, project onto any $d+1$ coordinates. On that projection take the spaces of functions which, in one coordinate, have degree less than $k$ with coefficients arbitrary in the others. Their sum spans. Otherwise consider nonzero orthogonal row weights. On each line the first $k$ moments, starting at degree zero, vanish. A Vandermonde matrix forces every line meeting the support to have at least $k+1$ points in it. The support would be a rank-$k$ pseudocube.
+
+Ordinary interpolation on finite label sets expresses all functions by polynomials. If a monomial has at least $d+1$ large exponents, take such a set of $d+1$ coordinates. Replace the product of those powers using the span just proved, interpolating the coefficient functions. Each term now has fewer large exponents, with the other coordinates unchanged. Repeating proves the claim.
+
+Select a basis of the indicated monomials. Those with exponent less than $k$ at coordinate $i$ have rank at most $\sum_L\min(k,|L|)$ over the lines in this direction. At least $\sum_L(|L|-k)_+$ basis elements must therefore have a large exponent there. Summing over $i$ gives the bound $d|V|$.
+
+For integer weights, apply this result separately to the subtables $\{v:w_v\ge j\}$ for positive $j$. On each line the sum of their excesses is exactly the total weight outside the $k$ largest values. This proves the lemma.
+\end{proof}
+
+\head{Finite checks.}
+The companion script \texttt{search/list\_prediction.py} tests weighted projection bounds on 9,221 choices of table and rank. It also checks the exponential moment bound on the next page for 1,635 choices of tables and lists, using integer arithmetic throughout.

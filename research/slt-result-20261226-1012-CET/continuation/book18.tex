@@ -1,0 +1,26 @@
+\pg{finite}{Powers of a fixed class}{A finite class loses a linear amount}
+For $d\ge2$ write $a=d-1$, $Q=2d-1$. A fixed class with at most $n$ inputs or at most $n+1$ functions satisfies
+\band{\centering$\displaystyle
+                P_r\le \big(Q-a\exp(-(n-d)/a)\big)r.$}
+An exact maximum $Qr-a$ at a single power already requires
+\[
+                 \min\{|X|,|F|-1\}\ge d+aH_{r-1},
+                 \qquad H_j=\sum_{i=1}^{j}\frac1i .
+\]
+
+\hd{What forces the cost}
+For a witness of size $m$ in positions, let $W_i$ be the set of factors changing on at least one original line at position $i$. Set $\Delta=Qr-m$. Keep a subset $U$ of $w$ factors and remove the others by the \go{bounds}{row argument}. At least $Qw-\Delta$ positions survive. Among them at most $dw$ can rely on just one member of $U$, since those for any one factor project to a marginal pseudocube. Hence
+\[
+                   \#\{i:|W_i\cap U|\ge2\}\ge aw-\Delta .
+\]
+Deleting a uniformly random element of $U$ and telescoping the expected excess incidences gives
+\[
+        \sum_i |W_i|\ge m+
+                     r\sum_{w=2}^r\frac{(aw-\Delta)_+}{w(w-1)} .
+\]
+Each factor can be counted at most once per input. It can also be counted at most $|F|-1$ times. Choose one line move per counted position in its projected marginal. These edges form a forest, since a cycle cannot change each of its distinct positions just once. Comparing counts gives the displayed bounds.
+
+\hd{A fixed alphabet behaves differently}
+A single seven-label class of dimension two has limiting rate three. Its square dimension is four and its third power has dimension seven. A bound on the number of labels alone therefore cannot force the same asymptotic loss.
+\seealso{\paper{ds_powers}{Finite-size proof, pp.\ 2--5 and fixed alphabets, pp.\ 8--13}}
+

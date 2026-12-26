@@ -1,0 +1,27 @@
+\secpage{One additional position every \texorpdfstring{$t$}{t} factors}\label{turn}
+Query all $m=2t+1$ cyclic inputs diagonally in $t$ factors. In the product of their full tables keep the rows whose $t$ centers are at cyclic distances two apart except for a single distance three. Use either turn above each center and every local word. The choice of center of each marginal row is well defined by page~\pageref{force}.
+
+\head{Moving a position.}
+The centers and their immediate right neighbors occupy $2t$ distinct positions. Each can change by a move internal to its own window, since $C$ and $R$ always have moves. The one uncovered position $x$ is immediately left of the center $i$ following the long gap. If the owner of $i$ can move at $L$ within its turn, do so. Otherwise it is at its binary background and takes the next binary background. This flips exactly $x$ and moves the center one step left. The gap on the left becomes two and the one on the right becomes three. Thus the new centers are still allowed.
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=5mm]
+\foreach \x in {0,...,10}{
+ \fill[navy] (\x,0) circle (1.7pt);
+ \node[below=1.5pt,font=\small] at (\x,0) {\x};}
+\foreach \x in {0,3,5,7,9}{
+ \draw[teal,line width=1.1pt] (\x,.3)--(\x+1,.3);
+ \fill[teal] (\x,.3) circle (2.6pt);}
+\draw[copper,thick,-{Stealth[length=2mm]}] (3,1.15)--(2,1.15);
+\foreach \x in {0,2,5,7,9}{
+ \draw[teal,line width=1.1pt] (\x,-1.7)--(\x+1,-1.7);
+ \fill[teal] (\x,-1.7) circle (2.6pt);}
+\end{tikzpicture}\\
+\small The position needing the left move changes from 2 to 4.
+\end{center}
+This proves $P_t(W_t)\ge 2t+1$. Group $r$ factors into $\lfloor r/t\rfloor$ sets of $t$ and a remainder. Use two positions per remaining factor and query the constant outside each group. This gives
+\[
+                        P_r(W_t)\ge2r+\lfloor r/t\rfloor .
+\]
+
+\head{Removing one factor.}
+In any finite product pseudocube, choose one participating marginal row on its queried inputs. Fix this entire row in the joint table and discard the positions of its possible moves in the participating marginal table. At any remaining position, every joint move must keep the chosen marginal row. The other factors therefore have a pseudocube on the remaining positions. No two of their retained input tuples can coincide, since each must move alone. We will apply this operation several times.

@@ -1,0 +1,22 @@
+\pg[0]{graph}{Graph dimension}{Counting unions of errors}
+For binary concepts graph dimension equals ordinary VC dimension. Logs on this and the following two pages have base two.
+
+\hd{A sharp second term}
+Write $G_r(C)=\Gr(C^{\otimes r})$. For $d\ge1$ the maximum over classes of graph dimension $d$ satisfies
+\band{\centering$\displaystyle
+                      \max_{\Gr(C)=d}G_r(C)=rd(\log r+\log\log r+O(1)).$}
+The constant is absolute. For each $d$, a single countable binary class realizes the estimate at all large powers. Wang's Theorem 4.1 gave the order $rd\log r$.
+
+\hd{The upper bound}
+On $m$ shattered labeled joint inputs, every subset is a union of one error pattern from each factor. By the Sauer bound, for $m\ge d$,
+\[
+                 2^m\le\left(\sum_{j=0}^d\binom mj\right)^r
+                     \le (em/d)^{rd}.
+\]
+Writing $x=m/(rd)$ gives $x\le\log r+\log x+\log e$. First this forces $x=O(\log r)$, and substituting back gives the claimed upper bound.
+
+\hd{Where the second term comes from}
+Start at dimension one with disjoint infinite stars. Allow the empty set, a center, or a center together with one leaf of that star. Choosing a center selects a prescribed error set. A leaf permits an additional position. Allocate positions in groups, and give several factors independent families of candidate sets for each group. A union can be completed using the extra leaves. The proof estimates overlaps between candidate choices so that one finite arrangement works for all target sets at once.
+
+For general $d$, take $d$ independent copies on disjoint parts of the domain. The upper and lower bounds then match through the second term.
+\seealso{\paper{graph_powers}{Graph dimension of powers, pp.\ 1--14}\enspace /\enspace\sourcewang, Theorem 4.1}

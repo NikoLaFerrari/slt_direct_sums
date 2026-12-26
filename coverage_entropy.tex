@@ -1,0 +1,526 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={An entropy bound for the coverage exponent},
+pdfsubject={Dependence in the agnostic product of partial assignments}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}An entropy bound for the coverage exponent}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 25 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries An entropy bound for the coverage exponent\par}
+\vspace{2mm}
+{\large\color{navy}Dependence in the agnostic product of partial assignments\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mathL}{\mathcal L}
+\newcommand{\mathA}{\mathcal A}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\Info}{\mathsf I}
+\newcommand{\ck}{\tbinom n2}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\PiC}{\mathcal C}
+Let $X,Y_1,\ldots,Y_n$ be independent subsets of $[r]$ with a common law $\mu$. How small can the probability be that $X$ is contained in the union of the other sets? More generally let $2\le m\le\infty$ and put
+\[
+ a=1/m,\quad b=1-a,\quad
+ K=a^{|X\setminus\bigcup_{i=1}^n Y_i|},\qquad g(\mu)=\E K ,
+\]
+where $1/\infty=0$ and $0^0=1$. At infinity $g$ is the probability above. For finite $m$ it is a guessing probability in Question 3 of Hanneke, Moran and Waknine~\cite{colt}.
+
+Write $\TC(X)=\sum_{j=1}^r\Ent(X_j)-\Ent(X)$ for the total correlation of the membership bits, with entropy in nats. For $n\ge2$ set
+\[
+ \beta=\left(\max_{0<q<1}\left[q+
+                (1-q)(1-bq^n)^{-1/n}\right]\right)^{-n}.
+\]
+
+\begin{theorem}\label{top}
+For every law of $X$ and every auxiliary variable $V$ jointly distributed with $X$,
+\[
+  \boxed{\quad g(\mu)\ \ge\ \beta^r
+       \exp\left[-\binom n2\TC(X\mid V)-n\Info(X;V)\right].\quad}
+\]
+Here $\TC(X\mid V)$ is the mean total correlation of the conditional laws and $\Info$ is mutual information. Taking $V$ constant costs only $\binom n2\TC(X)$.
+\end{theorem}
+
+A fixed exponential improvement over $\beta$ thus requires linear dependence even after conditioning on any variable carrying sublinear information. We also prove strict local optimality of the independent solution in each finite block of the unrestricted rate problem. Global optimality remains open.
+
+\secpage{Consequences for the learning problem}\label{learning}
+An example is a subset $S$ of the $r$ tasks and a proposed assignment of names on $S$. The alphabet has $m$ elements, countably many at infinity. A word $v$ predicts its restriction to $S$. A learner sees $n$ ordered labeled examples and the test set. It must predict the entire test assignment. The observations and test are independent with the same law $P$.
+
+For a family of input laws $\mathA_r$, write
+\[
+ E(\mathA_r)=\inf_A\sup_{P:\,P_S\in\mathA_r}
+   \left(\sup_v P\{y=v|_S\}-\Prb\{A\text{ predicts the test correctly}\}\right).
+\]
+We consider both ordered deterministic learners and learners with private randomness. Conditional label laws are unrestricted. This is the partial-assignment experiment in the equal-curve classification of~\cite{powers}.
+
+\begin{theorem}\label{agn}
+Fix $n\ge2$ and $m$. Suppose for each input law in $\mathA_r$ some joint extension $(S,V)$ satisfies
+\[
+      \ck\TC(S\mid V)+n\Info(S;V)\le u_r,\qquad 0\le u_r=o(r).
+\]
+Then with either convention on randomization
+\[
+                   1-E(\mathA_r)\ge(1-o(1))\beta^r e^{-u_r}.
+\]
+If the family includes the uniform law on a size nearest to $r\theta_*$, defined on page~\pageref{scalar}, then $(1-E(\mathA_r))^{1/r}\to\beta$. The same conclusions hold for the optimal worst-case realizable success.
+\end{theorem}
+
+This includes several types of sampling with unequal probabilities and no symmetry. Pages~\pageref{weighted}--\pageref{priority} give examples with $u_r=O(\log r)$. Pages~\pageref{table}--\pageref{trim} address arbitrary labels and deterministic prediction. We next develop a stronger bound on an entropy optimization, useful even when there is no restriction on the laws under consideration.
+
+\secpage{Couplings with the same law on all rows}\label{couple}
+Write $d=n+1$ and let $\PiC(\mu)$ be the set of laws $Q$ on $d$ rows with all row marginals equal to $\mu$. For this section denote the rows by $X,Y_1,\ldots,Y_n$. They need not be independent under $Q$. Define
+\[
+ \mathL_r(\mu)=\max_{Q\in\PiC(\mu)}
+       \left\{\E_Q\log K-\KL(Q\Vert\mu^{\otimes d})\right\}.
+\]
+Use natural logarithms and require $Q$ to give no mass to $K=0$. The diagonal coupling repeating just one row is feasible. A maximum exists on this compact set, since the relative entropy there is $d\Ent(\mu)-\Ent(Q)$. At $m=\infty$ the optimization asks for the most joint entropy among couplings that always cover the test.
+
+\head{A lower bound for success.}
+By Jensen's inequality, or nonnegativity of relative entropy to the law proportional to $K\mu^{\otimes d}$, we have
+\[
+                    \log g(\mu)\ge\mathL_r(\mu).
+\]
+There is a useful converse at the level of exponential rates. Put $F_r=\min_\mu g(\mu)$ with $n,m$ fixed and unrestricted inputs. Then
+\[
+  \boxed{\quad \log\alpha:=\lim_{r\to\infty}\frac1r\log F_r
+                =\inf_{h\ge1,\,\mu}\frac1h\mathL_h(\mu).\quad} \tag{1}
+\]
+Indeed $F_{r+s}\le F_rF_s$ by taking independent laws on disjoint blocks, and $F_r\ge 2^{-r}$ by the test matching the first training set. Splitting into equal blocks with a remainder proves that the limit exists and equals the infimum of the normalized logarithms. This gives one inequality in (1).
+
+The companion paper~\cite{sat} proves that the limit of $(1-E)^{1/r}$ for arbitrary input laws is this same $\alpha$, with either type of learner at fixed $n\ge2$. The entropy description will also give the local optimality test below.
+
+\secpage{The converse by counting block frequencies}\label{types}
+Fix a block length $h$ and let $\mu$ be a distribution on its $2^h$ possible rows. Choose probability vectors $\mu_k$ with integer counts $k\mu_k(x)$ converging in proportion to $\mu(x)$. On $kh$ coordinates choose each row independently and uniformly among all sequences of $k$ blocks with these counts.
+
+For a tuple of $d$ such sequences let $Q$ count the frequencies of their joint columns of blocks. Every row marginal of $Q$ is $\mu_k$. The number of tuples having this $Q$ is the multinomial count, with logarithm $k\Ent(Q)+O(\log(k+1))$. The log of the total number of tuples is $kd\Ent(\mu_k)+O(\log(k+1))$. Both estimates follow from the factorial formula, with constants allowed to depend on $h,n$.
+
+The weight of a tuple is $\exp(k\E_Q\log K)$, or zero when a forbidden column of blocks occurs. There are at most $(k+1)^{2^{hd}}$ possible count vectors. Therefore
+\[
+       \log F_{kh}\le k\mathL_h(\mu_k)+O(\log(k+1)).
+\]
+Any subsequential limit of maximizing couplings along $\mu_k\to\mu$ is a feasible coupling for $\mu$ and still avoids forbidden columns. Entropy is continuous on finite probability vectors, so $\limsup_k\mathL_h(\mu_k)\le\mathL_h(\mu)$. Divide by $kh$ and pass to the limit to finish (1).
+
+\head{Why the coupling is useful.}
+It is enough to find a joint law with the correct marginals and a good entropy bound. It can use previous training rows and the test to generate the next training row. This is a proof device. The learner will only see its usual records, and the actual draws in $g$ and in the learning problem remain independent.
+
+We will prove Theorem~\ref{top} first with $\log g$ replaced by $\mathL_r$, keeping an additional term for the individual membership probabilities. The construction works at $m=\infty$ without any limiting argument in the alphabet.
+
+\secpage{The one-coordinate reference law}\label{column}
+For a bit of mean $0<\theta<1$ choose $p$, $q=1-p$ and $D=1-bq^n$ satisfying
+\[
+           \theta=(1-\theta)p+\theta p/D .
+\]
+The right side increases strictly with $p$, since $D-pD'=1-b(q^n+npq^{n-1})>0$ with $D'$ in $p$. At $p=0$ the right limit is zero or $\theta/n$, at $p=1$ the value is one. Thus $p$ exists uniquely. The correspondence is smooth with positive derivative in both directions. In particular
+\[
+          \theta=\frac{pD}{D-bpq^n},\qquad
+          t=\frac{\theta q}{(1-\theta)p}=\frac D{1-bq^{n-1}} .
+\]
+
+Let $R_\theta$ be the following probability law on a test bit $X$ and $n$ training bits. Give $X$ mean $\theta$. Start the training bits as independent $\Ber(p)$ variables. When $X=1$, multiply their joint mass by $K/D$. Here $K$ equals $a$ on the all-zero training vector and equals one elsewhere. All bit means under $R_\theta$ are $\theta$.
+
+Put $\pi_\theta=\Ber(\theta)$ and define
+\[
+ \phi(\theta)=\theta\log D+n\KL(\pi_\theta\Vert\Ber(p)).
+\]
+For every coupling $Q$ with these one-bit marginals supported where $K>0$,
+\[
+   \E_Q\log K-\KL(Q\Vert\pi_\theta^{\otimes d})
+           =\phi(\theta)-\KL(Q\Vert R_\theta).
+\]
+Indeed $\log(R_\theta/\pi_\theta^{\otimes d})$ equals $\log K-X\log D$ plus the sum of the training log likelihood ratios for parameter $p$ against $\theta$. Each term has a known mean. In particular $\mathL_1(\pi_\theta)=\phi(\theta)$. At either endpoint take the deterministic joint law and $\phi=0$. These extensions are continuous since $-n\Ent(\pi_\theta)\le\phi\le0$ by the diagonal coupling.
+
+\secpage{The scalar optimum}\label{scalar}
+For clarity we include the calculation of the one-coordinate minimum from~\cite{sym}. Differentiate the expression on page~\pageref{column}. The derivative through $p$ cancels by the defining equation, so
+\[
+                  \phi'(\theta)=\log D+n\log t.
+\]
+It has the sign of
+\[
+       D^{1+1/n}-(1-bq^{n-1})
+              =bq^{n-1}(1-q L(bq^n)),\qquad
+ L(x)=(1+1/n)\int_0^1(1-sx)^{1/n}\,ds .
+\]
+The function $L$ is strictly decreasing and concave on $(0,1)$, so $qL(bq^n)$ is strictly concave there by differentiation. It starts at zero and ends above one for $b<1$. For $b=1$ it ends at one with left derivative $1-n<0$, using $L(x)=(1-(1-x)^{1+1/n})/x$.
+
+Consequently $qL(bq^n)=1$ has a unique interior solution $q_*$ and the crossing is upward with positive derivative. Since $q$ decreases with $\theta$, the corresponding $\theta_*$ is a strict global minimizer with $\phi''(\theta_*)>0$. The derivative of $\lambda(q)=q+(1-q)D^{-1/n}$ equals $1-(1-bq^{n-1})D^{-1-1/n}$. Its maximum is at $q_*$. There $t=D^{-1/n}$, which gives
+\[
+       \phi(\theta_*)=-n\log\lambda(q_*)=\log\beta <0
+\]
+by $\KL(\pi_\theta\Vert\Ber(p))=\theta\log t-\log(q+pt)$.
+
+\head{A useful strict inequality.}
+There is a constant $c_{n,m}>0$ with
+\[
+             \phi(\theta)\ge\log\beta+c_{n,m}(\theta-\theta_*)^2
+                         \qquad(0\le\theta\le1).
+\]
+This follows from positive curvature at the unique minimum and compactness elsewhere. Taking $h=1$ in (1) gives $\alpha\le\beta$. The reverse inequality is the unresolved direction.
+
+\secpage{The exact entropy needed for many coordinates}\label{reference}
+Let $\theta_j=\Prb_\mu(X_j=1)$ and write
+\[
+      \nu=\bigotimes_{j=1}^r\pi_{\theta_j},\qquad
+      R=\bigotimes_{j=1}^r R_{\theta_j},\qquad T=\TC(X)=\KL(\mu\Vert\nu).
+\]
+The product defining $R$ runs over columns. Columns with deterministic membership can simply be deleted and restored after the construction. The identity on page~\pageref{column} sums over columns. Changing the reference for each row from $\nu$ to $\mu$ gives
+\[
+ \boxed{\quad \mathL_r(\mu)=\sum_{j=1}^r\phi(\theta_j)+dT
+                -\min_{Q\in\PiC(\mu)}\KL(Q\Vert R).\quad} \tag{2}
+\]
+As usual a forbidden entry with positive $Q$-mass has infinite cost on the right. The equivalence follows for every feasible coupling before optimization because each row marginal is known.
+
+\begin{theorem}\label{construction}
+There exists a coupling $Q$ of $d$ copies of $\mu$ with
+\[
+                \KL(Q\Vert R)\le \left(1+\frac{n(n+1)}2\right)T .
+\]
+In particular
+\[
+             \mathL_r(\mu)\ge \sum_j\phi(\theta_j)-\ck T .
+\]
+\end{theorem}
+
+For two examples the bound on relative entropy is $4T$ and the cost in the exponent after (2) is $T$. A bound of $dT$ would be sufficient to determine the unrestricted exponent. We will not assume such a bound.
+
+\head{Outline.}
+Draw $X$ with the desired law. To add training row $i$, keep a random fraction of the coordinates of $X$ still uncovered. Under the reference law the conditional distribution of the test given that retained set is exactly the required distribution for the next training row. We use this identity to draw the new row from a conditional law of the test under our current coupling. A contraction under random coordinate selection will control the additional relative entropy.
+
+\secpage{Disclosing part of the uncovered test}\label{reveal}
+First work at one coordinate under $R_\theta$. Suppose we have seen $X$ and the first $i-1$ training bits. If $X=0$ or some previous training bit is one, the next bit has probability $p$ of being one. If $X=1$ and all previous bits are zero, this probability is $p/(1-bq^{n-i+1})$ by the weight on the all-zero training tuple.
+
+Let $Z_i$ equal one with probability
+\[
+                  \lambda_i=\frac{p b q^{n-i}}{1-bq^{n-i+1}}
+\]
+in this last case, and zero otherwise. Use a fresh independent coin. Then generate the next training bit by forcing one if $Z_i=1$ and taking a fresh $\Ber(p)$ bit if $Z_i=0$. This gives the conditional probabilities just computed, since $p+q\lambda_i=p/(1-bq^{n-i+1})$. Moreover
+\[
+             0\le\lambda_i\le\frac{q^{n-i}}{1+q+\cdots+q^{n-i}}
+                           \le\frac1{n-i+1}. \tag{3}
+\]
+
+\head{The posterior identity.}
+Both $X$ and the new bit $Y_i$ have mean $\theta$. Each equals one whenever $Z_i=1$. Hence $\mathcal L(X\mid Z_i)=\mathcal L(Y_i\mid Z_i)$, where $\mathcal L(\cdot\mid\cdot)$ here denotes a conditional distribution. In the generation just described $Y_i$ is independent of the earlier rows and $X$ given $Z_i$.
+
+Apply this construction independently in each column of $R$, using its own parameters. With $Z_i$ now denoting the retained subset, the same two properties hold for whole rows. This step uses independence of the reference columns only. At $b=1$ the last retention probability is one. Thus the last row is forced to cover everything still needed, and the construction allows no forbidden pattern.
+
+\secpage{How much information reaches a random subset?}\label{contract}
+We need two elementary facts about relative entropy on finite alphabets. If $(A,B)$ has laws $P,P'$ then
+\[
+  \KL(P_{AB}\Vert P'_{AB})=\KL(P_A\Vert P'_A)
+              +\E_{P_A}\KL(P_{B\mid A}\Vert P'_{B\mid A}).
+\]
+This follows by splitting a log likelihood ratio. In particular removing variables cannot increase the divergence. The same holds for any common randomized operation on the data, by adjoining its output and removing its input.
+
+\begin{lemma}\label{mask}
+Let $W=(W_1,\ldots,W_r)$ have any law $P$ and reference law $P'=\bigotimes_j P'_j$. Independently choose a random subset $J$ with $\Prb\{j\in J\}\le\delta$ for every $j$. Under both laws use the same distribution of $J$. Then
+\[
+   \KL(P_{J,W_J}\Vert P'_{J,W_J})\le\delta\,\KL(P\Vert P').
+\]
+\end{lemma}
+\begin{proof}
+For fixed $J$ expand the divergence of $W_J$ in coordinate order. The contribution at $j\in J$ is the expected divergence of the conditional law of $W_j$ given the preceding selected coordinates from $P'_j$. This is at most the contribution given all preceding coordinates by convexity in the first argument of divergence, or by conditioning and applying the chain rule. Sum and average over $J$. Each full contribution is counted with probability at most $\delta$.
+\end{proof}
+
+The lemma also applies conditional on an extra variable $X$ when the reference is product conditional on $X$. Choose $W_j$ to be the column of the $i-1$ earlier training bits. Given $X$, select column $j$ with its probability (3), independently of the earlier training rows. The set $Z_i$ can be computed from $X,J,W_J$. Thus for any law $Q_{i-1}$ of the test and earlier rows, writing $R_{i-1}$ for their reference marginal and using the same operation to reveal $Z_i$, we obtain
+\[
+ \KL(Q_{X,Z_i}\Vert R_{X,Z_i})\le
+   T+\frac{\KL(Q_{i-1}\Vert R_{i-1})-T}{n-i+1}
+\]
+provided $Q_X=\mu$. The $T$ term is the divergence of the test row.
+
+\secpage{The coupling and its cost}\label{induction}
+\begin{proof}[Proof of Theorem~\ref{construction}]
+Start with $Q_0=\mu$ on the test and $R_0=\nu$. Given $Q_{i-1}$, reveal $Z_i$ as on page~\pageref{reveal}. Conditional on $Z_i$ draw $Y_i$ independently of the past from the conditional law of $X$ given $Z_i$ under this construction. Its marginal is $\mu$ by averaging. Drop $Z_i$ to obtain $Q_i$.
+
+For $R_{i-1}$ the very same prescription using its own posterior gives $R_i$ by page~\pageref{reveal}. Let $D_i=\KL(Q_i\Vert R_i)$. The reveal kernel has no relative entropy cost. Comparing the two conditional draws, then dropping $Z_i$, gives
+\[
+ \begin{split}
+ D_i&\le D_{i-1}+\E_{Q_{Z_i}}\KL(Q_{X\mid Z_i}\Vert R_{X\mid Z_i})\\
+    &\le D_{i-1}+\KL(Q_{X,Z_i}\Vert R_{X,Z_i})\\
+    &\le D_{i-1}+T+(D_{i-1}-T)/(n-i+1).
+ \end{split}
+\]
+This also proves finiteness at each step from $D_0=T$. At $m=\infty$ the forced inclusion of $Z_i$ is respected since $X$ contains it in the new law too.
+
+Write $w_i=D_i-T$. Then $w_0=0$ and
+\[
+          w_i\le \frac{n-i+2}{n-i+1}w_{i-1}+T .
+\]
+Multiply by $n-i+1$ and sum for $1\le i\le n$. The terms telescope to give $w_n\le n(n+1)T/2$. This gives the claimed cost and (2) proves the bound for $\mathL_r$.
+\end{proof}
+
+The loss in this estimate can be located explicitly. It includes the cost of discarding the retained subset, the divergence of its own marginal dropped in the second inequality, and slack in the random-subset bound. None of these terms was assumed to vanish.
+
+\secpage{Conditioning on a common variable}\label{mixture}
+Let $X$ have law $\mu$ and let $V$ be any variable specifying conditional laws $\mu_v$ on the same subsets, with $\mu=\E\mu_V$. This includes continuous mixtures. For instance one can use the random probability vector obtained by conditioning each of the finitely many events $\{X=x\}$ on a sigma field. Write $\theta_j(v)=\mu_v\{X_j=1\}$.
+
+For each $v$ take the coupling constructed on page~\pageref{induction} with the parameters of $\mu_v$. The construction uses measurable operations on finite probability vectors, choosing arbitrary values on zero-probability conditioning events. Mix these couplings over $V$ to form $Q$ and denote the tuple of rows by $U$. Its first row is $X$. By the entropy chain rule,
+\[
+ \begin{split}
+ \KL(Q\Vert\mu^{\otimes d})
+  &=\E\KL(Q_V^{\rm rows}\Vert\mu_V^{\otimes d})
+                    +d\,\Info(X;V)-\Info(U;V)\\
+  &\le\E\KL(Q_V^{\rm rows}\Vert\mu_V^{\otimes d})
+                    +n\,\Info(X;V).
+ \end{split}
+\]
+Here $Q_v^{\rm rows}$ denotes the conditional coupling. The inequality uses $\Info(U;V)\ge\Info(X;V)$. The expected value of $\log K$ averages exactly. Consequently we have the strengthened form
+\[
+ \boxed{\quad\begin{aligned}
+ \log g(\mu)\ \ge\ \mathL_r(\mu)
+    &\ge\sum_{j=1}^r\E\phi(\theta_j(V))\\
+    &\quad-\ck\TC(X\mid V)-n\Info(X;V).
+ \end{aligned}\quad} \tag{4}
+\]
+Page~\pageref{scalar} finishes the proof of Theorem~\ref{top}.
+
+\head{A necessary condition for approaching the rate.}
+Under the sublinear bound on page~\pageref{learning}, if $\log g(\mu)=r\log\beta+o(r)$ then
+\[
+           \frac1r\sum_{j=1}^r\E(\theta_j(V)-\theta_*)^2\to0.
+\]
+This follows from the quadratic lower bound on page~\pageref{scalar}. Averaging can only decrease this sum of squares, so the same holds for the unconditional membership probabilities.
+
+\secpage{Fixed-size samples with unequal weights}\label{weighted}
+Suppose $X$ has size $k$ and
+\[
+           \Prb(X=S)=\frac{\prod_{j\in S}w_j}
+                   {\sum_{|U|=k}\prod_{j\in U}w_j}\qquad(|S|=k)
+\]
+for arbitrary positive weights $w_1,\ldots,w_r$. This includes independent bits conditioned on their sum. Then
+\[
+           \TC(X)\le\log(r+1),\qquad
+           g(\mu)\ge\frac{\beta^r}{(r+1)^{\binom n2}} .
+\]
+
+\begin{proof}
+Let $e_j$ be the coefficient of $x^j$ in $\prod_i(1+w_i x)$. The positive coefficients form a log-concave sequence. Indeed convolution of a log-concave sequence $a_j$ with $(1,w)$ preserves this property, since the difference between the new middle square and the new neighbor product is
+\[
+ (a_j^2-a_{j-1}a_{j+1})
+   +w(a_ja_{j-1}-a_{j-2}a_{j+1})
+   +w^2(a_{j-1}^2-a_{j-2}a_j).
+\]
+All three terms are nonnegative by decreasing ratios, with zero padding outside the support.
+
+For $0<k<r$ choose $z\in[e_{k-1}/e_k,e_k/e_{k+1}]$. Under the product law with odds $z w_i$, the size probabilities are proportional to $z^j e_j$ and have a mode at $k$. The probability of size $k$ is at least $1/(r+1)$, and conditioning on it gives precisely the law in the display. Thus the divergence to this product law is at most $\log(r+1)$. The product of the actual marginals minimizes divergence to a product, by splitting the log ratios in each coordinate. The endpoint cases are deterministic.
+\end{proof}
+
+Allow any size distribution and different weights at every size. Use $V=|X|$ in (4). Both $\Info(X;V)$ and $\TC(X\mid V)$ are at most $\log(r+1)$, so the exponent loss is at most $n(n+1)\log(r+1)/2$. The weights can vary with $r$ without any bounds on their ratios.
+
+\secpage{Selecting by independent priorities}\label{priority}
+Draw independent real keys $W_j$ from arbitrary laws and order the coordinates by increasing key, breaking ties by index. Let $X$ consist of an initial segment of the order. The segment length $L$ may be randomized and may depend on all the keys. Besides fixed-size sampling in random order this covers selecting tasks by independent unequal clocks.
+
+\begin{proposition}\label{order}
+For this family (4) applies with
+\[
+  \TC(X\mid V)\le\log(1+r^2),\qquad
+  \Info(X;V)\le2\log(1+r^2).
+\]
+For a fixed positive length the two right sides can use $r$ in place of $1+r^2$.
+\end{proposition}
+\begin{proof}
+Put $A=(L,i)$ where $i$ is the last selected index. Use a single special symbol for the empty segment. Let $V$ record $A$ and $W_i$, with a dummy constant in the empty case.
+
+For any $A=(l,i)$ of positive probability, the conditional joint key law has density at most $1/\Prb(A=(l,i))$ with respect to the original product law. Its divergence is at most the log of this bound. By the chain rule, the expected conditional divergence of the other keys given $W_i,A$ to their original product is no greater. Given $A,W_i$ the set $X$ is obtained by comparing each other key separately with $W_i$ and including $i$. Relative entropy decreases under these comparisons, which send the reference to a product. This bounds the mean total correlation by $\Ent(A)$.
+
+Also $X$ is determined by $A$ and the other keys alone, since it includes $i$ and the $l-1$ earliest of the others. Therefore the conditional information between $X$ and $W_i$ at this $A$ is at most the information between $W_i$ and the other keys under the conditional law. The latter is at most the same divergence from the original product, by splitting the likelihood ratio. Averaging and adding $\Info(X;A)\le\Ent(A)$ gives $\Info(X;V)\le2\Ent(A)$. The empty case contributes zero in both conditional arguments. Count the possible symbols.
+\end{proof}
+The chain rule here also follows directly by factoring the density relative to the product key law into the marginal density of $W_i$ and the conditional density of the remaining keys.
+
+\secpage{A deterministic learner for many input laws}\label{table}
+We prove Theorem~\ref{agn}. Put $B=\beta^r$ and $\eta=B^{1/32}$. For a consistent ordered labeled sample copy all observed names at queried coordinates and fill the remaining names using a fixed table. Define the rule arbitrarily on inconsistent samples. For any law $\sigma$ of subsets and any word $v$ let $s_v(\sigma)$ be this rule's success under the corresponding realizable law.
+
+\begin{lemma}\label{uniform}
+For large $r$ there is one deterministic table such that for every word and every law with $\max_S\sigma(S)\le B^{7/8}$,
+\[
+           s_v(\sigma)\ge(1-\eta)g(\sigma)-4\eta B.
+\]
+\end{lemma}
+\begin{proof}\renewcommand{\qedsymbol}{}
+At infinity any completion works since $K$ only checks coverage. For finite $m$ initially fill the table independently and uniformly at each ordered labeled sample and test input. For fixed $v$ distinct ordered input tuples use independent entries. The score is a weighted sum of indicators of mean in total $g(\sigma)$. Each weight is the product of the $d$ input probabilities.
+
+Take $N=\lceil d^2/(\eta B)\rceil$. First test all empirical laws of $N$ sets with maximum atom at most $2B^{7/8}$. For each such law and word the probability that
+\[
+               s_v(\sigma)<(1-\eta)g(\sigma)-\eta B
+\]
+is at most $\exp(-c\eta^2 B/(2B^{7/8})^d)$. Indeed for a sum of independent variables in $[0,M]$ of mean $u$ the lower tail at distance $z\le u$ is at most $\exp(-z^2/(2Mu))$. This follows by scaling to $[0,1]$, bounding the negative exponential by its chord, and optimizing. Take $z=\eta(u+B)$.
+
+There are at most $m^r 2^{rN}$ tests. The magnitude of the failure exponent is at least a constant times $B^{-25/16}$ since $d\ge3$. The count has log $O(rB^{-33/32})$. Hence we can fix a successful table.
+\end{proof}
+
+\secpage{Arbitrary laws and arbitrary errors}\label{trim}
+\begin{proof}[Conclusion of Lemma~\ref{uniform}]
+For any $\sigma$ as in the lemma, draw its empirical law $\widehat\sigma$ from $N$ samples. Its maximum atom exceeds $2B^{7/8}$ with probability at most $2^r\exp(-cN B^{7/8})\le\eta B$ by the binomial upper tail and union bound. The tail follows by applying Markov's inequality to $2^{\mathrm{count}}$.
+
+Draw $d$ times from $\widehat\sigma$ by uniform indices with replacement. The probability of a repeated index is at most $\binom d2/N\le\eta B$. Without a repetition the original product law holds after averaging. Thus the expectations of both $s_v(\widehat\sigma)$ and $g(\widehat\sigma)$ differ from their population values by at most $\eta B$. Average the empirical bound, losing at most another $\eta B$ for the bad empirical laws.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{agn}]
+Fix a comparator of error $\eps<B$, as larger errors already suffice. Condition a row on being correct for it, giving input law $\sigma$. If $\sum_S\sigma(S)^2\ge B$ then the first training input matching the test when all rows are correct gives success at least $(1-\eps)^d B$.
+
+Otherwise remove atoms of $\sigma$ larger than $B^{7/8}/2$, of total mass at most $2B^{1/8}$. Normalize the rest to $\sigma'$, which satisfies Lemma~\ref{uniform} for large $r$. This law results from conditioning the original row on an event of probability $1-\delta$, with $\delta\le\eps+2B^{1/8}$. Extend the law by $V$ as in the hypothesis, using the given conditional distribution of $V$ at each input. The cost in (4) changes by $o(1)$. Indeed conditioning on the event changes any entropy of a variable on $M$ values, also conditional on $V$, by at most $h(\delta)+\delta\log M$ by the chain rule with the event indicator, where $h$ is binary entropy. Sum over the bits and the full set.
+
+Thus $g(\sigma')\ge B e^{-u_r-o(1)}$. Using the lemma on the event all $d$ draws are retained proves the lower bound because $\eta e^{u_r}\to0$. For the reverse rate at the indicated size use a uniform hidden word, taking larger finite priors at infinity. Success is at most $g$ on average, which is $O(\beta^r)$ on that level by~\cite[pp.~7--12]{sym}.
+\end{proof}
+
+\secpage{The unrestricted problem near independence}\label{local}
+Write $\pi=\pi_{\theta_*}$, $\nu_*=\pi^{\otimes r}$, $R_*=R_{\theta_*}$, with the same $n,m$ as before. There is a second way to use (2). Keep the reference at the minimizing density, allowing the actual bit means to be arbitrary. The linear change in the expected log likelihood vanishes because $\log D+n\log t=0$ at the optimum. More explicitly, a shift $\Delta$ in each row's mean on a coordinate changes the expectation of $\log K-\log(R_*/\pi^{\otimes d})$ by $\Delta(\log D+n\log t)$. Thus
+\[
+ \mathL_r(\mu)=r\log\beta+d\KL(\mu\Vert\nu_*)
+              -\min_{Q\in\PiC(\mu)}\KL(Q\Vert R_*^{\otimes r}).
+                                                        \tag{5}
+\]
+The rightmost minimization is finite even on the boundary of the probability simplex.
+
+\begin{theorem}\label{strict}
+For every fixed $r\ge1$, $n\ge2$ and $2\le m\le\infty$ the product law $\nu_*$ is a strict local minimum of $\mathL_r$ with positive definite Hessian in the interior simplex. Its value is $r\log\beta$.
+\end{theorem}
+
+A proof must account for arbitrary changes in the probabilities of all $2^r$ possible sets. The directions corresponding to a single bit are covered by the curvature on page~\pageref{scalar}. To treat all the others we diagonalize the quadratic cost in (5).
+
+\head{An equivalent global inequality.}
+By (1) and (5), the unrestricted formula $\alpha=\beta$ holds exactly when every law $\mu$ in every dimension admits a coupling satisfying
+\[
+       \KL(Q\Vert R_*^{\otimes r})\le d\KL(\mu\Vert\nu_*).
+\]
+Requiring the same marginal in each row is crucial. At $m=\infty$ some tuples of different marginals admit no finite-cost coupling at all. The treatment on the next pages uses identical perturbations of the row laws throughout.
+
+\secpage{All marginal perturbations at once}\label{fourier}
+Put $\psi(x)=(x-\theta_*)/\sqrt{\theta_*(1-\theta_*)}$ for a single bit. For each nonempty $A\subseteq[r]$ define
+$\psi_A(x)=\prod_{j\in A}\psi(x_j)$. Under $\nu_*$ these functions together with the constant one form an orthonormal basis. Thus
+\[
+          \mu=\nu_*\left(1+\sum_{A\ne\varnothing} u_A\psi_A\right),
+                  \qquad u_A=\E_\mu\psi_A
+\]
+is a linear coordinate system near $\nu_*$. In these coordinates the Hessian of $\KL(\mu\Vert\nu_*)$ at zero is the identity by differentiating $x\log x$.
+
+Under $R_*^{\otimes r}$ consider the centered vector of all $\psi_A$ in each of the $d$ rows. Call this vector $Z$. Functions indexed by distinct subsets have covariance zero, by a column occurring exactly once. In the block for a set of size $l$ the covariance matrix is
+\[
+ M_l=\begin{pmatrix}
+  1 & \rho^l\mathbf 1_n^\top\\
+  \rho^l\mathbf 1_n &(1-\tau^l)I_n+\tau^l\mathbf 1_n\mathbf 1_n^\top
+ \end{pmatrix},
+ \qquad \rho=p(1/D-1),\quad
+ \tau=-\frac{\theta_*\rho}{1-\theta_*}.
+\]
+All single-coordinate parameters are at the optimum. The formula follows from column independence and the test-training and training-training correlations. Indeed $\E XY_i=\theta_* p/D$ and $\E Y_iY_j=p\theta_*$ when $i\ne j$ under $R_*$.
+
+Each block is positive definite. To see it, a linear combination of centered functions of individual rows with zero variance must be identically zero on the support. Set the test row to zero. All choices of the training rows are possible there, so all of their functions are constant and hence zero. Every test row has positive marginal probability, forcing its function to vanish as well. This works even when $a=0$.
+
+\secpage{The cost of prescribing the marginals}\label{hessian}
+For $Z$ as on page~\pageref{fourier} form the log moment function
+\[
+              \Lambda(\xi)=\log\E_{R_*^{\otimes r}} e^{\xi^\top Z}.
+\]
+Its gradient vanishes at zero and its Hessian there is the positive definite covariance matrix with blocks $M_{|A|}$. By the inverse function theorem, for every small target mean vector $w$ there is a smooth parameter $\xi(w)$ with $\nabla\Lambda(\xi)=w$ and $\xi(0)=0$.
+
+The minimum divergence to $R_*^{\otimes r}$ for that target is $\xi^\top w-\Lambda(\xi)$. Indeed multiply the reference probabilities by $e^{\xi^\top Z-\Lambda(\xi)}$. The resulting law has the desired mean. Any other feasible law pays this same cost plus its divergence from the new law. Differentiating the optimum gives gradient $\xi(w)$ and Hessian at zero equal to the inverse covariance.
+
+For equal marginal laws the target vector contains $u_A\mathbf 1_d$ in each block. Specifying these coordinates exactly fixes the marginals by the basis property. Consequently the Hessian of $\mathL_r$ from (5) is diagonal with entry
+\[
+          d-\mathbf 1_d^\top M_l^{-1}\mathbf 1_d
+         =n\,\frac{2\rho^l+(n-1)\tau^l-(n+1)\rho^{2l}}
+                        {1+(n-1)\tau^l-n\rho^{2l}}          \tag{6}
+\]
+at $|A|=l$. To compute this, eliminate the test position. On the constant training direction the Schur complement has eigenvalue $1+(n-1)\tau^l-n\rho^{2l}>0$ and the residual vector is $(1-\rho^l)\mathbf 1_n$.
+
+The empty subset plays no role because all row probabilities must sum to one. The gradient of $\mathL_r$ vanishes at zero from (5) and the two divergence gradients. It remains to check the signs of (6), including every order of interaction.
+
+\secpage{Why higher orders are locally harmless}\label{sign}
+\begin{proof}[Conclusion of Theorem~\ref{strict}]
+At $l=1$ the expression (6) is the same in every dimension. For $r=1$ the parameter is $u=(\theta-\theta_*)/\sqrt{\theta_*(1-\theta_*)}$. The one-coordinate identity implies that (6) at $l=1$ equals $\theta_*(1-\theta_*)\phi''(\theta_*)>0$.
+
+We have $0<\rho<1$ and $\theta_*<1/2$. For the latter, $q_*L(bq_*^n)=1$ gives $q_*>n/(n+1)$ since $L(x)<1+1/n$ for $x>0$. Also
+\[
+ \rho\le\frac{q_*^n}{1+q_*+\cdots+q_*^{n-1}}<\frac1n,\qquad
+ \theta_*=\frac{1-q_*}{1-\rho}.
+\]
+For $n\ge3$ this gives $\theta_*<n/(n^2-1)<1/2$. For $n=2$ use $\rho\le q_*^2/(1+q_*)$ and $1-q_*-q_*^2<0$ as $q_*>2/3$, giving the same conclusion.
+
+Now $c=\theta_* /(1-\theta_*)<1$ and $\tau=-c\rho$. The numerator inside the fraction in (6), divided by $\rho^l$, is
+\[
+           2+(n-1)(-c)^l-(n+1)\rho^l
+                \ge 2-(n-1)c-(n+1)\rho>0 .
+\]
+Thus every entry is positive. At the reference law the value is $r\log\beta$ by (5), which concludes the proof.
+\end{proof}
+
+\head{Why the conclusion is local.}
+The curvature at order $l$ is asymptotic to $2n\rho^l$ as $l\to\infty$. In particular no positive dimension-free lower bound for all the eigenvalues in these coordinates follows from the sign calculation. High-order changes can have a very small second-order cost.
+
+\secpage{The block formula for the exponential rate}\label{block}
+The unrestricted formula of~\cite[pp.~18--20]{sat} uses trial laws $B$ on $r$ bits. Set
+\[
+  H_B(x)=\E_{B^{\otimes n}}K(x,Y_1,\ldots,Y_n),\qquad
+  \Phi_r(B)=\sum_{x:B(x)>0} B(x)H_B(x)^{-1/n}.
+\]
+The expectation is positive on the support of $B$ since a training input can equal $x$. In that formula $\alpha=\inf_{r,B}\Phi_r(B)^{-n/r}$. Put $P(x)=B(x)H_B(x)^{-1/n}/\Phi_r(B)$ on the support.
+
+\begin{proposition}\label{trial}
+For all $B$, $\mathL_r(P)\le-n\log\Phi_r(B)$. For every fixed $r$ the trial law $B_*=\Ber(1-q_*)^{\otimes r}$ is a strict local maximum of $\Phi_r$ with value $\beta^{-r/n}$.
+\end{proposition}
+\begin{proof}
+For a coupling of $d$ copies of $P$, condition on the test and compare the training rows to $B^{\otimes n}$. The expected value of $\log K$ minus this conditional divergence is at most $\E_P\log H_B$ by the log sum inequality. Returning to the reference $P^{\otimes n}$ adds $n\KL(P\Vert B)$, since each marginal is $P$. The sum equals $-n\log\Phi_r(B)$.
+
+At $B_*$ we have $H_{B_*}(x)=D^{|x|}$ and $P=\nu_*$ by the optimizing relation $t=D^{-1/n}$. This gives the stated value. Nearby $B$ yield nearby $P$ by continuity. Theorem~\ref{strict} proves strictness unless $P=\nu_*$. In that case equality would require the optimal coupling in (5), uniquely $R_*^{\otimes r}$, to attain equality in the conditional log sum inequality. At test $x=0$ of positive probability, $K=1$ always, so the conditional training law must be $B^{\otimes n}$. Under the optimal coupling there it is $B_*^{\otimes n}$, forcing $B=B_*$.
+\end{proof}
+
+Together with (4), this also constrains every trial beating the single-coordinate value. A fixed positive gain per bit requires linear total correlation in the transformed law $P$ even after any conditioning with sublinear mutual information.
+
+\secpage{Verification and scope}\label{checks}
+\head{Small finite cases.}
+From the project directory run
+\begin{verbatim}
+python3 -B search/coverage_entropy.py
+\end{verbatim}
+The program constructs the couplings as rational probability tables. It computes the reference also by integrating out the remaining training bits, compares the conditional distributions given every retained subset, checks preservation of the specified marginals and verifies coverage in the hard case $a=0$. It perturbs different orders of interaction and tests unequal marginal means. It also checks the product representations for weighted samples on small sets.
+
+The comparisons involving log probabilities and the curvature tests use floating point arithmetic. These illustrate the identities. The entropy inequalities, the local result and the limits are analytic arguments. The program imports the numerical scalar calculation from \texttt{search/symmetric\_assignment.py}.
+
+\head{What is left.}
+The coupling with the thinned disclosures gives a sufficient criterion for a class of laws to have the single-coordinate exponent. The strict local minimum is for each fixed block. The two results do not give the global inequality on page~\pageref{local}. In particular one may still look for finite blocks with large dependence and a trial value exceeding $\beta^{-r/n}$. Even a very small strict increase would change the unrestricted exponential rate by (1) and Proposition~\ref{trial}.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, Question 3.
+\bibitem{powers} \emph{Agnostic learning curves under powers}.
+Companion draft, pp.~14--17. The partial-assignment experiment in the classification for identical marginal curves.
+\bibitem{sat} \emph{Agnostic excess risk near one}.
+Companion draft, pp.~3, 10--11 and 18--20. The unrestricted rate, the table argument and the trial law formula.
+\bibitem{sym} \emph{Fixed samples and symmetric inputs}.
+Companion draft, pp.~6--14. Scalar curvature and the precise asymptotic on a uniform level.
+\end{thebibliography}
+\endgroup
+\end{document}
+

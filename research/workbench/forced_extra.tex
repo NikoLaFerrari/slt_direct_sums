@@ -1,0 +1,33 @@
+\newpage
+\section*{Detecting forced rows before adding inputs}\label{pg:forcedrows}
+
+Let $P$ be a candidate visible table. A proposed nonempty extension $H$ has $h$ additional inputs and projects \emph{into} $P$. Suppose every row of $H$ has at least $r+h$ moves. Every layer at a fixed tuple of additional labels must have at least $r$ moves at every row. Let $C_r(P)$ be the largest subtable with this property, obtained by deleting rows with fewer than $r$ moves until stable.
+
+For $w\in C_r(P)$ define
+\[
+ K_r(P;w)=\{v\in P:w\notin C_r(P\setminus\{v\})\}.
+\]
+These are exactly the rows forced in every viable layer containing $w$, where viability here means the minimum of $r$ moves. Write $D_w$ for the tuples of additional labels occurring over $w$ in $H$. Since every such layer contains $K_r(P;w)$, the trace contains $K_r(P;w)\times D_w$.
+
+\begin{theorem}
+Assume $\DS(H)\le a$. If $w$ has exactly $r$ moves in $C_r(P)$ and occurs in the projection of $H$, then
+\[
+                   \DS(K_r(P;w))\le a-h .
+\]
+\end{theorem}
+\begin{proof}
+Every layer lies in $C_r(P)$, so a lift of $w$ must move on all $h$ additional inputs. Hence $D_w$ is an $h$-input pseudocube. A pseudocube in any projection of $K_r(P;w)$ combines with the whole of $D_w$.
+\end{proof}
+One may therefore delete a violating $w$ and repeat. A fast sufficient test starts at $w$ and follows the unique alternative in any direction having exactly one alternative, continuing from each reached row of exactly $r$ moves. Every reached row is forced. The full test also captures dependencies involving several alternatives.
+
+\textbf{Example.}
+Use the box construction on page~\pageref{pg:tagbuild} with the following table instead.
+\[
+\begin{array}{c|rrrrrrrr}
+ u&111&113&122&123&131&132&212&231\\\hline
+ T_u&45&45&245&445&63&245&195&325\\[1pt]
+ u&232&311&312&313&322&323&331\\\hline
+ T_u&455&365&216&438&245&438&360
+\end{array}
+\]
+This gives a dimension-three class with 125 rows of five moves and 47 of four. It solves the local problem even with a tag move required at \emph{every} row. But 75 rows belong to every nonempty subtable of minimum activity four. Their ordinary projection contains $\{0,1\}\times\{0,3\}\times\{0,1\}$. Two occupied layers on one additional input would force dimension four. One layer could not supply five moves. Pages 7--8 of \texttt{two\_tag\_construction.pdf} give the certificate, checked by \texttt{search/two\_tag\_construction.py}.

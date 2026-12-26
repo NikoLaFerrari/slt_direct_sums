@@ -1,0 +1,19 @@
+\secpage{The two coloring results used in each stage}\label{ingredients}
+Both results give finite structures with two palettes. One palette size is fixed independently of a larger palette bound $p$ which we may prescribe. The larger one will encode all possible answers of a competing decoder on the required layouts.
+
+\head{Three corners~\cite[Theorem 4]{corners}.}
+For every $p\ge1$ there are finite graphs on $U,V$ and a coloring of $U\times V$ with four colors which is nonconstant on every product of two edges. Every $p$-coloring of $U\times V$ admits ordered edges $(u_0,u_1),(v_0,v_1)$ for which
+\[
+                    (u_0,v_0),\quad (u_1,v_0),\quad (u_0,v_1)
+\]
+have one color.
+
+\head{Diagonals~\cite[Theorem 5]{corners}.}
+For every $q,p\ge1$ there are two finite sets $U,V$ with systems of ordered $q$-tuples of distinct elements, and a coloring of $U\times V$ with $c(q)$ colors, independent of $p$. Each color class restricted to any product of two prescribed tuples is functional in one direction, meaning one of the two coordinates determines the other. Every $p$-coloring admits prescribed tuples $(u_h),(v_h)$ for which $(u_h,v_h)$, $1\le h\le q$, have one color.
+
+In both statements, by using a coloring depending only on one side, that side alone admits a monochromatic tuple under any $p$-coloring.
+
+\head{Why these results apply.}
+For two different tracks, we want to enforce one test for every disjoint pair $A,B\subseteq\Omega$. The image of the equal-mark pairs under a test lies in $00,01,10$. The three-corner theorem allows a common answer on these three cases and gives another coloring with which we can forbid having all four cases. For two occurrences of the same track the diagonal theorem provides a functional constraint between their observed letters, allowing all letters on a matched diagonal for the large palette.
+
+Only the two finite statements above are needed. The draft~\cite{corners} gives the probability argument for three corners on pages 14--22 and the sphere and hypergraph proof for diagonals on pages 23--25. For an alternative proof of the first see \texttt{three\_corners.pdf}.

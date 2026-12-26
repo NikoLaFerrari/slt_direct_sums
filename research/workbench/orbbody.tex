@@ -1,0 +1,85 @@
+{\color{navy}\LARGE\bfseries Symmetry in DS product witnesses\par}
+\vspace{2mm}
+In the ordinary DS direct-sum problem for two classes of dimension three, the largest possible product dimension is either seven or eight. We prove that eight would require both marginal traces to break a natural symmetry. The proof uses a finite computation on permutations of the inputs. The label alphabets are unrestricted.
+
+\head{Definitions.}A row has a \emph{move} at input $i$ if there is another row differing there alone. A finite nonempty set of rows with all moves at every row is a \emph{pseudocube}. The ordinary Daniely--Shalev-Shwartz dimension $\DS(H)$ is the largest size of an input set on which the projection of $H$ contains a pseudocube.
+
+A symmetry of a finite table $H$ permutes the inputs and carries the labels at each input bijectively to those at its image, taking $H$ onto itself. The table is row-transitive if its symmetries can take any row to any other row.
+
+\begin{theorem}\label{main}
+In a finite row-transitive table on at most eight inputs with $\DS(H)\le3$, every row has moves at no more than four distinct inputs.
+\end{theorem}
+
+\head{Consequence for products.}
+At $(x,z)$ a member of $F\otimes G$ predicts $(f(x),g(z))$. Let $W$ be an eight-input pseudocube in this product and take its distinct first-factor rows as a table $H$. If both dimensions are at most three, every row of $H$ needs at least five moves. Otherwise, holding it fixed forces the second factor to supply a pseudocube on four inactive inputs. Repeated inputs in a marginal cannot occur twice in any shattered list, so each marginal trace still has dimension at most three.
+
+Each orbit of rows under the symmetries of $H$ is itself row-transitive and has dimension at most three. By Theorem~\ref{main}, \emph{at every row some active input has all its alternatives outside the row's orbit}. The same holds in the second marginal. This leaves the general seven-versus-eight question open.
+
+\head{Context.}See
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Hanneke et al., COLT 2024, Question 6}
+and \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{Wang, Theorems 6.1--6.2 and Appendix E.1}.
+
+\secpage{Selecting five moves}\label{pick}
+Suppose for a contradiction that some row has at least five moves. We can add constant inputs to reach eight, extending each symmetry by the identity. Fix a row $o$ and a transitive symmetry group $G$. A line at input $i$ consists of the rows agreeing away from $i$.
+
+\head{Counting.}Write $N=|H|$ and $s_i(x)$ for the size of the line at $x$. We use Wang's density argument,
+\[
+ \sum_{x\in H}\sum_i (1-1/s_i(x))
+ =\sum_i(N-|\pi_{-i}H|)\le3(N-1).
+\]
+Indeed, over $\F$ functions depending on at most three inputs span all functions on $H$. On any projection to more than three inputs, a vector orthogonal to functions omitting one or more inputs would have even sum on every line. Its nonempty support would be a pseudocube. Induct on the projection size. Now take a basis of such functions starting with the constant. At most $|\pi_{-i}H|$ basis elements can avoid $i$. Summing how many inputs each basis element uses gives the bound.
+
+The inner sum is constant by transitivity and strictly below three. Each move contributes at least $1/2$, and a line of size at least three contributes at least $2/3$. Thus there are exactly five moves at $o$ and at most two of their lines have size greater than two.
+
+\head{Which input does the reverse move use?}
+Group the nontrivial lines into $G$-orbits. In one such orbit let $k$ lines pass through $o$ and let their common size be $s$. Further divide the incidences $(x,L)$, $x\in L$, into $G$-orbits. If an incidence orbit occurs $\ell$ times at $o$, it occurs $s\ell/k$ times on each line, by double counting.
+
+When $s\ge3$, we have $k\le2$, so each incidence orbit occurs at least twice on a line. The same holds for $s=2$ with just one incidence orbit. At each corresponding input $r$ we can therefore choose a symmetry moving $o$ along that line and mapping $r$ to itself. Call this a \emph{loop}.
+
+The remaining possibility is $s=2$ with two incidence orbits. Each occurs $k/2$ times at $o$. Match the two sets of inputs there in pairs. For each pair $(r,q)$ there is a symmetry carrying the incidence at $r$ to the opposite end of the line at $q$. Its inverse supplies the reverse move.
+
+\secpage{A test using only input permutations}\label{words}
+Number the active inputs at $o$ from 0 to 4. A selected symmetry $g$ has a source $r$, input permutation $p$ and target $q=p(r)$. It takes $o$ to a neighbor at $q$. Write $e_i=(i,o_i)$ for the distinguished label at input $i$, treating labels at different inputs as distinct tokens. Thus
+\[
+           g(e_i)=e_{p(i)}\quad(i\ne r),\qquad
+           g(e_r)\ne e_{p(r)}.
+\]
+Use the selected symmetries and their inverses as letters. The inverse letter has source $q$ and permutation $p^{-1}$. A loop can have a nontrivial permutation of the other inputs.
+
+\begin{lemma}\label{wordslemma}
+Let $R$ be a nonempty family of four-element input sets. Suppose for every $U\in R$, $i\in U$, some word $w$ with input permutation $p_w$ satisfies
+\[
+ p_w U\in R,\quad w(e_j)=e_{p_w(j)}\ (j\in U\setminus\{i\}),\quad
+ w(e_i)\ne e_{p_w(i)} .
+\]
+Then $\DS(H)\ge4$.
+\end{lemma}
+\begin{proof}
+Fix $S\in R$. Take the projections to $S$ of the rows $a(o)$ with $a\in G$ and $U=p_a^{-1}S\in R$. This includes the projection of $o$. At input $p_a(i)$ use $a w^{-1}(o)$ as the neighbor. The other three labels agree and the inverse image of $S$ for the new group element is $p_w U\in R$.
+\end{proof}
+
+\head{First test.}Use vertices $(U,i)$ with $i\in U$, $|U|=4$. For each letter $(r,p)$ with $r\notin U\setminus\{i\}$, join $(U,i)$ to $(pU,p(i))$. Mark this edge if $r=i$. Start $R$ with all four-sets. In each round retain $U\in R$ if for each $i\in U$ its vertex can reach a marked edge whose two four-sets lie in $R$. Reachability uses the full graph throughout.
+
+Each such path preserves the three distinguished tokens. If the word to the near endpoint has already changed the fourth token, use that word. Otherwise append the marked step. Both endpoints are allowed. A nonempty stable $R$ thus proves the lemma's hypothesis. This test remains valid using only some of the generators.
+
+\secpage{A test using the label bijections}\label{labels}
+Some sets of permutations escape the first test. We show that they too force the words of Lemma~\ref{wordslemma}. Restart with all four-sets. For each $U\in R$ and $i\in U$ separately, assume there is no suitable word. We derive equalities between tokens under that assumption.
+
+\head{Partial information.}Start with the known arrows $e_j\xrightarrow{g}e_{p(j)}$ for $j\ne r$ for every letter, including inverses. Symbolic tokens may turn out to be equal. An arrow records a required image under the actual label bijection.
+
+\head{One round.}Build a graph starting at
+\[
+                (\{e_j:j\in U\setminus\{i\}\},i).
+\]
+At a state $(T,k)$, follow a letter $g$ if its arrows are known on the three tokens of $T$, going to $(gT,p(k))$. Keep all reachable states. Call a state accepting if the three tokens are distinguished and their three inputs together with $k$ form a member of $R$.
+
+Associate a new token $z_v$ to each state $v$. Add $z_v\xrightarrow{g} z_{v'}$ for each step $v\xrightarrow{g}v'$. At an accepting state with fourth input $k$, identify $z_v$ with $e_k$. Whenever one token has two images under the same letter, identify those images. Repeat to stability, always including inverse arrows.
+
+\begin{lemma}\label{valid}
+Under the no-word assumption, every added arrow and identification is valid in the actual table.
+\end{lemma}
+\begin{proof}
+For a path with word $u$ to $v$, interpret $z_v$ as $u(e_i)$. If $u'$ is another such word, $(u')^{-1}u$ takes the initial triple back to itself as a set and returns the fourth input to $i$. Since $U\in R$, the no-word assumption makes it fix $e_i$. Thus the interpretation is independent of the path. At an accepting state the assumption gives $u(e_i)=e_k$. All remaining identifications follow because the letters act by bijections.
+\end{proof}
+
+\head{Second test.}Do two rounds, building the second graph from the enriched arrows. If ever $e_r\xrightarrow{g}e_{p(r)}$ for a letter of source $r$, the assumption fails. Retain $U$ when a contradiction occurs for each $i\in U$. Iterate this deletion on $R$ until stable. As before, a nonempty result forces dimension four.

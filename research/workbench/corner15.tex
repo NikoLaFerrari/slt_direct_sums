@@ -1,0 +1,15 @@
+\secpage{Graphs with infrequent monochromatic edges}\label{highgirth}
+\begin{lemma}\label{hseq}
+For $0<\delta<1/4$ and $0<\epsilon<1$ there are integers $m_0,\Delta$ and graphs $H_j$ of increasing order, maximum degree at most $\Delta$, girth tending to infinity and independence ratio below $\delta$. Each has sign assignments $P_1,\ldots,P_{m_0}$ such that on every edge at most an $\epsilon$ fraction of the assignments are constant.
+\end{lemma}
+\begin{proof}
+First take the graph on $\cube^{m_0}$ joining strings with at most $\epsilon m_0$ agreements. Use the coordinate signs as the assignments. Its independence ratio is below $\delta/4$ for large $m_0$. Indeed, let $S$ be independent of relative size $\alpha\ge\delta/4$. The Hamming distance $D$ of a uniform string to $S$ has variance at most $m_0$ by exposing successive signs. The conditional expectation changes by at most one at a step and the martingale increments are orthogonal. On $S$ the distance is zero and on $-S$ it exceeds $\epsilon m_0$. Comparing two independent copies gives variance at least $\alpha^2\epsilon^2 m_0^2$, which is too large.
+
+Replace each vertex of this fixed graph by $N$ clones. On each edge take $D_0$ independent uniform perfect matchings between its two clone sets. Keep an edge if any matching contains it. For fixed subsets of at least $\gamma N$ clones on each side, $\gamma=\delta/4$, the chance of no edge is at most
+\[
+                        (1-\gamma)^{D_0\gamma N}.
+\]
+Choose $D_0$ large enough to sum this over $4^N$ choices and the fixed base edges. With high probability the heavy clone groups of any independent set, meaning those with at least $\gamma N$ points of it, lie over an independent base set. The lifted independence ratio is then below $\delta/2$.
+
+For each fixed $g$ the expected number of simple cycles of lengths $3$ to $g$ is bounded independently of large $N$. For length $l$ there are $O_g(N^l)$ choices of vertices and matching indices. Distinct edge requirements in a matching either conflict or prescribe distinct images, so each choice has probability $O_g(N^{-l})$. Delete one vertex per short cycle, losing $o(N)$ vertices for suitable realizations. Degrees are bounded by $D_0$ times the base maximum degree. Let $g$ grow, choosing $N$ afresh each time. The inherited signs retain the required property.
+\end{proof}

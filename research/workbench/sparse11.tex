@@ -1,0 +1,22 @@
+\secpage{Counting words with restricted projections}
+Partition the coordinates of a finite word into $s$ groups of lengths $n_i$ and take alphabet $[k_i]$ in group $i$. Fix $M\ge1$. Say that a set $W$ of such words \emph{realizes} a vector $a$ if the following condition holds. For each group $i$ with $a_i>1$ one can select $M$ coordinates and prescribe $a_i$ labels at each of them, so that every combination of all the prescribed labels occurs in the projection of $W$. The label sets may vary between coordinates. A group with $a_i=1$ makes no demand. The all-ones vector is realized exactly when $W$ is nonempty.
+
+\begin{lemma}\label{mixed}
+Let $\mathcal A\subseteq\prod_i[k_i]$ be nonempty and closed under decreases. If $W$ realizes only vectors in $\mathcal A$, then
+\[
+             |W|\le C(1+|n|)^D\max_{a\in\mathcal A} a^n
+\]
+for constants depending only on the alphabet sizes and $M$.
+\end{lemma}
+
+\begin{proof}
+First, on one alphabet $[k]$, consider a family with no full choice of $p+1$ labels per coordinate on any $e+1$ coordinates. Its size on $u$ coordinates is at most
+\[
+            \sum_{j=0}^{\min(e,u)}\binom uj \binom{k}{p+1}^{\!j}p^{u-j}.
+\]
+Indeed a prefix with $v$ extensions contributes at most $p+\binom{v}{p+1}$. All prefixes together have the original restriction. Those admitting a given $(p+1)$-set of extensions satisfy the same restriction with $e$ decreased by one, since a full choice there would extend to the last coordinate. Induction gives the displayed sum, with bound zero for $e=-1$ and one at length zero for $e\ge0$.
+
+Now induct over groups, the zero-group case being immediate. For every word $y$ on the other groups with nonempty fiber $W_y$, classify the first-group fiber by its largest realized $p$, defaulting to one. The preceding bound with $e=M-1$ gives $|W_y|\le\mathrm{poly}(1+n_1)p^{n_1}$. For $p=k_1$ this also follows from the alphabet size.
+
+When $p>1$ fix a witnessing choice of positions and label sets for each such $y$. There are at most $\binom{n_1}{M}\binom{k_1}p^{M}$ choices. For $p=1$ use a single empty choice. Among words $y$ of the same $p$ and choice, every realized vector $v$ extends to $(p,v)$ in $W$, because the whole chosen first-group box is present above \emph{each} $y$. Thus induction applies with $\{v:(p,v)\in\mathcal A\}$ for each nonempty group of words. Multiplying by the fiber bound and summing over the polynomially many choices proves the claim. The degree increases by at most $M+(M-1)$ per group, so $D=s(2M-1)$ suffices.
+\end{proof}

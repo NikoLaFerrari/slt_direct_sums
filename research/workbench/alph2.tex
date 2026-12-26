@@ -1,0 +1,19 @@
+\secpage{Moves and a product bound}\label{moves}
+For classes $F_j\subseteq Y_j^{X_j}$ of total functions, the product consists of
+\[
+           (x_1,\ldots,x_r)\longmapsto(f_1(x_1),\ldots,f_r(x_r)),
+                     \qquad f_j\in F_j.
+\]
+At specified inputs take the table of distinct output rows. A \emph{move} changes just one position of a row to yield another row. A \emph{pseudocube} is a nonempty finite table with every move available from every row. The largest number of inputs on which the trace of $F$ contains a pseudocube is its ordinary dimension $\DS(F)$, possibly infinite. Projection and fixing some positions to jointly occurring values preserve a pseudocube on the remaining positions.
+
+\head{The upper bound.}
+We include the argument of Wang~\cite[Lemma D.1]{wang} in this case. In a finite table of $N>0$ rows of dimension at most two, all real-valued functions are spanned by functions of at most two positions. Indeed for more than two positions take the spaces of functions on each one-position deletion. A nonzero vector orthogonal to them all would sum to zero on every line fixing all positions but one. Its support would be a pseudocube, a contradiction. Thus these spaces span, and induction gives the assertion.
+
+Take a basis of the indicated functions including the constant one. Assign each basis element at most two positions on which it depends and assign none to the constant. At most $N_{-i}$ basis elements can avoid position $i$, where $N_{-i}$ counts distinct rows after deleting $i$. Thus $\sum_i (N-N_{-i})\le2(N-1)$. A line of length $s$ contributes $s-1$ to the sum and at most $2(s-1)$ movable row-position pairs. The average number of movable positions per row is below four.
+
+In a product witness, the table of participating rows of a single factor also has dimension at most two. Repeated inputs cannot both occur in a pseudocube. Fix a row of this factor with at most three moves, discarding its movable positions. At every remaining position a joint move keeps this row fixed. This leaves a witness in the other factors. Iterating down to a single factor shows
+\[
+             \DS(F_1\otimes\cdots\otimes F_r)\le 3(r-1)+2 .
+\]
+In case of equality with $r\ge2$, \emph{every} row in every participating marginal has at least three moves, by the same restriction argument. In particular this holds on both sides of any five-position witness with two such factors.
+

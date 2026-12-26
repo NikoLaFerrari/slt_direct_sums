@@ -1,0 +1,200 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Small pseudocubes with no nonempty even subset},
+pdfsubject={Sharp size bound and a consequence for product witnesses}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}DS dimension of a product}
+\fancyhead[R]{\small\color{navy}Parity and size}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Sym}{\mathbin{\triangle}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.37em}
+\setlength{\parindent}{0pt}
+\linespread{1.055}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH NOTE\hfill 21 December 2026}\par\vspace{2mm}
+{\color{navy}\LARGE\bfseries How small can a pseudocube be\\[2pt]
+without an even subset?\par}
+\vspace{2mm}
+A \emph{pseudocube} is a finite nonempty set $W$ of rows such that every row has a neighbor differing at each prescribed position alone. A \emph{line} fixes all positions but one. Call a subset even if every line meets it in an even number of rows. We count the labels actually used in $W$.
+
+\begin{theorem}\label{lower}
+If $W$ has $d$ positions and no nonempty even subset, then
+\[
+                        |W|\ \ge\ \frac{43}{16}\,2^d.
+\]
+Equality is possible for every $d\ge4$.
+\end{theorem}
+
+\begin{theorem}\label{list}
+Suppose also that $|W|<3\cdot 2^d$. Remove the binary positions. Every remaining position is ternary. The number of remaining positions $r$ and the number of distinct remaining rows $N$ satisfy
+\[
+          (r,N)\in\{(4,43),\ (4,46),\ (5,93),\ (5,95)\}.
+\]
+All four pairs occur. Up to permuting positions and relabeling, the minimizer is unique after removing binary positions.
+\end{theorem}
+
+Here is the minimizer. Index the rows and columns of the array by the third and fourth labels, starting at zero. Each cell lists the allowed pairs of first and second labels. Put $D=\{00,01,10,11\}$.
+\[
+\setlength{\arraycolsep}{6pt}
+\begin{array}{ccc}
+\varnothing & D & D\\[1mm]
+ D & \{00,01,02,11,12,20,21\} & \{00,02,10,11,12,20,21\}\\[1mm]
+ D & \{01,02,10,12,20,21\} & \{00,01,02,11,12,20,21\}
+\end{array}
+\]
+In each direction there are seventeen lines of size two and three of size three. The two-point lines connect all 43 rows, so any even subset is either empty or the whole set. The three-point lines rule out the latter. Cartesian product with a binary cube preserves the absence of a nonempty even subset.
+
+No bound on the alphabet sizes is assumed. Both proofs use finite enumerations. Section~\ref{check} gives a short, independent check for Theorem~\ref{lower}. Sections~\ref{spectrum}--\ref{verify} prove Theorem~\ref{list}. Section~\ref{application} applies the results to the ordinary DS dimension of products.
+
+\secpage{Reducing to a finite search}\label{reduce}
+Write $\rho(W)=|W|/2^d$. Projections of a pseudocube are pseudocubes, as are the slices obtained by fixing any occurring list of labels. In particular $\rho(W)\ge1$ by induction. Projection cannot increase $\rho$, since every cell in an $r$-position projection costs at least $2^{d-r}$ rows. A binary position factors as a full binary choice independent of the remaining positions. Removing it preserves $\rho$ and the existence of a nonempty even subset. A pseudocube with $\rho<3/2$ is a binary box, since three labels would cost at least $3\cdot 2^{d-1}$ rows.
+
+For Theorem~\ref{lower}, take a counterexample of smallest dimension $d$. It has no binary positions, and each position has at most five labels. Two positions use at least eight distinct pairs. For a proof, view the occurring pairs as edges of a bipartite graph. Every vertex has degree at least two. Along two edges meeting at a degree-two vertex the sets of completions on the other positions coincide. A move at that vertex has only one choice.
+
+With six edges the graph is a cycle. The common completion set would have an even subset by minimality, and its product with the cycle would be even. Seven edges require three vertices on each side and two missing disjoint edges. Between the two degree-three vertices run three paths of lengths $3,3,1$. Let $A,B,C$ be the common completion sets along these paths, in that order. Every completion occurs on at least two paths, by the move at either endpoint. Replace the pair of positions by a single position with three labels carrying $A,B,C$. The resulting $W'$ is a pseudocube. Any even subset of $W'$ lifts along the paths by copying the selected completions onto every edge of their path. Moreover
+\[
+ |W|=3|W'|-2|C|\ \ge\ 2|W'|,\qquad C\subseteq A\cup B.
+\]
+Minimality again gives a contradiction.
+
+\head{A rule for proper projections.}
+In an $r$-position projection, link the two cells on every two-point line. The connected components, called blocks, have common completion sets. If a block $K$ is itself a pseudocube, then $K\times R\subseteq W$ for its common completion set $R$. For $0<r<d$ both factors have smaller dimension and $\rho(K)\rho(R)\le\rho(W)$. Each would have a nonempty even subset by minimality, and the product of those subsets would be even.
+
+\secpage{Checking the sharp bound}\label{check}
+Order the positions by nonincreasing alphabet size. Start with one position of size 3, 4 or 5. At any projected set $P$ of length $r$, test whether its line incidence matrix has a nonzero kernel over $\F$. Each line supplies one equation with ones at its cells. A nonzero kernel vector is exactly a nonempty even subset.
+
+\textbf{Test for a complete witness first.} A candidate with zero nullity could end the search as a counterexample. Only after testing this possibility can we apply the proper-projection rule to decide whether to extend $P$. The distinction matters for the 43-row example, whose only block is the entire pseudocube.
+
+For one additional position of width $q$, enumerate all multisets of $q$ nonempty layers, allowing repeated layers. A layer must be a union of blocks, since two-point lines force equal completion sets. Check that the layer is itself a pseudocube. Each block must occur in at least two layers. These tests are necessary and sufficient for a one-position extension to be a pseudocube projecting onto $P$. Using a multiset accounts for arbitrary names of the new labels.
+
+Use $3\le q\le$ the last width. Keep fewer than $(43/16)2^{r+1}$ cells, and require eight or more pairs on every pair of positions. On the first two positions one can optionally identify isomorphic bipartite graphs by permuting the second alphabet and sorting the neighborhoods on the first. The first run uses this reduction. The last column reports the number tested when it is omitted.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$r$ & Generated & Pair test & Tested & Expanded & Tested without reduction\\
+\midrule
+1&3&3&3&3&3\\
+2&369&365&33&21&365\\
+3&1,444&1,395&1,395&1,161&4,441\\
+4&2,436&1,880&1,880&565&5,919\\
+5&1,075&160&160&0&396\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every tested matrix has positive nullity. There are no further extensions, so this excludes every dimension. The example on page one proves sharpness. \hfill$\square$
+
+Run either version from the project directory with Python 3.10 or later.
+\begin{verbatim}
+python search/parity_size.py
+python search/parity_size.py --all-pairs
+\end{verbatim}
+
+\secpage{The possible sizes below three times the minimum}\label{spectrum}
+For Theorem~\ref{list} remove all binary positions. We prove the list by induction, including upper bounds of $18,20,43,43$ on the largest number of rows at a single label in the four cases. For the 43-row case we also prove uniqueness. Every remaining width is between three and five.
+
+\head{The block rule still holds.}
+If a proper projection contains a block that is a pseudocube, take $K\times R$ as in Section~\ref{reduce}. At least one factor has no nonempty even subset, so its ratio is at least $43/16$. The other factor has ratio below $48/43<3/2$ and is a binary box of positive dimension. At one of its positions there is a third label in $W$. Its slice is disjoint from $K\times R$ and adds at least $2^{d-1}$ rows. This contradicts $\rho(W)<3$.
+
+\head{Seven pairs.}
+For a pair with six edges the cycle argument applies using Theorem~\ref{lower}. For seven edges, use $W'$ from Section~\ref{reduce}. It has no binary positions. Its three-label position has a central level $C$, and $\rho(W')\le\rho(W)<3$. For $|W'|=46,93,95$, the induction bounds give $|W|\ge98,193,199$ respectively, all too large. For 43 rows the levels have sizes $8,17,18$ on each position by uniqueness. Only $|C|=17,18$ fit, giving 95 or 93 rows. The new positions are ternary. Section~\ref{verify} checks the maximum level size after every such replacement in the example. The example also shows that both sizes occur, since an even subset on the longer trace would be constant along each path and descend to an even subset on the shorter one.
+
+\head{A four-label reduction.}
+For a projected pair with four blocks, suppose every line of length greater than two meets each block exactly once. Replace this pair by a four-label position indexing the blocks. Every completion occurs in at least two blocks, and any even subset lifts. Any two blocks form a pseudocube together, hence have at least four cells in total. For a completion occurring in $k\ge2$ blocks, summing over their pairs shows they have at least $2k$ cells in total. The ratio therefore cannot increase under replacement. Induction excludes the shorter trace since it has a four-label position.
+
+\secpage{An even subset from known boxes}\label{lift}
+Here is one additional test for proper projections. It makes the search with the larger threshold finite. Let $P$ be an $r$-position projection with $m$ blocks, numbered $1,\ldots,m$. Block $i$ has size $s_i$ and completion set $R_i$. Put $\delta=3\cdot 2^r-|P|$. For every $i$ in the set $B=\{i:s_i\ge2\delta\}$, the completion set $R_i$ must be a binary box.
+Indeed a nonbox costs at least $3/2$ times the minimum, adding at least $s_i/2$ to the normalized cell count $|W|/2^{d-r}<3\cdot2^r$.
+
+Call a nonempty union of blocks a layer if the union is a pseudocube. Regard a layer as a subset $h$ of the block indices. For a fixed completion $u$ on all remaining positions, the set $h(u)=\{i:u\in R_i\}$ of any occurring completion is a layer. Define $H\subseteq\F^m$ by requiring the sum of the block entries along each line of $P$ to vanish, counting repeated block indices with their multiplicities.
+
+Take a matrix $L$ over $\F$ with $m$ rows and columns indexed by $B$. Require each column to belong to $H$. For every possible layer $h$ impose
+\[
+                       (L\one_{h\cap B})_i=0\qquad (i\notin h).
+\]
+For any matrix satisfying these equations, put the array $L\one_{h(u)\cap B}$ at completion $u$, repeating each entry throughout its block. It is supported in $W$ and even on the first $r$ positions. At each projected cell its values on the remaining positions are a linear combination of binary box indicators, so it is even in those positions as well.
+
+If a layer $h$ occurs as $h(u)$, every such $L$ must give $L\one_{h\cap B}=0$, since $W$ has no nonempty even subset. For each $i\in h$ test membership of the linear functional $(L\one_{h\cap B})_i$ in the span of the constraint rows. Retain the layer only if all these tests succeed. If the retained layers fail to cover every block, the projection is impossible.
+
+This last test concerns complete assignments to the remaining positions. A layer at just the next position may be a union of many such layers. We use \emph{all} layers when generating extensions.
+
+\secpage{Verifying the list}\label{verify}
+Run the following command with \code{parity\_size.py} in the same directory as the checker. Both programs use only the Python standard library.
+\begin{verbatim}
+python search/parity_spectrum.py
+\end{verbatim}
+
+Use the search of Section~\ref{check} with the bound $|P|<3\cdot2^r$. As before, test for a completed example at every step. The four-label reduction is applied to the initial pair. The test of Section~\ref{lift} is used for proper extensions at $r\ge4$. For a width of three the program chooses two layers covering all blocks between them. The third is their symmetric difference together with a subset of their intersection. The extra cost of that subset equals the sum of its block sizes.
+
+The columns count generated candidates, candidates tested after the pair restrictions and symmetry reduction, prefixes left after the block and four-label tests, and prefixes expanded after the linear test.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$r$ & Generated & Tested & Prefixes & Expanded\\
+\midrule
+1 &3&3&3&3\\
+2 &1,568&63&41&41\\
+3 &5,803&5,741&4,836&4,836\\
+4 &88,748&82,975&49,261&8,670\\
+5 &31,834&15,744&4,662&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The direct search finds eight candidates with 43 rows, 364 with 46 and 224 with 95. These counts include equivalent cases. The program checks that all their positions are ternary and that the level bounds on page four hold. For each exception it also recomputes nullity on the full line matrix. On 43 rows the level sizes $8,17,18$ uniquely distinguish the three labels in every position. After using this ordering it compares the 24 permutations of the positions with the example on page one.
+
+Finally, for each of the four positions and three choices of centre in that example, the checker replaces the position by the three paths from Section~\ref{reduce}. It checks the cases with fewer than 96 rows. They have 93 or 95 rows and maximum level size at most 43. This supplies the remaining case and proves the induction. \hfill$\square$
+
+The ratio three is a genuine boundary for the ternary conclusion. The four six-cycles encoded by the masks $238,245,350,371$ in row-major bit order on a $3\times3$ grid give a 24-row pseudocube on $3,3,4$ labels with zero parity nullity.
+
+\secpage{A consequence for the DS direct-sum problem}\label{application}
+Write $\DS(V)$ for the largest number of positions on which a projection of $V$ contains a pseudocube. Use $\DS(\varnothing)=-1$. A product witness $W$ has joint rows $(f,g)$ with finite marginal traces $F,G$ of dimensions at most $a,b$. The product on paired inputs predicts $(f(x),g(z))$. The indexed traces respect the original dimension bounds since repeated marginal inputs cannot move independently. See Hanneke, Moran and Waknine~\cite{hmw} and Wang~\cite{wang}.
+
+\begin{lemma}\label{cover}
+Suppose $d\ge a+b$. Assume each joint row has $f\in X$ or $g\in Y$, with $X\subseteq F$, $Y\subseteq G$ and $\DS(X)<a$, $\DS(Y)<b$. Then $W$ has no nonempty even subset. At least $d-a-b+2$ positions use at least four joint symbols and have both endpoint projections noninjective.
+\end{lemma}
+\begin{proof}\renewcommand{\qedsymbol}{}
+Functions on at most $a$ positions span all functions on $F$ over $\F$. Otherwise induction on the deletion projections gives a nonzero annihilator even on every line when the number of positions exceeds $a$. Its support would be a pseudocube, a contradiction. This is the finite trace argument in~\cite{wang}.
+
+Suppose $Z\subseteq W$ is even. For each $f\notin X$, its fiber in $Z$ is contained in $Y$. Multiplying its row indicator on $F$ by any function on at most $b-1$ positions on $G$ gives a function summing to zero on $Z$. Each summand uses fewer than $d$ positions. By spanning on $Y$, this fiber is empty. Now all first rows of $Z$ belong to $X$, and the same argument with each second row fixed gives $Z=\varnothing$. If $a$ or $b$ is zero, the corresponding smaller class is empty and the other marginal lies in its smaller class despite supplying all $d$ moves. This is impossible.
+
+At a position with at most three joint symbols and two noninjective projections, the symbols must be $(0,0),(1,0),(0,1)$ up to relabeling. Fix $(1,0)$ and delete that position. The new first trace extends to both first labels, so its dimension is at most $a-1$. Replace $X$ by the intersection of its two slices and $Y$ by its deletion projection, restricting both to the new traces. The former has dimension at most $a-2$ by the same extension. The cover persists. If the residual second row is outside the new $Y$, both the original row and its neighbor at the fixed position have first rows in $X$.
+\end{proof}
+
+\secpage{Counting the cost of a joint label}\label{cost}
+\begin{proof}[Conclusion of the proof of Lemma~\ref{cover}]
+Repeat the reduction until no such three-symbol position remains. It preserves $d\ge a+b$ with the updated bounds. Whenever an endpoint projection is injective, erase the opposite labels at that position to a constant throughout the traces and the cover. No joint symbols are lost.
+
+Fewer than $a$ positions can be constant in the second trace. Indeed, if at least $a$ are constant, fixing any second row gives a first witness on those positions. Hence that second row must belong to $Y$. But then the entire second trace has dimension at most $b-1$. Each of its rows must have at least $d-a\ge b$ moves, since fixing it forces a first witness on its inactive positions. With at most $d-a$ nonconstant positions, every row must move on all of them, a contradiction. Interchange the factors. Thus at least $d-a-b+2\ge2$ positions remain noninjective in both projections, each using at least four symbols. These properties persist on returning to the original trace.
+\end{proof}
+
+\begin{theorem}\label{price}
+Suppose $d>a+b$. At a position with $q$ joint symbols, count the symbols $p=(u,v)$ such that there are labels $x\ne u$ and $y\ne v$ for which every other joint symbol has first label $x$ or second label $y$. If the count is $k$, then
+\[
+                         |W|\ \ge\ (q+2k)2^{d-1}.
+\]
+\end{theorem}
+\begin{proof}
+Fix $p$ and delete this position. Let $X$ consist of residual first rows that extend to both $u$ and $x$ in $F$. Define $Y$ using $v,y$ in $G$. Both dimensions drop by at least one. A joint neighbor at the deleted position puts every row of the slice in the cover of Lemma~\ref{cover}. Since $d-1\ge a+b$, that lemma and Theorem~\ref{list} force at least $3\cdot2^{d-1}$ rows in this slice. Each remaining symbol costs at least $2^{d-1}$ rows.
+\end{proof}
+
+For the four symbols $(0,0),(0,1),(1,0),(2,2)$ we have $k=3$, giving $5\cdot2^d$ rows. A binary square has $k=4$ and gives $6\cdot2^d$ rows. The condition need not hold for any symbol in a larger alphabet. The unrestricted value of the maximum at marginal dimensions three remains open.
+
+\begin{thebibliography}{2}\small
+\bibitem{hmw} S. Hanneke, S. Moran and T. Waknine. \href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open problem: Direct sums in learning theory}. COLT, 2024. Question 6.
+\bibitem{wang} M. Wang. \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When learning tasks meet: Direct sums for risk, list width, and dimension}. Appendix D.3 and Proposition E.1.
+\end{thebibliography}
+\end{document}

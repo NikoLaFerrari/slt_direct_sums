@@ -1,0 +1,35 @@
+\pg{tests}{Verification}{Reproducing the checks}
+The archived replay verifies a SHA-256 manifest, unpacks Lean, runs the eight original scripts and selected Python tests, and checks the manifest again. That snapshot is dated 23 December. Run later checks separately from the project directory.
+
+{\footnotesize\begin{verbatim}
+python3 research/slt-replay-1148.py --full
+python3 -B search/spare_colors.py
+python3 -B search/finite_covers.py
+python3 -B search/positive_supports.py
+python3 -B search/triangle_free.py
+python3 -B search/rank_pilot.py
+bash lean/check_finite_covers.sh research/workbench/certlean/bin
+bash lean/check_shared_cuts.sh research/workbench/certlean/bin
+bash lean/check_spare.sh research/workbench/certlean/bin
+\end{verbatim}}
+
+\hd{The eight-input instance}
+Two complementary checks use the same integer data. The Python program works with representatives of edge pairs. The C++ program with \code{--all} tests the entire marginal, deduplicating each projection and deleting rows with a missing move.
+
+{\small\begin{verbatim}
+python3 -B search/explicit_eight.py
+c++ -O3 -std=c++20 search/verify_eight.cpp -o /tmp/verify_eight
+/tmp/verify_eight --all < search/eight.dat
+\end{verbatim}}
+
+The full run checked 817,401 nonzero-endpoint fibers per graph and the 35 nonconstant four-input projections. The verification of joint moves uses the cell rules on \tpage{eight}. It does not enumerate all the joint rows.
+
+\hd{Other checks with a precise scope}
+\begin{itemize}
+\item \code{search/many_factors.py} checks 20 marginal triples and 1,046,784 moves in a 130,848-row three-factor example.
+\item \code{search/spare_colors.py} checks 1,140 and 2,024 marginal triples, 10,031,040 local moves in all, the fan deletion rule on small parameters, and the four-color inequality on marked two-copy cycles.
+\item \code{search/triangle_free.py} checks 9,248 triples, 8,919,360 local moves and 23,062 subgraphs for four examples at powers 15, 16 and 18.
+\item \code{search/graph_powers.py} contains the finite forest enumeration. Other scripts in \code{search/} check word counts, projections and decoder identities. Each paper states where its argument depends on a computation.
+\end{itemize}
+These checks passed on 24 December 2026. See the checks for \go{logrisk}{Q1 and Q6}, \go{loguc}{Q2}, \go{logsep}{the separation} and \go{logagn}{Q3}, including \go{logsat}{near-one risk}.
+\seealso{\go{checks}{Lean register}\enspace /\enspace\paper{explicit_eight}{Full input format and commands}}

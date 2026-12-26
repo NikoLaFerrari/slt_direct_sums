@@ -1,0 +1,24 @@
+\secpage{Splitting the indices among the labels}\label{codes}
+Use $r$ tags, $r-1$ slots, a color input $C$ and a constant. These are $2r+1$ inputs. Encode the tag names $p$ injectively as $(p_1,p_2)$ in $[u]\times\mathbb Z/v\mathbb Z$ and do the same, separately, for the slot names $q=(q_1,q_2)$. This is possible by $uv\ge r$.
+
+Use a blank symbol $\bot$ on ordinary inputs. Every unspecified ordinary entry is blank. The constant is always blank. For each bit $d=0,1$ use the following three types of rows.
+\begin{description}
+\item[Empty.] Just the color $d$.
+\item[Singleton.] At one tag $p$ put $\alpha$, with color $d$.
+\item[Occupied pair.] Choose a tag $p$, a slot $q$ and a triple $(t,x,z)\in H$. Use the following entries.
+\end{description}
+\[
+\begin{aligned}
+ T_p&=\begin{cases}\alpha,&t=0,\\ (d,q_1,t),&t\ne0,\end{cases}
+  & X_q&=(d,p_1,x),\\[2pt]
+ C&=\begin{cases}d,&z=0,\\ (d,p_2+q_2,z),&z\ne0.\end{cases}
+\end{aligned}
+\]
+The sum is modulo $v$. In particular $x=0$ gives a nonblank slot. All displayed forms at any one input are distinct. Labels can be reused across different inputs. Call the two bit colors public and the other colors private.
+
+\head{The two uniqueness properties.}
+At a fixed slot $q$ its nonblank value and a private color determine the tag $p$. At a fixed tag $p$ a nonblank value other than $\alpha$ and a private color determine the slot $q$. Indeed one entry gives the first index and the other gives the sum of the second indices. In either case the bit $d$ is determined as well.
+
+\head{Costs.}
+The table has $2+2r+38r(r-1)$ distinct rows, since the nonblank positions are visible and within each occupied pair the triple and bit are recoverable. There are at most $4u+2$ tag labels, $6u+1$ slot labels and $4v+2$ colors. Taking $u=v=\lceil\sqrt r\rceil$ permits a common alphabet of size $6\lceil\sqrt r\rceil+1$.
+

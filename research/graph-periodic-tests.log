@@ -1,0 +1,10 @@
+21504 exact comparisons with deletion enumeration
+37376 opportunity and sensitivity comparisons on cube edges
+31168 single deletions with prefix
+5500 modified-cost prescriptions, every extension checked
+3135 fixed-weight martingale transitions
+8554 conditional nested-set laws
+65534 fixed walk corrections, including even lengths
+630 unions with common walk, dimension counts [(2, 270), (3, 360)]
+100 rounding slack checks at rational parameters
+All checks passed.

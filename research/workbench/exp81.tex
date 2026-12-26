@@ -1,0 +1,53 @@
+{\color{navy}\LARGE\bfseries Eight inputs from two classes\\[2pt]of ordinary DS dimension three\par}
+\vspace{2mm}
+This note gives all parameters of one finite example. There are two ways to verify it. The first uses 7,158 representatives of edge pairs. The second explicitly projects the entire marginal onto every four-input subset. Both use the same integer data. Neither needs the general construction in \texttt{sharp\_ds\_products.pdf}.
+
+\begin{theorem}\label{eight}
+There is a class $F$ of $13{,}239{,}408$ total functions on eight inputs with
+\[
+                        \DS(F)=3,\qquad \DS(F\otimes F)=8.
+\]
+A pseudocube in the square has $43{,}820{,}481{,}047{,}616$ rows.
+\end{theorem}
+
+A \emph{move} changes just one indicated entry of a row. A \emph{pseudocube} is a nonempty finite set of rows with every move from every row. The largest size of an input projection containing a pseudocube is the ordinary Daniely--Shalev-Shwartz dimension $\DS$. At input $(x,y)$ a product function predicts $(f(x),g(y))$.
+
+\head{Structure of the example.}
+Use two loopless multigraphs $G,K$ with a root each. A colored cell $(e,f,z)$ specifies an edge of each graph and one color. Parallel edges have distinct names. There are 827,463 colored cells on 279,162 pairs of edges. Every pair in use has at least two colors.
+
+Pages~\pageref{switch}--\pageref{proof} explain which checks suffice. Pages~\pageref{seed}--\pageref{paths} give a complete recipe. The results and commands are on pages~\pageref{results}--\pageref{run}. The second data file gives another example, larger than the one in Theorem~\ref{eight}.
+
+\head{Context.}
+See \href{https://proceedings.mlr.press/v247/hanneke24c.html}{Hanneke, Moran and Waknine, COLT 2024, Question 6}, and \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{Wang, Theorems 6.1 and 6.2}. Wang's upper bound gives eight as the largest possible value for these marginal dimensions. The longer general proof is independent of this finite check.
+
+\secpage{How to make the rows}\label{switch}
+Call both global roots zero. For each cell $(e,f,z)$ choose endpoints $x$ of $e$ and $y$ of $f$. Independently choose bits $i,j$ and put
+\[
+ \begin{aligned}
+ A&=(i,e),& X_i&=x,& X_{1-i}&=0,\\
+ B&=(j,f),& Y_j&=y,& Y_{1-j}&=0,\\
+ Z&=z,& c&=0 .
+ \end{aligned}
+\]
+The two tags record the chosen edges and the slots in use. Each colored cell gives sixteen distinct rows. The input names in the two factors are paired as follows.
+\[
+\begin{array}{c|cccccccc}
+&1&2&3&4&5&6&7&8\\\hline
+\text{First}& A&X_0&X_1&B&Y_0&Y_1&Z&c\\
+\text{Second}& A&X_0&X_1&B&Y_0&Y_1&c&Z
+\end{array}
+\]
+
+\head{Move checks on the cells.}
+\begin{enumerate}
+\item Every used edge pair $(e,f)$ has at least two colors.
+\item At a fixed $(f,z)$ and nonzero vertex $x$, if one edge $e$ at $x$ occurs, so does a different edge there. Check the same condition after interchanging graphs.
+\end{enumerate}
+
+Keep all pairs of marginal rows with opposite $i$ bits and opposite $j$ bits. Each slot moves on the side using it by exchanging endpoints. To move at $A$ use check 2 on either side with a nonzero endpoint. If both endpoints are zero, flip both $i$ bits and keep everything else. The slots stay zero and the tags change. The same applies to $B$. Each private color can change by check 1.
+
+Thus these two tests establish every move of the product pseudocube without listing all joint rows. For $N$ colored cells there are $N^2$ choices of the two cells, sixteen choices of their endpoints and four choices of opposite bits. This gives $64N^2$ distinct joint rows.
+
+\head{Lower bound on the marginal.}
+Fix an edge pair with two colors and set $i=j=0$. On $X_0,Y_0,Z$ use the two endpoints of each edge and the two colors independently. This gives a binary cube.
+

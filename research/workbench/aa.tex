@@ -1,0 +1,80 @@
+\newpage
+\section*{Two ternary tags without prescribed moves}\label{pg:AA}
+
+\begin{theorem}
+Let a nonempty finite trace on five binary inputs and three additional inputs have at least five moves at every row. Suppose two additional inputs each use exactly three labels and the third uses at least three. Then the trace has DS dimension at least four.
+\end{theorem}
+This strengthens page~\pageref{pg:fivebits}. In particular, even without a cap on joint labels, a three-tag marginal in the eight-input problem needs at least two tags with at least four marginal labels each.
+
+\textbf{The local test.}
+Assume dimension at most three. Call the two ternary tags $B,C$ and the remaining tag $A$. Use the definitions on pages~\pageref{pg:fivebits} and~\pageref{pg:QT}. At any $a$ with $\tau(U_a)\le3$, use the local formula on page~\pageref{pg:fiveplane} with the private-label requirements removed. All permutations of each ternary alphabet are now available for symmetry comparisons. Of the 777 masks, 741 have local refutations. Use the additional condition $W_a\le30$ on 32 others. They too have refutations. Thus the following lists suffice.
+\begin{center}
+\begin{tabular}{@{}crrl@{}}
+\toprule
+Cost $\tau$ & Initial masks & Left locally & Possible with $W_a\le30$\\
+\midrule
+0&2&0&none\\
+1&22&2&none\\
+2&130&16&$996159$, $996223$\\
+3&623&18&$16383$, $1013631$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{At most one value of cost at most two.}
+Otherwise, by the comparison on page~\pageref{pg:QT}, some such value has $W_a\le30$. For either possible mask the four pairs $J$ containing bit 0 all satisfy $|E_{a,J}|\ge4$. The eight local refutations here impose $|E_{a,J}|\le3$ for one pair at a time. At the second value all four counts would therefore be at most two, since $q_B+q_C=6$. Take each of the 18 masks left locally at cost one or two. Impose these four upper bounds with a common distinguished bit, trying every choice of that bit up to the mask's symmetries. All 67 formulas have refutations.
+
+\textbf{Alphabet size.}
+For $q$ labels on $A$ this gives $1+3(q-1)\le10$, so $q\le4$. If $q=4$, one label has cost one. Check full extensions for $q=3,4$ at each of the two remaining cost-one masks. Both tests fail for each $q$. Thus all three tags are ternary and all their labels cost at least two. The argument now applies with any tag first. For the 15 cost-two masks other than $996159$, full extensions with $q=3$ also fail. All 19 extension tests use the rules on page~\pageref{pg:fiveplane}, allowing unrestricted moves and using the selected minimum cost in the triple bounds.
+
+\newpage
+\section*{Selecting one value on each ternary tag}\label{pg:AA2}
+
+Each tag either has one cost-two value with mask $996159$, or has at least two cost-three values because the total cost is at most ten. In the latter case one of the cost-three values has $W_a\le30$ and hence mask $16383$ or $1013631$. All masks here describe orbits under bit permutations and flips.
+
+\textbf{If there is a cost-two value.}
+Put it first in the first tag, normalizing its union to $996159$. For each of the other tags select one distinguished value by the preceding rule. Up to their interchange these tags give six choices of two masks with repetition. Include every orientation of the second mask up to symmetries preserving the first, and every orientation of the third. Their common union must shatter no four bits. Impose cost at least three on the two remaining values on each tag. At each distinguished cost-two value include the four lower bounds on the last page and the corresponding upper bounds at the other two values of that tag. The center bit is the unique direction along which the mask is invariant under a flip. The remaining two labels on each tag can still be exchanged. Each of the six resulting full extension tests has a checked refutation.
+
+\textbf{If every value costs at least three.}
+We describe a tag by the three sets $(X,Y,Z)$ of binary words at its three values. Take $X$ equal to $16383$ or $1013631$. Use as $Y$ any orientation of any of the 18 cost-three masks left locally. For $Z$ use the same list or any orientation of the 1,218 cost-four masks. Require disjoint lists of shattered triples. After excluding $X\cup Y$ shattering four bits, these rules give $230{,}516{,}608$ choices. Apply the tests for words private to a label from page~\pageref{pg:fiveend}, and require $U=X\cup Y\cup Z$ to have minimum degree three and to shatter no four bits. There are $210{,}370$ choices left.
+
+\textbf{Aligning the three descriptions.}
+The union $U$ is the same on every tag. Normalize it to the least mask in its orbit and keep \emph{every} simultaneous image of $(X,Y,Z)$ taking $U$ to that mask. Sort the three sets within each description, since the order of its labels no longer matters. After removing duplicates, 90,000 descriptions remain, grouped into 33 possible common unions. Descriptions of different tags can coincide.
+
+\textbf{A necessary test.}
+If a word occurs at only one label on each of $k$ tags, it cannot move on any of those tags. Every layer containing it must give it at least $2+k$ bit moves. Thus the word needs this many neighbors even in each of the individual label sets containing it. For a pair of tag descriptions use $k$ counting only those two tags. There are 421,018 unordered pairs with repetition passing this test within their common unions.
+
+\newpage
+\section*{Intersecting the label sets}\label{pg:AA3}
+
+\textbf{Two tags.}
+For a pair of descriptions $(X_i)_{i=0}^2,(Y_j)_{j=0}^2$ begin with the cells
+\[
+                        R_{ij}=X_i\cap Y_j.
+\]
+Every actual row in the projection onto these tags and all five bits lies in one of these cells. A projected row still needs at least four moves, since only one tag was dropped. Thus delete a word $v$ from $R_{ij}$ whenever
+\[
+ \deg_{R_{ij}}(v)
+ +{\bf1}\{v\in R_{i'j}\text{ for some }i'\ne i\}
+ +{\bf1}\{v\in R_{ij'}\text{ for some }j'\ne j\}<4 .
+\]
+Here the degree counts bit neighbors only. Repeat until no deletion applies. Every actual projected row survives by induction. Hence for all $i,j$ we must have
+\[
+                 \bigcup_{j'}R_{ij'}=X_i,\qquad
+                 \bigcup_{i'}R_{i'j}=Y_j .
+\]
+Only 910 pairs survive.
+
+\textbf{Three tags.}
+Take all unordered triples of descriptions, allowing repetitions, whose three pairs survive. There are 1,037 triples. The test on the last page, now counting all three tags, removes 1,031. For the remaining six start with
+\[
+                     R_{ijk}=X_i\cap Y_j\cap Z_k .
+\]
+As before, delete any word with fewer than five possible moves in its cell and along the three tag directions. Again no actual row could be lost. In each of the six cases the surviving cells fail to recover at least one of the prescribed label sets on taking the union over the other two indices. This rules out the final branch. \hfill$\square$
+
+\textbf{Verification.}
+The program \texttt{search/five\_bit\_axes.cpp} implements the simultaneous test. The other cases use \texttt{search/five\_bit\_ternary.py}, the list from \texttt{five\_bit\_planes.cpp} and the archived refutations. The 873 formulas contain $1{,}785{,}518$ variables and $11{,}612{,}877$ clauses in total. The numerical split is
+\[
+                741+32+8+67+19+6=873.
+\]
+The SAT tests use only the necessary conditions stated above. No satisfiability claim is made for a mask left over from an earlier test.

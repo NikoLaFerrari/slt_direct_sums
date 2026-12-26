@@ -1,0 +1,1108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=27mm,top=27mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,enumitem,microtype}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.46em}
+\linespread{1.04}
+\setlist{nosep,leftmargin=1.8em}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\GD}{\operatorname{Gdim}}
+\newcommand{\Ndim}{\operatorname{Ndim}}
+\newcommand{\Ldim}{\operatorname{Ldim}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{audit}[theorem]{Review point}
+
+\title{\bfseries Review of \emph{Direct sums in learning theory}}
+\author{Mathematical audit for the six Hanneke--Moran--Waknine questions}
+\date{24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This review audits the manuscript and companion papers in the project
+directory against the six questions of
+Hanneke, Moran and Waknine, \emph{Open Problem: Direct Sums in Learning
+Theory} (COLT 2024), and against the December 2026 preprint of Molei Wang.
+I separate results already proved by Wang from the project's extensions,
+inspect the main proof mechanisms and model hypotheses, record formal gaps
+and scope restrictions, and examine the finite and Lean verification claims.
+The short conclusion is that the project contains substantial new
+mathematics, especially for ordinary DS products, exact finite-power
+behaviour, graph-dimension products, and compression profiles, but several
+headline statements belong to Wang, several asymptotic statements depend on
+dimension or model conventions, and the verification evidence covers selected
+ingredients rather than the full written theory.
+\end{abstract}
+
+\section{Executive assessment}
+
+The six questions divide naturally into three groups: learning curves
+(Questions~1--3), list widths (Questions~4--5), and shattering dimensions
+(Question~6).  The project's master file, \texttt{direct\_sums.tex}, is an
+overview and research register, not a single self-contained proof paper.
+The actual arguments live in separate files, and some historical files record
+failed constructions or superseded upper bounds.  A fair verdict must
+therefore distinguish:
+\begin{enumerate}
+\item the original COLT statements;
+\item Wang's December 2026 preprint, whose Theorems~2.1, 2.2, 3.1, 3.2,
+      4.1, 5.1, 5.3, 6.2, 7.1, 7.2 and appendices already contain many
+      headline results;
+\item the genuinely additional results in the project's component papers;
+\item computational/Lean certificates, and the hypotheses under which alone
+      they certify a statement.
+\end{enumerate}
+
+\paragraph{Overall verdict.}
+The project's treatment is mathematically serious and, in several places,
+substantially sharpens or completes the known picture.  The strongest
+genuinely new achievements are:
+\begin{itemize}
+\item the exact ordinary DS dimension interval for every finite product,
+      including the dimension-three square reaching eight, with finite
+      constructions and a universal countable class;
+\item the exact graph-dimension formula $M(1,b)=2b+1$, the sharp star-number
+      bounds for a fixed first factor, and improved graph-dimension
+      asymptotics including the $r d(\log r+\log\log r+O(1))$ second order;
+\item the deterministic fixed-marginal asymptotics on separable Borel
+      spaces, the finite-alphabet correction factor $\theta\in[1/2,1]$ and
+      its sharp threshold, and exact equal-curve examples with distinct
+      products;
+\item exact four-sequence classification and the full description of the
+      initial segment at deviation one for binary uniform convergence curves;
+\item the classification of deterministic agnostic equal-curve pairs in the
+      countable model, the two small boundary games, and the sharp
+      $\Theta(\sqrt{\min\{n,r\}})$ separation between two product risks;
+\item new product inequalities and interior spectra for constant-record list
+      compression, the diagonal projection criterion for profiles, and
+      several sharp finite power constructions.
+\end{itemize}
+The main qualifications are that Wang's work supplies a large part of the
+answer to Questions~1--5, that a fixed-decoder compression width $B$ is not
+the same object as the printed Question~5 (PAC width $K$) or the
+sample-dependent-state variant $\beta$, that some theorem statements have
+unresolved edge cases or model-dependent constants, and that Lean plus finite
+enumeration does not verify all written proofs.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{1.2cm}p{4.6cm}p{5.0cm}p{3.2cm}@{}}
+\toprule
+Question & External input (mainly Wang) & Substantive project addition &
+Verdict\\
+\midrule
+Q1 & Fixed-marginal randomized tensorization, measurability distinctions,
+finite-prior minimax: Thm.~2.2, App.~A & Deterministic randomized-order
+rounding; $T_r(e_n)\le D_r(n)\le(1+\kappa_n^{r-1})T_r(e_n)$ in separable
+Borel model; finite-alphabet $\theta$-classification &
+Strong progress in the stated models; general measurable/nonseparable cases
+open.\\
+Q2 & $U$ product bounds, $rd\log(2r)$: Thm.~4.1; exact agnostic rate:
+Thm.~3.2 & Three growth regimes from $U_1$; exact initial segment and four
+binary sequences; equal curves with different squares; sharp star-number
+extrema; $rd(\log r+\log\log r+O(1))$ &
+Strong; constants depend on dimension; exact general binary question largely
+settled.\\
+Q3 & Equal-curve separation Thm.~3.1; log-free rate Thm.~3.2; amplification
+Cor.~3.3 & Deterministic countable classification of opposite regimes; sharp
+$\sqrt{\min\{n,r\}}$; small-sample boundary games; partial-assignment game &
+Strong in countable deterministic model; exact general finite-sample games
+open.\\
+Q4 & PAC list tensorization $K(F\otimes G)=K(F)K(G)$: Thm.~5.1(a) &
+Mostly cross-checking and related formalizations; no need to reprove Q4 &
+Answered by Wang.\\
+Q5 (printed) & Spectrum $\{ij\}$ given $B(F)=a,B(G)=b$: Thm.~5.1(b) &
+Related, but not the printed PAC question, is the compression problem
+$B(F\otimes G)$ & Printed Q5 answered by Wang.\\
+Q6 & DS upper bounds, graph/agnostic rates, rank thresholds: Thms.~6.2,
+4.1, 7.2, Prop.~4.2 & Exact ordinary DS interval and eight-input square;
+$M(1,b)=2b+1$; star bounds; higher-rank inequality; graph extrema &
+Ordinary DS solved; graph dimension and higher ranks partially solved.\\
+\bottomrule
+\end{tabular}
+\caption{Question-by-question ownership and status.  Wang's theorem numbers
+refer to the copy of the December 2026 preprint in
+\texttt{research/workbench/wang24.txt}.}
+\end{table}
+
+\section{Conventions that must not be conflated}
+
+Several symbols in the corpus have overloaded meanings.  The following
+distinctions are essential when checking a claimed implication.
+
+\paragraph{Learning-curve quantities.}
+In Question~1, $D_r(n)$ is the \emph{deterministic fixed-marginal} risk of an
+$r$-fold product under a fixed input law $D$; $e_n$ is the one-task
+\emph{randomized} minimax risk.  In Question~2, $U_n(C)$ is the worst expected
+uniform deviation of the loss indicators, with an arbitrary law on labeled
+observations; thus a singleton binary concept class has $U_n\asymp n^{-1/2}$
+even though a singleton class has zero realizable learning risk.  In
+Question~3, $E_C(n)$ is the deterministic agnostic excess risk with arbitrary
+joint laws on labeled inputs.  These are different experiments.
+
+\paragraph{Dimensions.}
+$\DS(C)$ is the Daniely--Shalev-Shwartz pseudocube dimension.  $\GD(C)$ is the
+VC dimension of the error indicators
+$\{(x,y):f(x)\ne y\}$.  $\Ndim$ and $\Ldim$ are Natarajan and binary-tree
+Littlestone dimensions.  They can differ, and an exact formula for one does
+not transfer automatically to another.  In particular, the notation
+$M(a,b)$ in the graph-dimension section is not the ordinary DS product
+extremum.
+
+\paragraph{List widths.}
+The following four parameters appear in different papers:
+\begin{itemize}
+\item $K(H)$: realizable PAC list width, equivalently the least finite rank
+      $k$ for which $\DS_k(H)$ is finite under the list-characterization
+      assumptions.
+\item $B(H)$: sample-compression list width with an actual bounded number of
+      training records and one decoder/finite state space chosen uniformly
+      for all sample sizes.
+\item $\beta(H)$: the same record/state model, except that the decoder and
+      finite state set may be chosen after a bound on the sample size; the
+      record and list bounds remain uniform.
+\item $P(H)$: polynomial local list-cover width with no stored-sample
+      decoder of the $B$ type.
+\end{itemize}
+The general inequalities are $K\le\beta\le B$ under the relevant
+admissibility hypotheses, and $P$ has a separate relation.  In particular,
+one must not identify the question
+\[
+  \text{what is } B(F\otimes G)\text{?}
+\]
+from Appendix~C of \emph{List Sample Compression and Uniform Convergence} with
+the printed COLT Question~5, which asks for PAC list widths $K(F\otimes G)$
+when the marginal compression widths $B(F),B(G)$ are prescribed.  The master
+map in \texttt{direct\_sums.tex} correctly makes this distinction; the review
+below keeps it as well.
+
+A second model trap is the public-index/uniform-cover construction.  The
+number $W(F)$ in the finite-cover model sees the current finite input size or
+stage index and stores no records.  Its formulas do not automatically lower
+bound ordinary compression widths $B(F)$, where the decoder must work with a
+fixed finite state and at most a bounded number of actual records for all
+sample sizes.
+
+\section{Question 1: realizable risk at fixed marginals}
+
+\subsection*{What is already in Wang}
+Wang's Theorem~2.2 already contains the central probability-theoretic
+picture:
+\begin{itemize}
+\item finite-prior minimax identity gives randomized product risk
+      $1-(1-e)^r=T_r(e)$ whenever the one-task randomized minimax risk is
+      the supremum of finite-prior Bayes risks (Proposition~A.2);
+\item under targetwise completed iterated risk, the existence of an
+      asymptotic fixed-marginal direct-sum saving on standard Borel spaces is
+      independent of ZFC; CH yields
+      $R_{H,D}^{\rm det}(n)\asymp \min\{1,rR_{H,D}^{\rm det}(n)\}$, while
+      $\operatorname{non}(\mathcal N)<\operatorname{cov}(\mathcal N)$ yields
+      a counterexample;
+\item under jointly Borel prediction there is a ZFC counterexample already
+      on a two-point domain (Theorem~A.5);
+\item under appropriate admissible rules, the distribution-free version gives
+      $\min\{1,rR_H(n)\}$, and for agnostic learning Theorem~3.2 gives
+      $E_H(n)\asymp \min\{1,d/n+\sqrt{v/n}\}$.
+\end{itemize}
+Thus one should not read the project as discovering fixed-marginal
+measurability dependence.  Its contribution is a deterministic quantitative
+rounding result and a finite-alphabet classification.
+
+\subsection*{The project's deterministic comparison}
+In the separable Borel setting and for countable label spaces, let
+$\mathsf R_r(n)$ be deterministic product risk and let $e_n$ be randomized
+single-task risk.  Put
+\[
+  T_r(t)=1-(1-t)^r,\qquad
+  \kappa_n=\Exp\!\left[\frac1{K_n}\right],
+\]
+where $K_n$ is the number of distinct orderings of the multiset of training
+inputs in one column.  The principal result is
+\begin{theorem}[project, \texttt{fixed\_marginal.tex}]
+For every $n\ge1$, $r\ge2$,
+\[
+  T_r(e_n)\ \le\ \mathsf R_r(n)\ \le\
+     \bigl(1+\kappa_n^{\,r-1}\bigr)\,T_r(e_n).
+\]
+Quantitatively, if $e$ is the one-task randomized risk, the sharper upper
+estimate is
+\[
+  \mathsf R_r(n)
+   \le T_r(e)+\kappa_n^{\,r}-\bigl(\kappa_n-e\bigr)_+^{\,r}.
+\]
+\end{theorem}
+The proof idea is sound.  Average a near-optimal randomized one-task rule
+over all orderings of each training column, take the product of the resulting
+predictive kernels, and then replace the product randomization by a
+deterministic choice among the finitely many order-index combinations.  The
+key rounding lemma says that $M$ equally likely quantiles of a probability law
+lose a relative factor at most $1+1/M$ simultaneously on every atom.  Because
+the number of orders across $r$ columns is $M=\prod_iK_i$, the average
+relative loss is controlled by
+$\Exp[1/\prod_iK_i]=\kappa_n^r$ and the product-risk identity.  The proof
+correctly handles dependence between the conditional error probability and
+the number of orders within one column.
+
+If the input law is not a point mass, the pairwise collision estimate yields
+$\kappa_n^{1/n}\le((1+p)/2)^{1/2}<1$, so the multiplicative factor tends to
+one exponentially in $n$.  A point mass gives zero risk for $n\ge1$, while a
+nonatomic law gives $\kappa_n=1/n!$.  These are reasonable boundary
+conventions.
+
+\subsection*{Finite alphabets and the sharp correction factor}
+For a fixed finite label set $Y$, the project proves that for every fixed
+class and input law there are $\theta\in[1/2,1]$ and $c<1$ such that
+uniformly in $r\ge2$,
+\[
+  D_r(n)=\bigl(1+O(c^n)\bigr)\,T_r\!\bigl(\theta D_1(n)\bigr).
+\]
+Moreover, after identifying concepts that agree almost surely with respect to
+the input law, one may take $\theta=1$ once there are more than $|Y|^2$
+distinct targets.  The constant is sharp: on two inputs with two binary
+targets one can attain every prescribed ratio in $[1/2,1]$, and at the
+$|Y|^2$ boundary some classes still exhibit a genuine factor below one.
+
+The mechanism is a finite allocation problem associated with maximal
+agreement sets.  If two distinct targets agree on a set of maximal mass $p$,
+the leading ambiguous history has training entirely on the agreement set and
+test outside it, with probability $(1-p)p^n$.  Randomization can distribute
+one unit of success among overlapping maximal sets; a deterministic rule
+must additionally realize its allocation as a partition of the conditional
+law on the complement when one of the sets is an atom.  The inequality
+between the resulting allocation value $R$ and deterministic value $J$ yields
+$\theta=R/J$.  The pigeonhole proof of the threshold uses the largest input
+atom $p_*$ and the fact that at most $|Y|^2$ target equivalence classes can
+avoid a pair agreeing off exception sets of mass at most $p_*$.  The
+factor-two worst case is attained by two targets.
+
+\subsection*{What is not proved}
+\begin{itemize}
+\item The theorem is stated for separable Borel classes and jointly Borel
+      prediction.  It does not remove Wang's independence/counterexample
+      phenomena for nonseparable classes or other measurability conventions.
+\item The comparison involves deterministic product risk and randomized
+      single-task risk, not deterministic product risk and deterministic
+      marginal risk.  The finite-alphabet classification then feeds
+      $D_1(n)$ into the formula only through the asymptotic correction
+      $\theta$, and the error is $O(c^n)$ relative, not an exact identity at
+      finite $n$.
+\item For countably infinite labels or uncountably many inputs the paper
+      offers finite-support approximations and examples, not a general
+      classification of deterministic curves.
+\item The example showing that identical deterministic marginal curves can
+      have different products (two equiprobable inputs, a zero input and a
+      free label among $q$ symbols at the other input) is correctly stated:
+      the deterministic one-task curve is independent of $q$, while fixed
+      $r\ge2$ product risks differ asymptotically by a factor approaching $2$.
+\end{itemize}
+Thus Question~1 has a strong answer in the separable/countable setting and a
+sharp finite-alphabet classification, but not in complete generality.
+
+\section{Question 2: uniform convergence under products}
+
+\subsection*{Wang's baseline}
+Wang's Theorem~4.1 gives, for finite graph dimension $d$,
+\[
+  \max\{d,r(d-1)\}\ \le\ \GD(C^{\otimes r})\ \lesssim\ rd\log(2r),
+\]
+and consequently $U_n$ of a product obeys
+\[
+  U_n(C^{\otimes r})\asymp
+    \min\left\{1,\sqrt{\GD(C^{\otimes r})/n}\right\}
+\]
+under the stated map.  The project sharpens the second term of the dimension
+growth and develops an exact classification of the small-sample part of the
+binary curve.
+
+\subsection*{The three regimes from one example}
+For a binary class $C$ of finite graph dimension $d$, put
+$u=U_1(C)$, $\Delta=(1-u)^{-1}$ (with $\Delta=\infty$ when $u=1$), and
+\[
+  L_r=\begin{cases}
+    1,&u=1/2,\\
+    r\log_2\!\bigl(2+\min\{r,\Delta\}\bigr),&u>1/2.
+  \end{cases}
+\]
+Then
+\[
+  U_n(C^{\otimes r})\ \asymp_d\ \min\{1,\sqrt{L_r}\,U_n(C)\}
+\]
+uniformly in $n,r\ge1$, where the implicit constants depend only on $d$.
+Since for a binary class $U_n(C)\asymp\min\{1,\sqrt{d/n}\}$ (for
+$(d,n)\ne(0,0)$ with the singleton convention handled separately), this gives
+three regimes for large $r$:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$U_1(C)$ & Growth of the product deviation before saturation\\
+\midrule
+$1/2$ & constant factor in $r$\\
+$1/2<U_1<1$ & factor $\sqrt r$\\
+$U_1=1$ & factor $\sqrt{r\log r}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For binary classes with the usual two-label nonzero-loss convention,
+$U_1\ge1/2$.  Equality occurs exactly at a singleton class or a complementary
+pair disagreeing everywhere.  This verifies the overview's controversial
+sentence under the binary hypothesis; it is not a statement about a
+one-label space.  A class with two distinct concepts agreeing somewhere gives
+$U_1\ge4/7$; hence no intermediate values arise.  In the binary model
+$U_1=1$ is equivalent to an infinite star number.  If one permits the
+degenerate identically-zero loss model (for example, only one possible label
+at a nonempty domain), then $U_1=0<1/2$ and the displayed definition of
+$L_r$ leaves $L_r$ undefined.  The theorem should either declare $L_r=1$ for
+$U_1<1/2$ or state separately that then $U_n\equiv0$.  This is harmless but
+should be corrected in a final manuscript.
+
+\subsection*{Exact initial segment at deviation one}
+Let $N(C)=\sup(\{0\}\cup\{n\ge1:U_n(C)=1\})$.  For finite graph dimension,
+the project expresses $N(C^{\otimes r})$ exactly in terms of five
+one-task combinatorial parameters.  Define $p$ and $q$ to be the largest
+numbers of positions isolatable as successes or errors, respectively, and
+define gap-run parameters $\rho,a,c$ from the binary words
+$10^t1$, $0^t1$, and $0^\ell10^u$ that are realizable on arbitrarily long
+ordered lists.  Then
+\[
+  N(C^{\otimes r})
+   =\max\bigl\{rq,\ p,\ (r-1)\rho+c-1,\ (r-2)\rho+2a-1\bigr\},
+   \qquad r\ge2,
+\]
+and $N(C)=\max\{p,q\}$.  For binary classes, label reversal gives $p=q=k$,
+and the inequalities $0\le\rho\le a\le c\le k+1$ leave exactly four possible
+sequences:
+\[
+\begin{array}{c|cccc}
+N(C^{\otimes r}) & r=2&r=3&r=4&r=5\\ \hline
+rk &2k&3k&4k&5k\\
+rk+\mathbf 1_{\{r=2\}}&2k+1&3k&4k&5k\\
+rk+1&2k+1&3k+1&4k+1&5k+1\\
+rk+r-1&2k+1&3k+2&4k+3&5k+4 .
+\end{array}
+\]
+All four occur at every positive finite $k$.  When $k=0$, finite binary
+classes remain at $0$ and infinite binary classes have value $1$ for every
+square and higher power.  For a general label set, an infinite class is
+exactly what is needed for $U_1(C^{\otimes2})=1$.  These statements are
+natural consequences of finite Ramsey homogeneity plus gap splitting; no
+obvious mathematical error was found in the reduction.
+
+\subsection*{Identical curves with different second powers}
+The example
+\[
+  F=\{00,01\},\qquad H=\{00,01,10,11\}
+\]
+on two inputs is important and correct.  Since the two missing functions of
+$H$ are complements of those of $F$, absolute deviations of empirical and
+true losses are preserved pointwise under complementation, so
+$U_n(F)=U_n(H)$ for every $n$, with equality before taking expectations or
+suprema.  At the square,
+\[
+  U_1(F^{\otimes2})=\frac34,\qquad
+  U_1(H^{\otimes2})\ge\frac78.
+\]
+For higher powers the project proves
+\[
+  1-U_1(F^{\otimes r})=2^{-r},\qquad
+  3^{-r}\le 1-U_1(H^{\otimes r})\le(2r+1)3^{-r}.
+\]
+Thus the marginal curves are identical at every sample size but the product
+deficits decay at different exponential rates.  This is a genuine
+strengthening of a rate separation to exact equal curves on finite binary
+inputs.  The upper bound $(2r+1)3^{-r}$ uses a rank argument on a triangular
+matrix; the lower bound uses suitable laws supported on success matrices.
+The proof is written, not Lean-checked.
+
+\subsection*{Extrema at prescribed graph dimension and star number}
+The project's asymptotic dimension results are more than a constant-factor
+cleanup of Wang.  Let $s$ be the star number and $d=\GD(C)\ge1$ be fixed.  For
+classes with at least one pair agreeing somewhere, put
+$z=\min\{r,s/d\}$.  Then the minimum and maximum graph dimension of the
+$r$th power at prescribed $d,s$ satisfy
+\[
+\begin{aligned}
+  \min \GD(C^{\otimes r})
+    &= r\bigl(\max\{d,\log\min\{r,s\}\}+O(1)\bigr),\\
+  \max \GD(C^{\otimes r})
+    &= rd\bigl(\log(2+z)+\log\log(2+z)+O(1)\bigr),
+\end{aligned}
+\]
+with absolute constants; one fixed binary class per endpoint attains the
+order for all large $r$.  Taking $s=\infty$ recovers
+\[
+  \max_{\GD(C)=d}\GD(C^{\otimes r})
+    = rd\bigl(\log r+\log\log r+O(1)\bigr).
+\]
+This improves Wang's $O(rd\log r)$ upper bound by the second-order
+$\log\log r$ term, which Wang's argument did not resolve.  At $d=1$, a
+laminar-family classification yields three exact structural regimes: bounded
+width gives $O(r)$; infinitely many disjoint branches with bounded nesting
+gives $r\log r+O_T(r)$; unbounded nesting gives
+$r\log r+r\log\log r+O(r)$.  The finite exceptional values at dimension one
+(two and three powers) are $3$ and $6$, with the seven-position exclusion for
+three copies obtained by a finite forest enumeration.  Finite enumeration
+only supports those small cases; the asymptotic classification is analytic.
+
+\subsection*{Audit}
+\begin{itemize}
+\item The constants in the rate statements depend on $d$.  Whether universal
+      constants can be attained is explicitly left open.  Statements of the
+      form $O(1)$ in the prescribed-$d,s$ extrema are absolute by contrast.
+\item The $L_r$ edge case for $U_1<1/2$ is a formal gap only; under the
+      intended binary, nonzero-label convention it does not arise.
+\item The exact initial-segment theorem assumes finite graph dimension.
+      Infinite graph dimension gives $U_n=1$ for all positive $n$ and needs a
+      separate convention.
+\item The finite Python checks for saturation and powers test gap products,
+      parameter choices and counting identities.  They do not prove the
+      infinite-class Ramsey reduction or the analytic rate argument.  The
+      written proofs, not the computations, carry those conclusions.
+\item The project file \texttt{graph\_powers.tex} logs a correction to an
+      earlier joining inequality in the limit proof.  The current text uses
+      $G_r\ge\fl{r/t}(G_t-1)$ for finite star number.  This repaired argument
+      should be cited rather than the withdrawn stronger inequality.
+\end{itemize}
+In short, Question~2 is largely answered for binary classes and for
+graph-dimension growth in the stated second-order sense.  The main genuine
+open issue is dimension-uniform constants, plus arbitrary-label equal-curve
+phenomena beyond the finite binary example.
+
+\section{Question 3: agnostic learning curves under powers}
+
+\subsection*{Wang's separation and rate theorem}
+On $X=\{0,1\}$, $Y=\mathbb N_0$, Wang's Theorem~3.1 takes all constant
+functions and the functions $b_j(0)=0$, $b_j(1)=j$.  The two single-task
+deterministic curves coincide exactly, while the product of the second class
+has rate $\min\{1,\sqrt{r/n}\}$.  Theorem~3.2 then gives, for a nonsingleton
+class with finite $d=\DS(C)$ and $v=\Ndim(C)$,
+\[
+  E_C(n)\asymp \min\left\{1,\frac dn+\sqrt{\frac vn}\right\}.
+\]
+This is Wang's theorem, not a new result of the project.  The project uses it
+to classify the two possible power rates and to compare equal-curve pairs.
+
+\subsection*{Two regimes in the countable deterministic model}
+Assume $C$ is a nonsingleton class of total functions on countable discrete
+spaces and $E_C(n)$ is deterministic agnostic minimax excess risk.
+\begin{theorem}[project, \texttt{agnostic\_powers.tex}]
+With universal constants, for all $n,r\ge1$,
+\[
+  E_{C^{\otimes r}}(n)\asymp
+  \begin{cases}
+    E_C(n),&\text{if distinct concepts of }C\text{ differ everywhere},\\
+    E_C\bigl(\ceil{n/r}\bigr),&\text{if two distinct concepts agree somewhere.}
+  \end{cases}
+\]
+If $Y$ is finite, the first case is equivalent to $E_C(1)<1/4$.  For any
+countable $Y$, the two cases are separated by the square at one example:
+in the first case $E_{C^{\otimes2}}(1)\le1/4$, while in the second
+$E_{C^{\otimes2}}(1)\ge1/3$.
+\end{theorem}
+The dimension passage is plausible: in the everywhere-differing case both
+$\DS$ and $\Ndim$ remain one under products.  In the agreement case, a common
+input and a disagreement produce an $r$-axis binary box, while pinning an
+input of a witness preserves one fewer dimension on every axis, yielding
+$\tfrac12 rd\le\DS(C^{\otimes r})\le2rd$ and
+$\tfrac12 rv\le\Ndim(C^{\otimes r})\le rv$.  Substitution into Wang's rate
+and comparison with $E_C(\ceil{n/r})$ gives the displayed formula.  The
+one-sample separation at $1/3$ is proved by a finite four-cycle argument on
+the product square.
+
+\subsection*{Exact classification of equal deterministic curves}
+The strongest new classification in this part is the following.  Let $A$ be
+a nonsingleton whose distinct concepts differ everywhere, and $B$ a class
+with some two distinct concepts agreeing somewhere.  Then the entire curves
+$E_A,E_B$ agree at every $n\ge1$ if and only if the values at $n=1$ and
+$n=2$ agree separately, if and only if there is $m\in\{3,4,\ldots,\infty\}$
+such that:
+\begin{itemize}
+\item both classes have exactly $m$ concepts;
+\item the label alphabet of $A$ is infinite;
+\item every input of $B$ is either constant across the class or identifying,
+      and both kinds occur.
+\end{itemize}
+In that case the common curve is $1/4$ at $n=1$ and $L_m(n)$ for $n\ge2$,
+where $L_m(n)$ is the minimax excess risk of predicting the mode of $m$
+symbols after $n$ draws.  A minimal example is
+\[
+  A=\{00,11,22\},\qquad B=\{00,01,02\}
+\]
+on two inputs with countably infinite labels.  Restricting the labels to
+three symbols preserves exact equality for $n\ge2$ but changes $A$'s
+one-sample value.
+
+The proof combines two parts: first, a one-observation classification below
+$2/7$ (below); second, an analysis of deterministic mode rules on
+constant/identifying inputs.  The assertion that $m\ge3$ is necessary is
+because with two concepts on each side the finite alphabet constraints or the
+$n=1$ values prevent exact equality.  The infinite label alphabet for $A$ is
+needed because an identifying class with finite $q$ has one-sample value
+$(q-1)/(4q)<1/4$, while an agreement class has $E_B(1)\ge1/4$.
+
+\paragraph{Sharp comparison of two product risks.}
+The largest possible ratio $E_{B^{\otimes r}}(n)/E_{A^{\otimes r}}(n)$ over
+pairs with identical complete curves is
+$\Theta(\sqrt{\min\{n,r\}})$ in the countable deterministic model.  This is
+attained by the three-concept two-input pair above.  It should not be
+confused with Wang's Corollary~3.3, which compares one product risk with its
+own marginal and obtains $\min\{r,\sqrt n\}$.  If both alphabets are finite,
+the two regimes cannot be mixed with exact equal curves, so the ratio is
+bounded.
+
+\paragraph{Randomization changes the minimal examples.}
+If private randomization is allowed, even the binary-alphabet pair
+$\{00,11\}$ and $\{00,01\}$ has identical full randomized curves and the
+same order of product separation.  Thus the deterministic classification,
+and its requirement of three concepts and an infinite alphabet on the
+identifying side, genuinely depends on the deterministic convention.
+
+\subsection*{The two-sample boundary games and the partial-assignment game}
+At one observation, for a nonsingleton with finite alphabet size $q$:
+\begin{itemize}
+\item if every pair differs everywhere, the exact risk is
+      $a_q=(q-1)/(4q)$, and $a_\infty=1/4$;
+\item if two concepts agree somewhere and differ elsewhere, the risk is at
+      least $1/4$.
+\end{itemize}
+Below $2/7$, the only possible structures besides the one-partition
+identifying case are two configurations: the ``path'' with joint images
+$\{00,10,01\}$ and the ``square'' $\{0,1\}^2$ with binary labels and no
+constant input.  At two observations their deterministic minimax risks have
+exact one-variable forms:
+\[
+\begin{aligned}
+  V_{\rm path}
+   &=\max_{0\le b\le1/2}\left\{
+       b(1-b)^2+\frac{(1-3b+3b^2)^2}{8(1-b)}
+     \right\}\approx0.172574,\\
+  V_{\rm square}
+   &=\max_{0\le g\le1/2}
+     \frac{1+6g-7g^2-8g^3+8g^4}{8(1+g)}
+     \approx0.196889.
+\end{aligned}
+\]
+They lie strictly between $1/6$ and $3/16$, and between $3/16$ and $1/5$,
+respectively, hence separate from every identifying class value
+$a_m$.  The proof contains a careful deterministic lower-bound argument
+(repeated-sample copying, rotation averaging) and rational comparisons at
+small $n$; the remaining finite inequalities are written proofs supported by
+rational computation.
+
+For the exact product of two constant/identifying structures, the author
+reduces $B_m^{\otimes r}$ at one observation to a partial-assignment game:
+a training observation reveals the target's labels on a subset $S\subseteq
+[r]$, and the comparator is a whole word whose restriction to $S$ is
+observed.  Let $W_r=\binom{r}{\fl{r/2}}$.  Then
+\[
+  E_{B_m^{\otimes r}}(1)\le 1-\frac1{W_r},
+\]
+with equality when $m>W_r(W_r-1)$ (and with the obvious one-observation
+formulas for $r=2$).  The upper bound uses symmetric chains in the Boolean
+lattice; the lower bound places mass on middle-layer restrictions avoiding
+cross-predictions.  This is a new small-sample result, but it does not
+determine the full two-parameter game $E_{B_m^{\otimes r}}(n)$ for general
+$n,r$.
+
+\subsection*{Audit and open parts}
+\begin{itemize}
+\item All exact classifications in this section are for the countable
+      discrete deterministic model.  They do not automatically extend to
+      measurable spaces, randomized learners, or arbitrary improper hypothesis
+      spaces.
+\item The statement ``the curves agree exactly iff the first two values
+      agree'' is a classification between the two structural regimes only;
+      within one regime, equal low values do not imply exact equality of all
+      subsequent curves.
+\item The finite scripts recompute mode risks and small rational games.
+      They are checks, not proofs of the general classification or Wang-rate
+      substitution.
+\item The exact behavior of the partial-assignment risk for finite $m$ and
+      general $n,r$, and especially the rate at which it approaches one at
+      fixed finite alphabet when $r$ grows, is explicitly left open in the
+      overview.
+\end{itemize}
+Thus Question~3 receives a nearly complete structural answer in the
+countable deterministic model, including a sharp worst-case comparison, but
+not a complete finite-sample solution in every model.
+
+\section{Questions 4 and 5: list widths and compression}
+
+\subsection*{The printed PAC questions are answered by Wang}
+Let $K(F)$ be realizable PAC list width (equivalently the least finite rank
+under the list-DS characterization).  Wang's Theorem~5.1(a) gives
+\[
+  K(F_1\otimes\cdots\otimes F_r)
+     =\prod_{j=1}^r K(F_j)
+\]
+in the appropriate PAC list model.  Under the matching measurability
+hypotheses that make $B$ and $K$ comparable, Wang's Theorem~5.1(b) proves
+that for total classes with prescribed finite $B(F)=a$, $B(G)=b$, the
+attainable values of the \emph{PAC} product width are precisely
+\[
+  \{\,ij : 1\le i\le a,\ 1\le j\le b\,\}.
+\]
+These are the answers to the printed COLT Questions~4 and~5.  The project's
+overview attributes them correctly to Wang.  It would be misleading to
+present them as new results of the project.
+
+\subsection*{The separate Appendix~C compression problem}
+The genuinely separate question asks for $B(F\otimes G)$, where $B$ is
+constant-record sample-compression width.  Wang's Theorem~5.3 already gives
+the general inequalities
+\[
+  \max\{B(F),B(G)\}\le B(F\otimes G)\le B(F)B(G)
+\]
+over arbitrary label alphabets, and for finite alphabets with prescribed
+$B$'s and PAC widths gives the mixed bounds.  The project adds several
+layers.
+
+\paragraph{The sample-dependent-state width $\beta$.}
+In \texttt{compression\_products.tex}, the author proves (with compactness
+and finite obstruction arguments, partially Lean-checked):
+\begin{align*}
+  K(H)&\le\beta(H)\le B(H),\\
+  \beta(F\otimes G)&=\beta(F)\beta(G),\\
+  \max\{B(F)\beta(G),\ \beta(F)B(G)\}
+     &\le B(F\otimes G)\le B(F)B(G).
+\end{align*}
+Here $\beta$ allows the finite state space and decoder to be chosen after
+the sample-size bound, but the record budget and list width stay uniform.
+This distinction is essential: finite obstruction compactness works when
+the first sample is bounded, and the fixed-decoder inequality
+$B(F\otimes G)\ge B(F)\beta(G)$ is proved by using a finite grid of a
+finite first-factor obstruction against a bounded second sample.  The
+proof correctly tracks the factor $c\,m^d$ in the number of states needed to
+encode the second sample positions.  Consequences include:
+\[
+  B(H_1\otimes\cdots\otimes H_r)\ \ge\
+    \max_{j} B(H_j)\prod_{i\ne j}\beta(H_i)
+\]
+when the factors are nondegenerate, and the corollary with $K$ in place of
+$\beta$.  In particular, if $B(F)=B(G)=2$ and a product scheme had width $3$,
+then necessarily $\beta(F)=\beta(G)=1$; equivalently, both marginal widths
+would have to drop below their compression widths in the sample-dependent
+model.  There exist partial classes with $K=P=1$ but $\beta=B=2$, including
+binary classes with linear single-label covers on every finite restriction.
+Thus the possible gap between local covers/PAC width and fixed sample
+compression can be exponential under powers: a $q$-label partial class can
+have $P=1$ and $B(F^{\otimes r})=q^r$.
+
+\paragraph{Total classes on finite alphabets.}
+In \texttt{finite\_label\_compression.tex}, for total classes on finite
+alphabets with
+\[
+  2\le k\le a,\qquad 2\le \ell\le b,\qquad
+  B(F)=a,\ B(G)=b,\ K(F)=k,\ K(G)=\ell,
+\]
+the project proves that every integer in
+\[
+  \max\{a\ell,kb\}\ \le\ B(F\otimes G)\ \le\ ab
+\]
+actually occurs.  Wang proved the inequalities and both endpoints; the new
+part is filling the interior for prescribed $K$-values.  For example, two
+classes with $B=3,K=2$ realize all of $6,7,8,9$.  If one PAC width is $1$,
+its compression width is $1$ and the other factor determines the product
+width.  The construction uses a new background label and independent erasure
+on copies of inputs, together with a simultaneous projection cost formula.
+
+\paragraph{The same class twice and the remaining square gap.}
+For a single total class with $B=a$ and $K=k\ge2$, the paper attains every
+integer from $\max\{ak,3a-2\}$ up to $a^2$ on squares and powers.  At
+$a=3,k=2$, the interval from the erasure construction is $7,8,9$; two
+different classes can reach $6$, but the construction for one repeated class
+does not.  Whether one fixed total finite-alphabet class with $B=3,K=2$ can
+have $B(F\otimes F)=6$ remains open in the manuscript.  This is a more
+specific statement than the general theorem with two independently chosen
+classes.
+
+\paragraph{The diagonal projection criterion.}
+The profile theorem in the paper \emph{All product widths by diagonals} is one of the
+most useful general organization results in the corpus.  For finitely many
+types, let $b(n)$ be the compression width of the corresponding product of
+multiplicity vector $n$, and put $a_i=b(e_i)$.  The necessary condition is:
+for every $n\ne0$ there is a set $D_n$ of $b(n)$ words over the product
+alphabets $[a_i]$, with
+\[
+  |\pi_S D_n|\le b(n(S))
+\]
+for every subset $S$ of the positions.  The sufficiency direction constructs
+countable partial classes whose product widths realize any such family of
+downward-closed word sets, using a two-palette diagonal coloring and an
+ordered host.  The necessity direction is Lean-checked
+(\texttt{ds.compression\_profile}) and the hidden-word counting step is
+Lean-checked (\texttt{ds.hidden\_count}); the coloring/host/assembly
+is written, with the diagonal table selection
+(\texttt{ds.diagonal\_tables}) Lean-checked conditional on the palette
+hypothesis.
+
+A subtle but important consequence is that a finite word diagram is only a
+combinatorial certificate for a profile, not necessarily the profile of a
+finite class.  Every finite class has compression width $1$, since the fixed
+finite state can simply name the target.  To realize a diagram such as
+$D=\{00,01,10\}$ and obtain marginal width $2$ and square width $3$, the
+construction builds a countable class with infinitely many finite stages.
+The overview states this correctly in places; it should be kept prominent,
+because otherwise readers may incorrectly infer finite classes with those
+compression widths.
+
+\paragraph{Other width models.}
+The finite-cover public-index paper proves exact lower bounds such as
+\[
+  W(F^{\otimes r})\ge 1+(2^r-1)(W(F)-1),\qquad W(F)\ge a,
+\]
+with upper $a^r$ and simultaneous extremal sequences, and exact attainable
+square widths $3a-2,\dots,a^2$ in that model.  These are genuine results for
+uniform list covers without stored records and with a public stage/index.
+They are \emph{not} theorems about constant-record compression $B$.  The
+project's catalogue correctly warns about this in several places.  Similarly,
+the rectangular-decoder theorem $R(H^{\otimes r})=B(H)^r$ concerns schemes
+whose query lists must factor coordinatewise; it implies that any saving by
+arbitrary joint lists forces unbounded VC-dimension complexity in the query
+menus, but it does not by itself settle $B(F\otimes G)=3$ or $6$.
+
+\paragraph{Open compression issues.}
+The two principal unresolved problems in this program are:
+\begin{enumerate}
+\item Can two partial classes with $B(F)=B(G)=2$ have $B(F\otimes G)=3$?
+      (Wang also states this obstruction; the project's width-$3$ structure
+      implies severe power collapses if it exists.)
+\item For a single total finite-alphabet class with $B=3,K=2$, can its square
+      have compression width $6$, or is the erasure lower bound $7$ sharp?
+\end{enumerate}
+Neither is part of the printed PAC Questions~4--5; both belong to the
+separate Appendix~C compression program.
+
+\section{Question 6: product and power dimensions}
+
+\subsection*{Ordinary DS dimension: the exact interval}
+Let $F_j$ have positive finite ordinary DS dimension $d_j$, and set
+\[
+  k_j=d_j-1,\qquad S=\sum_j k_j,\qquad K_*=\max_j k_j,\qquad r=\text{\#
+  factors}.
+\]
+The project's main new dimension theorem is:
+\begin{theorem}[project, \texttt{many\_ds\_products.tex}]
+The attainable ordinary DS dimensions of $\bigotimes_j F_j$ are exactly the
+integers in
+\[
+  \max\{K_*+1,\,S\}\ \le\ m\ \le\ r+2S-K_*.
+\]
+Every integer occurs with finite classes.  If all $d_j=d$, then the upper
+endpoint
+\[
+  (2d-1)r-(d-1)
+\]
+is attainable by the $r$th power of one class (for each fixed $r$).  There is
+one countable class $U_d$ for each $d$ that maximizes every finite product
+simultaneously, and a single finite class suffices for any prescribed finite
+range of powers.  The interval also holds for partial classes when witnesses
+are required to use only fully defined traces.
+\end{theorem}
+For $r=2$ this gives
+\[
+  \max\{a,b,a+b-2\}\le \DS(F\otimes G)\le a+b+\min\{a,b\}-1,
+\]
+and in particular every value from $4$ to $8$ for two dimension-three
+classes.  The upper bound is Wang's iterative row-density argument in
+generalized form: a finite trace of DS dimension at most $a$ has a row with
+background at most $a$ moves; fixing it removes at most $2a-1$ positions and
+leaves a witness in the remaining factor(s).  The new difficulty is the
+lower endpoint, because a joint pseudocube need not project to a
+same-size pseudocube in either factor.  The solution constructs graph systems
+with tagged edges, slots and private root colors; when a tag is freed at a
+root it can switch roles between factors at a single joint position.  The
+simultaneous multi-factor construction uses a largest factor, leaves one of
+its slots unused, and transfers singletons among blank participants.
+
+The finite explicit eight-input example has $N=827{,}463$ colored cells,
+$16N=13{,}239{,}408$ marginal functions and $64N^2$ joint rows.  The size of
+the joint table is not enumerated by the checker; its moves are verified
+from two local graph conditions.  The general proof constructs the required
+systems by induction involving paths through disjoint copies; this part is
+a written proof, while \texttt{ds.many}, \texttt{ds.all\_products} and
+\texttt{ds.main} are Lean-checked.
+
+A useful byproduct is the corrected statement in
+\texttt{line\_sums.tex}: the earlier universal half-rank estimate
+$R_1\le N/2$ for three-input tables requires a minimal-pseudocube coverage
+hypothesis; without it the sharp connected bound is
+\[
+  R_1\le\max\{N/2,(5N-8)/9\},
+\]
+with connected examples of rank $13$ on $25$ rows.  This correction does not
+affect the current product upper bound, which uses only the one-way
+row-density argument.
+
+\subsection*{Graph dimension: exact dimension one and star-number bounds}
+For graph dimension let $M(a,b)$ denote the maximum of $\GD(F\otimes G)$
+when $\GD(F)\le a,\GD(G)\le b$.  The project proves
+\[
+  M(1,b)=2b+1
+\]
+for every $b\ge0$.  The upper bound uses the laminar family of coordinate
+events supplied by the VC-dimension-one first factor; the positions split
+into groups with all subset sums, a balanced cut gives two parts each with
+$b+1$ positions, and a pattern missed by the second family on both parts
+contradicts union generation.  The lower bound uses the reflecting walk on
+$2b+1$ bits: predict $1$ at nonnegative height and $0$ at negative height;
+the family of words with negative final height has VC dimension $b$, and a
+single bit deletion after the last return to zero turns a positive ending
+into a negative one.  Thus the union of the first factor's singleton errors
+and the second word family generates the whole cube.  Both directions are
+Lean-checked (\texttt{ds.graph\_pair}).
+
+For a fixed first class $F$ of finite graph dimension with star number $s$,
+the project proves
+\[
+  b+\min\{s,b+1\}\le M_F(b)\le b+s.
+\]
+When $\GD(F)=1$ the lower bound is exact for all $b$; when $b\ge s-1$ the
+upper and lower bounds coincide at $b+s$.  Thus the star number is the
+correct fixed-factor parameter in these ranges, not just an upper estimate.
+The proof lifts the paired walk with the last position repeated and then
+uses VC dimension of the partner; the lower bound is a straightforward
+restriction of a star.
+
+For general $a,b\ge1$, disjointly combining the $(1,b-1)$ and $(a-1,1)$
+constructions gives
+\[
+  M(a,b)\ge 2(a+b)-2,
+\]
+while the Sauer bound gives, for $1\le a\le b$ and $m=M(a,b)$,
+\[
+  m\le 2b+\sqrt{2m a\ln(em/a)}.
+\]
+Consequently $M(a,b)/(a+b)\to2$ along $a/b\to0$, matching the exact
+$M(1,b)/(b+1)\to2$ endpoint.  The equal-dimension limit
+$\lim M(d,d)/d$ and even $M(2,2)$ remain open.  This is the graph-dimension
+$M(2,2)$, not the ordinary DS $M(2,2)$, which is solved (and equals $5$).
+
+\subsection*{Graph-dimension powers and graph-dimension one}
+The graph-dimension power analysis is interwoven with Question~2:
+\[
+  \max_{\GD(C)=d}\GD(C^{\otimes r})
+    =rd\bigl(\log r+\log\log r+O(1)\bigr)
+\]
+(improving Wang's $rd\log r$ upper bound), and at graph dimension one there
+is the three-regime structural classification outlined above.  The finite
+exact small powers $3$ and $6$ at $r=2,3$, together with the finite
+seven-position exclusion, are checked by finite forest enumeration; the
+classification at higher powers is analytic.  The paper also proves sharp
+fixed-length torus box/cube growth formulas as an application; those are not
+needed for the six COLT questions but are consistent with the same
+error-union encoding.
+
+\subsection*{Natarajan and Littlestone dimensions}
+The overview attributes the exact anchored product formulas for Natarajan
+and Littlestone dimensions to Wang's Proposition~4.2.  It does not claim new
+proofs for those formulas.  This is the correct attribution.  The project's
+own dimension additions are concentrated in ordinary DS, graph dimension
+and higher DS ranks.
+
+\subsection*{Higher DS ranks}
+For rank-$q$ pseudocubes, let $a=\DS_k(F)$, $b=\DS_\ell(G)$ and put
+$s=q+1$.  Wang's Theorem~7.2 identifies the threshold $q<k\ell$ for
+unboundedness and $q\ge k\ell$ for a finite bound.  The project adds the
+weighted two-factor bound
+\[
+  \DS_q(F\otimes G)+1\le (a+1)(b+1),\qquad q\ge k\ell,
+\]
+proved by grouping inputs into thin blocks and controlling the number of
+labels surviving restrictions; the two-factor statement is Lean-checked
+(\texttt{ds.rank\_upper}).  Iteration to finitely many factors is written.
+There are also new finite constructions above the threshold, for example
+three-position examples at $a=b=1$, $k=\ell=2$ and $q=5$, and mixed-rank
+examples exceeding the ordinary product maximum.  These constructions are
+substantial but do not settle every case; in particular some higher-rank
+patterns below the top remain open.
+
+\subsection*{Audit}
+\begin{itemize}
+\item The exact DS interval and the graph $M(1,b)$ theorem have no obvious
+      gap.  The boundary convention $d=0$ (singleton total class) is handled
+      separately: a dimension-zero factor can be omitted, while an infinite
+      marginal dimension forces infinite product dimension.
+\item The graph-dimension construction works for arbitrary label spaces;
+      it does not need finite-alphabet caps.  The exact ordinary DS
+      construction uses finite examples, so the finite/countable distinction
+      is harmless there.
+\item The explicit eight-input computation checks all marginal projections
+      and local move conditions for that one data set.  It is not a
+      replacement for the general construction and does not enumerate the
+      $4.38\times10^{13}$ joint rows.
+\item Lean verifies the two-factor interval, many-factor interval, universal
+      class, partial-trace extension, graph-pair identity and two-factor
+      higher-rank inequality.  The path/routing induction for general
+      higher-rank constructions and several asymptotic graph proofs remain
+      written proofs.
+\end{itemize}
+Thus ordinary DS dimension under products is essentially completely solved;
+graph dimension is solved for one marginal dimension one, asymptotic in
+several regimes, and open at general balanced dimensions; higher-rank DS is
+partially solved.
+
+\section{Verification and reproducibility audit}
+
+The project's finite checks are extensive and, on inspection, largely
+correctly scoped.  I re-ran representative Python checks and the standalone
+C++ checker for the eight-input example.  The C++ program's \texttt{--all}
+mode exhaustively checks the marginal trace projections and the local move
+rules derived from the colored-cell description; it prints a successful
+result.  The Python scripts check exact integer/rational identities in:
+fixed-marginal allocation and schedules; graph walks and pair patterns;
+uniform saturation gap products; uniform convergence powers; agnostic mode
+and rational games; compression profiles; positive supports; spare-color
+and triangle-free tables; rank-block inequalities; and many other finite
+constructions.  These runs support the finite examples and small rational
+calculations.  They do not prove the infinite/asymptotic arguments
+associated with them.
+
+The Lean development is also carefully scoped in \texttt{lean/README.md}.
+The key exported declarations reported there are:
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{4.7cm}p{2.8cm}p{6.5cm}@{}}
+\toprule
+Declaration & Role & Formalized scope\\
+\midrule
+\texttt{ds.main}, \texttt{ds.many}, \texttt{ds.all\_products}
+ & ordinary DS product & two-factor interval, sharp square, infinite/universal
+   classes, finite many factors\\
+\texttt{ds.graph\_pair}
+ & graph dimension & union cube identity $M(1,b)=2b+1$\\
+\texttt{ds.rank\_upper}
+ & higher-rank DS & two-factor product inequality for $q\ge k\ell$\\
+\texttt{ds.compression\_products}
+ & compression width & inequalities for $B,\beta$, product bounds and
+   compactness/transfer\\
+\texttt{ds.compression\_profile}, \texttt{ds.hidden\_count}
+ & profile criterion & necessity and hidden-word projection counting\\
+\texttt{ds.diagonal\_tables}, \texttt{ds.palette\_step}
+ & compression realization & table selection conditional on the coloring
+   lemma; palette lower-bound step\\
+\texttt{ds.shared\_cuts}, \texttt{ds.spare\_triangle}
+ & auxiliary combinatorics & binary partition marks; three-move triangle\\
+\bottomrule
+\end{tabular}
+\end{center}
+Important limitations are explicit in the README and should remain so in any
+summary:
+\begin{itemize}
+\item \texttt{ds.diagonal\_tables} assumes as a hypothesis the two-palette
+      coloring theorem; the coloring proof, ordered host and final assembly
+      are not all formalized.
+\item \texttt{ds.compression\_profile} proves the necessary downset/projection
+      condition, not the full sufficiency realization.
+\item \texttt{ds.hidden\_count} carries explicit hypotheses on the test
+      families; it is not an unconditional profile theorem.
+\item The full finite-alphabet compression realization, rectangular-decoder
+      theorem, fixed-class graph asymptotics, exact finite-power spectra
+      beyond selected cases and several written constructions are not
+      formalized.
+\item The declaration counts in \texttt{lean/README.md} measure proof-script
+      size, not theorem importance or coverage.  The core axioms reported
+      (\texttt{propext}, \texttt{quot.sound}, \texttt{classical.choice} for
+      most exports) are standard, but a large exported dependency graph does
+      not by itself establish that every prose claim in the companion papers
+      has been encoded.
+\end{itemize}
+No mathematical errors were found in the finite computations re-run.  The
+correct conclusion is that selected ingredients and several main finite
+combinatorial statements are machine-checked, while the complete written
+theory has not been formally verified.
+
+\section{Remaining open problems and recommendations}
+
+\paragraph{Question 1.}
+The separable/countable and finite-alphabet theory is strong.  Remaining
+issues include the general nonseparable/measurable setting, countable label
+spaces beyond finite-support approximation, sharp behavior at the
+$|Y|^2$-target boundary, and whether a deterministic single-task curve alone
+can determine the finite-support asymptotics without the extra target-count
+hypothesis.
+
+\paragraph{Question 2.}
+The binary curve is classified to constants and the exact initial segment is
+determined.  Dimension-uniform constants, exact equality of product curves
+for arbitrary (nonbinary) label spaces, and finer growth rates for
+higher-dimensional finite classes remain open.
+
+\paragraph{Question 3.}
+The deterministic countable classification and its sharp
+$\sqrt{\min\{n,r\}}$ comparison are new.  The exact finite-sample game for
+the partial-assignment experiment and the rate at which it approaches one at
+fixed finite alphabet are not solved.  Randomized and measurable extensions
+need separate analysis.
+
+\paragraph{Questions 4 and 5.}
+As printed, they are answered by Wang's Theorems~5.1 and~5.3 (with the
+standard admissibility hypotheses).  The project should continue to state
+this plainly.  In the separate compression program, the two main open
+questions are $B=2,2\Rightarrow B(F\otimes G)=3$ and the one-class square
+$B=3,K=2\Rightarrow B(F^{\otimes2})=6$.
+
+\paragraph{Question 6.}
+Ordinary DS dimension is essentially solved.  Graph dimension is solved at
+one marginal dimension one, has the $2(a+b)-2$ lower bound and
+$2(a+b)+o(a+b)$ asymptotics in unbalanced regimes, but even the graph
+$M(2,2)$ and the equal-dimension limit are open.  Higher-rank DS dimensions
+have the threshold and a sharp two-factor inequality, with some small cases
+still unresolved.  The asymptotic graph-dimension result
+$rd(\log r+\log\log r+O(1))$ and the star-number extrema are solid advances,
+subject to the written-proof status of the general constructions.
+
+\paragraph{Editorial recommendations.}
+\begin{enumerate}
+\item Add a one-line definition of $L_r$ for the degenerate $U_1<1/2$
+      case (or state that it is vacuous), and explicitly state that
+      $U_1=1/2$ means singleton or everywhere-disagreeing complement pair
+      only in the binary, nonzero-loss convention.
+\item Keep the distinction among $K$, $B$, $\beta$, $P$, $W$ and rectangular
+      $R$ visible in every headline theorem.  In particular never cite a
+      public-index cover lower bound as an ordinary sample-compression lower
+      bound.
+\item Keep the attribution table for Wang's theorems in the main overview.
+      A reader of the component papers alone could easily overattribute
+      Theorems~2.1, 2.2, 3.1, 3.2, 4.1, 5.1, 6.2 and 7.2.
+\item In every rate theorem with constants depending on $d$, state the
+      quantifier explicitly; do not write $O(1)$ as if dimension-independent.
+\item Distinguish finite combinatorial certificates from finite classes when
+      discussing compression profiles, and finite checks from general proofs
+      in the verification section.
+\end{enumerate}
+
+\section*{Conclusion}
+The collection is a serious research contribution rather than a mere
+exposition of Wang's preprint.  Its strongest new theorems are the sharp
+ordinary DS product interval, the graph-dimension one-factor formulas, the
+finite-alphabet deterministic fixed-marginal classification, the exact
+binary uniform-convergence initial-segment classification, the
+equal-curve/identical-product separations, and the compression profile
+criterion.  At the same time, the printed PAC Questions~4--5 are answered
+already by Wang, several broad questions remain open in general models, and
+the verification apparatus—while useful and honestly scoped—does not
+certify all written arguments.  With the caveats recorded above, the central
+claims appear mathematically well founded.
+
+\end{document}

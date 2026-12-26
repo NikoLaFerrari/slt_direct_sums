@@ -1,0 +1,77 @@
+\secpage{How many pairs can one layer block?}\label{two}
+Here is a sharp limit on the local tables that can be used on page~\pageref{transfer} if the individual layers have dimension at most two.
+
+\begin{theorem}\label{forest}
+A nonempty four-input table of dimension at most two with at least three moves per row has at most two forest projections on pairs of inputs. If there are two, their input pairs meet.
+\end{theorem}
+\begin{proof}
+Two disjoint forest projections are impossible. Choose a leaf in the first forest and fix its incident edge. Both moves in the other pair would have to work throughout this slice.
+
+Three pairwise intersecting pairs form a triangle or a star. In the triangle case the projection to those three inputs has at least two moves per row. All its pair projections are forests, so it has dimension at most one, contrary to Lemma~\ref{span}.
+
+For a star let $a$ be its central input and $D$ the projection off $a$. Delete from $D$ every word missing some move. We show that the words left form a nonempty pseudocube.
+
+Consider any line of $D$ of size at least two, in direction $i$. Fix the other two labels of $D$ as on this line. Draw the graph on $a,i$ of the resulting slice in the original table. It is a forest. Each deleted $i$ vertex lacks a move in a direction different from $i$ in $D$. Every original row there must therefore move at both $a$ and $i$. Thus the deleted vertex has degree at least two, and each incident $a$ vertex also has degree at least two.
+
+Take the subgraph consisting of the deleted $i$ vertices, all their $a$ neighbors, and all edges of the slice incident to those neighbors. If nonempty it is a forest with at least two leaves, all of which are surviving $i$ vertices. Hence every originally nonsingleton line still has at least two words. Such a line exists since every word of $D$ has at least two moves. Every surviving word had three moves originally and retains them, as required.
+\end{proof}
+
+This last argument also works with more inputs. If every pair containing $a$ is a forest, deleting $a$ and then all words below the original minimum activity in a single pass preserves that minimum, provided it was at least two.
+
+\secpage{A 47-row layer attaining the limit}\label{forty}
+Use four inputs $a,b,c,d$. The following tables $U,V$ of triples have 19 and 24 words.
+\[
+\begin{array}{c|l}
+U&000\ 001\ 010\ 012\ 021\ 022\ 100\ 102\ 111\ 112\\
+ &120\ 121\ 200\ 202\ 210\ 211\ 220\ 221\ 222\\[2pt]
+V&010\ 013\ 020\ 023\ 101\ 103\ 111\ 112\\
+ &122\ 123\ 202\ 203\ 211\ 213\ 221\ 222\\
+ &302\ 303\ 310\ 311\ 312\ 313\ 320\ 321
+\end{array}
+\]
+Each has exactly one missing move. In $U$ this is the first input at $001$, in $V$ the first input at $101$.
+
+For $s\ge0$ put $\lambda_s(0)=0$ and $\lambda_s(t)=t+s$ at positive $t$. Make the following rows.
+\[
+\begin{array}{ll}
+ (0,v,u+1,w) & (u,v,w)\in U\\
+ (1,\lambda_2(u),\lambda_3(v),w)&(u,v,w)\in V\\
+ (i,0,0,k)&i,k\in\{0,1\}
+\end{array}
+\]
+
+The four rows in the last line repair both missing moves. They can all change $a,d$. Of these four, $1001$ can also change $b$, and each of the others can also change $c$. All 47 rows have exactly three moves.
+
+In the $a,b$ graph the two $a$ values share just the value $b=0$. Every positive $b$ determines $a$. This gives a tree, and the same holds for $a,c$. Every triple involving $a$ contains one of these two pairs. On $b,c,d$, repeatedly deleting all current words missing a move gives the sizes
+\[
+             45,\ 44,\ 43,\ 41,\ 37,\ 33,\ 27,\ 20,\ 11,\ 3,\ 0.
+\]
+Thus the dimension is at most two. It is at least two by Lemma~\ref{span}. Theorem~\ref{forest} now shows that precisely two pairs give forests.
+
+The example uses a binary input $a$ and $6,6,4$ labels on $b,c,d$ respectively. It attains the limit on the number of forest projections. It makes no claim of minimum size.
+
+\secpage{A local count that fails}\label{counter}
+Here is a limitation on extending the proof to arbitrary private graphs. For a graph $G$ write $\rho(G)$ for its cycle rank, adding over components. At a private vertex, let $G_t,K_t$ be the two pair projections on $A,B$ of the incident layers. Write $G,K$ for their respective unions.
+
+It would be convenient if the private moves and the three required $X$ moves implied
+\[
+                 \sum_t\big(\rho(G_t)+\rho(K_t)\big)
+                       \ \ge\ 2\big(\rho(G)+\rho(K)\big).
+\]
+In fact this fails even with every word covered exactly twice. Take $G_t$ the same three-edge path for $t=0,1,2$. On the other pair take
+\[
+                  K_t=\{0,1\}\times(\{0,1,2\}\setminus\{t\})
+\]
+and use the entire product $G_t\times K_t$ at each layer. Every row has at least one move in the first pair and both in the second. Every row occurs twice. Each $K_t$ has cycle rank one and their union has cycle rank two. The proposed inequality reads $3\ge4$.
+
+This concerns just the local requirements used in the count. The example itself has dimension at least four when the index $t$ is treated as an input. On $B,t$ the entire table is a pseudocube, and a further input can be supplied from $A$.
+
+\head{Checks.}
+The results above have proofs for arbitrary finite sizes. To check the explicit examples and some instances of the linear algebra, run
+\begin{verbatim}
+python search/private_paths.py
+python search/private_paths.py --test
+\end{verbatim}
+The script uses Python 3.10 or later with assertions enabled and the local module \texttt{construct.py}. It checks the 47-row table by direct projection and deletion, checks the failed inequality, and verifies the binary equality examples in Theorem~\ref{basis}. The optional test checks nontrivial disjoint supports by exact linear algebra and exercises the path replacement on finite tables.
+\end{document}
+

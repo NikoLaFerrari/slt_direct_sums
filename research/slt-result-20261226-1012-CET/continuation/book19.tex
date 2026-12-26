@@ -1,0 +1,33 @@
+\pg{sparse}{Powers of a fixed class}{Sparsity and the first strict gain}
+A class has radius at most three if each function differs from one common reference on at most three inputs. If $r\ge3$ such factors, each of dimension at most two, reach $3r-1$, then \emph{each} factor satisfies
+\[
+      |X|\ge2r+1,\qquad |F|\ge r(r-1)/3,\qquad r-1<L^2+11L,
+\]
+where $L$ bounds the labels used at any one input in that factor. Examples with a 19-row local table achieve $2r+1$ inputs, $O(r^2)$ functions and $O(\sqrt r)$ labels together. The radius assumption is essential to the scope of these estimates.
+
+\hd{Two families of exact delays}
+For each $t\ge2$ the window construction and a second anchored construction give finite dimension-two classes with
+\band{\centering$\displaystyle
+  P_r(W_t)=2r+\fl{r/t},\qquad
+  P_r(A_t)=3r-\ce{r/t}.$}
+For $W_t$ the first gain above $2r$ occurs at $r=t$. For $A_t$ the first failure to achieve $3r-1$ occurs at $r=t+1$. The first class uses at most fourteen labels for all choices of $t$.
+
+\begin{center}
+\begin{tikzpicture}[x=.98cm,y=.31cm,font=\sffamily\small]
+\foreach \x in {1,...,11}{
+ \draw[line] (\x,0)--(\x,10);
+ \node[below,text=silt] at (\x,-.3) {\x};}
+\foreach \y in {0,2,4,6,8,10}{
+ \node[left,text=silt] at (.7,\y) {\y};
+ \draw[line,thin] (.94,\y)--(11.13,\y);}
+\draw[sea,thick] plot[mark=*,mark size=1.6pt] coordinates {(1,0)(2,0)(3,0)(4,0)(5,1)(6,1)(7,1)(8,1)(9,1)(10,2)(11,2)};
+\draw[copper,thick] plot[mark=square*,mark size=1.5pt] coordinates {(1,0)(2,1)(3,2)(4,3)(5,4)(6,4)(7,5)(8,6)(9,7)(10,8)(11,8)};
+\node[sea,right] at (11.24,2) {$W_5$};
+\node[copper,right] at (11.24,8) {$A_5$};
+\node[text=silt,above right] at (.8,10.3) {Gain over $2r$};
+\node[text=silt,below] at (6,-1.7) {Number of copies $r$};
+\end{tikzpicture}
+\end{center}
+The two schedules have the same marginal dimension and their limiting rates sum to five. They leave gaps in the middle of the spectrum at some powers.
+\seealso{\paper{sparse_powers}{Sparse powers}\enspace /\enspace\paper{cycle_windows}{Moving windows and exact delays}}
+

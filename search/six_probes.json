@@ -1,0 +1,201 @@
+[
+  {
+    "model": "two pure inputs",
+    "shape": "TBBBBB",
+    "pure_layers": false,
+    "project_cost": true,
+    "cut_caps": true,
+    "residual_rank": false,
+    "timeout": 80,
+    "variables": 16414,
+    "clauses": 139543,
+    "result": "SAT",
+    "support_size": 32
+  },
+  {
+    "model": "two pure inputs",
+    "shape": "TBBBBB",
+    "pure_layers": true,
+    "project_cost": true,
+    "cut_caps": true,
+    "residual_rank": false,
+    "timeout": 80,
+    "variables": 21630,
+    "clauses": 185995,
+    "result": "UNKNOWN"
+  },
+  {
+    "model": "two pure inputs",
+    "shape": "TTBBBB",
+    "pure_layers": false,
+    "project_cost": true,
+    "cut_caps": true,
+    "residual_rank": false,
+    "timeout": 80,
+    "variables": 33993,
+    "clauses": 289683,
+    "result": "SAT",
+    "support_size": 36
+  },
+  {
+    "model": "two pure inputs",
+    "shape": "TTTBBB",
+    "pure_layers": false,
+    "project_cost": true,
+    "cut_caps": true,
+    "residual_rank": false,
+    "timeout": 80,
+    "variables": 59778,
+    "clauses": 550578,
+    "result": "UNKNOWN"
+  },
+  {
+    "model": "two pure inputs",
+    "shape": "TTTTBB",
+    "pure_layers": false,
+    "project_cost": true,
+    "cut_caps": true,
+    "residual_rank": false,
+    "timeout": 80,
+    "variables": 100364,
+    "clauses": 1005491,
+    "result": "UNKNOWN"
+  },
+  {
+    "model": "two pure inputs",
+    "shape": "TTTTTB",
+    "pure_layers": false,
+    "project_cost": true,
+    "cut_caps": true,
+    "residual_rank": false,
+    "timeout": 80,
+    "variables": 164877,
+    "clauses": 1788984,
+    "result": "UNKNOWN"
+  },
+  {
+    "model": "two pure inputs",
+    "shape": "TTTTTT",
+    "pure_layers": false,
+    "project_cost": true,
+    "cut_caps": true,
+    "residual_rank": false,
+    "timeout": 80,
+    "variables": 264712,
+    "clauses": 3125414,
+    "result": "UNKNOWN"
+  },
+  {
+    "model": "two pure inputs",
+    "shape": "TBBBBB",
+    "timeout": 80,
+    "variables": 16894,
+    "clauses": 141178,
+    "result": "UNSAT",
+    "project_cost": true,
+    "cut_caps": true,
+    "residual_rank": true,
+    "pure_layers": false
+  },
+  {
+    "model": "two pure inputs",
+    "shape": "TTBBBB",
+    "timeout": 80,
+    "variables": 34629,
+    "clauses": 292170,
+    "result": "UNKNOWN",
+    "project_cost": true,
+    "cut_caps": true,
+    "residual_rank": true,
+    "pure_layers": false
+  },
+  {
+    "model": "two pure inputs",
+    "shape": "TTTBBB",
+    "timeout": 60,
+    "variables": 60615,
+    "clauses": 555006,
+    "result": "UNKNOWN",
+    "project_cost": true,
+    "cut_caps": true,
+    "residual_rank": true,
+    "pure_layers": false
+  },
+  {
+    "model": "two pure inputs",
+    "shape": "TTTTBB",
+    "timeout": 60,
+    "variables": 107168,
+    "clauses": 1030607,
+    "result": "UNKNOWN",
+    "project_cost": true,
+    "cut_caps": true,
+    "residual_rank": true,
+    "pure_layers": false
+  },
+  {
+    "model": "two pure inputs",
+    "shape": "TTTTTB",
+    "timeout": 60,
+    "variables": 194847,
+    "clauses": 1888104,
+    "result": "UNKNOWN",
+    "project_cost": true,
+    "cut_caps": true,
+    "residual_rank": true,
+    "pure_layers": false
+  },
+  {
+    "model": "two pure inputs",
+    "shape": "TTTTTT",
+    "timeout": 60,
+    "variables": 352192,
+    "clauses": 3403379,
+    "result": "SAT",
+    "project_cost": true,
+    "cut_caps": true,
+    "residual_rank": true,
+    "pure_layers": false,
+    "support_size": 47
+  },
+  {
+    "model": "one pure input",
+    "shape": "TTBBBB",
+    "timeout": 50,
+    "variables": 13405,
+    "clauses": 47979,
+    "result": "UNKNOWN"
+  },
+  {
+    "model": "one pure input",
+    "shape": "TTTBBB",
+    "timeout": 50,
+    "variables": 30000,
+    "clauses": 97465,
+    "result": "UNKNOWN"
+  },
+  {
+    "model": "one pure input",
+    "shape": "TTTTBB",
+    "timeout": 50,
+    "variables": 71624,
+    "clauses": 213354,
+    "result": "UNKNOWN"
+  },
+  {
+    "model": "one pure input",
+    "shape": "TTTTTB",
+    "timeout": 50,
+    "variables": 161273,
+    "clauses": 453097,
+    "result": "UNKNOWN"
+  },
+  {
+    "model": "one pure input",
+    "shape": "TTTTTT",
+    "timeout": 50,
+    "variables": 331593,
+    "clauses": 897868,
+    "result": "UNKNOWN"
+  }
+]

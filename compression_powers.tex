@@ -1,0 +1,477 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Powers of a compression class},
+pdfsubject={Mixed powers and polynomial exponents}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Powers of a compression class}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 23 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Powers of a compression class\\[2pt]and the information in pair widths\par}
+\vspace{4mm}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Zp}{\mathbb Z_{\ge0}}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fn}{\mathcal F}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\graphset}{\mathcal G}
+\newcommand{\Proj}{\operatorname{pr}}
+\newcommand{\first}{\operatorname{first}}
+\newcommand{\Supp}{\operatorname{supp}}
+
+Suppose one task requires lists of size two for compression by a bounded number of training records. If its square admits lists of size three, what can happen on all later powers?
+
+\begin{theorem}\label{binary}
+Let $B$ be the minimum width of constant-record list compression with a fixed finite set of states. If $B(H)=2$ and $B(H^{\otimes 2})\le3$, then for some $M\in\{1,2,\ldots,\infty\}$,
+\[
+                 \boxed{\quad B(H^{\otimes r})=1+\min(r,M)
+                                    \qquad(r\ge1).\quad}
+\]
+Every such sequence occurs, even for binary partial classes of VC dimension one with linear single-label covers on finite restrictions.
+\end{theorem}
+
+For general finite $q=B(H)$ the exponential rate $a$ of $b_r=B(H^{\otimes r})$ is an integer~\cite{sparse}. The residual factor $u_r=b_r/a^r$ has a gap in its possible growth.
+
+\begin{theorem}\label{powers}
+Either $u_r$ converges to a finite limit, or $u_r\ge1+r/a$ at every positive integer $r$. For $1\le a<q$ the possible pairs
+\[
+           \left(\liminf_{r\to\infty}\frac{\log u_r}{\log r},
+                 \limsup_{r\to\infty}\frac{\log u_r}{\log r}\right)
+\]
+are $(0,0)$ and all $(\alpha,\beta)$ with $1\le\alpha\le\beta<\infty$. Every $\alpha\ge1$ also occurs with $u_r=\Theta(r^\alpha)$. For $a=q$ one always has $u_r=1$.
+\end{theorem}
+
+We determine sharp bounds for every mixed power when all marginal and pair widths are prescribed, and classify the profiles when the pair lists can be taken to be forests. The constructions use the two coloring theorems and ordered templates of the companion paper~\cite{corners}. The bounds apply to arbitrary label sets. The examples can be taken partial on exactly the prescribed marginal numbers of labels, or total if arbitrary label sets are allowed.
+\secpage{Compression and word families}\label{words}
+A partial concept labels a subset of its domain. A sample is a finite set of labeled inputs agreeing with a single concept defined on them. Each class has at least one defined value. In a product the targets are chosen independently. The input and label are tuples and the label is defined when all factors are defined.
+
+A message consists of a sequence of at most $d$ actual labeled records, with repetitions and arbitrary order allowed, and a state from a fixed finite set. Every sample must admit a message such that the decoder's lists at the sample inputs contain the respective labels. The least positive uniform upper bound on the list sizes, allowing any fixed $d$ and finite state set, is $B$.
+
+Fix classes $F_1,\ldots,F_s$ of finite widths $a_i$. For a vector $n\in\Zp^s$, let $B(n)$ be the compression width of the product with $n_i$ copies of $F_i$. Put $B(0)=1$. Denote its positions by a finite set $I$ and their types by $\tau(j)\in[s]$. Write $n(S)$ for the multiplicities in $S\subseteq I$. Width is nondecreasing by fixing one valid record in each additional position and projecting outputs.
+
+\begin{lemma}[Simultaneous projections]\label{projection}
+There is a family $W\subseteq\prod_{j\in I}[a_{\tau(j)}]$ with
+\[
+            |W|=B(n),\qquad |\Proj_S W|\le B(n(S))\quad(S\subseteq I).
+\]
+If specified pair schemes are available, each two-position projection can also be required to lie in a relabeled list of its scheme.
+\end{lemma}
+\begin{proof}
+Run the marginal schemes, the optimal schemes on all nonempty subsets and any specified pair schemes. Each requested projected record is sent via an actual full record projecting to it. Their total number and the number of layouts and combined states are bounded for fixed $n$. At any query intersect the constraints on the label word. This still covers all training labels for the chosen messages. Some resulting family must have at least $B(n)$ words, or these schemes would compress at smaller width. Use only legal messages, or give malformed ones empty lists. Keep $B(n)$ words and number each marginal list injectively by its available indices.
+\end{proof}
+
+This reduction retains arbitrary query-dependent information in the schemes. The numerical labels used for the word family are local to the particular query and message.
+\secpage{Shifting and a stopping rule}\label{shift}
+Order each alphabet as an initial segment of the positive integers. A \emph{downset} contains every word obtained from one of its members by decreasing some entries. Shifting a coordinate replaces the available letters in each fiber over all other coordinates by the initial segment of the same size.
+
+\begin{lemma}\label{shifting}
+Shift every coordinate once, in any order. The result is a downset of the same size. Each projection of the result is contained in the result of shifting the original projection in the inherited order.
+\end{lemma}
+\begin{proof}
+A shift preserves the property of being downward closed in another coordinate. The fibers being shifted are nested as that other coordinate decreases and their initial segments remain nested. A shift outside a projection leaves the projection unchanged. Inside it, the projected shifted fiber is the union of initial segments, of length the largest original fiber size among the extensions. This is at most the size of the original union. Shifts preserve inclusion, giving the assertion by iteration.
+\end{proof}
+
+Thus $W$ in Lemma~\ref{projection} may be assumed to be a downset if only the numerical bounds are needed.
+
+\begin{proposition}[Stopping rule]\label{plateau}
+For any class $H$, put $b_r=B(H^{\otimes r})$. If $b_m\le m$ for some $m\ge1$ then $b_r=b_m$ for every $r\ge m$.
+\end{proposition}
+\begin{proof}
+Any $t$ distinct words can be distinguished by at most $t-1$ positions. Starting with none, add a position separating two still indistinguishable words. Each step increases the number of different projections. If a family for $r\ge m$ contained $b_m+1$ words, they would have distinct projections on at most $b_m\le m$ positions, contrary to Lemma~\ref{projection}. The reverse inequality is monotonicity.
+\end{proof}
+
+\head{The binary necessity in Theorem~\ref{binary}.}
+With two letters and pair widths at most three, a shifted word can have at most one entry equal to two. Otherwise its two positions would project to four pairs. Hence $b_r\le r+1$. If there is a first $m$ with $b_m< m+1$, then $m\ge2$ and $b_{m-1}=m$, so $b_m=m$ by monotonicity. Proposition~\ref{plateau} gives the claimed formula with $M=m-1$. In the absence of such an $m$ use $M=\infty$.
+\secpage{What all the pair widths determine}\label{pairwidth}
+Prescribe integers $a_i\ge1$ and symmetric integers $w_{ij}$ for $1\le i,j\le s$, including $i=j$, satisfying
+\[
+                        \max(a_i,a_j)\le w_{ij}\le a_i a_j .
+\]
+Write $w_{ii}$ for the desired square width. At multiplicities $n$ define $L(n)$ to be the maximum of one, the widths of all positions present and the prescribed widths of all pairs of distinct positions present. Put
+\[
+ U(n)=\max\left\{|W|:\ W\subseteq\prod_{j\in I}[a_{\tau(j)}],\
+      |\Proj_{\{j,k\}}W|\le w_{\tau(j)\tau(k)}
+                         \text{ for all distinct }j,k\right\}.
+\]
+This is a finite optimization. It makes no reference to concepts or decoders.
+
+\begin{theorem}\label{endpoints}
+For classes with the specified widths, $L(n)\le B(n)\le U(n)$ for every $n$. There is one family of classes attaining all lower bounds simultaneously, and another attaining all upper bounds simultaneously.
+\end{theorem}
+
+The inequalities are monotonicity and Lemma~\ref{projection}. For $U$ we may shift and then add every word satisfying the unary and pair restrictions of the shifted family. This cannot enlarge any of its unary or pair projections, so this gives an equivalent optimization.
+
+\head{All widths two.}
+When every $a_i=2$, form a graph on the positions with an edge exactly when the corresponding pair width equals four. In a shifted family the positions of letter two must form a clique. Conversely all cliques yield a family respecting the pair bounds, including the empty clique. Thus $U(n)$ counts cliques. For example, if the only permitted simultaneous twos are across two groups of sizes $r$ and $t$, the upper bound is $(1+r)(1+t)$.
+
+\head{A simultaneous formula.}
+Equivalently, on the types present take the graph whose distinct vertices $i,j$ are joined when $w_{ij}=4$. For each of its cliques $J$ count the nonempty choices of occurrences within each represented type. We get
+\[
+                   U(n)=\sum_{J\ \mathrm{clique}}\ \prod_{i\in J}
+                   \begin{cases}
+                      2^{n_i}-1& w_{ii}=4,\\
+                      n_i& w_{ii}<4 .
+                   \end{cases}
+\]
+The term for the empty clique is one. The next construction proves sharpness.
+\secpage{A construction from finite sets of words}\label{realization}
+For this construction a \emph{diagram} $D$ is a finite nonempty downset of words on numbered positions called tracks. Each track $j$ has a specified type $\tau(j)$ and alphabet $[q_j]$, taken to be its actual projection. We require that a word belongs to $D$ if and only if its one- and two-track projections occur in $D$. This remains true under projection, since the omitted positions may be filled with ones.
+
+Let $\mathcal D$ be any countable collection of such diagrams, with a fixed finite set of types and a uniform bound on the alphabet sizes. Assume every type occurs. For $n\in\Zp^s$ set
+\[
+        V_{\mathcal D}(n)=
+          \max_{D\in\mathcal D,\ S\subseteq\mathrm{tracks}(D),\ n(S)\le n}
+                       |\Proj_S D|.
+\]
+We count the empty projection as one. The maximum exists by integrality and the alphabet bound.
+
+\begin{theorem}[Realization]\label{realize}
+There are countable partial classes $F_i$ with $B(n)=V_{\mathcal D}(n)$ for all $n$. Type $i$ needs only as many labels as the largest $q_j$ of that type. The classes may have linear single-label covers on finite restrictions. The same widths also occur for total classes on arbitrary alphabets.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{endpoints}]
+For the minimum, use a single-track diagram of size $a_i$ per type and a two-track diagram of size $w_{ij}$ for each pair, with the indicated types. For a pair take the first $w_{ij}$ entries of an $a_i$-by-$a_j$ rectangle in row order and shrink the alphabets to the actual projections. Every permitted subset has size at most $L(n)$ after projection, and a diagram witnesses each term of $L(n)$.
+
+For the maximum take all finite diagrams that satisfy the specified unary and pair bounds. A projection still satisfies them, and extra positions can be assigned a single letter. This gives $V_{\mathcal D}(n)\le U(n)$. An optimizer after shifting and filling all permitted words as in Section~\ref{pairwidth} gives the reverse inequality. The one- and two-position diagrams above show that the prescribed entries are attained.
+\end{proof}
+\secpage{Testing every missing part of a two-track diagram}\label{cuts}
+Fix one pair projection $P\subseteq[m]\times[n]$ of a diagram. All the first row and first column belong to $P$. For every missing cell $(s+1,t+1)$ use every pair of nonempty sets
+\[
+              A\subseteq\{s+1,\ldots,m\},\qquad
+              B\subseteq\{t+1,\ldots,n\}.
+\]
+The associated test sends $(h,l)$ to $(\1_{h\in A},\1_{l\in B})$. Its image on $P$ omits $11$ by downward closure.
+
+\begin{lemma}\label{cutlemma}
+If a set $R\subseteq[m]\times[n]$ avoids having all four images on every such test, shifting both coordinates of $R$ in either order gives a subset of $P$.
+\end{lemma}
+\begin{proof}
+Shift the column coordinate within each row, then the row coordinate within each column. The shifted set contains $(s+1,t+1)$ exactly if at least $s+1$ rows of $R$ have at least $t+1$ entries. If so, one of these rows, say $i$, has $i>s$. Choose another such row $j$ since $s\ge1$. For the row test take $A=\{i\}$.
+
+Both rows have a neighbor in the tail of columns $\{t+1,\ldots,n\}$. We can choose $B$ in this tail splitting both neighborhoods.
+\begin{itemize}
+\item If both rows have a neighbor among the first $t$ columns, take the full tail.
+\item If only one does, select one tail neighbor of that row. If it is absent from the other row, add one neighbor of the other row. The row lying wholly in the tail has at least two neighbors and only one of them is selected.
+\item If both neighborhoods lie in the tail, take one common point if available, and otherwise one point from each. Each neighborhood has at least two points.
+\end{itemize}
+Rows $i,j$ now witness all four images, which is impossible. Interchanging axes proves the result for the other shift order.
+\end{proof}
+
+Consequently if each pair projection of a word family $R'$ passes the corresponding avoidance tests, shifting its coordinates yields a subset of $D$, provided the unary bounds hold. Indeed Lemma~\ref{shifting} controls each pair by its shifts in the inherited order. In particular $|R'|\le|D|$.
+\secpage{Two finite ingredients for the construction}\label{components}
+Here we use the three-corner theorem and diagonal theorem proved in~\cite[Theorems 4 and 5]{corners}. The following are their precise roles. Each ingredient supplies two finite sets and prescribed ordered tuples of distinct elements on each side.
+
+\head{Between tracks.}
+For any palette size $p$, the first ingredient supplies ordered pairs. There is a fixed four-coloring on the product of the two sets which is nonconstant on every product of two prescribed pairs. For \emph{every} $p$-coloring on the same product there are prescribed pairs whose three corners $00,01,10$ have one color.
+
+\head{Within a track.}
+For $q$ letters, the second ingredient supplies ordered $q$-tuples. There is a fixed coloring with $c(q)$ colors, independent of $p$, whose color classes on every product of two prescribed tuples are functional in one direction. For \emph{every} $p$-coloring there are prescribed tuples whose $q$ diagonal entries all have one color. In either ingredient a $p$-coloring of only one side therefore admits a monochromatic tuple.
+
+\head{Sites and symbols.}
+Fix one diagram with $r$ tracks and an integer $d\ge1$. Choose a finite loopless directed graph on $L$ sites with no opposite arcs, in which any at most $rd$ sites have a common out-neighbor. A large random tournament suffices by a union bound. At each site associate a symbol to each letter of each track. A symbol is a vector of public entries. The indexing letter is private. A configuration chooses all the ordered tuples below.
+\begin{itemize}
+\item For every pair of distinct tracks, in a fixed order, every ordered site pair $i,j$ and every test in Section~\ref{cuts}, use a separate first ingredient. Its chosen pairs $(u_0,u_1)$ and $(v_0,v_1)$ supply entry $u_{\1_{h\in A}}$ at letter $h$ on the first track at $i$, and $v_{\1_{l\in B}}$ at letter $l$ on the second at $j$.
+\item For each track and every ordered site pair $i,j$ use a separate second ingredient. The two chosen tuples assign their entries by letter at $i$ and $j$, using separate entries even when the sites coincide.
+\end{itemize}
+
+Choose an integer $M$ large enough to encode a table of lists for every site pair and every vector of fixed colors for any one pair of tracks. The track identities will be known. This bound depends only on the diagram, $L$ and the small palettes.
+\secpage{The uniformity needed against a decoder}\label{uniformity}
+At each site $i$ consider an arbitrary coloring of one query symbol per track there, with the entire indexed arrays of symbols on all predecessor sites as additional arguments. The color bound $p_0$ is fixed before choosing the finite ingredients.
+
+\begin{lemma}\label{uniform}
+We can select the finite ingredients so that for every such family of colorings there is one configuration giving the following equalities at all sites. With the actual predecessor arrays as arguments, every query word in $D$ gives the same color at $i$.
+\end{lemma}
+\begin{proof}
+This is the selection argument of~\cite[Lemma 7]{corners}, now with $r$ query symbols. Order the ingredients, choose their structures in this order and select the tuples in reverse. Extend the colorings to arbitrary combinations of entries with defaults. Later query entries use a fixed reference word of $D$ and later predecessor arrays use their selected tuples. Require the current equalities for every possible assignment of earlier entries to the other query and predecessor arguments. This is a finite vector of colors of size bounded before the current structures are chosen.
+
+If both ends have site $i$, no current entry occurs in the predecessor arrays at $i$. Use three equal corners for a between-track choice, since the current test omits $11$ on $D$. For a within-track choice use a monochromatic diagonal. Each time the entire vector of colors is made constant on the indicated inputs.
+
+If the sites are distinct and $j\to i$, first make the entries at $j$ monochromatic for the vector there. Its parameters do not involve $i$. Next select the entries at $i$ with the now specified predecessor entries at $j$. When $i\to j$ use the other order, and with neither arc choose separately. These steps use the one-side conclusions.
+
+In the final configuration change any query word in $D$ to that reference word in reverse ingredient order. Every step preserves the color by the equality chosen for that ingredient, with all predecessor parameters fixed. Intermediate vectors need not themselves occur in the template. The extension to arbitrary vectors accounts for them.
+\end{proof}
+
+\head{Decoder bound.}
+For the opposite direction, on a query involving two different tracks, the vector of fixed colors determines a list given the two actual configurations. Indeed collect all label pairs giving this vector. For each test this list avoids having all four images, even for independently selected configurations. On two copies of one track, the within-track coloring gives a functional list. In each case the table can be sent by an index in $[M]$.
+\secpage{How to make a finite obstruction}\label{obstruction}
+We give the stage construction to specify which quantifiers are uniform as $r$ grows. Use the ordered-template method of Wang~\cite[Appendix C]{wang} and the details of~\cite[Sections 6--9]{corners}. The budget to defeat is $d$ records and $2^d$ states. Increase $M$ to at least the number of earlier concepts. Take a second digraph on blocks with a common out-neighbor for any at most $rd$ blocks and directed girth greater than $2M+rd+2$, using~\cite[Theorem 11]{digraph} with reversed arcs.
+
+At each block and site there is one position per letter on every track. Order by block, site, track and then letter. Publish the order, block, site, track and symbol, with no unary letter predicate. Give each same-track pair of distinct points both ordered predictions, from $x$ to $z$ equal to the mark at $z$ unless the block of $x$ points to that of $z$, in which case predict one. Also publish the smaller of the two directed block distances when in $[M]$, and one otherwise. Use fixed cross-track data.
+
+Choose $p_0$ in Lemma~\ref{uniform} to cover tables of lists for every specification of at most $d$ recorded tuples by block, site and letter in each track, together with a state and one query block. This number is finite and independent of the symbol alphabets. Concatenate a template for every configuration, assigning default relations between templates. Apply the ordered relational Ramsey theorem~\cite[Theorem 1.1]{ramsey} successively for all induced types on at most $r(d+1)$ points to get a finite host. On every induced copy of the concatenation include the marked single-track concepts from each single template and their restrictions.
+
+For any proposed decoder color each small induced type by all decoder answers on layouts in that type, including every possible assignment of record labels and states. The bounds on these finite color counts precede the host. Obtain a copy homogeneous by type. For query site $i$ and a specification where all record sites point to $i$ and all record blocks point to the query block, the answer depends only on the query symbols and predecessor arrays. In fact all queries use this one block and site, and the query positions are ordered by track. The same-track predictions into them are one, and in reverse they are the recorded letters. All pair colors are fixed by the blocks. Other specifications can be given defaults.
+\secpage{The exact profile}\label{exact}
+Apply Lemma~\ref{uniform} to these tables and use the full grid of the selected template as the sample. Whatever the message, at most $rd$ record sites and blocks have occurred. Choose a common successor site and a common successor block. Every word in $D$ gives a query with the same answer there, forcing at least $|D|$ labels.
+
+For each diagram, each nonempty projection and each $d$, use one such stage for that projection. The stages are enumerated and disjoint. Each track in a stage is a separate part of the domain of its designated class. Every concept is supported in one such part. The lower bounds just proved and monotonicity give $B(n)\ge V_{\mathcal D}(n)$.
+
+\begin{proof}[Upper bound in Theorem~\ref{realize}]
+A full record of a nonempty sample identifies the stage and track in every coordinate. As in~\cite[Lemma 9]{corners}, in each projection either a sink predicts all labels using one record or two records can send any desired index in $[M]$. Indeed prediction errors point along block arcs. A directed cycle of errors projects to a closed walk containing a cycle. The distances from a vertex around that cycle reach every integer through $M$ and the reverse distances there exceed $M$.
+
+If every coordinate has a sink, decode all exactly. Otherwise choose the last stage with a cyclic projection. From one such projection send one index per earlier coordinate to identify a consistent earlier concept. Later coordinates have sinks. This leaves only the projections at the selected stage. If needed, use the same cyclic projection repeatedly to send one table per pair there, as in Section~\ref{uniformity}. Retain actual full records to do this. The layout and the indices of the participating coordinates require only a fixed finite state for this product.
+
+Within a single track, orient the functional pair constraints toward the determined coordinate. The tournament has a vertex reaching every other vertex~\cite[Lemma 3]{corners}. The corresponding letter determines the whole track group. For the set $S$ of represented tracks, the family of words on the determining positions passes the avoidance tests of Section~\ref{cuts}. Its size is at most $|\Proj_S D|$ for the stage diagram. This argument works at each query. Clip malformed messages to the required width. The full words are determined by these letters and the exact predictions, so $B(n)\le V_{\mathcal D}(n)$.
+\end{proof}
+\secpage{Additional properties and the binary case}\label{properties}
+The finite stages can use the sparse selection of~\cite[Sections 11--12]{corners}. The count of positions in a record is now $r$, so the exponent $e$ in the decoder count is $r(d+1)$. Choose the additional girth threshold $T$ so that $\eta(T+1/2-e)>1$ for the stage tolerance $\eta$. All stage parameters are fixed before lifting to clones. A transversal contains a failing grid by Section~\ref{obstruction}. Thus independent selection of each lift with probability $N^{e+1/2-B}$, for $N$ clones per point and $B$ positions in a template, preserves the lower bound for suitable realizations.
+
+As in that argument, on every set of $t$ points up to a fixed cutoff, at most $\eta t$ selected lifts meet the set in more than $T$ points. Smaller intersections are covered by the constant one rule and one sink rule per input and possible nondefault mark, computing the errors only on nondefault marks. Above the cutoff $t$ random single-label assignments suffice to cover all patterns of support at most $B$ on a track with at least two labels. The one-label case is immediate. Taking $\eta\to0$ gives linear local covers. The impossibility of two opposite errors implies Natarajan dimension at most one by the same two-point argument as in~\cite{corners}. Totalization by private labels preserves all product widths~\cite[Lemma C.1]{wang}. This completes Theorem~\ref{realize}.
+
+\begin{proof}[Sufficiency in Theorem~\ref{binary}]
+For one type take the diagrams of all words on $t$ binary tracks with at most one two, for every $1\le t\le M$. These diagrams are determined by their pair projections and each $r$-track projection has size $1+r$. Theorem~\ref{realize} gives the required widths. The class has VC dimension one since width two requires an input with two possible labels.
+\end{proof}
+
+\head{A large collection of exact binary profiles.}
+For a finite graph $G$, take the words whose twos form a clique. This is a diagram. A projection counts the cliques of the corresponding induced subgraph. Hence for any collection of nonempty finite graphs, there is a binary class for which $b_r$ equals the largest number of cliques in an induced subgraph on at most $r$ vertices from the collection. This gives many sequences beyond the case $b_2\le3$.
+\secpage{When every pair admits forest lists}\label{forest}
+A pair list is a bipartite graph with one vertex per possible letter on each side and one edge per listed pair. We say a pair of tasks admits forest lists if some constant-record scheme has lists which are forests at every query. For each of finitely many classes suppose every pair of types admits such a scheme, including two copies of each type.
+
+\begin{theorem}\label{forestthm}
+The possible functions $B(n)$ under this assumption are exactly the following. Choose a nonempty finite collection of arrays $\lambda$ with entries in $\Zp\cup\{\infty\}$, indexed by types $i$ and thresholds $1\le t\le a_i-1$. Then
+\[
+           B(n)=1+\max_{\lambda}
+             \sum_{i=1}^s\sum_{t=1}^{a_i-1}\min\{n_i,\lambda_{it}\},
+\]
+subject to $B(e_i)=a_i$ on the unit vectors. The rows of each array may be taken nonincreasing in $t$.
+\end{theorem}
+
+\begin{proof}[Necessity]
+In Lemma~\ref{projection} impose also the forest schemes, and use the unshifted $W$. Write $f(S)=|\Proj_S W|-1$ on subsets of the positions. This function is nondecreasing, vanishes at the empty set and is submodular. To see the last property fix distinct $j,k$ outside $S$. For each occurring assignment on $S$, the possible pairs at $j,k$ give a nonempty subgraph of a forest. Its number of edges is at most the sum of its two projection sizes minus one. Summing over assignments gives
+\[
+       f(S\cup\{j,k\})+f(S)\le f(S\cup\{j\})+f(S\cup\{k\}).
+\]
+
+In any order of the positions take the successive increments $c_j$ of $f$. They are nonnegative integers at most $a_{\tau(j)}-1$ and sum to $B(n)-1$. For any subset $S$,
+\[
+                 \sum_{j\in S} c_j\le f(S)\le B(n(S))-1 .
+\]
+Indeed omitting earlier positions can only increase the increments at the retained positions, by the displayed inequality.
+\secpage{Reducing to finitely many arrays}
+For each vector of multiplicities used in the necessity argument, put $\lambda_{it}=\#\{j:\tau(j)=i,\ c_j\ge t\}$. The sum of $\min(n_i,\lambda_{it})$ over $t$ equals the sum of the $n_i$ largest increments of type $i$, padding with zeros. Thus each array gives a lower bound at every multiplicity vector by the subset inequality and monotonicity. At the original vector it gives equality.
+
+Take the coordinatewise downward closure of these arrays in their finite-dimensional integer lattice. This does not change the maxima. Every such downset is a finite union of boxes with upper endpoints in $\Zp\cup\{\infty\}$. Indeed its complement has only finitely many minimal elements. An infinite sequence of distinct minimal elements would have a coordinatewise nondecreasing subsequence by successive passage to subsequences in each integer coordinate. To avoid lying above any of the minimal elements, choose for each one a coordinate where the entry is strictly smaller. Each simultaneous choice gives a box and there are only finitely many choices. An unbounded coordinate can be truncated at the current multiplicity without changing the displayed sum in Theorem~\ref{forestthm}. Finally sort each row, which leaves this sum unchanged. \end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{forestthm}]
+For each array and each finite cutoff, truncate all its entries at that cutoff. Form a track of type $i$ for each positive term of the nonincreasing sequence $c_{ij}=\#\{t:\lambda_{it}\ge j\}$, with $1+c_{ij}$ letters. Use the diagram where at most one track has a letter other than one. Include singleton one-letter diagrams as needed. Projection size is one plus the sum of the represented increments. Theorem~\ref{realize} gives exactly the desired function.
+
+The construction also gives forest lists. The same-track lists are functional. For distinct tracks, the two-track diagram contains only the first row and first column, so Section~\ref{cuts} uses every test avoiding the default letters. If a pair list contained a cycle, four consecutive edges could be sent to the four edges of a binary square by two binary partitions. Indeed map the successive vertices to row zero, column zero, row one, column one and row zero. In a cycle of length four the repeated vertex has consistent assignments. Extend the partitions and flip either bit as needed to give the default letters zero. This contradicts the tests. Across stages one side can be predicted exactly, which also gives a forest.
+\end{proof}
+\secpage{Consequences of the forest formula}\label{settle}
+If all pair widths are at most three, every pair has a forest scheme, since a cycle needs at least four edges. In particular for arbitrary classes with widths at most two and these pair bounds, the entire attainable spectrum of mixed powers has an equivalent description by a downward closed collection $\mathcal I\subseteq\Zp^s$. It contains zero, and $e_i\in\mathcal I$ exactly when the $i$th width is two. The formula is
+\[
+           B(n)=1+\max\left\{\sum_i m_i:\ m\in\mathcal I,\ m\le n\right\}.
+\]
+Indeed each type of width two has one threshold in Theorem~\ref{forestthm}, so take the union of the corresponding boxes with width-one coordinates fixed at zero. Conversely any such downset is a finite union of boxes. Equivalently $\mathcal I$ consists exactly of the multiplicities attaining $1+\sum_i n_i$.
+
+\head{Example.}
+Take three types and allow all multiplicities supported on at most two distinct types. Then all pairs require three labels, even pairs of identical types. The mixed width is one plus the sum of the two largest multiplicities. Replacing the downset by the whole lattice changes the width of three distinct tasks from three to four while preserving every pair width.
+
+\head{Beyond binary.}
+On any fixed ray of multiplicities $r n$, the forest formula is eventually affine in the integer $r$. Each finite threshold with $n_i>0$ has been reached, and each infinite threshold contributes $r n_i$. The maximum of these finitely many affine functions is eventually one of them. For one class of width three the profile
+\[
+                       b_r=1+\max\{2\min(r,5),r\}
+\]
+is possible. Thus a constant stretch of powers need not persist unless the stopping rule applies.
+
+\head{Why the lists matter.}
+A bound on the number of edges alone does not ensure the forest assumption once it reaches four. For example, take all binary words on arbitrarily many tracks and a separate one-track diagram of size three. The resulting width-three class has $b_r=\max(3,2^r)$ with $b_2=4$. Theorem~\ref{forestthm} rules out a forest scheme for this square.
+\secpage{The exponential rate of one class}\label{base}
+Let $q=b_1$ be finite. For use below we give the single-class argument of~\cite{sparse}, using Lemma~\ref{shifting}. Put
+\[
+           a=\max\{j\in[q]: b_r\ge j^r\text{ for every }r\ge1\}.
+\]
+The product of marginal schemes gives $b_r\le q^r$. If $a=q$ there is equality for every $r$. Assume $a<q$ and choose $k$ with
+\[
+                            b_{k+1}<(a+1)^{k+1}.
+\]
+For each $r$ fix a downset $W_r$ on $r$ positions of alphabet $[q]$, of size $b_r$, with every $m$-position projection of size at most $b_m$. Such a family exists by Lemmas~\ref{projection} and~\ref{shifting}. Call entries above $a$ special and the other letters base letters. No word can have more than $k$ special entries. Indeed their projection would contain all $(a+1)^{k+1}$ choices on some $k+1$ positions. Consequently
+\[
+          1\le u_r=\frac{b_r}{a^r}\le
+            \sum_{j=0}^{k}\binom{r}{j}\left(\frac{q-a}{a}\right)^j .
+\]
+This proves that $\lim b_r^{1/r}=a$ and bounds the polynomial exponent from above.
+
+\head{A specific obstruction.}
+Suppose for some $t$ that
+\[
+                           b_t<a^t+t a^{t-1}.                 \tag{1}\label{star}
+\]
+No projection of $W_r$ onto $t$ positions contains the whole base cube together with all words having one entry $a+1$ and the others base letters. We show that this forces all $u_r$ to be bounded, and in fact to converge. The proof uses the frequencies with which individual special positions can coexist with unconstrained base letters elsewhere.
+
+If $a=1$, inequality~\eqref{star} says $b_t\le t$ and Proposition~\ref{plateau} suffices. For $a\ge2$ and $a<q$ we necessarily have $t\ge2$ in~\eqref{star}.
+\secpage{How many positions carry appreciable mass?}
+Fix $r$ and the downset $W_r$. For each position $i$ let $p_i$ be the probability that a random word with letter $a+1$ at $i$ and independent uniform base letters elsewhere belongs to $W_r$.
+
+\begin{lemma}\label{frequencies}
+Under~\eqref{star}, in decreasing order of these probabilities,
+\[
+                     p_j\le C\exp(-c j)
+\]
+for positive constants $C,c$ depending only on $a,t$.
+\end{lemma}
+\begin{proof}
+Fix $0<z\le1$ and a position $i$ with $p_i\ge z$. Call a set $S$ of $t-1$ other positions bad for $i$ if the projection onto $\{i\}\cup S$ does not contain the word with $a+1$ at $i$ and all $a$ on $S$. For $h$ disjoint bad sets the defining event of $p_i$ must avoid $h$ independent events, each of probability $a^{1-t}$. Therefore
+\[
+                       z\le (1-a^{1-t})^h .
+\]
+The union $A_i$ of a maximal disjoint family of bad sets meets every bad set and has size at most $D=C_0\log(1/z)$ for a constant $C_0$ depending only on $a,t$.
+
+On the set of positions with $p_i\ge z$ draw arcs from $i$ to the members of $A_i$ in that set, and forget the directions. Every induced subgraph has average degree at most $2D$. By deleting a vertex of degree at most $2D$ repeatedly and coloring in reverse order, a graph of this kind on $N$ vertices has an independent set of at least $N/(2D+1)$ vertices.
+
+Such an independent set cannot contain $t$ positions. Otherwise for each one the remaining $t-1$ would avoid its $A_i$ and hence would be good. The projection of the downset would contain the entire forbidden family in~\eqref{star}, including the base cube by downward closure. Thus $N\le(t-1)(2D+1)$. Applying this to $z=p_j>0$ proves the bound.
+\end{proof}
+
+All projections used here are projections of the same family $W_r$ for the current $r$. We require no consistency of these families as $r$ varies.
+\secpage{A bounded residual factor has a limit}
+For a nonempty set $S$ of special positions let $j=\max S$ in the order of Lemma~\ref{frequencies}. Fix the special letters on $S$. The number of base assignments on its complement compatible with them in $W_r$ is at most
+\[
+                               a^{r-|S|} p_j .
+\]
+Indeed each such assignment allows the letter at $j$ to be decreased to $a+1$ and all other entries in $S$ replaced by arbitrary base letters. The resulting $a^{|S|-1}$ distinct assignments contribute to the numerator defining $p_j$, without overlaps between assignments on the complement.
+
+There are at most $q^k$ choices of the special letters and at most $\sum_{l=0}^{k-1}\binom{j-1}{l}$ supports with maximum $j$. Divide the count by $a^r$ and sum over $j>m$. By the lemma, the normalized contribution of all words with any special letter past $m$ is at most $C'\exp(-c'm)$ for constants independent of $r\ge m\ge1$. The remaining words have at most $b_m$ possibilities on the first $m$ positions and at most $a^{r-m}$ possibilities elsewhere. This proves
+\[
+                 \boxed{\quad u_r\le u_m+C'\exp(-c'm)
+                                      \qquad(r\ge m\ge1).\quad}
+\]
+Taking $m=1$ gives boundedness. Taking $r$ to infinity for fixed $m$ and then taking $m$ along a subsequence realizing the lower limit proves convergence.
+
+This establishes the necessity in Theorem~\ref{powers}. If~\eqref{star} never holds, then $u_r\ge1+r/a$ at every $r$. Otherwise the preceding proof gives convergence, with a limit at least one. In particular unbounded factors such as $\log r$ or $r^{1/2}$ are impossible.
+
+\head{An example of convergence from below.}
+With $a=2$, use diagrams on $r$ positions for all $r$, each allowing $1,2,3$. Require that a three at position $i$ forces all earlier positions to be one. These are downward pair restrictions preserved in every projection with the induced order. The size is $2^r+\sum_{i=1}^r 2^{r-i}=2^{r+1}-1$. Theorem~\ref{realize} gives this exact power sequence, so the limit need not be reached at any finite power.
+\secpage{Realizing polynomial factors with graphs}\label{weighted}
+Fix $1\le a<q$ and a countable collection $\graphset$ of finite graphs of bounded clique number $K$. Write
+\[
+         A(r)=\max\left\{\#\{\text{cliques of }G[S]\}:
+                       G\in\graphset,\ |S|\le r\right\},
+\]
+counting the empty clique. For each graph take one track per vertex with alphabet $[a+1]$. The special letter $a+1$ may occur on exactly the members of any clique, and base letters $1,\ldots,a$ are unrestricted elsewhere. These are diagrams, since the special letter is forbidden simultaneously on nonadjacent pairs. Include variants with arbitrarily many additional unrestricted tracks on $[a]$, and one separate diagram on a single track of size $q$. All tracks have the same type.
+
+For the resulting class from Theorem~\ref{realize}, for $r\ge1$ we have
+\[
+ u_r=\max\left\{\frac{q}{a^r},\
+               \max_{G\in\graphset,\ |S|\le r}
+                     \sum_{J\ \mathrm{clique\ of}\ G[S]}a^{-|J|}\right\}.
+\]
+Indeed select the tracks of $S$ and pad to $r$ positions using the unrestricted base tracks. For each choice of special positions $J$ the word count is $a^{r-|J|}$. Using fewer than $r$ tracks cannot improve it. In particular $a^{-K}A(r)\le u_r\le q+A(r)$ and $b_1=q$. The bounded option in Theorem~\ref{powers} is obtained using only base tracks and the separate singleton, giving $b_r=\max(a^r,q)$.
+
+\head{Products of clique counts.}
+The join of graphs on disjoint vertex sets adds every edge between different parts. A clique is precisely a choice of one clique in each part, possibly empty. Hence clique counts multiply, including after restriction to any subset of the vertices. A part with no edges contributes a linear factor. A family of bipartite graphs will give any exponent strictly between one and two. Joins then give all larger exponents.
+
+The diagrams here need no alphabet growing with $r$. Even $q=2$ and $a=1$ allow all the polynomial exponents and the oscillations proved below.
+\secpage{Every exponent at least one}
+For $1<\gamma<2$, take bipartite graphs on two parts of size $N$ each, choosing each possible edge independently with probability $N^{\gamma-2}$. With high probability the edge count is at least $N^\gamma/2$ by the variance bound. We claim one can also require
+\[
+                        e(S)\le C |S|^\gamma
+\]
+for every vertex subset $S$, with $C$ depending only on $\gamma$.
+
+Indeed for $s=|S|\le N$ the union bound on selecting at least $\lceil C s^\gamma\rceil$ edges among at most $s^2$ candidates gives a failure probability at most
+\[
+              \left(\frac{2\mathrm e N}{s}\right)^s
+              \left[\frac{\mathrm e}{C}
+                    \left(\frac{s}{N}\right)^{2-\gamma}\right]^{C s^\gamma}
+\]
+over all subsets of size $s$. Take $C$ large enough that $C(2-\gamma)\ge2$ and $2\mathrm e(\mathrm e/C)^C\le1/2$. This is bounded by $2^{-s}(s/N)^s$, whose sum tends to zero. For $s>N$ use the total edge count, at most $2N^\gamma$ with high probability. Fix a suitable graph for every sufficiently large $N$.
+
+There are only empty, singleton and two-vertex cliques in these graphs. Their profile therefore has $A(r)=\Theta(r^\gamma)$, taking $N=\lfloor r/2\rfloor$ for the lower bound. For an integer exponent $h\ge1$ use joins of $h$ independent sets. For $\alpha=h+\gamma$, $h\ge0$ an integer, $1<\gamma<2$, join $h$ independent sets with one of the bipartite graphs. To see the lower bound assign each part a fixed positive fraction of $r$ vertices, and for the upper bound allow each part up to $r$. The clique number is bounded by $h+2$ throughout.
+
+This proves the assertion $u_r=\Theta(r^\alpha)$ for every $\alpha\ge1$. As a concrete case a binary partial class can have compression width of order $r^{3/2}$ on its $r$th power although it has only linear local single-label covers on finite restrictions.
+\secpage{Many cliques globally and few on small sets}
+To obtain different lower and upper exponents we need graphs with many cliques whose small induced subgraphs have only linearly many cliques, even when the global exponent exceeds two.
+
+\begin{lemma}\label{random}
+For any $\beta>1$ there are constants $K,C,c>0$ and graphs on every sufficiently large number $N$ of vertices with clique number at most $K$ and at least $C^{-1}N^\beta$ cliques. Every nonempty induced subgraph on $s$ vertices has at most
+\[
+                C s^\beta(1+\log s)^C
+\]
+cliques, and at most $C s$ when $s\le N^{c/2}$.
+\end{lemma}
+\begin{proof}
+Choose $0<c<1$ with
+\[
+              \max_{j\ge1}\left(j-c\binom{j}{2}\right)=\beta .
+\]
+This maximum is continuous in $c>0$, being locally the maximum of finitely many functions. It is one at $c=1$ and unbounded as $c$ tends to zero. Choose an integer $K$ large enough that $K+1-c\binom{K+1}{2}<0$.
+
+Use the random graph with independent edge probability $p=N^{-c}$. The expected number of $(K+1)$-cliques tends to zero. For an index $h$ attaining the maximum, the expected number of $h$-cliques is $\Theta(N^\beta)$. Dividing its variance by the square of this expectation gives at most a constant times
+\[
+                         \sum_{j=2}^h N^{-j} p^{-\binom{j}{2}}=o(1).
+\]
+Indeed two candidate cliques sharing $j$ vertices have $\binom j2$ common edge requirements. For $j\le h$ the exponent $j-c\binom j2$ is strictly positive by concavity between one and $h$. This proves the claimed total lower bound with high probability.
+
+We next bound all induced subgraphs simultaneously by first controlling their numbers of edges. For any integer threshold $t\ge1$, the probability that some $s$-set spans at least $t$ edges is at most
+\[
+                   (\mathrm e N/s)^s(\mathrm e s^2 p/t)^t .
+\]
+\clearpage
+For $s\le N^{c/2}$ use $t=\lceil D s\rceil$ with $D$ larger than $8/c$. The second base is at most $(\mathrm e/D)N^{-c/2}$, so the sum of the failure bounds tends to zero. For all $s$ use
+\[
+                 t=\lceil D s\log N\max(1,ps)\rceil .
+\]
+The second base is at most $\mathrm e/(D\log N)$ and again summation gives $o(1)$. Fix a graph on which all the conclusions hold.
+
+For a set of size $s\le N^{c/2}$ every induced subset has a vertex of degree at most $2D$ by the first estimate. Repeated deletion gives an ordering with at most $2D$ later neighbors per vertex. A nonempty clique is specified by its first vertex and a subset of its later neighbors. This gives at most $1+s2^{2D}$ cliques.
+
+At any size $s$, the second estimate similarly gives an ordering with at most $D'\max(1,ps)$ later neighbors, $D'=2D\log N$. For $1\le j\le K$ the number of $j$-cliques in any $s$-set is at most
+\[
+               (D')^{\binom j2}\max_{1\le h\le j}s^h p^{\binom h2}.
+\]
+Indeed this holds for $j=1$. For the induction, choose the first vertex in at most $s$ ways and count $(j-1)$-cliques among its later neighbors. If $ps\le1$, the bound on their count is at most $(D')^{\binom{j-1}2+j-1}$ by induction. If $ps>1$, for each earlier exponent $h\le j-1$ we use
+\[
+                  s(D'ps)^h p^{\binom h2}=
+                      (D')^h s^{h+1}p^{\binom{h+1}2}.
+\]
+This proves the stated bound in both cases.
+
+Finally $p=N^{-c}\le s^{-c}$, so each monomial is at most $s^\beta$. For $s>N^{c/2}$ we have $\log N<(2/c)\log s$. Summing over the fixed range of $j$ and including the empty clique gives the claimed estimates after increasing $C$.
+\end{proof}
+\secpage{Two different exponents for one class}
+Fix $1\le\alpha<\beta<\infty$. Start with the graph collection realizing $\Theta(r^\alpha)$ in Section~\ref{weighted} and the following section. Adjoin a sequence of graphs from Lemma~\ref{random} at orders $N_j$ growing sufficiently rapidly. More precisely, once $N_j$ is fixed, choose $m_j>N_j$ larger than the total number of cliques in all the first $j$ added graphs. Choose $N_{j+1}$ with $N_{j+1}^{c/2}>m_j$.
+
+The combined collection has bounded clique number. Its function $A(r)$ is always at least a constant times $r^\alpha$, and at most $O(r^\beta(1+\log r)^C)$ by the uniform induced-subgraph estimate. At $r=N_j$ it is at least a constant times $r^\beta$. At $r=m_j$ the first $j$ added graphs cannot contribute more than $r$ each. In every later graph every restriction of size at most $r$ has only $O(r)$ cliques. Hence $A(m_j)=\Theta(m_j^\alpha)$. The weighted realization gives exactly the desired lower and upper logarithmic exponents. This completes Theorem~\ref{powers}.
+
+\head{Scope.}
+The profile bounds from singleton and pair widths are sharp, but there may be further constraints on intermediate profiles. For example, with $b_1=2$ and $b_2=4$ the two bounds for $b_3$ are four and eight. Graphs on at most three vertices give four, five, six and eight using the construction above. The companion \texttt{all\_widths.pdf} obtains seven by letting each input carry a letter of a hidden word. It gives the full characterization for all mixed powers.
+
+\begingroup\footnotesize\raggedright
+\begin{thebibliography}{9}
+\bibitem{digraph} Y.~Anbalagan, H.~Huang, S.~Lovett, S.~Norin, A.~Vetta and H.~Wu.
+\href{https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2015.78}{Large Supports are Required for Well-Supported Nash Equilibria}.
+APPROX/RANDOM, 2015. Theorem 11.
+\bibitem{ramsey} D.~M.~Evans, J.~Hubi\v{c}ka and J.~Ne\v{s}et\v{r}il.
+\href{https://arxiv.org/abs/1705.02379}{Ramsey properties and extending partial automorphisms for classes of finite structures}. Theorem 1.1.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. Preprint, December 2026.
+\bibitem{corners} \emph{Width three for independent factors and the full compression spectrum}. Companion draft, \texttt{width\_three.pdf}.
+\bibitem{sparse} \emph{Compression rates for products and linear local covers}. Companion draft, \texttt{sparse\_compression.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}

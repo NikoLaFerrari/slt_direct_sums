@@ -1,0 +1,53 @@
+\secpage{Edge tuples with a color}\label{systems}
+Use finite loopless multigraphs $G_i$ for $i\in[k]=\{1,\ldots,k\}$. The graph $G_i$ has edge set $E_i$ and a distinguished vertex $0$, its \emph{root}. Edges with the same endpoints can have different names. A \emph{cell} in the projection on $i,j$ is a pair of edges $(e,f)$.
+
+\head{Stability.}
+A nonempty set of cells is \emph{stable} if, for every $(e,f)$ in the set and each endpoint $x$ of $e$, there is another edge $e'\ne e$ at $x$ with $(e',f)$ in the set, and likewise at both endpoints of $f$. Equivalently, on fixing either edge, the graph of choices of the other edge has minimum degree two on its used vertices whenever nonempty. The tests include the roots.
+
+A relation \emph{peels} if it has no stable subset. One can check this by repeatedly deleting any failing cell. No deletion touches a stable subset. An elementary observation we will use frequently is that if a fiber lies in a graph together with a simple path attached only at its last vertex, no edge of the path can belong to a stable subset. Take the first used path edge from the free end.
+
+\head{A system of width $k$.}
+Let $Z$ be a set of at least two colors. Consider a finite relation
+\[
+           H\ \subseteq\ E_1\times\cdots\times E_k\times Z
+\]
+using every color. A color can be viewed as an edge of a further graph with two vertices and $|Z|$ parallel edges. Thus the stability test on pairs $(e,z)$ requires an alternative edge at each endpoint of $e$ with $z$ fixed, and a different color with $e$ fixed.
+
+We will impose the following conditions.
+\begin{description}\setlength{\itemsep}{3pt}
+\item[(R)] Fix the color and every edge except $e_i$. Whenever the fiber of choices for $e_i$ is nonempty, it uses the root and every used nonroot vertex has degree at least two.
+\item[(P)] The projection onto any two different entries peels. This includes the edge--color projections.
+\item[$(\mathrm C_r)$] For every $J\subseteq[k]$ with $|J|\le r$, each occurring tuple of edges on $J$ appears with at least two colors, allowing the other edges to vary.
+\end{description}
+Since we use at least two colors, the empty tuple makes \Cprop{0} automatic. At $r=k$ every full tuple has a color move. Notice that (R) exempts the root from the degree requirement and (P) gives no exemption.
+
+\begin{proposition}\label{exist}
+For every $k\ge0$ there is a system satisfying \textup{(R)}, \textup{(P)} and \Cprop{k}.
+\end{proposition}
+
+\secpage{From the system to a product}\label{product}
+Assume Proposition~\ref{exist} and take its relation $H$. For each row $(e_1,\ldots,e_k,z)$ choose a bit $b_i$ and one endpoint $x_i$ of $e_i$ independently for each $i$. Use the following three inputs per graph, followed by a color input and a constant.
+\[
+ \begin{aligned}
+           A_i&=(b_i,e_i), & X_{i,b_i}&=x_i, & X_{i,1-b_i}&=0,\\
+           Z_*&=z, & c&=0 .
+ \end{aligned}
+\]
+Call the resulting class $F_k$. Labels at distinct inputs may be placed in a common finite alphabet by taking a disjoint union. We call $A_i$ the tag and the two $X$ inputs its slots.
+
+\begin{lemma}\label{dimension}
+$\DS(F_k)=k+1$.
+\end{lemma}
+\begin{proof}
+Fix an edge tuple with two colors and fix the bits. The chosen slots and the color give a binary cube. For the upper bound, a pseudocube cannot use both slots of one graph. The possible pairs of slot values have at most one nonzero entry, so the bipartite graph on their labels is a forest. A two-input pseudocube would have minimum degree two. The constant also cannot occur.
+
+Suppose a pseudocube uses $k+2$ inputs. If it retains $Z_*$, it must retain at least one tag together with one of its slots. Otherwise it must retain at least two such pairs. Project to one pair and $Z_*$ in the first case, or to two pairs in the second.
+
+Within each retained pair the tag bit is forced to point to the retained slot, since otherwise this slot could not move at fixed tag. At every used edge and color, or pair of edges, all endpoint choices must occur. Indeed a slot move with the edge fixed has just one alternative, so one can change either endpoint independently. Tag moves now give the required alternative edge at every endpoint. In the first case the color moves give alternative colors as well. This is a stable subset forbidden by (P).
+\end{proof}
+
+\head{The square.}
+Pair all $3k$ tag and slot inputs with their counterparts. Add the pairs $(Z_*,c)$ and $(c,Z_*)$. Keep all pairs of rows with opposite bits at every graph. Every slot can move on the side using it. For a paired tag, if one side has a nonzero endpoint, change its edge at that endpoint by (R). If both endpoints are zero, flip both bits, preserving both slot values on each side. Each private color can change by \Cprop{k}. These are all $3k+2$ moves.
+
+Thus $\DS(F_k\otimes F_k)=3k+2$ by the upper bound. Putting $k=a-1$ gives $3a-1$ on a domain of that size.
+

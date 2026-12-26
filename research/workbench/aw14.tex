@@ -1,0 +1,12 @@
+\secpage{Alphabets and finite restrictions}
+This proves Theorem~\ref{family}. The positions in each stage may have many different marks carrying the same visible letter. No learner has access to an extra record containing a mark. A table of possible pairs of marks is sent using an index in the ordinary distance colors, and evaluating it uses the public symbols at the query.
+
+\head{Linear covers.}
+As in~\cite[Sections 11--12]{corners}, one can make the local single-label cover numbers at most $1+(a_i-1)t+o(t)$ on $t$ inputs of type $i$. We recall the estimates to clarify that the use of marks has no effect on sparsity. Fix a stage tolerance $\eta>0$. Take $e=r(d+1)$ and choose an additional girth bound $T$ with $\eta(T+1/2-e)>1$ and $T>e$. Let a single template have $b$ positions. Replace every point of the host by $N$ clones. A lift of a marked template chooses one clone over each of its positions with all data inherited.
+
+Independently retain each lift with probability $N^{e+1/2-b}$. Every transversal of clone groups contains a failing grid for each proposed decoder by Section~\ref{lower}. A given decoder therefore fails on at least $N^b$ lifts by counting extensions to transversals. There are only $\exp(O(N^e))$ decoders with the stage budgets. A union bound shows that with high probability every such obstruction survives.
+
+For any fixed cutoff $T_0$, every set of $t\le T_0$ points meets at most $\eta t$ retained lifts in more than $T$ points each with high probability. Indeed a given set has $O(N^{b-T-1})$ candidate lifts for such intersections. Sum the bound $O(N^{-(T+1/2-e)(\lfloor\eta t\rfloor+1)})$ over $O(N^t)$ sets. Smaller intersections admit the default or a sink rule on nondefault marks. All predictions into the default letter are correct. For larger sets, $t$ random maps on an alphabet of size $a_i\ge2$ cover all partial patterns of size at most $b$ with positive probability for large enough $T_0$, since the failure probability is at most $(b+1)(a_i t)^b\exp(-t/a_i^b)$. Now take $\eta\to0$ and share the default rule across disjoint tracks.
+
+\head{Total classes.}
+Giving each partial concept an exclusive new label at undefined points preserves every product width~\cite[Lemma C.1]{wang}. A private label in a sample identifies that target by one record. Compress the remaining subproduct by monotonicity. Restricting to ordinary labels gives the converse.

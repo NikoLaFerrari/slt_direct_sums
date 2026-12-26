@@ -1,0 +1,27 @@
+\secpage{Selecting sparse copies without losing the obstruction}
+Let $X_0$ be finite and let $\mathcal J$ be a nonempty finite family of marked $m$-element subsets of $X_0$. Marks may specify labels and a partition into tracks. Put $X_N=X_0\times[N]$. A lift chooses one point over each of the $m$ original points, with the original marks retained. A \emph{transversal} of $X_0$ chooses one point over each element of $X_0$.
+
+\begin{lemma}\label{sparse}
+Fix integers $1\le t<m$, $T\ge t$, $L\ge1$ and $\delta>0$ with
+\[
+                         \delta(T+\tfrac12-t)>1 .
+\]
+For each $N$ let there be at most $\exp(O(N^t))$ tests on the lifts. Suppose that for each test, every transversal contains a lift passing the test. Then for all sufficiently large $N$ a subfamily of lifts has both properties below.
+\begin{enumerate}
+\item Every test is passed by some selected lift.
+\item Every $U\subseteq X_N$ of size $u\le L$ meets at most $\delta u$ selected lifts in more than $T$ points each.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Select each lift independently with probability $p=N^{t+1/2-m}$. Write $v=|X_0|$. For each test the $N^v$ transversals contain at least $N^m$ distinct passing lifts, since each lift extends to $N^{v-m}$ transversals. The chance of losing a test is at most
+\[
+                    \exp\big(O(N^t)-N^{t+1/2}\big)
+\]
+after summing over tests.
+
+If $T\ge m$ the second property is automatic. Otherwise, fix $1\le u\le L$ and $U$ of size $u$. At most $O(N^{m-T-1})$ candidate lifts meet $U$ in at least $T+1$ points. Indeed one can name the base copy, the $T+1$ positions and their values in $U$ in a bounded number of ways. Only the remaining positions are free. All constants here may depend on $L$, the base system and the other fixed parameters.
+
+Put $b=\lfloor\delta u\rfloor+1$. By a union bound over $b$ distinct candidates the probability at least $b$ survive is $O(N^{-(T+1/2-t)b})$. There are $O(N^u)$ choices of $U$. Since $(T+1/2-t)b>u$, the resulting sum tends to zero, also after summing over the fixed range of $u$. Both properties therefore hold simultaneously with probability tending to one.
+\end{proof}
+

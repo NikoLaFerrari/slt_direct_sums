@@ -1,0 +1,16 @@
+\secpage{Why six inputs arise}\label{basic}
+A product prediction at $(x,z)$ is $(f(x),g(z))$. Let $W$ be a pseudocube on eight such inputs, both marginal dimensions being at most three. Each participating marginal row has at least five moves. Otherwise, holding that entire row fixed would force a pseudocube of dimension at least four in the opposite marginal. Projecting each joint move on an inactive marginal input gives the required opposite move. A marginally shattered list cannot repeat an original input.
+
+If two positions are constant in one marginal, deleting them leaves the six-input table of interest in that marginal. If the opposite marginal also has two constant positions, these must be elsewhere. At those two private inputs every participating row of our table must move. Thus we arrive at the hypotheses on activity on page~1, before the thinness assumptions.
+
+\head{Three useful observations.}
+For the rest of the note take any nonempty six-input table of dimension at most three with at least five moves per row.
+
+\begin{enumerate}
+\item Every label in a two-input projection has at least two partners. Otherwise one fixed label makes another input constant, forcing all four remaining moves in the slice.
+\item Suppose that in a projection to inputs $i,j,k$ an occurring $(i,j)$ determines the value at $k$. At that triple each of $i,j$ has at least \emph{three} choices when the other two labels of the triple are held fixed. Indeed, every row over the triple must have all five moves other than $k$. The three omitted inputs give a pseudocube. If $i$ had just two choices, moving at $i$ would copy that entire pseudocube at the other label, giving dimension four. One choice cannot supply a move. The argument for $j$ is identical.
+\item In particular a thin three-input projection has exactly two rows on every nonempty line. More generally, suppose $p$ always moves and over each $(a,b)$ there are at most two $p$ labels. Then every nonempty line in the projection on $p,a,b$ has at least two rows. A singleton in $a$ or $b$ would contradict observation 2, using the bound on $p$.
+\end{enumerate}
+
+We repeatedly use the fact that a Cartesian product of two pseudocubes on disjoint inputs is a pseudocube.
+

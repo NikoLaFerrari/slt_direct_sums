@@ -1,0 +1,30 @@
+\secpage{Can zeros disappear into the other coordinates?}\label{transfer}
+\begin{lemma}[Transfer of zeros]\label{transferlemma}
+Let $g_j$ take values in $[0,1]$ on finite sign cubes of increasing dimension. Suppose its Fourier coefficients converge on every fixed finite set to those of $g$ on the countable sign cube. For constants $0<\rho<1$ and $C<\infty$ assume
+\[
+        \sum_U \rho^{-2|U|}\widehat g_j(U)^2\le1,\qquad
+        \sum_{U\ni i}\widehat g_j(U)^2\le C/i .
+\]
+Then $\displaystyle\limsup_j\Pr(g_j=0)\le\Pr(g=0)$.
+\end{lemma}
+
+\begin{proof}
+Work on a subsequence realizing the upper limit. Choose $k_j\to\infty$ sufficiently slowly that
+\[
+               m_j=\E[g_j\mid x_1,\ldots,x_{k_j}]
+                          \longrightarrow g\quad\text{in }L^2
+\]
+on the common sign cube. This is possible since every fixed truncation in the first coordinates converges and those of $g$ converge to $g$.
+
+Replace all variables after $k_j$ in the multilinear Fourier expansion by independent standard Gaussians to obtain a random variable $Q_j$. We claim that for any bounded smooth test function $\phi$ with bounded first three derivatives,
+\[
+                     \E\phi(g_j)-\E\phi(Q_j)\longrightarrow0 .
+                     \tag{2}\label{inv}
+\]
+Here is the low-influence replacement argument, in the spirit of~\cite{moo}. First truncate to degree $D$. On either distribution the $L^2$ norm discarded is at most $\rho^{D+1}$, by orthogonality of the multilinear monomials. For a replacement at coordinate $i$ write the truncated polynomial as $A+x_i B$. The constant, linear and quadratic terms of Taylor expansion around $A$ agree in expectation, since $x_i$ is independent of $(A,B)$ and both laws have the same first two moments. The difference is at most a constant times $\E|B|^3$.
+
+Under any mixture of independent standard Gaussians and fair signs, a multilinear polynomial $B$ of degree at most $D$ satisfies
+\[
+                 \|B\|_4^2\le \sum_U 3^{|U|}\widehat B(U)^2
+                              \le 3^D\|B\|_2^2 .
+\]

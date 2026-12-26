@@ -1,0 +1,16 @@
+\secpage{Combining the ingredients}\label{construct}
+For each $H_i$ take the $k_i$-label functions on the positive integers that are one outside a finite set. Add a separate copy of $J_{h_i}$ from Proposition~\ref{universal}, taking $J_1$ constant. Each concept is undefined off its own piece. Add finite stages in the same manner, each with its own tracks. Visit every $u\in\mathcal U$ and every pair $(v,r)$ from page~\pageref{pieces} infinitely often, one visit per stage. Make the following choices at stage $j$.
+\begin{itemize}
+\item Choose $M_j$ large enough to index every ordered tuple of at most $j$ concepts from strictly earlier finite stages with their track identities.
+\item Use a strictly increasing cutoff $T_j$ greater than $j$ and the total number of concepts from strictly earlier finite stages. Use exponent $D=j$ for a local cover stage.
+\end{itemize}
+Only the finite stages enter those choices. Factor $i$ needs at most $\max_{v\in\mathcal V}v_i$ labels, since this bounds $h_i$ and also every $u_i$ by the comparison on the $i$th unit vector.
+
+\head{The two smallest widths.}
+On the union of finite stages $\cb=1$. At a fixed sample bound all sufficiently late tracks allow exact prediction with a common bounded number of records and states. Earlier tracks form a finite family that the state can handle. One sample point identifies the track. Therefore $K=1$ there. Taking the maximum over the three pieces gives $K(H_i)=k_i$ and $\cb(H_i)=h_i$. For $K$ this uses the fact that a trace on a nonempty set is confined to a single piece, and for $\cb$ a record identifies the piece.
+
+\head{Lower bounds on $P$ and $B$.}
+Fix multiplicities $n\ne0$. At visits to $u$, the common input size bound and grid inequality in Section~\ref{grid} give $P(n)\ge u^n$. Use the same hard restrictions repeatedly for repeated factors. At visits to $(v,n)$, the compression obstructions with $j$ tending to infinity force $B(n)\ge v^n$. These are restrictions of the independent products, so both lower bounds survive adding all the other pieces.
+
+\head{Upper bounds.}
+The products here allow arbitrary paired samples, including those that omit most of the Cartesian grid. We give the arguments for these samples explicitly.

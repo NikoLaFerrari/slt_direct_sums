@@ -1,0 +1,25 @@
+\secpage{How to use all but one of the vertex colors}\label{lower}
+Suppose $G$ has $m$ edges and $q\ge2$ vertices. Write $H(G)$ for the class on page~\pageref{class}. Use $l=m+q-1$ factors, aligning the two inputs of every edge across them. Add one position per factor using its color input and the constant in all other factors. This gives
+\[
+                  2m+l=3l-2(q-1)
+\]
+positions. Give each pair to a different factor. The remaining $q-1$ factors, called spares, are blank with distinct vertex colors. Keep all such assignments, all legal occupied rows and all distinct color choices for the spares.
+
+A spare can change its color to the missing vertex. Every occupied factor can change its color and switch the end of its local edge. At a nonroot end another tag is available, and at the red root the two tags $a,b$ are available.
+
+Consider a blue or green root with vertex color $x$. If a spare has color $x$, transfer the pair to it. Otherwise $x$ is the missing vertex and a spare has the color of the other endpoint of the pair. Transfer the pair to that spare. In either case the old owner becomes blank at its current color and the new owner uses the appropriate root tag in its own color. The resulting spares still have distinct colors. This is a move at just the joint tag.
+
+\head{Counting.}
+With fixed positions there are
+\[
+                   l!\,q\,24^m
+\]
+different rows. Choose the ordered owners of the $m$ pairs, one occupied row per pair and the distinct colors of the remaining factors. Each choice can be recovered from the joint labels.
+
+\head{The example.}
+Take the graph on page 1. There are $24\cdot8+4=196$ functions on $2\cdot8+2=18$ inputs. The color uses twelve labels and one may use the same alphabet at every input. For $l=11$ this gives 27 positions. Append one factor using a square on its own two positions, querying the constant in the other group. Thus
+\[
+                   P_{11}\ge27,\qquad P_{12}\ge29 .
+\]
+This construction only uses independence of the factors. No consistency between their colors is required of the product class itself.
+

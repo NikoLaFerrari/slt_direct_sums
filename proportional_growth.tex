@@ -1,0 +1,428 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={When tasks and sample size grow together},
+pdfsubject={Limits for realizable risk, agnostic risk and uniform convergence}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}When tasks and sample size grow together}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 25 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Learning curves when tasks and\\[2pt]sample size grow together\par}
+\vspace{2mm}
+{\large\color{navy}Limit formulas for realizable risk, agnostic risk and uniform convergence\par}
+\vspace{4mm}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rnd}{\mathrm{rnd}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GD}{\operatorname{Gdim}}
+\newcommand{\profile}{\mathcal V}
+\newcommand{\Rlim}{\mathcal R}
+\newcommand{\Elim}{\mathcal E}
+\newcommand{\Ulim}{\mathcal U}
+\newcommand{\Ndim}{\operatorname{Ndim}}
+In a product of $r$ learning tasks a predictor must get the entire answer right. What happens when $r$ is of the same order as the number $n$ of training examples? Rate estimates can put a risk between two positive constants throughout this range. We identify a limiting function, with a formula in terms of finite blocks.
+
+\begin{theorem}\label{top}
+Let $\HH$ be any nonempty class on countable discrete spaces. Take $n\to\infty$ with $r/n\to t\in(0,\infty)$. In the model on the next page,
+\[
+ \begin{aligned}
+ R_n(\HH^r)&\longrightarrow\Rlim(t),&
+ E_n(\HH^r)&\longrightarrow\Elim(t),\\
+ U_n^+(\HH^r)&\longrightarrow\Ulim^+(t),&
+ U_n^-(\HH^r)&\longrightarrow\Ulim^-(t).
+ \end{aligned}
+\]
+These four functions are nondecreasing, continuous and concave on $(0,\infty)$. The first two limits are unchanged by private randomization. The gap for either risk is at most $(C/n)e^{-c n L}$ at randomized value $L$ (Proposition~\ref{detgap}). Absolute uniform deviation $U_n(\HH^r)$ tends to $\max\{\Ulim^+(t),\Ulim^-(t)\}$. The convergences are uniform on compact subintervals of positive ratios.
+\end{theorem}
+
+Each of the four functions is a supremum of values at finite powers, allowing one known labeled example and a Poisson sample size. Theorem~\ref{formula} gives the formula and uniform error bounds at each power. The limiting functions depend on the class. In particular there is no assumption that a marginal learning curve determines them.
+
+This addresses the distribution-free realizable question on page 2 and numbered Questions 2 and 3 of Hanneke, Moran and Waknine~\cite{colt}. The fixed-input-law experiment in Question 1 has a different product constraint.
+\secpage{The four quantities}\label{model}
+Take a nonempty class $\CC\subseteq Y^X$ of total functions, where $X,Y$ are nonempty countable discrete spaces. For $h\in\CC$ and a record $z=(x,y)$ write $S_h(z)=\ind\{h(x)=y\}$. A law $P$ of records is realizable if each finite subset of its positive-mass records can be labeled simultaneously by a member of $\CC$. This is equivalent to almost sure consistency of every finite independent sample.
+
+A learner sees $n$ ordered independent records of law $P$ and predicts at a fresh independent test input. Let $s_P(A)$ be its expected probability of predicting the correct test label, including randomness in all observations and in the learner. Arbitrary improper predictions are allowed. Define
+\[
+  R_n(\CC)=\inf_A\sup_{P\ {\rm realizable}}(1-s_P(A)),\qquad
+  E_n(\CC)=\inf_A\sup_P\big(\sup_{h\in\CC}P S_h-s_P(A)\big).
+\]
+Here $P S_h$ denotes expectation. The learners are deterministic unless specified otherwise. Use a superscript $\rnd$ for learners with private randomness.
+
+For the empirical law $P_n$ and $\sigma\in\{+1,-1\}$, set
+\[
+ U_n^\sigma(\CC)=\sup_P\E\sup_{h\in\CC}\sigma(P_n-P)S_h,\qquad
+ U_n(\CC)=\sup_P\E\sup_{h\in\CC}|(P_n-P)S_h|.
+\]
+Using error indicators interchanges the signs. The absolute quantity is unchanged.
+
+\head{Products.}
+For $\CC=\HH^r$ both input and label are tuples. A hypothesis is a tuple of $r$ members of $\HH$, each applied to its own input. The indicator $S_h$ is the product of the $r$ correctness indicators. Only different rows of the sample are required to be independent. The law within a row is arbitrary, even in the realizable experiment subject to its consistency condition.
+
+\head{Scope.}
+The class itself may be uncountable. All suprema of functions of the countable data are measurable. No effective representation of the class or computational efficiency of the learner is assumed.
+
+\secpage{One known record and a random sample size}\label{pois}
+Call $z$ an anchor for $\CC$ if $\CC_z=\{h\in\CC:S_h(z)=1\}$ is nonempty. The learner in an anchored experiment knows $z$. The only restriction is on the class. For example in the agnostic experiment the new comparator is $\CC_z$, and the law is still completely arbitrary. In the realizable experiment consistency is required with $\CC_z$.
+
+For $\lambda>0$ take $N\sim\Pois(\lambda)$ and give the learner $N$ independent observations of the chosen law, with $N$ independent of that law and observed by the learner. Define $V_\lambda^R(\CC),V_\lambda^E(\CC)$ by the two risk formulas using this sample and a randomized learner. The learner knows $\lambda$. The adversary must use the same law at all counts. For uniform deviations set
+\[
+ V_\lambda^\sigma(\CC)=\sup_P\frac1\lambda
+   \E\sup_{h\in\CC}\sigma
+      \left(\sum_{j=1}^N S_h(Z_j)-\lambda P S_h\right).
+\]
+Centering and normalization use the mean count. All four values lie in $[0,1]$. For example, each signed process has mean zero at a fixed hypothesis and the maxima are bounded above by $N$ or $\lambda$ before division.
+
+\head{A finite block of tasks.}
+For a choice $D\in\{R,E,+,-\}$ use $V_\lambda=V_\lambda^D$ and define
+\[
+             W_m(t)=\sup_{z} V_{m/t}\big((\HH^m)_z\big).
+\]
+The supremum is over possible anchors of the product. If $z$ has coordinate records $z_1,\ldots,z_m$, then $(\HH^m)_z=\prod_i\HH_{z_i}$. Different coordinates may use different anchors.
+
+In the notation $D_n$ for the original experiment, $D=+$ means $U_n^+$ and $D=-$ means $U_n^-$. For $R,E$ either convention on randomization will give the same asymptotic formula. The value in the definition of $W_m$ always uses randomization for these two choices.
+
+\secpage{The formula and finite-sample errors}\label{expression}
+\begin{theorem}\label{formula}
+For each of the four choices, the corresponding limit in Theorem~\ref{top} is
+\[
+             \boxed{\quad\profile(t)=\sup_{m\ge1} W_m(t)
+                  =\lim_{m\to\infty} W_m(t).\quad}
+\]
+At the actual power $r$ and sample size $n\ge2$,
+\[
+   \left|D_n(\HH^r)-W_r(r/n)\right|\ \le\ C
+   \begin{cases}
+     \sqrt{\log(2n)/n}&D=R,+,-,\\[2pt]
+     (\log(2n)/n)^{1/3}&D=E
+   \end{cases}
+\]
+for a universal $C$. Also $U_n(\HH^r)$ differs from the maximum of the two signed block values by at most $C\sqrt{\log(2n)/n}$, increasing $C$ if necessary.
+\end{theorem}
+
+The displayed error compares an actual power to its own block value. The convergence of the block values to their supremum is a separate step, with no universal speed asserted.
+
+\head{Why the supremum is useful.}
+Every finite block supplies a lower bound valid in the limit. Within it one can restrict to finite subclasses and finite laws. For the two risks, one may use a finite prior on finite laws and compute the optimal probability of success under the prior. One can also combine several such lower bounds by concavity. None of these lower bounds requires solving an infinite minimax problem.
+
+\head{Plan of proof.}
+We first prove a product inequality for Poisson samples. It yields the supremum and concavity. For the converse direction we show how a single known record can be arranged in each of the four original experiments. In the agnostic problem we validate predictions made from several candidate records. The two signs of uniform deviation require separate arguments because the favorable record can be present in, or absent from, the sample.
+
+\secpage{Reducing to finite experiments}\label{minimax}
+\begin{lemma}\label{finite}
+For $V_\lambda^R$ and $V_\lambda^E$ the value equals the supremum of Bayes values over finite priors on admissible finitely supported laws. The same holds for randomized fixed-sample risks. For signed deviations finitely supported laws suffice. All the Poisson values are suprema over finite subclasses.
+\end{lemma}
+\begin{proof}
+A randomized rule is described by the distribution of its answer at each history and test input. There are countably many decisions. Allow subprobability distributions with unused mass paying a certain error. They form a compact convex space in the topology of coordinatewise convergence, since the finite partial sums are bounded by one. Take the product over decisions. Reassigning unused mass to any answer cannot increase the risk.
+
+At each fixed law the risk is continuous and affine on this space. The expected success is a sum of coordinates with nonnegative weights of total one. By compactness the minimax value is the supremum of the values on finite lists of laws. Indeed a simultaneous risk bound feasible for every finite list is feasible for all laws by the finite intersection property. Finite-dimensional minimax on the convex compact set of risk vectors for a list now gives the prior formula.
+
+Truncation to a finite support, renormalized, changes a law by arbitrarily small total variation $\eta$. This preserves realizability. Coupling all rows and the test changes any success probability by at most $(\lambda+1)\eta$. The comparator changes by at most $\eta$. The signed deviations change by at most $2\eta$, since each mismatched row costs at most one before division. Replace $\lambda$ by $n$ for fixed counts.
+
+A finite realizable law has a single witnessing hypothesis. At a finite agnostic law a maximizing comparator exists since only finitely many restrictions are possible. Select these hypotheses for each law in the prior. Similarly the signed process on finite support uses just the finite set of possible restrictions. This proves the assertion about finite subclasses by monotonicity.
+\end{proof}
+For anchored powers choose the witnesses within the specified anchored class. A finite set of tuples uses only finitely many one-task hypotheses, so finite restrictions of $\HH$ itself suffice in the formula.
+
+\secpage{Combining blocks of tasks}\label{join}
+\begin{lemma}\label{joining}
+Suppose $\CC_1,\ldots,\CC_k$ have respective known records $z_i$ correct for every member of $\CC_i$. Let $\lambda_i>0$ and $\lambda=\sum_i\lambda_i$. For each of the four quantities,
+\[
+ \lambda V_\lambda\big(\textstyle\prod_i\CC_i\big)
+        \ \ge\ \sum_i\lambda_i V_{\lambda_i}(\CC_i).
+\]
+\end{lemma}
+\begin{proof}
+Given block laws $P_i$, produce a row by choosing $i$ with probability $\lambda_i/\lambda$, drawing from $P_i$ there and placing the known records elsewhere. For realizable block laws every finite set of rows can be labeled by a tuple, by consistency within the active observations of each block. With a Poisson sample the numbers of active observations are independent Poisson variables of means $\lambda_i$, by the multinomial formula.
+
+For the two learning risks choose the block laws independently according to finite priors in Lemma~\ref{finite}. Even if the learner is given the active indices of all training rows and of the test, the information on the selected test block consists only of its Poisson sample. Indeed given the counts the order of the selections has no dependence on the laws, and all other blocks have independent data and priors. An answer must be correct in the selected block. The benchmark success is one in the realizable experiment. In the agnostic experiment
+\[
+  \sup_{(h_i)} P S_{(h_i)}
+      = \sum_i \frac{\lambda_i}{\lambda}
+                             \sup_{h_i\in\CC_i} P_i S_{h_i}.
+\]
+Thus every rule incurs at least the weighted sum of the block Bayes values. Approximate the separate minimax values by the priors.
+
+For a signed deviation the centered sum is exactly the sum of the block processes, each centered at $\lambda_i P_i S_{h_i}$. Its supremum over tuples is the sum of the separate suprema. Taking expectations and then choosing the laws proves the result.
+\end{proof}
+The same proof allows extra mass at the complete anchor. There the benchmarks are correct and its centered count has mean zero independently of the hypothesis.
+
+\secpage{Dependence on the ratio}\label{shape}
+For $\CC$ with a common correct record and $0<\lambda\le\mu$ we have
+\begin{equation}\label{scale}
+        \frac{\lambda}{\mu}V_\lambda(\CC)
+                  \le V_\mu(\CC)\le V_\lambda(\CC).
+\end{equation}
+The left side uses the extra mass of the preceding proof at the common record, of intensity $\mu-\lambda$. For the right side, independently retain each observation at mean count $\mu$ with probability $\lambda/\mu$. This gives the experiment of mean $\lambda$. For signed deviations the conditional mean of each normalized thinned statistic is its original normalized value. Take the supremum and use Jensen's inequality.
+
+Consequently $W_m(t)$ is nondecreasing while $W_m(t)/t$ is nonincreasing. For $0<s<t$ this implies
+\[
+                0\le W_m(t)-W_m(s)\le (t-s)/t.
+\]
+The same is true of the supremum $\profile$. Lemma~\ref{joining} with means $m/t,j/t$ gives
+\[
+       (m+j)W_{m+j}(t)\ge mW_m(t)+jW_j(t).
+\]
+Repeat a fixed block as many times as it fits into the desired power. The remainder contributes a nonnegative amount. It follows that $W_m(t)$ tends to $\profile(t)$ as $m$ increases. The common continuity bound gives uniform convergence on compact subintervals by a finite net argument.
+
+\head{Concavity.}
+Choose two finite blocks approaching $\profile(t_i)$, $i=1,2$, with sizes $m_i$ and means $\lambda_i=m_i/t_i$. Use $a_i$ copies of block $i$. The resulting ratio is
+\[
+    \frac{a_1m_1+a_2m_2}{a_1\lambda_1+a_2\lambda_2}
+      =\theta t_1+(1-\theta)t_2,\qquad
+       \theta=\frac{a_1\lambda_1}{a_1\lambda_1+a_2\lambda_2}.
+\]
+At this ratio $\profile$ is at least the corresponding weighted average of the two values. Integer multiplicities approximate every weight. Use continuity and take the block errors to zero.
+
+\secpage{Rounding the learner's decisions}\label{round}
+Here are two estimates independent of the number of tasks. For any class $\CC$ in our model and $D=R,E$,
+\begin{equation}\label{rounding}
+            D_n^{\rnd}(\CC)\le D_n(\CC)
+                             \le D_n^{\rnd}(\CC)+2/n .
+\end{equation}
+
+Average any randomized rule over all orderings of the training sample. This leaves its success unchanged at each law. Given the multiset and the test input, the distinct orders of a nonconstant sample are equiprobable. Their number $K$ is at least $n$, since any record of multiplicity $1\le j<n$ already has $\binom nj\ge n$ choices of locations.
+
+Fix an ordering of the countable answers, treating a whole tuple as a single answer. Map each of the $K$ orders to one of the $K$ midpoints $(i-1/2)/K$ in $(0,1)$, then use the quantile of the desired answer distribution. The fraction in any one answer interval differs from its probability by at most $1/K$. This holds separately for each possible true test label.
+
+On a constant sample consisting entirely of $z=(x,y)$, predict $y$ at $x$ and make an arbitrary prediction elsewhere. Relative to the randomized rule this can lose only when the test record differs from $z$. With $p_z=P\{z\}$, the total possible extra loss here is at most
+\[
+                 \sum_z p_z^n(1-p_z)
+       \le \max_{0\le p\le1}p^{n-1}(1-p)\le 1/n .
+\]
+This proves~\eqref{rounding}, including at agnostic laws where observing the same record many times does not ensure the label will repeat.
+
+\head{Interpretation.}
+For a positive limiting risk, order supplies enough randomness. If the risk itself has size $1/n$, the constant-history loss is significant. The companion paper~\cite{leading} analyzes this distinction at fixed powers in the realizable problem. In particular~\eqref{rounding} alone gives no identification of the deterministic leading constant.
+
+\secpage{An exponentially smaller cost of determinism}\label{expdet}
+In fact the preceding argument can be sharpened. This will quantify the loss of private randomness even away from a fixed ratio.
+
+\begin{proposition}\label{detgap}
+For either learning risk, any class and $L=D_n^{\rnd}(\CC)$, there are absolute constants $C,c>0$ such that
+\[
+                   0\le D_n(\CC)-L\le \frac Cn e^{-cnL}.
+\]
+\end{proposition}
+\begin{proof}
+Symmetrize a rule of value at most $L+\eps$ and round as before, now allowing the one midpoint when $K=1$. At an input appearing in a record of empirical frequency at least $3/4$, override the answer by that record's label. Write $p$ for the largest record probability and $q=1-p$. In $\lfloor n/2\rfloor$ disjoint pairs of sample positions each unequal pair doubles the number of possible orders by swapping. Thus, by independence,
+\[
+      \E(1/K)\le \left(1-\tfrac12(1-\textstyle\sum_z p_z^2)\right)^{\lfloor n/2\rfloor}
+               \le (1-q/2)^{\lfloor n/2\rfloor}.
+\]
+
+Any override at a record of mass greater than $1/2$ cannot reduce conditional success. The probability of an override at any record of mass at most $1/2$ is $O(e^{-c_0n})$ for some absolute $c_0>0$. Indeed condition on a position giving the record and bound the count among the other $n-1$ observations by a binomial tail with parameter $1/2$. Sum over the $n$ positions. This and the order bound suffice when $p\le7/8$.
+
+For $p>7/8$ the override at the most likely record occurs except with probability $O(e^{-c_0n})$, decreasing $c_0$ if necessary. When it occurs, excess or risk is bounded by $q$, and the possible success lost to rounding is at most $q/K$ since the override is optimal at that input. If $q<L$ use the first estimate. Otherwise use the second and $q\E(1/K)\le(C_1/n)e^{-nL/8}$, by boundedness of $x e^{-x/8}$ on the positive half-line. The binomial errors are absorbed into $(C/n)e^{-cnL}$ since $L\le1$. Let $\eps\downarrow0$.
+\end{proof}
+The argument does not require the product structure. At every positive limiting risk the cost of determinism is exponentially small in sample size.
+\secpage{Returning to a prescribed number of observations}\label{depois}
+Set $B_n=\sup_z D_n^{\rnd}(\CC_z)$ for the two risks and $B_n=\sup_z U_n^\sigma(\CC_z)$ for signed uniform deviations. Here the anchor ranges over $\CC$. Write $L_n=\sup_z V_n(\CC_z)$, with the subscript of $V$ denoting a Poisson mean.
+
+\begin{lemma}\label{compare}
+For all choices,
+\[
+                 |B_n-L_n|\ \le\ C\sqrt{\log(2n)/n}.
+\]
+In the signed cases $1/\sqrt n$ suffices.
+\end{lemma}
+\begin{proof}
+For large enough $n$ put $a=4\sqrt{n\log(2n)}\le n/2$. The upper tail above $n$ at mean $n-a$ and the lower tail below $n$ at mean $n+a$ are each at most $1/n^2$. For instance the exponential moment $\E e^{sN}=\exp(\lambda(e^s-1))$ with $s=\log(n/\lambda)$ bounds each tail by $\exp[-n\log(n/\lambda)+n-\lambda]$, at most $\exp[-a^2/(3n)]$ here.
+
+For a fixed anchored class and a risk, an ordinary learner can draw a count of mean $n-a$ and use that many of its $n$ observations when possible. A learner with count of mean $n+a$ can use just the first $n$ observations when they are available. In each comparison the cost of failure is bounded by the tail probability. Thus the fixed-$n$ value lies between $V_{n+a}-1/n^2$ and $V_{n-a}+1/n^2$. Apply~\eqref{scale} before taking the supremum over anchors. Enlarge $C$ for the remaining $n$.
+
+For a signed deviation use the same infinite observation sequence for $N\sim\Pois(n)$ and for $n$. After centering at $nP S_h$, the two sums differ by at most $|N-n|$ simultaneously for all $h$. Divide by $n$ and use $\E|N-n|\le\sqrt n$.
+\end{proof}
+Since each anchored class is a subclass, every $B_n$ gives a lower bound for the corresponding original quantity.
+
+\secpage{Finding an anchor in the two learning problems}\label{validation}
+\head{Realizable laws.}
+Take the first observation as $z$ and use a nearly optimal rule for $\CC_z$ on the $n-1$ remaining examples. Conditional on $z$, the law is realizable by $\CC_z$, by appending $z$ to each finite subset of its positive-mass records. Hence $R_n^\rnd(\CC)\le B_{n-1}$. Lemma~\ref{compare},~\eqref{scale} and~\eqref{rounding} give the required estimate.
+
+\head{Agnostic laws.}
+The first observation may exclude the best comparator. Choose an integer $q$ with $2q<n$. Reserve $q$ observations as candidate anchors and another $q$ for independent validation. Train a randomized predictor for each candidate $z$ on the same core of $n-2q$ remaining observations, with excess for $\CC_z$ at most $B_{n-2q}+\eps$ in expectation. Use a fixed fallback for an impossible anchor.
+
+For analysis fix a comparator $h\in\CC$ with success $p=P S_h$. If any candidate agrees with it, consider the first such candidate. Its choice is independent of the core. Conditional on the candidate list, the predictor for this candidate has expected success at least $p-B_{n-2q}-\eps$. If none agrees we lose at most $p$ relative to $h$, at expected cost $p(1-p)^q\le1/(q+1)$.
+
+Select a predictor maximizing validation success, using its probabilities of correct answers on the validation examples. Given the candidates and core, each predictor has $q$ independent scores in $[0,1]$. The expected maximum absolute difference between empirical and true scores is at most $\sqrt{\log(2q)/(2q)}$ by the exponential bound on the next page. Selection loses at most twice this quantity. Taking the supremum over comparators and laws and then $\eps\downarrow0$ yields
+\[
+ E_n^\rnd(\CC)\le B_{n-2q}+\frac1{q+1}+\sqrt{2\log(2q)/q}.
+\]
+Take $q=\lceil n^{2/3}\log(2n)^{1/3}\rceil$ for large $n$. By~\eqref{scale}, $L_{n-2q}\le L_n+2q/n$. Apply Lemma~\ref{compare} and~\eqref{rounding} to obtain the asserted error.
+
+\secpage{Finding an anchor for empirical deviations}\label{signs}
+We use the following concentration estimate. If a function of independent observations changes by at most $c_i$ when observation $i$ is changed, its centered exponential moment at $s$ is at most $\exp(s^2\sum_i c_i^2/8)$. Indeed reveal the observations successively. Each martingale increment, conditionally, is centered in an interval of length at most $c_i$. The second derivative of the logarithm of its moment generating function is a tilted variance, at most $c_i^2/4$. Integrate twice and iterate conditional expectations. Thus the expected maximum of $M$ centered quantities with this bound is at most $\sqrt{\log(M)\sum_i c_i^2/2}$ by summing their exponential moments and optimizing. Independence across quantities is unnecessary.
+
+Write $Z^\sigma(\CC)=\sup_{h\in\CC}\sigma(P_n-P)S_h$. Changing a sample record changes this by at most $1/n$. For an impossible anchor set the corresponding $Z^\sigma(\CC_z)$ to zero.
+
+\head{Positive empirical advantage.}
+A hypothesis of strictly positive empirical advantage must be correct at a sample record. Thus
+\[
+ Z^+(\CC)\le \max\big(0,\max_{1\le i\le n} Z^+(\CC_{Z_i})\big).
+\]
+Conditional on the $i$th record, the mean of this anchored statistic is at most $(n-1)B_{n-1}/n+1/n$. The first term is at most $B_n$, by appending an independent observation to a fixed anchored class and using Jensen's inequality for the supremum of centered sums. The conditional centered statistic has the moment bound above with at most $n-1$ terms of size $1/n$. Averaging that bound over $Z_i$ and taking the maximum over $i$ gives
+\[
+                  U_n^+(\CC)\le B_n+1/n+\sqrt{\log(n+1)/(2n)} .
+\]
+
+\head{Two signs.}
+At each law, the absolute supremum is the maximum of the two signed suprema. Apply the same estimate to this pair and take the supremum over laws. Thus $U_n$ differs from $\max(U_n^+,U_n^-)$ by at most $\sqrt{\log 2/(2n)}$.
+
+\secpage{Population advantage and completion of the proof}\label{negative}
+\head{Negative empirical deviation.}
+A high population success may be invisible in the sample. Draw an auxiliary independent list $Z'_1,\dots,Z'_n$ of records of law $P$ and consider
+\[
+                  M=\max\big(0,\max_i Z^-(\CC_{Z'_i})\big).
+\]
+Here the empirical law within $Z^-$ still uses the original observations. Given the original sample, choose $h$ within $\eps$ of the supremum for $Z^-(\CC)$ and let $p=P S_h$. With probability $1-(1-p)^n$ the auxiliary list contains a record at which $h$ is correct. Then $M$ is at least the deviation of $h$. In the remaining event this deviation is at most $p$ and $M\ge0$. Thus
+\[
+           \E Z^-(\CC)\le \E M+\eps+\frac1{n+1}.
+\]
+Conditional on the auxiliary list, the terms of $M$ all have expectations bounded above by $B_n$. The moment estimate of page~\pageref{signs} gives
+\[
+               U_n^-(\CC)\le B_n+\sqrt{\log(n+1)/(2n)}+\frac1{n+1}
+\]
+by letting $\eps$ decrease to zero and taking the supremum over laws.
+
+\head{Combining the comparisons.}
+For $\CC=\HH^r$ the number $L_n$ is exactly $W_r(r/n)$. Lemma~\ref{compare} and the preceding estimates give all the finite-sample comparisons in Theorem~\ref{formula}. The superadditivity argument on page~\pageref{shape} identifies the limiting function and gives the asserted compact uniformity. This proves both theorems.
+
+\head{Why the two signs are kept separate.}
+For a block construction each selected block can be given its own difficult law. Its deviation enters the sum with a single common sign. Selecting the sign separately after each block could overstate the lower bound. We therefore assert concavity for the two signed functions. A maximum of concave functions need not be concave.
+
+\secpage{Success probabilities in realizable learning}\label{pacshape}
+The realizable limit has an additional product inequality. Write
+\[
+           c=\lim_{n\to\infty} n R_n^\rnd(\HH)\in[0,\infty],
+\]
+whose existence is proved in~\cite{leading}. Then for all $s,t>0$,
+\begin{align}
+ 1-\Rlim(s+t)&\le(1-\Rlim(s))(1-\Rlim(t)),\label{prod}\\
+ 1-e^{-ct}&\le \Rlim(t)\le\min\{1,ct\}.\label{sandwich}
+\end{align}
+We use $e^{-\infty}=0$. In particular $\Rlim(t)/t\to c$ as $t\downarrow0$, including at infinite $c$.
+
+\begin{proof}
+For fixed sample size, take finite priors on realizable laws of two blocks and choose the laws independently. Use the independent product law within every row. The posterior law given all observations and test inputs factors across blocks. The optimal conditional probability of guessing the joint label is the product of the two optimal probabilities, and the observations and inputs for the blocks are independent. The resulting average success factors exactly.
+
+Lemma~\ref{finite} thus bounds the optimal worst-case success on the product from above by the product of the separate optimal worst-case successes. Take powers tending to the ratios $s,t$ with the same sample size to obtain~\eqref{prod}. Use instead $r$ one-task priors to obtain
+\[
+       1-(1-R_n^\rnd(\HH))^r\le R_n^\rnd(\HH^r)
+                                     \le rR_n^\rnd(\HH).
+\]
+The right inequality follows from the union bound on the column learners, with no independence assumption within rows. Passing to the limit proves~\eqref{sandwich}.
+\end{proof}
+
+Also $\Elim\ge\Rlim$, by restricting the agnostic supremum to realizable laws. At any such law a hypothesis can be correct on arbitrarily high mass by considering finite subsets. Hence both limits equal one throughout $(0,\infty)$ if $c=\infty$.
+
+\secpage{A lower bound for both signed deviations}\label{ucshape}
+Let $G_m=\GD(\HH^m)$ be the largest size of a list of labeled records on which the correctness indicators realize every binary vector. Allow infinite dimension. Put
+\[
+                D_*=\sup_{m\ge1}\frac{(G_m-1)_+}{m}.
+\]
+Pinning one record of a shattered set at value one leaves its other records shattered within an anchored class. Such blocks concatenate by placing their anchors in inactive positions. Thus $D_*=\lim_m G_m/m$, also when infinite.
+
+\begin{proposition}\label{uvalue}
+For either sign and $0<D_*<\infty$ we have
+\[
+  \Ulim^\sigma(t)\ge e^{-x}\frac{x^{\lfloor x\rfloor}}{\lfloor x\rfloor!},
+                             \qquad x=1/(tD_*).
+\]
+For $D_*=\infty$ both signed limits equal one everywhere.
+\end{proposition}
+\begin{proof}
+Use a shattered set of $d$ records in an anchored $m$-block with the uniform law. The counts at these records are independent Poisson variables of mean $u=m/(td)$. One can choose the desired sign separately for each summand by choosing the corresponding subset of the shattered records to be correct. More precisely, for a given sign select the records having favorable centered count. After normalization the expected optimum for either sign is
+\[
+        \E(\Pois(u)-u)_+/u
+            =\Prb\{\Pois(u)=\lfloor u\rfloor\}.
+\]
+The equality follows by shifting the index of the Poisson sum. Take $d/m\to D_*$, using continuity also at integer $u$ since the adjacent mode probabilities agree there. If $D_*=\infty$, take $u\downarrow0$.
+\end{proof}
+The same functions are bounded above by $C\sqrt{tD_*}$ for finite $D_*$ by the usual VC bound on absolute deviation, applied before taking limits~\cite{wang}. Thus either signed limit is identically one exactly when $D_*=\infty$. In the finite positive case they have order $\sqrt{tD_*}$ near zero and tend to one at infinity.
+
+\secpage{What information about the class survives?}\label{structure}
+\head{When one observation identifies the target.}
+If every pair of distinct hypotheses disagrees everywhere, every nonempty anchored class is a singleton, also in a product. For a known singleton the learner can always use it as predictor. The expected centered statistic at a fixed hypothesis is zero. All four functions are therefore identically zero, even when the ordinary one-task agnostic and uniform curves are nonzero.
+
+\head{When some two hypotheses agree.}
+Then the class contains the two-input experiment $B=\{00,01\}$ after restricting inputs and relabeling. In particular $c\ge1/(2e)$ by observing the differing input with probability $1/(n+1)$ under a uniform prior on the two targets. One can shatter $m$ records at power $m$ by asking for the differing input once in each coordinate, filling the other entries with the common input. Thus $D_*\ge1$. All four limits are positive at each positive ratio and tend to one as the ratio tends to infinity.
+
+\head{Unbounded stars.}
+The star number counts the largest number of distinct inputs where, relative to one reference hypothesis, each single disagreement can occur alone on this list. The argument in~\cite{uniform} gives $D_*=\infty$ precisely at infinite star number. In one direction the product star number is at most $m$ times the original one and bounds $G_m$. In the other direction arbitrarily large stars give $G_m\ge c_0 m\log m$ at large powers by encoding subsets on disjoint groups of rows. This distinguishes the two cases for the uniform curve using a one-task structural parameter.
+
+\head{Agnostic rates.}
+For finite ordinary DS dimension and two distinct hypotheses agreeing at some input, Wang's agnostic theorem and the comparison in~\cite{agn} give $\Elim(t)\asymp_{\HH}\sqrt t$ near zero. In contrast $\Rlim(t)\sim ct$ by~\eqref{sandwich} with $0<c<\infty$. These statements near zero use earlier rate results. The existence and variational formula on $(0,\infty)$ use neither dimension theorem.
+
+\secpage{Two candidates after one observation}\label{twocandidates}
+There is a common concrete example for all three problems. For $B=\{00,01\}$ a product input asks for an arbitrary subset of a hidden binary word. The first input in each coordinate always has label zero. An assignment of labels demanding something else there is inconsistent with every comparator.
+
+\begin{proposition}\label{binary}
+Suppose some two distinct members of $\HH$ agree on an input, and that every labeled observation is compatible with at most two members. Then all four limiting functions for $\HH$ equal the corresponding functions for $B$.
+\end{proposition}
+\begin{proof}
+Choose two agreeing hypotheses and restrict to a common input and a differing input. Rename the labels at the chosen inputs. For realizable risk the experiment for $B$ embeds. For agnostic risk use two distinct labels at each input, with the second label at the common input incorrect for both members. Extra predictions can be mapped to an available label without reducing success on these laws. More comparators can only improve the benchmark. For uniform deviations the same row patterns occur on the selected hypotheses. This proves one direction at the original fixed sample size, for every power.
+
+For the other direction fix a product anchor. In each coordinate there are at most two remaining hypotheses. Duplicate a sole candidate and number them zero and one. Map each input to the common input of $B$ if they agree, to the differing input otherwise. On an agreement input send the common label to zero. On a disagreement input send each candidate label to its index.
+
+There is one further case. A record containing a label different from both candidate predictions in any coordinate is incorrect for every comparator. In the signed processes replace the entire record by a fixed impossible record for $B^m$, which always scores zero. In the agnostic problem instead replace it by the all-common record, correct for every word. We explain the resulting risk comparison on the next page. Such a record has zero probability in the realizable experiment.
+\secpage{Translating predictions and scores}\label{map}
+Run a rule for $B^m$ on the translated training records, and map each test input by agreement or disagreement, without using its label. At an agreement input return the common label. At a disagreement input return the candidate label indexed by the predicted bit.
+
+On a valid record a correct prediction in the translated problem implies a correct original prediction. In the agnostic experiment let $u$ be the original mass of the invalid records replaced by the all-common record. Every benchmark word in the image gains exactly $u$ in success, and the translated learner's success can exceed that of the implemented learner by at most $u$. This proves the excess comparison. In the realizable experiment the translated law is consistent by construction. In either signed experiment the recordwise vector of scores is unchanged by the stipulated impossible-record replacement. Duplicate candidates cause no difficulty since their indices do not affect any valid prediction.
+
+Thus each anchored block value for $\HH$ is bounded above by the ordinary Poisson value for $B^m$. Since the all-common record anchors the entire latter class, this is itself an admissible anchored block. Apply Theorem~\ref{formula}.\end{proof}
+
+\head{More names.}
+For a class with $a\ge2$ hypotheses, including countably infinite $a$, suppose every input is either constant across hypotheses or identifies the hypothesis uniquely. Assume there is an input of each kind. The same proof, naming the $a$ hypotheses instead of two, identifies the four limiting functions with those for the two-input class $B_a$ of functions $(0,j)$ over $a$ names. In this case even the fixed-sample and Poisson comparisons go both ways without first taking an anchor.
+
+The binary rate separation of More, Das and Gupta~\cite{more} uses this two-name example. The many-name reduction applies to the agreeing class in the exact equal-curve classification for the two different agnostic rates in~\cite{agn}. The other class has limiting agnostic excess zero by page~\pageref{structure}. Hence in that separation the entire nonzero proportional limit depends only on the number of names. The formula for agnostic risk still involves arbitrarily large finite blocks.
+\secpage{What can be computed from the formula?}\label{compute}
+Fix a finite block, a possible anchor, and a finite prior on finite laws in a learning problem. For each training list $s$ and test input $x$, compute the joint prior probabilities of $(s,x,y)$ over candidate labels $y$. The sum over $s,x$ of the largest such probabilities is the optimal Bayes success. Subtract it from the prior mean of the benchmark success to obtain a lower bound for $\profile(t)$. A truncation at count $N\le K$ can simply credit the learner with success one on the remaining tail. For signed uniform deviations enumerate the centered scores on the finite support. Conditional on $N$, the expected supremum is nonnegative, so omitting the tail gives a lower bound there as well.
+
+\head{Finite checks.}
+The accompanying program \texttt{search/proportional\_growth.py} checks exact conditional-count identities for small blocks. It compares a joint decision with the decision after revealing which block was active, verifies addition of the two centered score processes and checks the direction of the invalid-record comparison. These tests are separate from the proofs of convergence.
+
+\head{Limitations.}
+Taking suprema of finite lower bounds is an exact characterization. Giving an explicit upper bound may require a new argument uniform over all blocks. The concavity theorem applies to each signed function. The statement for ordinary absolute uniform deviation only identifies their maximum.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024.
+\bibitem{more} M.~More, A.~Das and D.~Gupta.
+\href{https://arxiv.org/abs/2608.06951}{A Rate Separation for Agnostic Direct Sums}. 2026. Binary rate separation in Question 3.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint, Theorems 2.1, 3.1, 3.2 and 4.1.
+\bibitem{leading} \emph{Leading constants for realizable PAC direct sums}. Companion draft.
+\bibitem{uniform} \emph{Uniform convergence of powers}. Companion draft.
+\bibitem{agn} \emph{Agnostic learning curves under powers}. Companion draft.
+\end{thebibliography}
+\endgroup
+\end{document}
+

@@ -1,0 +1,28 @@
+\secpage{The growth rate for arbitrary classes}
+For nonempty partial or total classes $H_1,\ldots,H_s$, assume that each has some defined input and a finite compression width $k_i=B(H_i)$. Alphabets may be infinite. For $n\in\mathbb N_0^s$, let $B(n)$ be the compression width of the product with $n_i$ independent copies of $H_i$, with $B(0)=1$. Inputs and labels are tuples. All component labels must be defined for a product label to be defined. The record and state budgets may depend on $n$, as usual for compression width.
+
+Write $a^n=\prod_i a_i^{n_i}$, $|n|=\sum_i n_i$, and set
+\[
+  \mathcal A=\{a\in\textstyle\prod_i[k_i]: a^m\le B(m)
+                                \text{ for every }m\in\mathbb N_0^s\},
+  \qquad Q(n)=\max_{a\in\mathcal A} a^n .
+\]
+This finite set contains the all-ones vector and is closed under coordinatewise decrease within the positive integers.
+
+\begin{theorem}\label{rates}
+There are finite constants $C,D$ depending on the classes alone such that for every $n$,
+\[
+                    Q(n)\le B(n)\le C(1+|n|)^D Q(n).
+\]
+In particular $\lim_{t\to\infty} B(tn)^{1/t}=Q(n)$ for every integer direction $n$. As the classes vary, the possible simultaneous limits are exactly the maxima of nonempty finite families of monomials $a^n$ with positive integer bases. Each such maximum is achievable as the \emph{exact} width for all $n$, even by partial classes with linear local covers.
+\end{theorem}
+
+For one class the consequence is particularly simple. If $b_m=B(H^{\otimes m})$, then
+\[
+          \boxed{\quad\lim_{m\to\infty} b_m^{1/m}
+             =\max\{p\in\mathbb N_{\ge1}: b_j\ge p^j\text{ for every }j\ge1\}.\quad}
+\]
+For $p\ge2$, if some $b_j$ drops below $p^j$, then $b_m$ is at most a polynomial times $(p-1)^m$. Wang proves this last bound for $p=B(H)$~\cite[Theorem C.9]{wang}. The mixed result uses a counting lemma that permits a different number of choices in each group.
+
+\head{Example.}
+If two binary factors both have width two and their product has width at most three, the vector $(2,2)$ is excluded. Thus their joint rate is at most $\max(2^{n_1},2^{n_2})$. It equals this function if each individual power retains its full width. If both squares save even one label, the mixed widths grow at most polynomially.

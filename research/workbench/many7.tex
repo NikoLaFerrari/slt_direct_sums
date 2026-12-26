@@ -1,0 +1,27 @@
+\secpage{A universal choice of factors}\label{universal}
+There is a way to choose the classes once, before the number and dimensions of their partners are specified. We only need that a move changes a value. The names of the labels play no other role.
+
+\begin{proposition}
+For each positive $d$ one countable class $U_d$ of dimension $d$ can replace \emph{any} factor of dimension at most $d$ in \emph{any} product without decreasing the dimension. In particular
+\[
+                       \DS\left(\bigotimes_{j=1}^r U_{d_j}\right)=r+2S-K
+\]
+simultaneously for all finite lists of positive marginal dimensions.
+\end{proposition}
+
+\begin{proof}
+List all finite tables of dimension at most $d$ up to the equality pattern in each column. There are finitely many patterns for each number of rows and columns. For example, encode an entry in row $x$ by a bit vector indicating the rows that agree with $x$ in that column.
+
+Take disjoint copies of their input sets. Each row of table $j$ gives a function on the union. At inputs of its own table use its entries, elsewhere a blank symbol. Attach the index $j$ to \emph{every} label, including blanks. The inputs, labels and functions are countable.
+
+In a witness on at least two inputs every move preserves the index, since another input is held fixed. Restrict to one occurring index. All the moves persist, and every retained input belongs to that table because all other inputs are constant on these rows. Thus the dimension is at most $d$. It is at least $d$ by the binary cube.
+
+Every finite trace of a class of dimension at most $d$ occurs in this construction up to columnwise equality. Replace that trace in a product witness, keeping the other factors unchanged. All moves persist. Apply this to the finite maximizers of Theorem~\ref{main}.
+\end{proof}
+
+\head{Shorter powers.}
+If a class of dimension $d$ attains the maximum at any power $r\ge2$, fixing a light row in one factor as on page~\pageref{upper} leaves at least $(2d-1)(r-1)-(d-1)$ positions. Thus \emph{every} such maximizer also attains all smaller positive powers.
+
+\head{Partial functions.}
+The interval in Theorem~\ref{main} holds verbatim when a trace uses only functions defined at all chosen inputs. For the upper bound restrict each factor to the rows and inputs of the given product witness. For the lower bound first take a full witness of size $d_j$ in each factor and restrict to its rows and inputs. Both reductions give total classes on these rectangles. Their product traces lift back directly. Total examples give all intermediate values.
+

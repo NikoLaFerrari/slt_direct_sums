@@ -1,0 +1,111 @@
+\newpage
+\section*{Erasing labels determined by the opposite factor}\label{pg:erase}
+
+\begin{theorem}
+Let $W$ be a $d$-position product witness with marginal dimensions at most $a,b$ and let $d>a+b$. At most $a-1$ positions are injective into the first factor and at most $b-1$ are injective into the second. At least $d-a-b+2$ positions are noninjective into both factors. These statements have no alphabet restriction.
+\end{theorem}
+\begin{proof}
+Suppose an endpoint of the local label graph determines the joint symbol. Retain that endpoint and replace the other endpoint by a constant at this input. This keeps every joint label distinct and preserves all neighbors, including the ones at the modified input. Do this at any number of inputs simultaneously, working with classes on the position indices. Replacing some marginal columns by constants cannot raise that marginal's dimension. When both endpoints are injective we may choose either one at each such input.
+
+For any row of the first marginal, all directions in which it cannot move must be supplied by the second marginal with the entire first row fixed. The second marginal therefore contains a pseudocube on those directions. There are at most $b$ of them, so every first row moves on at least $d-b$ inputs. If the first marginal had just $d-b$ nonconstant columns, they would all move at every row and witness dimension $d-b>a$. Thus it needs at least $d-b+1$ nonconstant columns. Erasing every column determined by the second factor leaves at most $b-1$ such erasures. Interchanging the factors proves the other assertion. The union of the two sets of injective positions has size at most $a+b-2$.
+\end{proof}
+
+\textbf{Consequence at eight inputs.}
+At most two positions can be injective into a given factor. At least four positions must be noninjective into both, and each of those uses at least four joint symbols by page~\pageref{pg:local}. The argument also gives a short proof of the three-ternary exclusion on page~\pageref{pg:palette}. It applies when the three alphabet sizes are arbitrary.
+
+\textbf{Reduction of the search.}
+In a reduced profile, every injective input is retained by exactly one factor and constant in the other. Write $P$ for an injective ternary input and $C$ for a constant. For a quaternary input keep the notation $Q,T,B$ from page~\pageref{pg:search}. If a profile supports a witness, \emph{every} choice of erasures gives another witness. Thus a single impossible choice excludes the original profile. To search for an example it is sufficient to consider the reduced profiles themselves. In counting these profiles we still identify simultaneous exchange of the factors, input permutations and local relabelings. Erasure is an implication between existence problems, so counts before and after erasure answer different questions.
+
+Under the four-symbol cap, applying all choices of erasures and the earlier exclusions to the 32,629 profiles on page~\pageref{pg:search} leaves 10,377 original profiles. There are 1,837 distinct reduced profiles among their images. The next two tests apply directly to these images.
+
+\newpage
+\section*{Two injective ternary inputs on the same side}\label{pg:twoP}
+
+\begin{theorem}
+If every input uses at most four joint symbols in an eight-input witness at marginal dimensions at most three, neither factor can be injective at two ternary inputs. If there are two ternary inputs, each belongs to one factor alone, with the two factors different.
+\end{theorem}
+Suppose one factor sees two $P$ inputs. By page~\pageref{pg:erase} it has no other injective input. Cases with an additional ternary input are already excluded. After erasure, any other injective input becomes constant on this side. The earlier exclusions handle four or five remaining nonconstant inputs. With six, at least one must be $T$ by Wang's three-nonbinary lower bound. Page~\pageref{pg:slack} excludes one $T$. The remaining five shapes are settled below.
+
+\textbf{Splitting the cases.}
+Use the support, slice costs, cut counts and deletion conditions on pages~\pageref{pg:forcing}--\pageref{pg:cut}. For $t$ inputs of type $T$ and $6-t$ bits, first consider the case without exceptional lines. Otherwise choose an exceptional line maximizing the number $k$ of private labels on the other $T$ inputs. Its complementary context can be normalized to $0^k2^{t-1-k}0^{6-t}$, with the bits last. Here $0\le k<t$. Thus the five shapes require $3+4+5+6+7=25$ cases.
+
+\textbf{Extra cycle costs.}
+Mark any pure graph whose cycle dimension is at least two. The marked graphs each cost at least one extra dimension, also after projection, counting only once at each projected cell. A compulsory move with a unique destination copies the mark and charges two dimensions on that label pair across the cut. For an exceptional line the two private graphs have dimensions one and two in some order, and the central graph has dimension one. Deleting its cut axis makes the projected graph full, of dimension four. In a projected residual pair, a full cell already contains every pure edge, so it cannot serve as the omitted pair that breaks a forced cycle in the deletion test.
+
+\textbf{The last case.}
+For $t=6,k=0$ the formula also assigns the actual nine edge indicators at each context, imposes their pure and residual moves, and forbids a common pure cycle over any projected residual cycle. In an exceptional line the three graphs cover all nine edges and no pair shares a cycle. The 72 exceptional triples form one orbit under relabeling and exchanging the two pure inputs and swapping the private cut labels. The verifier checks this by direct enumeration. Indexing the bit for $(x,y)$ by $3x+y$, it fixes the normalized triple to $(238,247,413)$. Each seven-edge graph and each complete $2\times3$ or $3\times2$ subgraph necessarily supplies the second cycle.
+
+\textbf{Verification.}
+All 25 formulas are unsatisfiable, with 4,069,567 variables and 43,337,900 clauses in total. The manifest specifies the necessary tests in each case. Each trimmed derivation was checked against the regenerated formula. This eliminates the five shapes. Since every ternary input has at least one injective endpoint, two such inputs must have disjoint sets of injective endpoints, proving the theorem. \hfill$\square$
+
+\newpage
+\section*{Four ternary and two binary marginal inputs}\label{pg:small}
+
+\begin{theorem}
+Let a finite trace have exactly four ternary and two binary nonconstant inputs. In each ternary alphabet designate one label as central. Suppose every row can move in at least five directions and can move in every ternary direction in which it has a noncentral label. Then its DS dimension is at least four.
+\end{theorem}
+This applies to four $T$ inputs and two $B$ inputs even if any of the four $T$ inputs are replaced by $P$ inputs. No opposite factor or prescribed pure pair is needed.
+
+\textbf{Proof.}
+Suppose the dimension is at most three. In every projection or fixed slice a row misses at most one direction. Call a row deficient when it misses one. If a projected triple has a deficient row, all its lifts move in the three omitted directions. Another direction of the triple cannot have a unique destination. Otherwise the entire complementary pseudocube also occurs at that destination, giving dimension four.
+
+On any four-input projection, every deficient row carries a pseudocube on the omitted pair. Mark that row and propagate the mark through each mandatory move with unique destination. A move is mandatory at a private label, or at a deficient row when the direction is available. The destination contains the source's entire omitted graph. With omitted alphabet sizes $p,q$, page~\pageref{pg:budget} therefore bounds the number marked by
+\[
+  (p-1)(q-1)\left(1+\sum_{j\ \mathrm{retained}}(q_j-1)\right).
+\]
+When the omitted inputs are both binary, all marks carry the same square, so the marks project to a forest on every pair. When a retained bit moves at a deficient row, both bit levels contain the omitted cycle. At most $(p-1)(q-1)$ distinct contexts on the other three retained inputs can force such a copy, by saturated packing. Apply also the projected-pair deletion test starting at each deficient row. Every edge over that row occurs on a set of retained contexts with at least three moves and all private moves. Hence the pairs whose deletion kills the starting row all contain its cycle.
+
+The common trace of the two levels of either bit has dimension at most two. We bound its size by the number of constant, single-input and pair indicators with reference labels omitted, and exclude all three-input even subsets in its projections. Check every four-input projection for dimension four as on page~\pageref{pg:binary}. The all-ternary projection must have a deficient row. Normalize one with the largest number $k$ of private labels to $(2,0^k,2^{3-k})$, with its first direction missing. This uses only permutations of the ternary inputs and their two private labels. For $k=0,1,2,3$ the formulas each have 45,986 variables and respectively 390,842, 390,818, 390,770 and 390,738 clauses. All four refutations verify. \hfill$\square$
+
+\textbf{Search counts.} The columns count original profiles and distinct reduced profiles.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Original}&\multicolumn{4}{c}{Reduced}\\
+Quaternary inputs &6&7&8&Total&6&7&8&Total\\
+\midrule
+All erasures&854&4,068&5,455&10,377&318&722&797&1,837\\
+Two $P$ inputs excluded&596&4,068&5,455&10,119&214&722&797&1,733\\
+Also four ternary and two bits&489&3,512&5,042&9,043&185&649&753&1,587\\
+Also page~\pageref{pg:fourbits}&448&3,154&4,480&8,082&154&544&673&1,371\\
+Also page~\pageref{pg:fivebits}&448&3,119&4,370&7,937&154&519&603&1,276\\
+Also page~\pageref{pg:QT}&448&3,119&4,340&7,907&154&519&598&1,271\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section*{An obstruction to constructions with two tags}\label{pg:tag}
+
+Wang's five-input construction uses one tag and four ordinary inputs. A possible extension to eight inputs would use two tags and six ordinary inputs. The following restriction allows arbitrary finite alphabets on the tags, with no requirement that they encode a set of active coordinates.
+
+\begin{theorem}
+Suppose $W$ witnesses eight inputs with marginal dimensions at most three. Choose six ordinary inputs and choose one reference label per ordinary input in each marginal. Suppose every marginal row differs from its reference labels on at most three of these six inputs. Then in \emph{each} marginal, every realized support of size three on the ordinary inputs contains an input with at least four marginal labels. In particular there must be two distinct ordinary inputs using at least four labels, one for each factor.
+\end{theorem}
+References can be taken from the respective alphabets. If a proposed reference is absent, changing it to any occurring label cannot increase the number of differences.
+
+\textbf{From a witness to a five-input trace.}
+Choose a row in which at least one marginal differs from its reference at each ordinary input. Starting from any row, move successively at ordinary positions where both labels equal their references. The supports are therefore complementary triples. More generally, fix \emph{any} first marginal row with ordinary support a triple $J$. In any joint realization, the first factor cannot change on the complementary triple $K$. With this entire first row fixed, the second factor can change independently in the three directions of $K$. Make its labels on $K$ all nonreference. It now has only reference labels on $J$.
+
+Fix both joint tag labels and all joint labels on $K$ at these values. Throughout the remaining witness the second factor is fixed on $J$, so the projection of the first factor onto $J$ contains a three-input pseudocube through the original triple. For each pair of first-factor tag labels take the union of all such pseudocubes obtained from first rows of ordinary support $J$. Every nonempty union is a pseudocube $P_{ab}$, where $a,b$ are the tag labels. A triple in $P_{ab}$ avoiding all three reference labels will be called positive. It is still realized with reference labels on $K$. Since the first row needs at least five moves, both tag moves are compulsory for every such positive triple. Each new pair of tag labels also carries that triple by the same construction. This five-input trace is contained in a marginal projection and has dimension at most three.
+
+\textbf{The finite obstruction.}
+If the three alphabets on $J$ have size at most three, pad them to $\{0,1,2\}$ with reference 2. Draw a bipartite graph on the two tag alphabets, with one edge for each nonempty $P_{ab}$. Every edge carries some positive triple, by successively moving away from reference labels. The tag graph has minimum nonisolated degree two, also after keeping only the edges carrying any specified positive triple. Each edge layer contains a nonzero even indicator. Saturated packing on $J$ bounds the number of edges by eight. The next page rules out every possible component of this graph. Applying the same argument to the second marginal and the complementary supports proves the last assertion.
+
+\newpage
+\section*{Checking every tag graph with at most eight edges}\label{pg:graph}
+
+Restrict to a connected component, dropping isolated tag values. Shrink every layer to an inclusion-minimal pseudocube with the same set of positive triples. This preserves all required moves and cannot increase dimension. Among 21,739 ternary pseudocubes the checker retains 1,575 layers. For a set $U$ on three inputs let $e(U)$ be its even dimension. The sum of $e(P_{ab})$ over edges is at most eight. On either side of the tag graph, the unions of layers incident to each vertex also have total even dimension at most eight, by projecting away the opposite tag. Each such union has even dimension at least the degree of the vertex, since the incident layers have independent even spaces.
+
+\textbf{Cycles.} At a degree-two vertex the two layers have identical sets of positive triples. Around a cycle component this set is constant. For each of the 255 nonempty positive sets, the checker intersects the pair projections of all retained layers with that set, separately for the three pairs. At least one intersection always contains a cycle. Its product with the tag cycle gives dimension four.
+
+\textbf{Two vertices on one side.}
+The graph is $K_{2,m}$, $m=3,4$, apart from the cycle case. At a degree-two column let its layers be $A,B$. They have no common nonzero even vector. For each ordinary pair $I$, put $c_I=\dim Z(\pi_I A\cap\pi_I B)$ for the graph cycle space $Z$. Across the 16,552 eligible ordered pairs the minimum of $e(A\cup B)+\sum_I c_I$ is seven. The column unions cost at most eight in total. Each $c_I$ counts cycles shared across the same two tag levels, so its sum over columns is at most four. Thus $7m\le8+3\cdot4=20$, impossible.
+
+\textbf{Remaining graphs.}
+Each side has at most four vertices. For $3\times4$ all columns have degree two, each costing exactly two. Their row pairs are, up to relabeling, $01,01,02,02$ or $01,01,02,12$. Neither has any compatible choice through the third column. For $3\times3$ there are either seven edges, missing two disjoint edges, or eight, missing one. In the first graph the two length-three paths between the degree-three vertices must each have constant positive set. None of the 22,264 path candidates can be combined with a second path. The eight-edge graph has two peripheral degree-two vertices and four degree-three vertices. Each layer costs one. Enumerate the two peripheral pairs and complete the central square, requiring the union at each degree-three vertex to cost three and each positive triple there to occur on at least two edges.
+
+\textbf{Checks.}
+At each step the checker rejects any already present four-input pseudocube by direct peeling. The final square search tests 9,291,128 completions after symmetry reduction, or 224,410,272 without it. Neither search leaves a trace. The argument permits arbitrary tag sets. It uses ternarity only on the ordinary triple under consideration. \hfill$\square$
+
+Run \texttt{search/check\_two\_tags.cpp} as a C++20 program, optionally with \texttt{--no-symmetry}. The separate proof archives for pages~\pageref{pg:twoP} and~\pageref{pg:small} replay via \texttt{search/replay\_support\_proofs.py} with \texttt{--ternary-pair} and \texttt{--six-marginal}, respectively.

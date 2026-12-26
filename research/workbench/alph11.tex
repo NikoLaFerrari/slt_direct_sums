@@ -1,0 +1,31 @@
+\secpage{The order of the rate gap and finite checks}\label{closing}
+At dimension two Theorem~\ref{gap} gives a shortfall of at least $1/(n-2)$. We give the matching order for either budget. The following variant of the matched pairs in~\cite{powers} uses just seven labels.
+
+Keep $t$ disjoint tag--slot pairs, a constant and a color. Use the rows on page~\pageref{codes} with the indices suppressed, allowing only the prescribed pairs. This gives $2t+2$ inputs and $2+40t$ functions. The proof on page~\pageref{projections} applies to a matched pair, while two positions from different pairs cannot both be nonblank. The dimension is two.
+
+For $t+1$ factors, give each pair to a distinct factor and leave one empty. The owner uses either a singleton there or an occupied pair. Use $t+1$ private colors. This gives $3(t+1)-2$ positions. Colors and slots move as before. At a singleton transfer its tag to the empty factor. Combining groups of $t+1$ factors independently by means of the constant gives limiting rate at least $3-2/(t+1)$, in the sense of a lower limit. Thus the optimal loss for either budget is $\Theta(1/n)$. Taking countably many matched pairs gives rate three with the same alphabet, although Theorem~\ref{main} precludes exact maxima at unbounded powers.
+
+\head{Direct tests.}
+The program \texttt{search/sparse\_powers.py} checks the 19 rows and their deletion sequence. For $u=v=\lceil\sqrt r\rceil$ it constructs the marginal on the $2r$ nonconstant inputs and deletes singleton lines on every triple. It expands the full joint witnesses for $r=2,3$ and checks every row-position pair.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$r$ & Marginal rows & Triples & Joint rows & Moves checked\\\midrule
+2 & 82 & 4 & 632 & 3,160\\
+3 & 236 & 20 & 224,544 & 1,796,352\\
+5 & 772 & 120 & & \\
+9 & 2,756 & 816 & & \\
+10 & 3,442 & 1,140 & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\bibitem{wang} M.~Wang. \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. Preprint, December 2026.
+\bibitem{many} \emph{Sharp bounds for the DS dimension of finite products}. Companion draft, \texttt{many\_ds\_products.pdf}.
+\bibitem{powers} \emph{Powers of a single DS class}. Companion draft, \texttt{ds\_powers.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

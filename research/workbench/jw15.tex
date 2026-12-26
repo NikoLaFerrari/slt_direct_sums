@@ -1,0 +1,27 @@
+\secpage{Verification and references}
+The proofs here are written proofs. The Lean scripts for~\cite{all,caps} verify the necessity of the projection criterion for $B$, the product theorem for $B,\beta$ and a separate counting lemma used in the realization. The combined realization uses the finite coloring results and constructions of those papers.
+
+The companion \texttt{search/joint\_widths.py} runs the following independent checks using only Python's standard library.
+\begin{itemize}
+\item For every $a\le7$ it tests the third-power formula at every candidate integer and all $1\le h\le a$, giving $2\,730$ tests. For two pair tables of prescribed area, the number of completions of a pair on the third side is the smaller of its two column heights. Selecting the largest counts optimizes the third table. All pairs of shifted tables are examined, up to swapping them.
+\item It tests $211\,355$ systems of pair tables on four or five positions by directly intersecting sets of words. One may fill every pair downset to the prescribed area before maximizing. It also checks $914$ coordinate restrictions of equality examples.
+\item For every one of the $59\,049$ partial orientations on five labeled vertices, it verifies the identity for the first two moments used on page~\pageref{orient}, with all vertices marked. It sums over all selected subsets, comparing the polynomial in the selection odds by evaluation at a large integer. Each coefficient in absolute value is at most $32\cdot 10$ on either side, so base $1024$ suffices.
+\item It tests the weighted projection and padding calculations on all $174$ nonempty downsets of a $2$ by $3$ by $3$ rectangle with a reproducible choice of weights for each.
+\end{itemize}
+
+\begingroup\footnotesize\raggedright
+\begin{thebibliography}{9}
+\bibitem{cp} M.~Charikar and C.~Pabbaraju.
+\href{https://arxiv.org/abs/2211.04956}{A Characterization of List Learnability}. 2023.
+\bibitem{froh} A.~Frohmader. \href{https://arxiv.org/abs/1006.4689}{Flag $f$-vectors of three-colored complexes}. Electronic Journal of Combinatorics, 2012.
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. 2024.
+\bibitem{hmw} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24b.html}{List Sample Compression and Uniform Convergence}. 2024.
+\bibitem{wang} M.~Wang. \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. Preprint, December 2026.
+\bibitem{caps} \emph{Product bounds for list compression with arbitrary labels}. Companion draft, \texttt{compression\_products.pdf}.
+\bibitem{all} \emph{All compression widths of independent products}. Companion draft, \texttt{all\_widths.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

@@ -1,0 +1,541 @@
+\pg[0]{ucrate}{Question 2}{What one example tells us}
+Write $U_n(C)$ for the supremum, over laws on labeled observations, of the expected largest absolute difference between empirical and true loss in $C$. Here each of the $n$ examples is an independent draw. On a product the law can correlate the tasks. One incorrect output in a tuple incurs the full loss.
+
+\hd{A rate from the marginal curve}
+For binary $C$ of finite graph dimension $d$, put $u=U_1(C)$ and $\Delta=1/(1-u)$, with $\Delta=\infty$ at $u=1$. Then uniformly over $n,r\ge1$,
+\band{\centering$\displaystyle
+          U_n(C^{\otimes r})\asymp_d\min\{1,\sqrt{L_r}\,U_n(C)\},$
+\[
+          L_r=\begin{cases}
+           1&u=1/2,\\
+           r\log_2(2+\min(r,\Delta))&u>1/2 .
+          \end{cases}
+\]
+\raggedright The constants in the comparison depend only on $d$.}
+
+\hd{Three regimes at fixed class}
+\begin{center}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}ll@{}}
+\toprule
+One-example deviation & Growth before saturation, for large $r$\\\midrule
+$1/2$ & Constant order\\
+Strictly between $1/2$ and one & $\sqrt r$\\
+One & $\sqrt{r\log r}$\\\bottomrule
+\end{tabular}
+\end{center}
+The value $1/2$ means a singleton class or a pair disagreeing everywhere. Otherwise two functions agreeing and differing somewhere give $u\ge4/7$. For binary labels the \go{star}{star number} satisfies $s\le\Delta\le4(s+1)$. Above two labels this can fail. The class reporting whether $x<t$, $x=t$ or $x>t$ has graph dimension one, star number two and $u=1$.
+
+The passage to rates uses $U_n(C)\asymp\min(1,\sqrt{d/n})$ for $d\ge1$ under the ordinary measurability conventions, or with a supremum over finite laws.
+\seealso{\paper{uniform_powers}{Uniform convergence of powers, pp.\ 1--10}\enspace /\enspace\go{ucequal}{Exact values can differ}}
+
+\pg{ucextrema}{Question 2}{The range at a given star number}
+For arbitrary labels put $d=\Gr(C)\ge1$ finite, $s$ the star number and $G_r=\Gr(C^{\otimes r})$. Assume two distinct functions agree somewhere. Without such a pair $G_r=1$. Write $z=\min(r,s/d)$ and take logs to base two.
+
+\band{\textbf{Extrema at prescribed $d,s$}
+\begin{align*}
+ \min G_r &= r\big(\max\{d,\log\min(r,s)\}+O(1)\big),\\
+ \max G_r &= rd\big(\log(2+z)+\log\log(2+z)+O(1)\big).
+\end{align*}
+The constants are absolute. At each end one binary class depending on $d,s$ achieves the estimate at all powers.}
+
+\hd{The upper bound from random restrictions}
+On a shattered list of $m$ positions require the predictors to be correct on a random set $J$, including positions independently with probability $\delta$. In one factor let $V$ be the union of the error sets still available. A position $i$ can belong to $V$ when omitted exactly if it would be a possible single error on $J\cup\{i\}$ when included. There are at most $s$ possible single errors on $J$. Thus $\mathbb E|V|\le s(1-\delta)/\delta$.
+
+All subsets of the unmarked positions must still be unions. Apply the Sauer count to each factor on its own $V$, take logs and use concavity to get
+\[
+             (1-\delta)m\le rd\log\left(e\left(1+\frac{(1-\delta)s}{\delta d}\right)\right).
+\]
+Choose $\delta=1/(1+\log(s/d))$ for $s/d\ge2$ and combine with the \go{graph}{unrestricted count}.
+
+\hd{Two different constructions}
+At the upper end take $d$ independent classes of initial segments on disjoint chains. At the lower end allow any set on $d$ special inputs or a single extra input. The first construction uses batches of factors. The second uses a bound on how much information small error patterns can convey.
+\seealso{\paper{uniform_powers}{Sharp extrema, pp.\ 11--16}\enspace /\enspace\paper{graph_powers}{Underlying group construction}}
+
+\pg{ucmax}{Question 2}{Exactly when the deviation is one}
+Write $N(C)$ for the length of the initial segment of the uniform convergence curve at one. Use zero if the curve never reaches one. Define $p$ as the largest $k$ such that arbitrarily long labeled lists permit every $k$-subset to be the exact success set of some hypothesis. Define $q$ by the same condition with errors. Then $N(C)=\max(p,q)$.
+
+\hd{Why this detects saturation}
+Uniform sampling on such a list gives deviation approaching one. Conversely near-maximal expected deviation forces almost all samples to consist entirely of successes or entirely of errors for some hypothesis whose observed outcome is rare. On a long finite list, a union bound makes this isolation simultaneous over all subsets of the chosen size. Finite Ramsey homogeneity gives a sublist on which the same choice between success and error works throughout.
+
+\hd{Ordered gap patterns}
+A word of length $k+1$ describes the gaps before, between and after $k$ distinguished positions. The word is available if on arbitrarily long ordered lists \emph{every} choice of the positions permits success there, with the indicated constant success bit throughout each gap. Define
+\begin{align*}
+ \rho&=\max\{t:1\,0^t\,1\text{ is available}\},\\
+ a&=\max\{t:0^t\,1\text{ is available}\},\\
+ c&=\max\{\ell+u:0^\ell\,1\,0^u\text{ is available}\}.
+\end{align*}
+
+\band{\textbf{Exact formula for finite graph dimension and $r\ge2$}
+\[
+ N(C^{\otimes r})=\max\{rq,p,(r-1)\rho+c-1,(r-2)\rho+2a-1\}.
+\]}
+Errors split additively. For isolated successes the factors have to cover all gaps by zeros. Only the longest initial and final zero runs count, while interior runs can be concatenated. The two last terms distinguish whether the two ends are supplied by one factor or two.
+\seealso{\paper{uniform_saturation}{When is the uniform convergence curve equal to one? pp.\ 1--9}\enspace /\enspace\go{sequence}{Binary sequences}}
+
+\pg{sequence}{Question 2}{Four possible binary sequences}
+Swapping binary labels interchanges success and error. Thus for $k=N(C)$ we have $p=q=k$. Suppose $1\le k<\infty$. The \go{ucmax}{formula for powers} and $0\le\rho\le a\le c\le k+1$ leave only the following choices for the entire sequence.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.36}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$N(C^{\otimes r})$, $r\ge2$ & Square& Cube& Fourth& Fifth\\\midrule
+$rk$ & $2k$ & $3k$ & $4k$ & $5k$\\
+$rk+\mathbf1\{r=2\}$ & $2k+1$ & $3k$ & $4k$ & $5k$\\
+$rk+1$ & $2k+1$ & $3k+1$ & $4k+1$ & $5k+1$\\
+$rk+r-1$ & $2k+1$ & $3k+2$ & $4k+3$ & $5k+4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\band{Knowing the three thresholds for one task, two tasks and three tasks determines every later one. All four sequences occur at each positive finite $k$.}
+
+\hd{Examples on the positive integers}
+\begin{enumerate}
+\item All indicators of sets of size at most $k$ give the first row.
+\item Functions that are one after a cut and zero through the cut except at up to $k$ positions give the second row.
+\item To obtain the third row, also allow functions that are one outside a finite interval, with up to $k-1$ ones inside.
+\item Taking just the interval rule with up to $k$ ones inside gives the final row.
+\end{enumerate}
+
+\hd{When the marginal curve never reaches one}
+At $k=0$ the product thresholds are zero for finite binary classes and one for infinite binary classes at every $r\ge2$. More generally, for any alphabet an infinite class is exactly what is needed for $U_1(C^{\otimes2})=1$.
+\seealso{\paper{uniform_saturation}{Sharp examples and infinite classes, pp.\ 10--13}\enspace /\enspace\go{ucequal}{Equal curves}}
+
+\pg{ucequal}{Question 2}{One curve and two different squares}
+Take two binary inputs and write a function as its two bits. Set
+\[
+                    F=\{00,01\},\qquad H=\{00,01,10,11\}.
+\]
+The two additional functions of $H$ are complements of the two in $F$. Absolute differences of empirical and true losses are preserved under complementation. Thus $U_n(F)=U_n(H)$ at every sample size, with equality even before taking the expectation or supremum over laws.
+
+\band{\centering$\displaystyle
+          U_1(F^{\otimes2})=\frac34,\qquad
+          U_1(H^{\otimes2})\ge\frac78.$}
+
+\hd{The four-function square}
+At one observation a deviation equals one minus the mass of its side of the partition into errors and successes. With $M\ge4$ functions, the expected least mass is at least $1/M$. If mass $t$ chooses a side of probability at least $1/2$, the other observations are assigned to at most $M$ sides, giving a total at least $t/2+(1-t)^2/M$. For $F^{\otimes2}$ all four labels at input $(1,1)$ with equal masses attain this bound.
+
+\hd{The eight observations}
+For $H^{\otimes2}$ take the uniform law on observations with inputs $i,j$ and labels $u,v$ obeying $u\oplus v=ij$. The parity rule has odd total parity across the four input pairs. Prescribe agreement with it at a single pair and disagreement at the other three. This gives even total parity, so can be written as $f(i)\oplus g(j)$. Flipping both bits if needed gives the requested label at the chosen pair. Thus any one of the eight observations is isolatable as a success.
+
+\hd{At higher powers}
+At every $r\ge2$ the deficits from one satisfy
+\[
+         1-U_1(F^{\otimes r})=2^{-r},\qquad
+         3^{-r}\le 1-U_1(H^{\otimes r})\le (2r+1)3^{-r}.
+\]
+The proof combines a triangular success matrix with a rank bound.
+\seealso{\paper{uniform_saturation}{Full proof and general deficit exponent, pp.\ 14--18}\enspace /\enspace\go{ucrate}{Rates}}
+
+\pg{ucsep}{Question 2}{Identical curves with different rates}
+First we give the simpler proof on four labels. A \go{ucthree}{three-label refinement} also gives finite pairs. Two fixed classes $C\subset D$ on a common countable domain with four labels and the same finite graph dimension satisfy
+\band{\centering$\displaystyle
+  U_n(C)=U_n(D)\quad\text{for \emph{every} }n\ge1,$
+\[
+  U_n(C^r)\asymp\min\{1,\sqrt{r/n}\},\qquad
+  U_n(D^r)\asymp\min\{1,\sqrt{r\log(2r)/n}\}.
+\]}
+At $n=r^2$ the ratio is unbounded. The classes are fixed, so even constants depending on the pair cannot repair the discrepancy.
+
+\hd{The construction}
+For a sufficiently large integer $d$, take $d$ ordinary inputs and two infinite sequences $x_i,z_i$. Set $D=C\cup H$. A member of $C$ chooses the $d$ ordinary labels independently and one comparison parameter $k$. A member of $H$ chooses one index $l$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Input & $C$ & $H$\\\midrule
+$j\in[d]$ & Any of $0,1,2$ & $3$\\
+$x_i$ & $0,1,2$ according as $i<k,i=k,i>k$ & $3$\\
+$z_i$ & $2$ & $\mathbf{1}_{\{i=l\}}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{Why the powers separate}
+Both graph dimensions are $d+1$. The comparison inputs isolate individual correct observations, which already gives $U_1=1$ for both classes. Only the added class permits single mistakes relative to one reference on arbitrarily large lists, using the $z_i$. Thus the \go{ucextrema}{star number bounds} give the two product rates. A separate matching argument gives $\Gr(D^r)=(1+o(1))r\log_2 r$ directly.
+
+The hard part is proving that no sample size allows the added predictors to increase the worst marginal deviation, even by an arbitrarily small amount.
+\seealso{\paper{uniform_counterexample}{Identical uniform convergence curves and different product rates, pp.\ 1--4}\enspace /\enspace\go{ucgain}{Proof idea}}
+
+\pg{ucgain}{Question 2}{Why the added functions do not help}
+Multiply deviations by $n$ and write $X,Y$ for the largest absolute centered success counts in $C,H$ respectively. Put $V=\sup_P\mathbb E X$ and $L=\min(n,\sqrt{nd})$. Call an observation blank if no member of $C$ can be correct there, and write $q$ for its probability. All successes by $H$ occur on blanks.
+
+\hd{An exact comparison from two estimates}
+If equality fails for arbitrarily large $d$, choose a sequence $d\to\infty$ with sample sizes $n\ge2$ and laws giving $\mathbb E\max(X,Y)>V$. The first estimate along such a sequence is
+\[
+                        \mathbb E(Y-X)_+=o(qL).
+\]
+Choose $\epsilon\to0$ with this gain less than $\epsilon qL$. The objective $\mathbb E X+\epsilon qL$ is then strictly larger than $V$ somewhere. By finite-support approximation we may maximize on a finite set of observations including all ordinary ones, with blank mass at most its original value. At a maximizer the blank mass is positive.
+
+\band{The second estimate gives an ordinary input at which transferring blank probability equally to its three labels increases $\mathbb E X$ at rate at least $cL$ per unit of mass. This contradicts optimality since the reward for keeping blank probability is only $\epsilon L$ per unit.}
+
+\hd{Where the derivative comes from}
+Use $n-1$ draws but retain the centering at $n$ times the law. Each ordinary input contributes the largest of three centered counts, or the largest of their negatives, according to which sign wins overall. Inserting a uniform symbol gives a strict advantage over its average change in the centering when the two leading counts are close. The calculation pays separately for cases where the sign can change.
+
+The two estimates are relative to the available blank probability. This permits $q$ to be arbitrarily small and proves exact equality for every $n$ once $d$ is sufficiently large.
+\seealso{\paper{uniform_counterexample}{Maximization and the exact derivative, pp.\ 5--8}\enspace /\enspace\go{ucproof}{The three regimes}}
+
+\pg{ucproof}{Question 2}{Covering all sample sizes}
+Passing to subsequences leaves three possibilities for $n/d$. The proof deals with each of them for the same construction. This avoids choosing a new dimension separately for each $n$.
+
+\hd{Few draws per input}
+When $n/d\to0$ a uniform law on two active labels at each ordinary input gives
+\[
+                          V\ge n-(3n^2-n)/(4d).
+\]
+Counting the cost of the most probable symbol at each input limits the mass a concept can cover. A nearly optimal sample has very large positive deviation. An additional observation at a nearly empty ordinary input therefore has a strictly positive net effect. The coefficient in this bound leaves room even at two observations.
+
+\hd{Comparable counts}
+When $n/d$ tends to a finite positive limit, a positive fraction of the ordinary inputs must have at least two significant label masses. Otherwise splitting a single Poisson mean into two produces a strict gain in expected positive deviation. At many such inputs the choice of label changes the difference between the two signs. An antichain estimate shows that the signs are rarely tied.
+
+\hd{Many draws per input}
+When $n/d\to\infty$, the expected maximum of three centered counts has a Gaussian limit. The strict concavity of the square root in the three pairwise variance sums forces nearly balanced labels at most inputs. Conditioning on the total counts then gives two bounds. The extra class rarely dominates, and a sufficiently close pair of leading counts creates a strict gain of the correct sign in the derivative.
+
+\band[oat]{\small\textbf{Scope.} This is an existence argument for all sufficiently large finite dimensions. No numerical cutoff in $d$ is known from the proof. The independent arithmetic checks test identities and finite instances. The convergence and subsequence arguments are written proofs.}
+\seealso{\paper{uniform_counterexample}{Full argument, pp.\ 9--21}\enspace /\enspace\go{logsep}{Checks}\enspace /\enspace\go{ucthree}{Three labels}}
+
+\pg{ucthree}{Question 2}{Three labels are enough}
+The separation can be sharpened to the smallest alphabet allowing an unbounded ratio for a single fixed pair of classes with equal curves. Use $Y=\{0,1,2\}$.
+
+\hd{Two forms of the result}
+\band{Two nested classes $F\subset G$ of equal finite graph dimension on a common countable domain have $U_n(F)=U_n(G)$ at every $n\ge1$, while
+\[
+  U_n(F^r)\asymp\min\{1,\sqrt{r/n}\},\qquad
+  U_n(G^r)\asymp\min\{1,\sqrt{r\log(2r)/n}\}.
+\]}
+There is also a fixed dimension $d$ such that for every $R$ a pair of finite classes of dimension $d$ on the same finite domain satisfies the same conclusion for $1\le r\le R$, with constants independent of $R$. Their marginal curves still agree for every $n$. The finite pairs need not be nested.
+
+\hd{The shared predictors}
+Choose large fixed $m$ and then large $d$. A word $a\in[m]^d$ gives a predictor in $A$. At input $(j,i)$ it predicts the bit $\mathbf1_{\{i=a_j\}}$. On additional inputs $x_k,z_k,z_0$ it predicts $2$. Each group of $m$ ordinary inputs encodes one choice among $m$ alternatives.
+
+\hd{The extra predictors}
+Both families $Q,H$ predict $2$ on all ordinary inputs. Their index $l$ determines a ternary comparison at $x_k$, as in the \go{ucsep}{four-label construction}. Every member of $Q$ predicts $0$ at the $z$ inputs. Member $l$ of $H$ instead predicts $1$ at $z_l$ only. The countable pair is $F=A\cup Q$, $G=F\cup H$. For the finite pair truncate the indices at $M$ and take $A\cup Q$ and $A\cup H$.
+
+Only $H$ permits one mistake at any one of the $z$ inputs while all the others remain correct. This makes the powers grow faster.
+\seealso{\paper{ternary_separation}{Three labels suffice to hide the uniform convergence rate of a product, pp.\ 1--7}\enspace /\enspace\go{uctrunc}{Finite truncation}}
+
+\pg{uctrunc}{Question 2}{Why finite curves agree exactly}
+At one observation the countable pair has deviation one by comparison equalities. Truncating to $M$ parameters makes this argument inexact. To recover \emph{exact} equality we minimize the deficit $1-U_1$.
+
+\hd{A quadratic optimality condition}
+Regard each observation as a row of success bits, with predictors as columns. For a law $p$, the largest deviation at row $z$ is one minus the mass of the smallest side of a column partition containing $z$. At a minimizing law for the expected least mass $c$, choose one minimizing side $S_z$ for each row.
+
+Holding these choices fixed gives a quadratic objective that is minimized by the same law. On its support, differentiating with the total probability constraint gives
+\[
+             p(S_z)+\sum_{y:z\in S_y} p_y=2c.
+\]
+If $c<1/4$ every column is used on at most one side, with at most $2c$ mass assigned to it.
+
+\hd{Excluding new rows}
+The $M$ individual comparison successes and one observation isolating the shared family give $c\le1/(M+1)$. The extra rows made possible by $H$ have every additional predictor correct except one. If an ordinary bit observation is present at the optimum, all extra predictors are wrong there. Its incoming sum therefore limits the mass selecting an extra column on its zero side to $2c$.
+
+At most $2cm^d$ mass selects a shared column. Every new row would thus have incoming sum at least $1-2c(m^d+2)$, greater than $2c$ when $M+1>2(m^d+3)$. Such a row cannot be in the support. Without any ordinary bit observations the shared columns coincide, and Cauchy--Schwarz gives $c\ge1/(M+1)$ directly.
+
+\band[oat]{For a prescribed power range one may take any $M\ge R+2$ meeting this inequality. The proof of the thresholds in $m,d$ remains nonconstructive.}
+\seealso{\paper{ternary_separation}{Optimality and truncation, pp.\ 4--5}\enspace /\enspace\go{ucsigned}{All larger sample sizes}}
+
+\pg{ucsigned}{Question 2}{Keeping the whole tail unchanged}
+In the ternary construction every sample size $n\ge2$ satisfies
+\[
+                         U_n(A\cup Q\cup H)=U_n(A)
+\]
+for sufficiently large fixed $m,d$, uniformly in the truncation. This proves equality for both pairs. The argument adapts the \go{ucgain}{probability transfer} to groups of binary queries, introducing two new obstacles.
+
+\hd{Both signs could be large}
+With few observations per group, a nearly worst law could appear to admit both an almost perfect predictor and an almost always wrong one. If both exist, most observations must distinguish their choices. Within each group just two observation types distinguish them in the required direction, and their sets of correct predictors are nested.
+
+This nesting forces a loss of at least $(3/4-o(1))n^2/d$ from the ideal count $n$ when $n$ grows with $n/d\to0$. An explicit test using $m-1$ alternatives per group loses only about $n^2/(2d)$ for large $m$. For bounded $n$ the test retains a strict advantage by the exact pair-collision coefficient. Thus one sign stays away from the ideal. This lets the transfer choose the effective label.
+
+\hd{A maximum attained by rare alternatives}
+When $n/d$ is large, at least three alternatives get substantial probability in each of many groups. The largest and smallest centered counts may still come from rare alternatives. To bound the probability of a tie between the two signs, condition on two pairs of counts. The first pair can put the difference in a fixed short interval at only five possible split counts. The second pair must put a frequent entry between the rare extremes.
+
+The two requirements together give a bound of order $\sqrt{d/n}$ per group with a factor controlled by the observed group size. An antichain estimate then gives a smaller order for the total sign difference being near zero. The derivative comparison holds even if $n$ grows much faster than $d$.
+
+The \go{ucrate}{binary formula} rules out an unbounded ratio for any one fixed binary pair of finite graph dimension. This is the sense in which the three-label result is sharp.
+\seealso{\paper{ternary_separation}{Uniform proof, pp.\ 8--30}\enspace /\enspace\go{logthree}{Checks}\enspace /\enspace\go{uamb}{Sharp ratio}}
+
+\pg{uamb}{Question 2}{The largest possible separation}
+Let the two positive uniform convergence curves agree at \emph{every} sample size. Put
+\[
+           H(n,r)=\sqrt{\min\{\log_2(2r),\,\max(1,n/r)\}}.
+\]
+Use the finite-law setting on \tpage{ucrate}, including countable discrete spaces.
+\band{The supremum of $U_n(C^r)/U_n(D^r)$ over such pairs has order $H(n,r)$ with absolute constants. One \go{ucthree}{ternary pair} realizes this order at every $n,r$. The same order holds in the finite supremum, where the pair may depend on $r$.}
+
+\hd{Why the ratio stops growing}
+The first step is to detect whether any two different functions can agree at some input. The test on the next page uses three statistics of the common curve. With no agreement, every power consists of functions differing at every input. Its deviation remains of order $1/\sqrt n$.
+
+In the other case, write $d$ for the graph dimension of $C$. Its square root is comparable to $\limsup\sqrt n\,U_n(C)$, so both classes have comparable dimensions. At infinite dimension the deviations are one. Otherwise
+\[
+                   rd/2\le\Gr(C^r)\le c\,rd\log_2(2r).
+\]
+For the lower bound reserve one shattered point for inactive coordinates. At $d=1$ use the agreement itself. The upper bound counts unions of error sets using the VC growth bound. Dividing the two deviation estimates and truncating each at one gives $O(H)$.
+
+\hd{The cost of estimating a product}
+With only the marginal curve available, the optimal worst multiplicative error has order $\sqrt H$. Take the geometric mean of the lower and upper rate estimates. Conversely any estimate shared by the ternary pair must miss one answer by at least the square root of the ratio.
+\seealso{\paper{uniform_ambiguity}{The largest ambiguity in uniform convergence under powers}\enspace /\enspace\go{utest}{Test}}
+
+\pg{utest}{Question 2}{Detecting agreement from a curve}
+Represent a labeled example by a row with a one at each correct function. If distinct functions always disagree, the only rows are singleton vectors and possibly the all-zero row. If two functions agree somewhere, the rows on their two columns contain the full binary square.
+
+\hd{A decision rule for exact data}
+For a positive curve compute $\sigma=\limsup_{n\to\infty}\sqrt n\,U_n$. The \go{ucover}{Gaussian approximation} makes this a limit. If $\sigma>16/25$ some pair agrees. Otherwise there is no agreeing pair precisely in the cases below. The zero curve has no agreeing pair.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$U_1$ & Additional test\\\midrule
+$1/2$ & None\\
+$4/7$ & $U_2\le 2/5$\\
+$2/3$ or $3/4$ & $U_2\le 23/50$\\
+$1-1/m$ for an integer $m\ge5$ & $\sigma\le A_m$\\
+$1$ & $U_2\le 14/27$\\\bottomrule
+\end{tabular}
+\end{center}
+Here $A_m$ is the largest $\mathbb E\|Z\|_\infty$ for a centered normal vector with covariance $\operatorname{diag}(p)-pp^{\mathsf T}$ as $p$ runs over $m$ nonnegative masses of sum at most one. This includes a possible unrecorded cell.
+
+\hd{Why two small samples matter}
+A two-function class with singleton and zero rows, and another with the full square, can both have first value $4/7$. At two observations their risks are at most $2/5$ and at least $11/27$, respectively. A similar comparison handles three and four functions. With infinitely many cells the bound $14/27$ follows by summing contributions of the largest cells first. One extra pair row already violates it in the presence of arbitrarily many singletons.
+\seealso{\paper{uniform_ambiguity}{Small samples, pp.\ 5--9, 17}\enspace /\enspace\go{unorm}{The remaining cases}}
+
+\pg{unorm}{Question 2}{When the Gaussian limit decides}
+\hd{A bound uniform in the number of functions}
+With singleton rows, the empirical counts are multinomial. After normalization their centered values approach a normal vector. Sorting cells by mass gives a uniform fourth-moment estimate on the tail after the first $k$ cells. Thus even when the law varies with $n$, the limiting coefficient is bounded by $\sup_m A_m$.
+
+\band{The rectangular normal inequality of \v{S}id\'ak and bounds on one-dimensional integrals give $\sup_m A_m<0.63632$. Each of four finite row configurations has a Gaussian value above $0.64187$. The certified gaps allow a common threshold of $0.64$.}
+
+\hd{Reducing to a single pair}
+If three functions agree somewhere, projecting onto them gives one of the first two configurations. Otherwise form a graph joining any pair that can agree. At each input the pairs form a matching. With at least five vertices, incident edges or two disjoint edges give one of the other configurations. This leaves one edge, together with the small cases handled by $U_1$ and $U_2$.
+
+\hd{Strictly exceeding the best singleton law}
+For just one edge and $m\ge5$ finite, all singleton rows and a blank occur. Take an optimizer for $A_m$. Move equal small masses from two active singletons to the pair row and to the blank. This increases just the two symmetric off-diagonal entries of the covariance.
+
+The derivative of the expected maximum absolute value compares the two corners $(t,-t)$ and $(t,t)$ of a centered box. At zero perturbation the comparison reduces to a convolution of truncated normal densities at zero and at $2t$. The first is strictly larger for $t>0$. This detects even a single possible agreement.
+\seealso{\paper{uniform_ambiguity}{Gaussian argument, pp.\ 10--16, 18--21}\enspace /\enspace\go{logamb}{Checks}\enspace /\enspace\go{ubinary}{Binary classes}}
+
+\pg{ubinary}{Question 2}{How far binary rates can differ}
+Fix a binary graph dimension $D\ge2$. Suppose two classes $F,G$ have this dimension and the same $U_j$ for every $j\ge1$. How large can $U_n(G^r)/U_n(F^r)$ be?
+
+\band{\textbf{Sharp order with absolute constants}
+\[
+  \sup_{F,G}\frac{U_n(G^r)}{U_n(F^r)}
+      \ \asymp\ \sqrt{\min\!\left\{D,\log_2(2r),
+                          \max\!\left(1,\frac{n}{rD}\right)\right\}}.
+\]
+One pair of finite classes per dimension achieves this order simultaneously at every $n,r$. Even giving the dimension to the estimator leaves this ambiguity.}
+
+\hd{Reading the three terms}
+When $n\lesssim rD$, both rates are of constant order. Increase $n$ at fixed $D,r$. The smaller rate starts to fall first. The ratio can grow like $\sqrt{n/(rD)}$ until both rates decay as $n^{-1/2}$. The ceiling is set by the smaller of $D$ and $\log_2(2r)$ inside the square root.
+
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1cm]
+\fill[mist] (1.55,0) rectangle (4.85,3.05);
+\draw[->,silt] (0,0)--(7.7,0);
+\draw[->,silt] (0,0)--(0,3.1);
+\draw[dashed,line] (1.55,0)--(1.55,2.95) (4.85,0)--(4.85,2.95);
+\draw[very thick,sea] (0,.58)--(1.55,.58)--(4.85,2.53)--(7.25,2.53);
+\node[left,ink] at (0,.58) {$1$};
+\node[left,ink] at (0,2.53) {$\sqrt A$};
+\node[below] at (1.55,0) {$rD$};
+\node[below] at (4.85,0) {$rDA$};
+\node[below] at (7.4,0) {$n$};
+\node[above,sea] at (2.92,1.98) {$\sqrt{n/(rD)}$};
+\node[below,silt,font=\small] at (6,2.17) {$A=\min(D,\log_2(2r))$};
+\end{tikzpicture}
+
+{\footnotesize\color{silt}Both axes are logarithmic. The line shows the comparison function, with constant factors suppressed.}
+\end{center}
+
+\hd{What changed}
+The \go{ucrate}{binary formula} has constants that can depend on $D$. This dependence is necessary. For example $r=2^D$ and $n=rD^2$ allow a factor of order $\sqrt D$. The \go{ucthree}{ternary pair} has an unbounded ratio even at a single fixed finite dimension.
+\seealso{\paper{binary_separation}{Identical binary curves and the largest ambiguity under powers, pp.\ 1--2}\enspace /\enspace\go{ubtable}{Construction}}
+
+\pg{ubtable}{Question 2}{A binary construction on a finite set}
+Choose a sufficiently large fixed $m$ and large $d$. Take $k$ a small fixed fraction of $d$, and $M=2^{\fl{10^{-12}d}}$. A column is one binary predictor. There are two families of columns.
+\begin{itemize}
+\item $\mathcal A$ chooses a word $a\in[m]^d$, a tag $00,10$ or $11$, and a vector $u\in[M]^k$, all independently.
+\item $\mathcal B$ uses $a=(1,\ldots,1)$, tag $01$ and an arbitrary $u\in[M]^k$.
+\end{itemize}
+On ordinary input $(j,i)$ the answer is $[a_j=i]$. Ordered inputs query a tag bit or ask $[i<u_\ell]$ on one of $k$ chains. Write $S=[M/2]^2\times\{1\}^{k-2}$ and $R=[M]^k\setminus S$. The remaining inputs are given below, with one constant zero input as well.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Test & $\mathcal A$ & $\mathcal B$ with $u\in S$ & $\mathcal B$ with $u\in R$\\\midrule
+$s\in S$ & 0 & $[u=s]$ & 1\\
+Lower comparison & 0 & 0 & $[u_\ell\le i]$\\
+Upper comparison & 0 & 0 & $[u_\ell\ge i]$\\
+Equality in $F$ & 0 & 0 & 0\\
+Equality in $G$ & 0 & 0 & $[u_\ell=i]$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{Dimensions of the products}
+Both marginal dimensions are $D=d+k+1$. In $F^r$, after choosing the column family and ordinary word in each task, and the full indices in $S$, only thresholds remain. These have dimension at most $2rk$. Counting all choices gives $\Gr(F^r)\asymp rD$.
+
+The upper half of the box in every coordinate lies in $R$. On that box $G$ has $k$ independent groups of singleton errors. A matching argument realizes order $r\log(2+\min(r,M))$ positions per group. Hence $\Gr(G^r)\asymp rD\min(D,\log_2(2r))$. The \go{ucextrema}{star bounds} and comparability of stars from equal $U_1$ give the reverse limit on the ratio for arbitrary pairs.
+\seealso{\paper{binary_separation}{Construction and dimensions, pp.\ 3--7}\enspace /\enspace\go{ubequal}{Why the curves agree}}
+
+\pg{ubequal}{Question 2}{Why the extra equality tests are invisible}
+\hd{One observation}
+Use rows of success bits. At a row $z$ the largest absolute deviation is one minus the mass of the lightest side of a column containing $z$. In a law minimizing that average mass $c$, choose a lightest side at every active row. Its mass plus the mass of rows whose chosen sides contain $z$ equals $2c$. This follows by transferring probability between active rows.
+
+The inputs $s\in S$ give $c\le4/M^2$. All other inputs together have negligible mass because each labeled row has mass at most $c$. Up to complementing the labels, all chosen sides in the $R$ columns must be zero sides. An active new equality row therefore selects a column with $u_\ell\ne i$. Replace it by the comparison that includes $i$ and excludes $u_\ell$. This preserves the selection and increases no selected mass. The first values agree exactly.
+
+\hd{Two or more observations}
+Maximize the expected absolute deviation for $G$ over laws. If an extra input has mass, transfer a small amount into the $m$ alternatives of one ordinary slot, equally divided and with a common label. The right derivative of the expected maximum includes the change in sampling probabilities and the change in the population centering. At an optimum the sum must be nonpositive.
+
+\band{The proof finds a strictly positive derivative. Thus a maximizing law already lives on inputs shared by both tables. This holds simultaneously over all sample sizes once the construction parameters are large enough.}
+
+For $n/d\to0$, a near-perfect benchmark forces almost all probability onto ordinary inputs. Nested pairs of success sets prevent both signs from approaching the ideal simultaneously. For larger samples, an ordinary slot with two leading alternatives close together gives a gain. At comparable $n,d$ the sign rarely changes. The \go{ublarge}{last step} handles $n$ arbitrarily large relative to $d$.
+\seealso{\paper{binary_separation}{Exact equality and the derivative, pp.\ 8--33}\enspace /\enspace\go{ublarge}{Very large samples}}
+
+\pg{ublarge}{Question 2}{Controlling a rare change of predictor}
+Use centered counts and put $\lambda=n/d\to\infty$. The gain in a transfer, after division by $n$, has order at least $1/\sqrt\lambda$. A column from $\mathcal B$ wins with probability at most $e^{-cd}$, which by itself gives too little control when $n$ is enormous.
+
+\hd{Only close competitors matter}
+When one observation is inserted, a change to a different maximizing signed column requires two scores within two counts of the maximum. If a column from $\mathcal B$ is involved we prove this joint event has probability $o(1/\sqrt\lambda)$. Three ingredients give the extra factor.
+\begin{enumerate}
+\item \textbf{Each ordered input carries probability.} At very large $n$ a maximizing law is within $o(M^{-10})$ of optimal for a Gaussian problem on $\mathcal A$. If a site had mass below $M^{-4}$, move its mass elsewhere and split a large site into two. A new prefix gives an expected gain of order at least $1/(\sqrt d\,M^{3/2})$, larger than the possible loss. The proof controls which sign is active by conditioning on the whole chain.
+\item \textbf{Two cells distinguish the competitors.} The columns differ on a tag or chain input. They agree on one of three sufficiently frequent ordinary alternatives. Merge one labeled cell of each kind when revealing the sample. With the merged data fixed, scores are lines in a single binomial count with slopes $-1,0,1$. Different slopes can be close to the maximum at at most fifteen integer values.
+\item \textbf{Rarity and small point masses combine.} The conditional binomial has largest point probability $O(M^2/\sqrt n)$. The unfavorable conditional means are exponentially rare in $d$. For favorable means a large deviation of the split is necessary, and splitting the binomial into halves gives both the exponential factor and the point probability.
+\end{enumerate}
+A union bound over the pairs of cells suffices. The resulting error is small even when $\lambda$ grows faster than any exponential in $d$. The proof gives existence thresholds for $m,d$, with no explicit cutoff.
+\seealso{\paper{binary_separation}{Very large samples, pp.\ 34--43}\enspace /\enspace\go{logbinary}{Checks}\enspace /\enspace\go{ugamma}{Leading constants}}
+
+\pg{ugamma}{Question 2}{The leading constant under powers}
+Let $H$ be a nonempty class on countable discrete spaces and let both the number of tasks $r$ and the number of examples $n$ increase, with $r/n\to0$. One unknown law governs all coordinates jointly.
+
+\band{\textbf{A limit without an additional growth condition}
+\[
+      \sqrt{n/r}\,U_n(H^r)\longrightarrow \gamma(H).
+\]
+The two one-sided deviations have the same limit. It is zero when no two distinct concepts agree anywhere and infinite when the star number is infinite. In every other case it is positive and finite.}
+
+\hd{A formula by finite experiments}
+For a law $P$ of finite support on labeled observations $z$, let $g_z$ be independent standard normals. Write $S_h$ for the indicator of success. Put
+\[
+  w(C)=\sup_P\mathbb E\sup_{h\in C}\sum_z\sqrt{P_z}\,g_z S_h(z),
+   \qquad w_{\rm a}(C)=\sup_{z_0}w\big(\{h\in C:S_h(z_0)=1\}\big),
+\]
+using possible anchors $z_0$. Then
+\[
+                     \gamma(H)=\sup_{j\ge1}\frac{w_{\rm a}(H^j)}{\sqrt j}.
+\]
+An anchor is a record that all hypotheses in the restricted class get right. It lets us run one block of tasks with the other blocks inactive. Mix two experiments with probabilities proportional to their squared widths. Their independent scores add, scaled by the square roots of the mixing weights. Thus $w_{\rm a}(H^j)^2$ is superadditive in $j$, giving the limit of the normalized widths.
+
+\hd{Connection with the proportional regime}
+In the notation of the \go{propgrowth}{positive-ratio limits}, the same $\gamma(H)$ equals the limit of the signed or absolute uniform deviation curve divided by $\sqrt t$ as the task-to-sample ratio $t$ decreases to zero. This follows by choosing a sufficiently large finite experiment at each successive ratio.
+\seealso{\paper{gaussian_powers}{Leading constants for uniform convergence of powers, pp.\ 1--4, 20}\enspace /\enspace\go{ucover}{Approximation}}
+
+\pg{ucover}{Question 2}{Passing to a Gaussian experiment}
+Let $d=\max(1,\Gr(C))<\infty$. Write $\sigma(C)$ for the Gaussian expression on \tpage{ugamma} with each $S_h(z)$ replaced by $S_h(z)-P S_h$, and the absolute value taken inside the supremum over $h$.
+
+\band{\textbf{Uniform approximation for $n\ge d$}
+\[
+   \left|\sqrt n\, U_n(C)-\sigma(C)\right|
+       \le K\sqrt d\left(\frac d n\right)^{1/6}\log^{2/3}(2n/d)
+\]
+for an absolute $K$. The same bound holds for either sign with its corresponding Gaussian expression.}
+
+\hd{Both directions of approximation}
+For a lower bound take a net of the success indicators in $L^2(P)$ at radius $\sqrt{d/n}$. Finer nets bound the Gaussian remainder. Compare the net maximum with the empirical maximum by replacing one observation at a time by a Gaussian vector of the same covariance. A smooth maximum controls the sum of third-order remainders.
+
+For an upper bound take a second empirical law of size $\ce{n^2/d}$ and resample $n$ records from it. Replacing draws at repeated indices gives genuinely independent observations from the original law, at expected cost $O(d)$ changes. The VC counting lemma now gives a finite set of columns on which to use the same Gaussian comparison.
+
+\hd{Returning to the raw width}
+Centering and taking absolute values cost only $O(1)$. Fixing one correct record costs $O(\sqrt{\log(2d)})$. A short list of records hits every large member of a fine net. The rest have small Gaussian variance. The maximum over the list costs only the square root of the logarithm of its length. At finite star number $\Gr(H^r)=O(r)$, so all these errors are negligible after division by $\sqrt r$ in the \go{ugamma}{leading constant formula}.
+\seealso{\paper{gaussian_powers}{Uniform approximation, pp.\ 5--9}\enspace /\enspace\go{uminimum}{Minimum constants}}
+
+\pg{uminimum}{Questions 2 and 3}{The smallest leading constants}
+Let $B=\{00,01\}$. In $B^r$ a predictor is an arbitrary word of $r$ bits. A nonconstant labeled observation prescribes some of those bits and asks whether they all agree. Write $\gamma_{\rm B}=\gamma(B)$. When only assignments asking for ones are allowed, write $\gamma_+$ for the analogous Gaussian constant.
+
+\hd{Stacking a shattered list}
+Let $D_*,V_*$ be the limits of graph and Natarajan dimensions of $H^r$ divided by $r$. Fix a shattered list on $j$ tasks with one record kept correct. In $l$ disjoint blocks of $j$ tasks each remaining list position provides $l$ independent success bits. Query one position across all blocks at a time. This implements positive assignment tests. With Natarajan shattering, each bit has two specified labels, allowing arbitrary assignments. Mixing uniformly over positions proves
+\[
+               \gamma(H)\ge
+                   \max\{\gamma_+\sqrt{D_*},\gamma_{\rm B}\sqrt{V_*}\}.
+\]
+
+\band{At binary graph dimension $D\ge2$ the minimum is exactly $\sqrt{D-1}\,\gamma_{\rm B}$, attained by all binary functions on $D$ inputs. With arbitrary labels the minimum up to additive $O(\sqrt{\log(2D)})$ is $\sqrt{D-1}\,\gamma_+$.}
+
+The latter bound uses a word with one common label at its ones and a private name for the entire word at each zero. The extra equality requirements on names contribute at most the stated error by covering the class of equality tests separately.
+
+\hd{The four curves at positive ratios}
+For Natarajan dimension at least $m+1$, every \go{propgrowth}{limiting curve} at ratio $t$ is at least the corresponding curve of $B$ at $mt$. This holds for realizable and agnostic risks and both signed deviations. All binary functions on $m+1$ inputs attain equality at every ratio. A known record leaves $m$ free bits. These embed in $mr$ copies of $B$ and can simulate $m$ independent experiments with $r$ copies using the \go{propgrowth}{Poisson formula}.
+\seealso{\paper{gaussian_powers}{Sharp minima, pp.\ 10--14, 18--20}\enspace /\enspace\go{uparity}{Four predictors}}
+
+\pg{uparity}{Question 2}{A four-predictor separation}
+On the same three binary inputs take
+\[
+              C=\{000,011,101,110\},\qquad
+              H=\{000,001,010,011\}.
+\]
+Each has dimension two. Both contain exactly one word from every complementary pair. Complementing a column reverses success and error and leaves the absolute centered deviation unchanged. Consequently the two marginal suprema agree \emph{for every sample and law}, before averaging and before maximizing over laws.
+
+\band{\textbf{The products can still be distinguished}
+\[
+  \Gr(C^r)=r,\qquad \Gr(H^r)=2r\qquad (r\ge2),
+\]
+\[
+                \gamma(C)=\gamma_{\rm B},\qquad
+                \gamma(H)=\sqrt2\,\gamma_{\rm B}.
+\]
+In each of the four positive-ratio limits, $C$ gives the curve of $B$ at $t$ and $H$ gives that curve at $2t$.}
+
+\hd{What one correct record leaves}
+In $C$ either label at any input leaves two hypotheses. They disagree at both remaining inputs, which amount to one free bit repeated with possible label reversal. In $H$ the first input is fixed. An anchor there leaves two independently selectable bits. This gives the leading constants by the preceding calculation.
+
+\hd{A distinction between two equalities}
+Equality of the expected one-observation deviation at every law already forces the binary trace families to agree after adjoining complements. Test a proposed trace with one heavy record labeled according to the trace and the remaining inputs given small masses and opposite labels. To match the leading deviation one column must separate the heavy record from every other record.
+
+In products the $2^r$ possible choices of column reversals cost at most $\sqrt{r\log(2)/(2n)}$ in absolute deviation by concentration. Thus this strong form of equality permits only absolute factors. Equality of \emph{worst-case curves} permits the much larger \go{ubinary}{dimension-dependent factor}.
+\seealso{\paper{gaussian_powers}{Pointwise equality, pp.\ 15--19}\enspace /\enspace\go{upairs}{Testing pairs}}
+
+\pg{upairs}{Question 2}{Testing two tasks at once}
+In the \go{uminimum}{one-free-bit class} $B$ suppose the joint law of labeled records is invariant under every permutation of the $r$ tasks. No symmetry with respect to reversing answers is imposed. Write $U_n^{\rm sym}$ for the worst deviation with this restriction.
+
+\band{\textbf{Sharp law under permutation symmetry}
+\[
+      \lim_{\substack{r\to\infty\\r/n\to0}}\sqrt{n/r}\,U_n^{\rm sym}(B^r)
+                =c_{\rm pair},\qquad 0.42178<c_{\rm pair}<0.42194.
+\]
+Use a uniformly random pair of tasks. Ask both free bits to be one and use the known answer everywhere else. This attains the limit for either sign and for the absolute value.}
+
+Conversely, an asymptotically optimal symmetric law must put probability tending to one on exactly these tests, allowing a simultaneous reversal to two zeros separately at each size.
+
+\hd{Why the pair improves on single tasks}
+With tests of one bit at a time, optimizing the independent scores separately gives at most $1/\sqrt{2\pi}=0.39894\ldots$. The same bound holds for every law invariant under reversing the requested label at each bit separately. For pairs a single choice of a bit affects the scores of many tests at once.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\lab/\v in {0/1/1,1.5/2/0,3/3/1,4.5/4/1,6/5/0,7.5/6/1}{
+\node[draw=sea,rounded corners=2pt,minimum width=9mm,minimum height=7mm,fill=mist,font=\sffamily\bfseries] at (\x,0) {\v};
+\node[below,silt,font=\footnotesize] at (\x,-.4){\lab};
+}
+\draw[very thick,sea] (0,.4) to[out=60,in=120] (3,.4) (3,.4) to[out=60,in=120] (4.5,.4) (4.5,.4) to[out=60,in=120] (7.5,.4);
+\draw[thick,copper,dashed] (1.5,.4) to[out=60,in=120] (6,.4);
+\node[right,align=left,font=\small] at (8.5,.3) {\textcolor{sea}{Solid pairs succeed.}\\\textcolor{copper}{The dashed pair fails.}};
+\end{tikzpicture}
+\end{center}
+For the unrestricted problem the positive pair test gives $c_{\rm pair}\le\gamma_+\le\gamma_{\rm B}$. Whether a law that treats tasks differently improves the optimum is open here.
+\seealso{\paper{pair_tests}{Why testing pairs is optimal under permutation symmetry}\enspace /\enspace\go{umatrix}{Matrix argument}}
+
+\pg{umatrix}{Question 2}{A Gaussian matrix behind the optimum}
+For a word $x\in\{0,1\}^r$ and independent standard normal entries $g_{ij}$ put
+\[
+           H_r(x)=\frac1{\sqrt r}\sum_{i,j=1}^r g_{ij}x_i x_j ,
+                   \qquad R(x,y)=\frac1r\sum_i x_i y_i .
+\]
+This is the Gaussian field of two positive tests with independently sampled indices. Coincident indices have mass $1/r$ and are negligible in the limit. The covariance of two scores is $rR(x,y)^2$.
+
+\band{The limit of $r^{-1}\mathbb E\max_x H_r(x)$ is $c_{\rm pair}$. It also equals the supremum of $r^{-1}\mathbb E\max_{|x|=s} H_r(x)$ over finite $r,s$. For one density $s/r$, combine independent groups and use convexity of the squared overlap to compare with the full matrix.}
+
+\hd{The lower bound}
+Reveal a symmetric Gaussian matrix in successive orthogonal directions. Choose each new direction using the conditional probability of each bit being one, given the portions of the matrix already seen. The final bits are thresholded Gaussian sums. A finite list of $256$ weights for these sums gives the lower bound. Only this one feasible choice is needed.
+
+\hd{Why other symmetric laws cannot win}
+At a fixed density of ones, permutation symmetry makes the covariance a function of $R$. Gaussian comparison restricts competitive densities to $(0.58,2/3)$ after choosing the orientation. There all tests involving at least two bits can be bounded by positive pair tests.
+
+Single-bit tests need a separate comparison. Their replacement increases the increment variance only when the two words have enough common ones. A Gaussian estimate for two words at once rules out low overlaps near the maximum. Differentiating a smoothed maximum then proves a strictly positive gain from increasing the pair weight whenever the value is high enough. This gives both optimality and the condition on near-optimal laws.
+\seealso{\paper{pair_tests}{Matrix bounds, pp.\ 3--12, and optimality, pp.\ 13--20}\enspace /\enspace\go{loggauss}{Checks}\enspace /\enspace\go{agn}{Question 3}}

@@ -1,0 +1,33 @@
+\secpage{Keys for closed paths}\label{keys}
+We give a necessary condition that can be used before searching for the partial injections. Unfold the slot permutations by replacing $v$ by $(v,p)$ for permutations $p$ of the actual slots. An edge $e:v\to w$ goes from $(v,p)$ to $(w,p_e\circ p)$. Its token at actual slot $i$ is read at local slot $p(i)$. Thus the new slot permutations are identities. Each lifted edge has its own inverse. A reduced path projects to a reduced path by uniqueness of the reverse lift. Any stable family in the unfolding projects to a stable family in the original diagram.
+
+Fix one side, with test at $a+1$ empty. Work in the unfolding. At a type $v$ call $S$ a \emph{key} if any reduced closed path based at $v$ matching at every slot of $S$ also matches at every slot of the side.
+
+\begin{lemma}\label{key}
+Every inclusion-minimal key has size at most $a$. If there is no closed reduced path matching everywhere except at $i$, some key omits $i$.
+\end{lemma}
+\begin{proof}
+The full set is a key. For each member $i$ of a minimal key $S$, there is a closed reduced path matching on $S\setminus\{i\}$ and failing somewhere. It must fail at $i$ by the key property. If $|S|\ge a+1$, take any $a+1$ members. These paths make the corresponding position stable by itself. For the last claim, the complement of $\{i\}$ is already a key under the given hypothesis.
+\end{proof}
+
+\head{A path fact.}
+In a finite connected multigraph of minimum degree two, from a chosen base vertex there is a reduced closed walk traversing any given edge in a specified orientation. Use a spanning tree rooted at the base. For a nontree edge, walk out in the tree, take the edge, and return in the tree. For a tree edge, the branch beyond it contains an endpoint of a nontree edge, since otherwise it contains a leaf. Use that nontree edge as before. Reversing the walk gives the other orientation. Loops count twice toward degree.
+
+On such a subgraph whose edges match on a key, every closed reduced walk from the key vertex must transport \emph{all} its marks back. There is even a consistent choice of one token per slot at each vertex, starting with the marks at the base. Transport out along tree paths. The nontree walks just described show the maps are defined, and injectivity gives agreement across each nontree edge.
+
+\secpage{Why retaining only the marks fails}\label{obstruction}
+Suppose every type supplies all joint moves, the dimension bounds are $a,b$ and both tests empty out. Keep just the joint move edges and their reverses, in the unfolding. Study the first side.
+
+Contract connected components of edges matching everywhere on this side. Retain all other edges, including any loops or parallel edges created, with their original directions and their single changed slots. Call the resulting graph $B$. Each vertex of $B$ has incident edges in at least $d-b$ distinct slots. Otherwise choose $b+1$ missing slots. At every original type of that vertex the joint moves there must stay in the component and change the second side. This gives a stable family for the second side.
+
+\begin{theorem}\label{aux}
+Assume $d\ge a+b+2$. At any vertex of $B$ choose a type $v$ there and a minimal key $S$ for the first side at $v$. Every outgoing edge of this vertex changing a slot $i\notin S$ must transport the mark at $i$ to a \emph{defined nonzero} token. This applies in at least $d-b-a$ different slots at each vertex.
+\end{theorem}
+\begin{proof}
+Delete the edges of $B$ changing a member of $S$. The remaining graph has minimum degree at least $d-b-|S|\ge2$. For a specified outgoing edge, one can start with this edge and extend to a reduced closed walk. Indeed, after traversing the edge, follow a nonbacktracking walk up to its first repeated vertex. The resulting cycle allows a return along the initial stem in reverse, or the walk has already returned to the base.
+
+Lift the walk to the original graph, joining successive endpoints by simple paths in the contracted components, starting and ending at $v$. It remains reduced. All steps match on $S$, so all marks must return. The path before the specified edge preserves every mark. Thus its changed token cannot become undefined. It does change, proving the claim. The count follows from Lemma~\ref{key}.
+\end{proof}
+
+Consequently, a diagram having just one token per slot and type on either side cannot witness eight at $a=b=3$. The theorem also applies to a single side with at least $t$ one-slot moves per type, replacing $d-b$ by $t$. In that case retaining just the marks forces dimension at least $t-1$ for $t\ge3$.
+

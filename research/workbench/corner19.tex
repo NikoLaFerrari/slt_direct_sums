@@ -1,0 +1,19 @@
+\clearpage
+To verify this bound, write $B=A_0+x_i B_0$. The conditional fourth moment is at most $(A_0^2+3B_0^2)^2$. Take the square root after averaging, use the triangle inequality in $L^2$, and induct on the number of variables. In the Taylor estimate $\|B\|_2^2$ is the truncated influence at $i$. These influences sum to at most $D$, and among the variables replaced their maximum is at most $C/(k_j+1)$. The total error for fixed $D$ therefore tends to zero. Now let $D$ grow to obtain~\eqref{inv}.
+
+\head{A random rotation.}
+With the first $k_j$ signs unchanged, evaluate the full multilinear polynomial on the remaining inputs
+\[
+                        X\cos\theta+Y\sin\theta ,
+\]
+where $X,Y$ are independent standard Gaussian vectors, independent also of the signs. Write $Q_j(\theta)$ for this trigonometric polynomial. It is stationary in $\theta$ by rotation invariance. The two values at $0,\pi/2$ are conditionally independent given the signs, both with conditional mean $m_j$. Each has second moment at most one.
+
+Write $Q_j(\theta)=\sum_l a_{j,l}\exp(\mathrm i l\theta)$. For any fixed $1<r<1/\rho$ we have
+\[
+                        \E\sum_l r^{2|l|}|a_{j,l}|^2\le 1 .
+                        \tag{3}\label{strip}
+\]
+Indeed a monomial on $U$ contributes only frequencies $|l|\le |U|$. Its random coefficients are orthogonal in expectation to those from any other monomial at each frequency. A variable in the symmetric difference contributes a centered sign or a centered linear combination of its two Gaussian entries, independently of all other coordinates. The expected sum of squared Fourier coefficients of the single monomial is one by integration in $\theta$. Now use the weighted bound of the lemma.
+
+\head{A uniform analytic observation.}
+For each $B<\infty$ the trigonometric polynomials with $\sum_l r^{2|l|}|a_l|^2\le B$ have subsequences converging uniformly on the real circle and locally uniformly in the complex strip $|\operatorname{Im}\theta|<\log r$. This follows by diagonal selection of coefficients and the geometric tail bound from Cauchy--Schwarz. In particular every limit is analytic in the strip.

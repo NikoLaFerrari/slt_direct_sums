@@ -1,0 +1,32 @@
+\secpage{One small set of coordinates for all tests}\label{leading}
+Order the coordinates by decreasing values of
+\[
+                        d_i=\sum_{S\ni i}\rho^{2|S|}\widehat f(S)^2.
+\]
+Their sum is at most $C=\sup_{l\ge1}l\rho^{2l}$ by Parseval. In this common order, for each $t$ we have
+\[
+          \sum_S\rho^{-2|S|}\widehat g_t(S)^2\le1,\qquad
+          \sum_{S\ni i}\widehat g_t(S)^2\le d_i\le C/i.
+\]
+
+For $B\subseteq V$ denote the conditional mean given the signs in $B$ by $\E_B$. The following lemma will be proved in Sections~\ref{replace}--\ref{conclude}.
+
+\begin{lemma}[Detecting zeros]\label{zeros}
+Let $g:\cube^n\to[0,1]$ satisfy $\sum_S\rho^{-2|S|}\widehat g(S)^2\le1$ and $\sum_{S\ni i}\widehat g(S)^2\le C/i$ for $0<\rho<1$ and $C<\infty$. For any $0<v,\eta<1$ there is $K=K(\rho,C,v,\eta)$ such that with $U$ the first $\min(n,K)$ coordinates,
+\[
+                     \Pr(g=0)\le\Pr(\E_U g<v)+\eta .
+\]
+\end{lemma}
+
+Apply it with $v=\eta^{2/q}$, which specifies $K$ in Theorem~\ref{agreement} using only $\eta,\Delta$. On $\cube^U$ set
+\[
+           f_0=\E_U f,\qquad m_t=\E_U g_t,\qquad
+           h_t=\ind_{\{m_t<v\}} .
+\]
+We have
+\[
+                  \E h_t\ge\beta_t-\eta,\qquad \E[m_t h_t]\le v .
+\]
+Conditional expectation to $U$ simply deletes all Fourier coefficients involving coordinates outside $U$. Hence $m_t$ is obtained by resampling $f_0$ on $M_t\cap U$.
+
+Choose $C_t$ by condition 2 and put $J_t=U\setminus C_t$. We want to resample just $M_t\cap J_t$. This gives independent resampling with probability $q$ on $J_t$, since it contains no edge. The next step bounds the cost of this change uniformly in $K$.

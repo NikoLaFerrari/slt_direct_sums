@@ -1,0 +1,45 @@
+\secpage{Two finite coloring results}\label{two}
+In an ordered $q$-tuple of vertices of a hypergraph all entries are distinct. We allow specified orderings of the edges. For graphs we use both orders. A monochromatic edge means all its vertices have one color.
+
+\begin{theorem}[Three corners]\label{corners}
+For every positive integer $p$ there are finite simple graphs on $U,V$ with the following properties.
+\begin{enumerate}
+\item Some four-coloring of $U\times V$ is nonconstant on every product of two edges.
+\item Every $p$-coloring of $U\times V$ admits edges $u_0u_1,v_0v_1$ with
+\[
+           (u_0,v_0),\quad (u_1,v_0),\quad (u_0,v_1)
+\]
+all of one color. In particular any $p$-coloring of either graph has a monochromatic edge.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Diagonals]\label{diagonals}
+For each $q\ge1$ there is a number $c(q)$ independent of $p$ with the following property. For every $p\ge1$ there are finite sets $U,V$ and systems of ordered $q$-tuples on them such that
+\begin{enumerate}
+\item Some $c(q)$-coloring of $U\times V$ has functional color classes on every product of two such tuples.
+\item For every $p$-coloring there are tuples $(u_h)_{h=1}^q,(v_h)_{h=1}^q$ for which $(u_h,v_h)$ all have the same color. In particular every $p$-coloring on either side has a monochromatic tuple.
+\end{enumerate}
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=6.5mm,y=5.5mm,font=\footnotesize]
+\foreach \x/\title in {0/Three equal,7/Four equal,14/Functional} {
+ \begin{scope}[shift={(\x,0)}]
+ \fill[teal!18] (0,0) rectangle (2,2);
+ \ifnum\x=0 \fill[copper!23] (1,0) rectangle (2,1); \fi
+ \ifnum\x=14 \fill[copper!23] (0,0) rectangle (1,1);
+             \fill[copper!23] (1,1) rectangle (2,2); \fi
+ \draw[navy!80] (0,0) rectangle (2,2) (0,1) -- (2,1) (1,0) -- (1,2);
+ \foreach \i/\j/\t in {0/1/00,0/0/10,1/1/01,1/0/11}
+    \node[navy] at (\i+.5,\j+.5) {\t};
+ \node[navy] at (1,-.65) {\title};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+The entries denote true label pairs. If colors encode decoder answers, three equal colors require one list to contain three different pairs. Preventing four equal colors allows a table with lists of size at most three.
+
+We will use the first theorem between two different classes, and the second within each class. The second can be omitted for Theorem~\ref{main} restricted to the two factors and their product. Both results are proved below. Theorem~\ref{corners} uses sparse graphs and resampling on the discrete cube. Theorem~\ref{diagonals} uses a cyclic action on a sphere.
+
+\head{Why the two palettes differ.}
+The small fixed palette supplies information to the decoder. The arbitrary larger palette accounts for every possible answer of a proposed competing decoder to a finite family of queries. It can be chosen after the size of the first palette is known.

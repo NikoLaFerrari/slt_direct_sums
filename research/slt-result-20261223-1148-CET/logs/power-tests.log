@@ -1,0 +1,9 @@
+3,240 hypergeometric identities, all r through 80
+k=1, m=6, DS=2, all 12 slices of DS=1, 120 forbidden slice projections empty
+k=2, m=6, DS=3, all 24 slices of DS=2, 240 forbidden slice projections empty
+k=3, m=6, DS=4, all 48 slices of DS=3, 240 forbidden slice projections empty
+k=1, r=1, 2 positions, 4 rows, 8 moves
+k=1, r=2, 3 positions, 24 rows, 72 moves
+k=1, r=3, 4 positions, 192 rows, 768 moves
+k=2, r=2, 5 positions, 1,920 rows, 9,600 moves
+k=1, r=5, 6 positions, 23,040 rows, 138,240 moves

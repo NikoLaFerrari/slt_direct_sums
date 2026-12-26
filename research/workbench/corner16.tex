@@ -1,0 +1,30 @@
+\secpage{From rows to zeros on the cube}\label{fromrows}
+Fix $\delta$ and take $0<\epsilon<1$ so small that
+\[
+                    \epsilon\log(1/\delta)<\delta^2/4 .
+\]
+Use Lemma~\ref{hseq}. For each graph $H_j$ write $V_j=V(H_j)$. Use as rows all pairs $(s,x)$ with $s\in[m_0]$ and $x\in\cube^{V_j}$. The color at column $v$ is
+\[
+                             (P_s(v),x_v).
+\]
+Join two rows in $A_j$ if no edge of $H_j$ gives four identical colors on them. A row is never joined to itself, since a proper four-coloring of $H_j$ would contradict its independence ratio. This automatically gives the desired rectangle avoidance.
+
+Suppose along a subsequence that $A_j$ has an independent set of relative size at least $\delta$. At each index $s$ write $E_{j,s}$ for the section of that set in the sign cube. By passing to a further subsequence we can fix $s$ and $T\subseteq[m_0]$ with
+\[
+        \Pr(E_{j,s})\ge\delta,\qquad
+        |T|\ge(\delta/2)m_0,\qquad
+        \Pr(E_{j,t})\ge\delta/2\quad(t\in T),
+\]
+where the measure is uniform. This follows by averaging and finiteness of $m_0$.
+
+For every $t\in[m_0]$ let $L_{j,t}\subseteq H_j$ contain just the edges $uv$ for which
+\[
+                   P_s(u)=P_s(v)=P_t(u)=P_t(v).
+\]
+For each edge the fraction of $t$ retaining it is at most $\epsilon$. For $x\in E_{j,s}$ and $y\in E_{j,t}$ there must be an edge of $L_{j,t}$ where $x,y$ agree at both endpoints. This includes coincident rows by the no-loop observation.
+
+Let $I$ be a random independent set of $L_{j,t}$, chosen independently of the input. Define $T_{j,t}$ to average the input function after the signs on $I$ are resampled independently and uniformly. Put $f_j=\ind_{E_{j,s}}$ and $g_{j,t}=T_{j,t}f_j$. Starting at $-y$ we can agree with $y$ only on $I$, which contains no edge. Thus $g_{j,t}(-y)=0$ for every $y\in E_{j,t}$, proving
+\[
+                      \Pr(g_{j,t}=0)\ge\delta/2\qquad(t\in T).
+                      \tag{1}\label{zero}
+\]

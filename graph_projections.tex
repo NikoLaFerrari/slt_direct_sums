@@ -1,0 +1,538 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Projections and unequal graph dimensions},
+pdfsubject={An upper bound from gradual erasure and shattered sets}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Projections and unequal graph dimensions}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 26 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Projections and unequal graph dimensions\par}
+\vspace{4mm}
+\newcommand{\VC}{\operatorname{VC}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\FA}{\mathcal A}
+\newcommand{\FB}{\mathcal B}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\prb}{\mathbb P}
+\newcommand{\sh}{\operatorname{Sh}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\card}[1]{\lvert #1\rvert}
+Let $M(a,b)$ be the largest graph dimension of a product of two classes of graph dimensions $a,b$. The leading term for $1\le a=o(b)$ is $2b$. What is the size of the excess? This is a quantitative problem within COLT 2024 Question 6~\cite{colt}.
+
+\begin{theorem}\label{top}
+For $1\le a\le b$ with $a/b\to0$,
+\[
+  \boxed{\quad M(a,b)\le 2b+(\sqrt{2}+o(1))\sqrt{ab\log(b/a)} .\quad}
+\]
+The bound holds for arbitrary classes. Logarithms are natural.
+\end{theorem}
+
+Counting all pairs by the Sauer bound gives the coefficient $2$ on the same scale. Theorem~\ref{top} cuts the leading bound on the \emph{squared} excess in half. The improvement also holds if the set of attainable patterns occupies any fixed positive fraction of the cube.
+
+\head{The idea.}
+Errors in the two factors combine by union. Take a target and gradually erase coordinates of the second factor, allowing it to account for more of that target. At many steps the gain is small. Then the sets still to be supplied by the first factor have few possible shattered subsets. A count within the fibers of a projection makes this precise. It works even when members of the first family can be arbitrarily large.
+
+\head{A separate obstruction.}
+We give a distribution on targets against which \emph{every} fixed first component has small probability of success. With first dimension $a$ fixed, at most $2a-1$ comparable large blocks in a full cover can each have second-family VC dimension at most half their length. There is also a bound for unequal block lengths.
+
+\head{Limits.}
+The known lower gain in a range of unequal dimensions is of order $\sqrt{ab}$. The logarithmic gap is open. The arguments here are written proofs, with separate finite checks.
+\secpage{Union covers and projections}\label{union}
+For a class of functions $F\subseteq Y^X$, its graph dimension is the supremum of the VC dimensions of the error families
+\[
+            \big\{\{i:f(x_i)\ne y_i\}: f\in F\big\}
+\]
+on finite lists of labeled inputs. The VC dimension of a set family is the largest size of a set on which all patterns occur as restrictions, with value infinity if sizes are unbounded. Such a set is called shattered. In the binary case graph dimension is VC dimension.
+
+\head{A finite formulation.}
+The product predicts $(f(x),g(z))$. It makes an error if either prediction is wrong. Thus its error family is a union product
+\[
+ \FA\vee\FB=\{X\cup Y:X\in\FA,\ Y\in\FB\},\qquad
+ \FA,\FB\subseteq\Pow(N),\quad N=[n].
+\]
+In particular $M(a,b)$ is the largest $n$ such that
+\[
+        \VC(\FA)\le a,\qquad \VC(\FB)\le b,\qquad
+        \FA\vee\FB=\Pow(N).
+\]
+Indeed binary indicators on $N$ realize any two families by querying matching positions with reference $(0,0)$. Extra independent coordinates can bring either dimension up to its budget. A full cover requires $\varnothing$ in both families.
+
+\head{Notation.}
+Write $g(n,d)=\sum_{j=0}^d\binom nj$ with the usual zero convention outside the range. Let $\sh(\mathcal F)$ be the family of sets shattered by $\mathcal F$. We use
+\[
+         |\mathcal F|\le|\sh(\mathcal F)|\le g(n,\VC(\mathcal F)).
+\]
+For the first inequality split at the last coordinate. Shattered sets in the union of the two sections are shattered without that coordinate. Those in their intersection are shattered with that coordinate adjoined. Induct using the sum of the two sizes. The empty family satisfies the first inequality directly.
+
+Write $\alpha=2^{-n}|\FA\vee\FB|$. We will bound even partial covers. No assumption on the label sets is needed.
+
+\secpage{The cost of erasing coordinates}\label{notation}
+
+For $R\subseteq N$ let $\FB_R$ be all words agreeing with some member of $\FB$ outside $R$. These families increase as $R$ grows. With $r=|R|$,
+\[
+   2^{-n}|\FB_R|=\frac{|\pi_{N\setminus R}\FB|}{2^{n-r}}
+       \ \le\ p_r:=2^{-(n-r)}g(n-r,b).
+\]
+Here $\pi$ denotes projection. The numbers $p_r$ increase weakly with $r$, by coupling fair binomial variables.
+
+Set $h=n-2b$ and consider $h>0$. For $r<h$ put $v=n-r$ and $z=(h-r)/\sqrt v$. Then
+\begin{equation}\label{tail}
+   p_r\le e^{-z^2/2},\qquad
+   p_r\le \frac{C}{1+z} e^{-z^2/2}
+\end{equation}
+for an absolute constant $C$.
+
+\head{Proof of the tail estimates.}
+For a sum of $v$ independent uniform signs the moment generating function is $(\cosh t)^v\le\exp(vt^2/2)$. Markov's inequality at $t=z/\sqrt v$ gives the first bound. For the second we can assume $z\ge1$. When $v/4\le b<v/2$, the last binomial term dominates the sum up to the factor
+\[
+      (1-b/(v-b+1))^{-1}\ \le\ C \sqrt v/z .
+\]
+By Stirling's estimates that term after division by $2^v$ is at most $C v^{-1/2}\exp(-vD(b/v))$, where
+\[
+  D(u)=\log 2+u\log u+(1-u)\log(1-u)\ge2(u-1/2)^2.
+\]
+Use continuous endpoint values. The inequality follows from $D''\ge4$. For $b/v<1/4$ there is a uniform positive gap above the quadratic on $[0,1/4]$. The binomial sum bound $e^{-vD(b/v)}$ after normalization follows by weighting terms by $(b/(v-b))^j$ and summing the binomial expansion, with $b=0$ immediate. The exponential gap absorbs $1+z$.
+
+\head{The baseline.}
+Counting all pairs gives $\alpha\le g(n,a)p_0$. For a full cover,
+\[
+                 \frac{h^2}{2n}\le a\log(en/a)\quad (1\le a\le n).
+\]
+We will gain a factor near $1/2$ on the right when $a/n\to0$.
+
+\secpage{Why the size of a first component matters}\label{warm}
+First suppose the first family consists only of sets of size at most $a$. A full cover says that every $T$ contains some $Y\in\FB$ with $|T\setminus Y|\le a$. Pick $R$ uniformly at random of size $s\ge a$. Whenever $R$ contains $T\setminus Y$, the target belongs to $\FB_R$. Averaging over $T$ gives
+\[
+            p_s\ge\binom sa\big/\binom na.
+\]
+Taking $s$ close to $\sqrt{an/\log(n/a)}$ and using~\eqref{tail} already gives the leading bound of Theorem~\ref{top} for this case.
+
+\begin{proposition}\label{sparse}
+For a full cover with $|X|\le a$ for every $X\in\FA$,
+\[
+                       p_s\ge g(s,a)/g(n,a)\qquad(0\le s\le n).
+\]
+\end{proposition}
+\begin{proof}
+For each $T$ assign a largest member $Y$ of $\FB$ contained in $T$, breaking ties by one fixed order. With $Y$ fixed, the differences $T\setminus Y$ form a hereditary family with sizes at most $a$. Indeed shrinking the difference only removes competitors.
+
+Write $c_j$ for the number of these differences of size $j$. The numbers $c_j/\binom nj$ decrease weakly for $0\le j\le a\le n$ by counting incidences with immediate subsets. Conditional on $Y$, the chance of $R$ containing the difference under a uniform target is
+\[
+        \frac{\sum_{j=0}^a c_j\binom sj/\binom nj}{\sum_{j=0}^a c_j}
+                       \ \ge\ \frac{g(s,a)}{g(n,a)} .
+\]
+Indeed the sequences $c_j/\binom nj$ and $\binom sj/\binom nj$ are both nonincreasing, so their covariance under weights proportional to $\binom nj$ is nonnegative. Now average over $Y$. We may take $a\le n$ by truncation.
+\end{proof}
+
+\head{The obstacle for general families.}
+A bound on VC dimension permits sets much larger than $a$. Erasing all their positions at once can have extremely small probability. We instead compare two successive projections and count \emph{shattered sets} of possible differences.
+
+\secpage{A count inside one fiber}\label{fiber}
+
+We identify binary words with their sets of ones. Here is the local counting step used for general first families. It applies without dimension assumptions on the fiber.
+
+\begin{lemma}\label{entropy}
+Let $\varnothing\ne C\subseteq\Pow(W)$ have density $\rho=|C|/2^w$, where $w=|W|$. For nonnegative integers $\ell,d$, let
+\[
+  \mathcal J=\{J\subseteq W: |J|=\ell,\ |Z\cap J|\le d
+                                      \text{ for every }Z\in C\}.
+\]
+Then
+\[
+                   \rho\,|\mathcal J|\le 8^\ell g(w,4d).
+\]
+\end{lemma}
+\begin{proof}
+Put $H=\{i\in W:\prb(i\in Z)<1/4\}$ for a uniform $Z\in C$. Write $v=|H|$. Every $J\in\mathcal J$ has at most $4d$ positions outside $H$, by averaging $|Z\cap J|$. Thus
+\[
+                |\mathcal J|\le g(v,\ell)g(w,4d).
+\]
+The cost of low marginal probabilities can be measured by a single weight. Jensen's inequality gives
+\[
+      \rho\,3^{-v/4}\le 2^{-w}\sum_{Z\in C}3^{-|Z\cap H|}
+                  \le (2/3)^v .
+\]
+Consequently $\rho(9/8)^v\le1$, using $2/3^{3/4}<8/9$. Finally, $g(v,\ell)\le 8^\ell(1+1/8)^v$ by the binomial theorem.
+\end{proof}
+
+\head{Why density enters.}
+In the proof below the coordinates of $W$ will consist of the next erased positions together with a small set $J$. After fixing the other coordinates, the word already available to the second family must belong to $C$ on $W$. Every option in the same fiber can be used to add ones on $J$. If only a few additions are possible, then either $J$ has few choices or $C$ itself is small. The product in the lemma accounts for both effects.
+
+\secpage{Counting a step with few gains}\label{step}
+
+Fix $R\subseteq N$, $r=|R|$, and choose $Q$ uniformly among the $t$-subsets of $N\setminus R$ with $1\le t\le n-r$. Let $d\ge0$ be an integer. Count targets $T$ for which there are $X\in\FA$ and $Y\in\FB_R$ with
+\begin{align}
+  &T=X\cup Y,\qquad T\cap R\subseteq Y,\label{rep}\\
+  &Y\cup I\in\FB_{R\cup Q},\quad I\subseteq T\setminus Y
+                                  \quad\Longrightarrow\quad |I|\le d .\label{low}
+\end{align}
+Write $N_d(R,Q)$ for this number. For convenience put $p_v=1$ when $v>n$.
+
+\begin{lemma}\label{stepbound}
+If $\VC(\FA)\le a$, $\VC(\FB)\le b$, then
+\[
+       2^{-n}\EE_Q N_d(R,Q)
+       \le p_{r+t+a}\,g(t+a,4d)
+                   \sum_{\ell=0}^a 8^\ell(1+n/t)^\ell .
+\]
+\end{lemma}
+
+\head{First part of the proof.}
+Fix $Q$ temporarily. Group the targets by $Y$, allowing overcounting. For one $Y$ the family of possible differences $D=T\setminus Y$ has VC dimension at most $a$. Indeed $D=X\setminus Y$ is a trace of a member of $\FA$ on the complement of $Y$. Also $D\cap R=\varnothing$.
+
+By the shattering inequality on page~\pageref{union}, the number of such targets is at most the number of shattered sets $J$ in the difference family. Each has size $\ell\le a$ and lies in at least one of the differences $D$, since its full pattern occurs. In particular
+\begin{equation}\label{test}
+        J\cap(R\cup Y)=\varnothing,\qquad
+        I\subseteq J,\ Y\cup I\in\FB_{R\cup Q}
+                              \ \Longrightarrow\ |I|\le d.
+\end{equation}
+It therefore suffices to count all pairs $(Y,J)$ with $Y\in\FB_R$ satisfying~\eqref{test}. We do not require a separate representation for every subpattern on $J$ in this count.
+
+\head{An overlap example.}
+Use six positions, $R=\{6\}$ and $Q=\{3,4\}$. Suppose $Y=\{1\}$, $J=\{2,3\}$. If $\FB$ has the word $\{1,2,4\}$ then $\FB_{R\cup Q}$ contains $\{1,2,3\}$. Both positions of $J$ can be added to $Y$. Thus this pair cannot pass~\eqref{test} when $d=1$, even though only position 2 of $J$ is present in the given word.
+\secpage{Averaging over the next projection}\label{average}
+\head{Proof of Lemma~\ref{stepbound}, continued.}
+Count the triples $(Q,Y,J)$ from~\eqref{test}, grouping them by
+\[
+          W=Q\cup J,\qquad u=|Q\cap J|,\qquad w=t+\ell-u.
+\]
+Only $w\le n-r$ need be considered. Fix $W\subseteq N\setminus R$. There are at most $2^{n-r-w}p_{r+w}$ possible patterns of $Y$ on $N\setminus(R\cup W)$ by projection of $\FB$. Fix one such pattern.
+
+Let $C$ consist of the traces on $W$ of all members of $\FB$ with this outside pattern. We have $Y\cap W\in C$. For every $Z\in C$ put $I=Z\cap J$. Then $Y\cup I\in\FB_{R\cup Q}$, since outside $R\cup Q$ the only remaining positions of $W$ lie in $J$, where $Y$ was zero. By~\eqref{test},
+\[
+                      |Z\cap J|\le d\qquad (Z\in C).
+\]
+This inference also works when $Q$ and $J$ overlap.
+
+Writing $\rho=|C|/2^w$, there are at most $2^{r+w}\rho$ choices for the rest of $Y$. Lemma~\ref{entropy} bounds $\rho$ times the number of choices of $J$ by $8^\ell g(w,4d)$. Once $W$ and $J$ are specified, $Q$ must contain $W\setminus J$ and take $u$ more positions from $J$. There are $\binom\ell u$ choices.
+
+Thus for fixed $\ell,u$ the triple count, divided by $2^n\binom{n-r}t$, is at most
+\[
+     \frac{\binom{n-r}{t+\ell-u}}{\binom{n-r}t}
+                 p_{r+w}\,8^\ell g(w,4d)\binom\ell u .
+\]
+The binomial ratio is at most $(n/t)^{\ell-u}$ by consecutive factors. Bound the other terms using $w\le t+a$ and sum first in $u$ and then in $\ell$. This proves Lemma~\ref{stepbound}. \hfill$\square$
+
+\head{Role of the first dimension.}
+Only $\ell$, the size of a shattered set, enters the exponent of $n/t$. The actual difference $T\setminus Y$ could be much larger.
+
+\secpage{Enough steps have small gains}\label{many}
+The next estimate is finite. We allow a loss of part of the covered fraction in order to restrict the starting size of $X$.
+
+\begin{theorem}\label{finite}
+Let $a\ge1$. Choose integers $m,t\ge1$, $K\ge0$, with $s=mt\le n$. Put $d=\lfloor 2K/m\rfloor$. Then
+\[
+ \boxed{\quad
+   \alpha\le 2^{-K}g(n,a)
+      +2p_{s+a}\,g(t+a,4d)\,[16(1+n/t)]^a .
+ \quad}
+\]
+\end{theorem}
+\begin{proof}
+Under a uniform target, the probability of containing any member of $\FA$ of size above $K$ is at most $2^{-K}g(n,a)$. For every remaining covered target fix one representation $T=X\cup V$ with $|X|\le K$, $V\in\FB$.
+
+Use a uniform random ordering of $N$. Let $R_j$ contain its first $jt$ positions for $0\le j\le m$ and $Q_j=R_{j+1}\setminus R_j$ for $j<m$. For each of the fixed targets and each $j$ choose $Y_j$ of largest size subject to
+\[
+          V\subseteq Y_j\subseteq T,\qquad Y_j\in\FB_{R_j}.
+\]
+Feasibility follows from $V\in\FB$. Then $T=X\cup Y_j$ and $T\cap R_j\subseteq Y_j$, as the erased coordinates are free. The sizes are nondecreasing. Their total increase is at most $|T\setminus V|\le K$.
+
+Hence at least half the steps have $|Y_{j+1}|-|Y_j|\le d$. Otherwise more than half would gain strictly more than $2K/m$. On each such step the pair $X,Y_j$ meets~\eqref{rep} and~\eqref{low}, since $Y_j\cup I$ would be a candidate for $Y_{j+1}$. No nesting of the maximizing sets is needed.
+
+Average over targets, orderings and steps. Given $R_j$, the next $Q_j$ is uniform. Lemma~\ref{stepbound} applies to each step with $r+t\le s$. Its sum is at most $(a+1)[8(1+n/t)]^a$ and $a+1\le2^a$. The factor two pays for retaining half the steps.
+\end{proof}
+
+\secpage{Choosing the block length}\label{parameters}
+
+Theorem~\ref{finite} gives a uniform estimate when $1\le a=o(n)$. Set
+\[
+            L=\log(n/a),\qquad h=n-2b,\qquad H=h^2/(2n).
+\]
+We consider $h>0$. Fix any $D_0\ge1$ and suppose first that $H\le D_0aL$. Choose
+\[
+ \begin{split}
+   K&=\left\lceil(\log g(n,a)+ D_0 aL)/\log 2\right\rceil,\\
+   m&=1+\lceil 2K\min\{1,L/a\}\rceil,\qquad
+   t=\left\lfloor\frac{\sqrt{an/L}}m\right\rfloor .
+ \end{split}
+\]
+Then $2^{-K}g(n,a)\le e^{-H}$, $K=O_{D_0}(aL)$ and
+\[
+ m=O_{D_0}\big(L\min\{a,L\}\big),\qquad
+              t/a\ \longrightarrow\ \infty .
+\]
+Indeed $\sqrt{n/a}$ dominates every fixed power of $L$. In particular these are valid parameters eventually, and
+\[
+        \log(1+n/t)\le \tfrac12 L+\tfrac32\log L
+                               +\log\min\{a,L\}+O_{D_0}(1).
+\]
+When $a\le L$ the integer $d$ is zero. In the other case $d\le a/L$. Thus $\log g(t+a,4d)=O(a)$, using $g(n,k)\le(en/k)^k$ for $1\le k\le n$ and monotonicity of $k\log(en/k)$.
+
+\head{The price of the projection.}
+With $v=mt+a$, we have $v\le2\sqrt{an/L}$ eventually. Suppose $H\ge aL/4$. Then $v/h=O(1/L)$ and
+\[
+      \frac{(h-v)^2}{2(n-v)}\ge H-hv/n\ge H-O_{D_0}(a).
+\]
+Also $(h-v)/\sqrt{n-v}\ge c\sqrt{aL}$ for an absolute $c>0$. Thus~\eqref{tail} gives
+\[
+                    \log p_v\le-H-\tfrac12\log(aL)+O_{D_0}(a).
+\]
+
+\secpage{An exponentially small attainable fraction}\label{fraction}
+
+For $1\le a=o(n)$ and $h>0$, fix $D_0\ge1$. With the notation on page~\pageref{parameters}, if $H\le D_0 aL$, then
+\begin{equation}\label{prob}
+ \begin{split}
+      \log\alpha\ \le\ &-H+\tfrac a2 L+
+              \tfrac{3a-1}2\log L\\
+        &\quad +a\log\min\{a,L\}-\tfrac12\log a+O_{D_0}(a).
+ \end{split}
+\end{equation}
+We use $\log 0=-\infty$. This follows from Theorem~\ref{finite} and page~\pageref{parameters}. The term $e^{-H}$ is absorbed by the second upper estimate. When $H<aL/4$ the bound follows directly from $\alpha\le1$.
+
+\begin{corollary}\label{decay}
+For any fixed $\eps>0$, if $h>0$ and $H\ge(1/2+\eps)aL$, then
+\[
+              \alpha\le \exp\big(-(\eps-o(1))aL\big).
+\]
+\end{corollary}
+\begin{proof}
+Use~\eqref{prob} with $D_0=2+\eps$. For $H>D_0aL$ use the original count $\alpha\le\exp(aL+a-H)$.
+\end{proof}
+
+\head{Proof of Theorem~\ref{top}.}
+Assume the covered fraction is bounded below by a positive constant, with $a/b\to0$. It suffices to study $n>2b$, so $a=o(n)$. The original count gives $H\le aL+a+O(1)$ and $h=o(n)$. Hence $n\sim 2b$ and $L=\log(b/a)+O(1)$. Now~\eqref{prob} gives
+\[
+           h^2/(2n)\le\tfrac a2 L+O(a\log L).
+\]
+Substituting $n\sim 2b$ proves the bound, including the claimed extension to a fixed positive fraction. \hfill$\square$
+
+\head{Fixed first dimension.}
+For each fixed $a\ge1$ the more precise bound for a full cover is
+\[
+  (M(a,b)-2b)^2\le
+           2ab\log b+2(3a-1)b\log\log b+O_a(b).
+\]
+Here $M(a,b)\ge 2b+1$ by the construction of~\cite{walk}. The exact $a=1$ result is much stronger.
+
+\secpage{Comparisons and a limiting region}\label{comparisons}
+
+\head{When at most $a$ ones can be deleted.}
+If every first component has size at most $a$, one obtains for full covers with $h>0$, $a=o(n)$,
+\[
+           H\le \tfrac a2 L+\tfrac{a-1}2\log L
+                                      -\tfrac12\log a+O(a).
+\]
+Indeed take $s=\lfloor\sqrt{an/L}\rfloor$. The observation on page~\pageref{warm} gives
+\[
+   \log(1/p_s)\le \log\frac{\binom na}{\binom sa}
+        \le a\log\frac{n}{s-a+1}\le\tfrac a2(L+\log L)+O(a).
+\]
+Apply~\eqref{tail} as on page~\pageref{parameters}, using the original count for $H=O(aL)$ and taking the conclusion directly if $H<aL/4$. This avoids the additional $\log L$ cost of splitting the erasures into steps.
+
+\head{Graph dimensions per position.}
+Let $\mathcal R$ be the closure of pairs $(a/n,b/n)$ allowing a full cover. This is the region studied in~\cite{grid}. For $(x,y)\in\mathcal R$ with $x>0$ tending to zero, Theorem~\ref{top} in its $n$-form gives
+\[
+          y\ge\tfrac12-
+          \tfrac12\sqrt{x\log(1/x)}\,
+             \left(1+O\left(\frac{\log\log(1/x)}{\log(1/x)}\right)\right).
+\]
+The bound extends to the closure by continuity of the displayed comparison with a uniform constant. Equivalently one can approximate each positive $x$ with arbitrary accuracy by finite covers.
+
+\head{Lower comparison.}
+The periodic construction~\cite{period} gives $M(a,b)\ge2b+(2\sqrt2-o(1))\sqrt{ab}$ when $a=o(b)$ and $a/\sqrt b\to\infty$. Those first components have size at most $a$. Neither upper estimate closes the square-root logarithmic gap. At fixed $a\ge2$ we still do not know whether $M(a,b)-2b$ can be unbounded.
+
+We turn next to separate finite restrictions which apply to a second family built from disjoint blocks.
+
+\secpage{One distribution against every fixed set}\label{hard}
+
+We say that a first component $X$ \emph{repairs} $T$ if $X\cup Y=T$ for some $Y\in\FB$. Thus $X$ must be a subset of $T$, and $T$ must agree with $\FB$ outside $X$. For $b<n$ define
+\[
+  q(n,b)=\min\left(\{1\}\cup
+           \{1-(1-p_s)^{1/s}:1\le s<n-b\}\right).
+\]
+Here $p_s$ is the upper bound on projection density on page~\pageref{notation}.
+
+\begin{theorem}\label{sim}
+For every $\FB$ of VC dimension at most $b<n$ there is a distribution on targets outside $\FB$ such that \emph{each} fixed $X\subseteq N$ repairs a target with probability at most $q(n,b)$.
+\end{theorem}
+
+\head{The local inequality.}
+For a uniform target let $v_R=\prb(T\in\FB_R)$. Suppose $v_R<1$ and let $\mu_R$ be the uniform law conditioned on $T\notin\FB_R$. For $i\notin R$ write
+\[
+              \Delta_i(R)=\frac{v_{R\cup\{i\}}-v_R}{1-v_R}.
+\]
+We claim for $K=X\setminus R$ of size $k>0$ that
+\begin{equation}\label{boundcell}
+   \prb_{\mu_R}(X\text{ repairs }T)\ \le\
+         \frac1k\sum_{i\in K}\Delta_i(R).
+\end{equation}
+When $K$ is empty the chance is zero, since repair implies $T\in\FB_X$.
+
+\head{Proof of the claim.}
+Before conditioning, fix the bits outside $R\cup X$. On this slice the event $T\in\FB_R$ is membership of the $K$ bits in a family $C\subseteq\Pow(K)$. For there to be any repaired target outside $\FB_R$, $C$ must be nonempty since a repairing word of $\FB$ agrees outside $X$. Also the all-ones word on $K$ must lie outside $C$, since $X\subseteq T$. The conditional fraction on this slice that is both repaired and outside $\FB_R$ is at most $2^{-k}$.
+
+\secpage{The edge count and the choice of a step}\label{edges}
+
+Still on the slice from page~\pageref{hard}, erasing $i\in K$ adds one vertex for each undirected edge in direction $i$ crossing from $C$ to its complement. Summing over $i$ gives the edge boundary of $C$, divided by $2^k$ for probabilities.
+
+\head{A cube fact.}
+In the $k$-cube every nonempty proper subset has at least $k$ edges to its complement. For $k=1$ the result holds directly. Split the cube in two. If both halves are nonconstant, induction gives $2(k-1)\ge k$ edges for $k\ge2$. If just one is nonconstant it contributes $k-1$ and there is a crossing between the two halves. Opposite constant halves give $2^{k-1}\ge k$ edges.
+
+Hence on any slice the repair fraction outside $\FB_R$ is bounded by the mean of the $k$ gains before normalization. Average and divide by $1-v_R$ to prove~\eqref{boundcell}.
+
+\head{Proof of Theorem~\ref{sim}.}
+If $q=1$ use any target outside $\FB$. Otherwise choose $s$ attaining the minimum. Starting at $R=\varnothing$, add a coordinate of maximum $\Delta_i(R)$ at each of $s$ steps. The remaining fraction $1-v_R$ is multiplied by $1-\max_i\Delta_i(R)$ at each step, with the maximum over available positions. It ends at least $1-p_s>0$. Thus at some step
+\[
+                       \max_i\Delta_i(R)\le 1-(1-p_s)^{1/s}.
+\]
+Take $\mu_R$ just before that addition and use~\eqref{boundcell}. \hfill$\square$
+
+\head{Quantitative size.}
+Whenever $b\le n/2$ one has
+\[
+                               q(n,b)\le C/\sqrt n.
+\]
+Indeed use $s=\lfloor\sqrt n\rfloor$ for large $n$. By the central limit theorem, at $b=\lfloor n/2\rfloor$ the probability $1-p_s$ tends to $\Phi(-1)>0$ for the standard normal distribution function $\Phi$. Smaller $b$ only increases it. Use $1-u^{1/s}\le-(\log u)/s$, and enlarge $C$ for bounded $n$.
+
+\secpage{A finite test for a full cover}\label{greedy}
+
+Theorem~\ref{sim} immediately gives $(g(n,a)-1)q(n,b)\ge1$ for any full cover with $b<n$ and $a\ge1$. The empty first component cannot help on the support of the hard distribution. There is also a stepwise improvement.
+
+\begin{proposition}\label{rec}
+For a full cover put $z_0=1/g(n,a)$ and define
+\[
+       z_{r+1}=z_r+\frac{1-z_r}{g(n-r,a)-1}\qquad(0\le r<n).
+\]
+Then $z_r\le p_r$ for every $r$.
+\end{proposition}
+\begin{proof}
+Initially $v_\varnothing\ge z_0$ by counting pairs. Follow the greedy order on page~\pageref{edges}. At $R$ the projections of the first family outside $R$ still cover in union with the projection of $\FB$. There are at most $g(n-r,a)-1$ nonempty projected first components. If $v_R<1$, their repair probabilities under the law conditional on a missing projected target sum to at least one. By~\eqref{boundcell} in the projected cube each is at most the maximum gain. Thus this gain is at least $1/(g(n-r,a)-1)$. The update is increasing in $v_R$, giving $v_R\ge z_r$ by induction. After reaching density one the claim is automatic.
+\end{proof}
+
+\head{Examples.}
+The table gives upper bounds on length. The first column of bounds uses only the two Sauer counts. The second uses Proposition~\ref{rec}. The last uses Proposition~\ref{sparse} under the extra condition $|X|\le a$. Each entry is certified by an exclusion at the following length, since a cover restricts to any smaller number of positions.
+\begin{center}
+\begin{tabular}{rr|rrr}
+\toprule
+$a$&$b$&Sauer&Stepwise&Size at most $a$\\
+\midrule
+2&2&13&12&12\\
+2&20&68&66&64\\
+2&100&266&263&256\\
+2&200&496&491&482\\
+3&100&285&282&273\\
+\bottomrule
+\end{tabular}
+\end{center}
+These comparisons address only the three stated tests. For example $8\le M(2,2)\le11$ is known by other arguments~\cite{constant}.
+\secpage{Several disjoint blocks}\label{blocks}
+
+Suppose the full union cover has blocks $N_i$ of sizes $n_i$, $1\le i\le t$. Its second family projects on each block to a family $\FB_i$ of VC dimension at most $b_i<n_i$. We may enlarge it to the whole product of the $\FB_i$. We may also first project the cover to any subcollection of the blocks. Write
+\[
+          q_i=q(n_i,b_i),\qquad f_i=1/q_i,\qquad
+          c_i=n_i-b_i.
+\]
+Let $\FA_I$ be the first components meeting precisely the blocks indexed by $I$, after restricting to the blocks considered.
+
+\begin{theorem}\label{blocktheorem}
+For every nonempty $I\subseteq[t]$,
+\[
+   |\FA_I|\ \ge\ \max\left\{
+       \prod_{i\in I}f_i,\quad
+       \max_{j\in I} c_j\prod_{i\in I\setminus\{j\}} f_i \right\}.
+\]
+Thus one plus the sum of these lower bounds is at most $g(\sum_i n_i,a)$.
+\end{theorem}
+\begin{proof}
+Put zero targets outside $I$. On each block of $I$ draw an independent target from Theorem~\ref{sim}. Since each lies outside $\FB_i$, repair requires a member of $\FA_I$. Any one row works with probability at most $\prod_{i\in I}q_i$, proving the first bound.
+
+Fix $j\in I$ and draw only the other targets. The rows in $\FA_I$ repairing those targets must give at least $c_j$ options. Indeed, otherwise take one position in block $j$ from each such row. There remain at least $b_j+1$ unused positions there. Choose a pattern on those missing from the projection of $\FB_j$ and extend by zeros. A representation must use a nonempty first component on $j$, hence a row in $\FA_I$ repairing the other targets. None is contained in the target on $j$, a contradiction.
+
+Taking expectations proves the second bound. The last assertion uses the empty first component and the Sauer inequality for the projected first family.
+\end{proof}
+
+No sparsity condition is imposed on the sets in $\FA$.
+
+\secpage{How many blocks can one first family serve?}\label{growth}
+
+Assume $b_i\le n_i/2$ on all blocks. The bounds on pages~\pageref{edges}--\pageref{blocks} imply $f_i\ge c\sqrt{n_i}$ and $c_i\ge n_i/2$ for an absolute $c>0$.
+
+\begin{corollary}\label{similar}
+Fix $a\ge1$. For any fixed $C$, eventually at most $2a-1$ disjoint blocks can have lengths in $[v,Cv]$ as $v\to\infty$.
+\end{corollary}
+\begin{proof}
+Restrict to any $2a$ such blocks. The second bound for the full index set in Theorem~\ref{blocktheorem} is at least a constant times $v^{a+1/2}$, whereas $g(\sum n_i,a)=O_{C,a}(v^a)$. The same contradiction works if all lengths are between $v$ and $v^{1+o(1)}$.
+\end{proof}
+
+\begin{corollary}\label{uneven}
+Fix $a\ge2$. With $n=\sum_i n_i$ and arbitrary block lengths,
+\[
+          t\le \frac{\log\log n}{\log(1+1/(2a-2))}+O_a(1)
+                  \qquad(n\ge3).
+\]
+\end{corollary}
+\begin{proof}
+Order lengths increasingly. Below any constant threshold $B$ the number $u$ of blocks is bounded in terms of $a,B$, since $2^u\le g(Bu,a)$ by the nonempty families for all index sets. Drop these small blocks and renumber. Put $x_i=\log n_i$. On the first $j$ remaining blocks, distinguishing the last one gives
+\[
+       \tfrac12 n_j c^{j-1}\prod_{i<j}\sqrt{n_i}
+                   \le g(\textstyle\sum_{i\le j} n_i,a)
+                   \le C_a(jn_j)^a.
+\]
+Thus $(a-1)x_j\ge\tfrac12\sum_{i<j}x_i-C'_a j$. Write $y_j=x_j-D$ for a constant $D>2C'_a$. Then
+\[
+        y_j\ge\frac{1}{2a-2}\sum_{i<j}y_i-E_a
+\]
+for a constant $E_a>0$. Take $B$ large enough that $y_1>1+(2a-2)E_a$ if any blocks remain. The partial sums of $y_i$, minus $(2a-2)E_a$, grow by at least the factor $1+1/(2a-2)$ at each step. The last $x_j$ is therefore at least a constant times that factor to the power $j$ for all sufficiently large $j$. Use $x_j\le\log n$ and restore the dropped blocks.
+\end{proof}
+
+\secpage{Verification and open directions}\label{end}
+
+\head{Finite checks.}
+Run from the project directory
+\begin{verbatim}
+python3 -B search/graph_projections.py
+\end{verbatim}
+With assertions enabled the program reproduces the exclusions on page~\pageref{greedy} by rational arithmetic. It checks all first families and hereditary restrictions through three positions, and all growth transitions with one new coordinate through that size. The count from the fiber and the direct count of available gains agree in 1,156,120 tests, including 620,161 with $Q\cap J\ne\varnothing$. Those tests exhaust lengths up to three and use additional examples through six.
+
+For every nonempty second family on at most four positions the script checks the fiber inequality, all instances of~\eqref{boundcell} before normalization and the greedy argument. The log is in \texttt{research/graph-projections-tests.log}. These tests check finite parts of the argument. All theorems in this note have written proofs.
+
+\head{What is left.}
+At small unequal ratios the immediate gap is between $\sqrt{ab}$ and $\sqrt{ab\log(b/a)}$, even in the regime where the former is known to be attainable. Can the logarithm be removed? Can a fixed first dimension two give an unbounded excess? For products of odd blocks the one-deletion result of~\cite{odd} forces at least one unit of first dimension per block if at most one position can be used in each. Can one bound the number of blocks independently of their lengths for unrestricted first components?
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024. Question 6.
+\bibitem{walk} \emph{Graph dimension with one factor fixed}. Companion note, 24 December 2026. Sections 1--4.
+\bibitem{constant} \emph{Graph dimension of products}. Companion note, 24 December 2026. Sections 2--5.
+\bibitem{grid} \emph{Graph dimension via two cost tables}. Companion note, 25 December 2026. Sections 1--3.
+\bibitem{period} \emph{Periodic scores in graph products}. Companion note, 25 December 2026.
+\bibitem{odd} \emph{Forced deletions in union covers}. Companion note, 25 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,27 @@
+\secpage{A loss of one every \texorpdfstring{$t$}{t} factors}\label{high}
+Here is the second example $A_t$. Take the six-edge construction on page 12 of~\cite{many} with $t$ tags, $t-1$ slots, one color and a constant. These are $2t+1$ inputs. We recall the rules and the reason it has dimension two.
+
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Edge & Ends & Allowed colors\\\midrule
+$a$ & $0,1$ & red, blue\\
+$b$ & $0,2$ & red, green\\
+$c$ & $1,3$ & red, green\\
+$d$ & $2,3$ & red, blue\\
+$e$ & $1,2$ & blue, green\\
+$f$ & $1,3$ & blue, green\\
+\bottomrule
+\end{tabular}
+\end{center}
+Choose an edge and an allowed color, which is recorded on the color input. With blanks elsewhere allow these possibilities.
+\begin{itemize}
+\item All tags and slots blank.
+\item Just a tag at $p$ giving the edge, allowed if it meets the root 0.
+\item A tag at $p$ and a slot at $q$. The slot gives $(p,x)$ for a nonroot endpoint $x$. The tag gives the edge, including the slot name $q$ exactly when the edge avoids the root.
+\end{itemize}
+This gives $3+4t+20t(t-1)$ functions. The tag and color give a two-input cube by using a fixed root edge or leaving all tags blank, with either color of that edge.
+
+A triple in a pseudocube must use a tag, a slot and the color. Indeed two tags or two slots cannot both vary independently since at most one of each can be occupied. A blank tag with occupied slot is impossible since the slot names a different tag, and both cannot be blank because the slot must move. A tag naming a different slot also prevents a slot move.
+
+The triple must therefore record a named edge, one endpoint and a color, interpreting a blank slot as the root. Moves force both endpoints and both colors for every edge used, and a second edge at either endpoint within each color. The edges $a,b$ fail at the root in blue and green respectively. With them gone $c,d$ fail at vertices 1 and 2 in red. The remaining $e,f$ fail at 2 and 3. This excludes every triple.

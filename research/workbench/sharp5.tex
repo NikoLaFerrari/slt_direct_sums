@@ -1,0 +1,60 @@
+\secpage{Unequal dimensions and the full interval}\label{interval}
+The square construction supplies every maximum for equal dimensions. We record how adjoining independent inputs affects a product.
+
+\begin{lemma}\label{free}
+Suppose both factors have a constant input. Adjoin $s$ new binary inputs to the first and $t$ to the second, allowing every bit pattern independently of the old function. The marginal dimensions increase by $s$ and $t$, and the product dimension increases by precisely $s+t$.
+\end{lemma}
+\begin{proof}
+For the marginal statements, project any witness to the old inputs for an upper bound and append independent bits to an old witness for equality. In the product the appended bits can be paired with the opposite constant inputs.
+
+For the converse, in a product witness remove every position using a new input that occurs just once on its side in that witness. This removes at most $s+t$ positions. At the remaining positions replace every occurrence of a new input by a constant input on that side. The images of the original witness rows form a pseudocube on the resulting list. Indeed a move at a surviving position could never have changed a repeated input, even if its other occurrence has now been deleted. Thus the original move still changes the surviving pair. In particular no pair in that list can be repeated.
+\end{proof}
+
+\head{From the sum to the maximum.}
+For $1\le u\le\min(a,b)$ take the square construction with marginal dimension $u$, and append $a-u$ and $b-u$ independent bits. The product dimension is
+\[
+                        3u-1+(a-u)+(b-u)=a+b+u-1.
+\]
+This proves the formula for $M(a,b)$ and attains all values from $a+b$ to the maximum.
+
+\head{The lower end.}
+As in Wang~\cite[Theorem 6.2]{wang}, the product can always keep one factor's witness with the other factor fixed. It can also fix one input of a witness on each side and use those two inputs as opposite anchors. This gives the lower bound $\max\{a,b,a+b-2\}$.
+
+Take all binary functions on exactly $a$ and $b$ inputs. In a product witness each position must have an input occurring just once on at least one side. If the length exceeds $\max\{a,b\}$ there is a repetition on each side, leaving at most $a-1$ and $b-1$ uniquely occurring inputs. This attains the lower bound. Adding just one constant input to the first class gives $a+b-1$. Indeed all $b$ second inputs can pair with this constant and $a-1$ first inputs can pair with one fixed second input. These pairs give a binary cube. A longer witness would require a repetition on the second side and could use at most $a$ uniquely occurring nonconstant inputs on the first. This proves Theorem~\ref{main}. \hfill$\square$
+
+\secpage{Specialization to eight inputs}\label{eight}
+For clarity, the following is a finite recipe for the case $a=b=3$. The choice of index set on page~\pageref{route} makes the general proof short. It can be much larger than necessary.
+
+\begin{enumerate}
+\item Begin with two colors on the empty tuple. Turning them into edges gives a graph with one root and one further vertex joined by two parallel edges. Take two copies meeting at the root and color them separately. Apply Lemma~\ref{lift} once. The result has one graph and a color, with at least two colors at every edge.
+\item Turn that color into the second graph of parallel edges. Again take two copies meeting only at the roots and use a new color for each. Apply Lemma~\ref{lift} twice. The result satisfies (R), (P) and $\mathrm C_2$.
+\item Use the eight inputs of page~\pageref{product} on both sides, paired as follows.
+\end{enumerate}
+\[
+\begin{array}{c|cccccccc}
+ &1&2&3&4&5&6&7&8\\\hline
+ F_2 & A_1& X_{1,0}&X_{1,1}& A_2&X_{2,0}&X_{2,1}&Z_*&c\\
+ F_2 & A_1& X_{1,0}&X_{1,1}& A_2&X_{2,0}&X_{2,1}&c&Z_*
+\end{array}
+\]
+If the final relation has $N$ colored tuples, the marginal has $16N$ functions and the indicated product witness has $64N^2$ rows. Each colored tuple contributes four choices of endpoints and four choices of bits. In the product only four joint bit assignments remain. Each participating marginal row has exactly five moves.
+
+\head{An independent finite check.}
+The separate note \texttt{explicit\_eight.pdf} gives a smaller example using 39 cyclic copies of a three-color table. Its marginal has 13,239,408 rows. All 35 four-input projections of the nonconstant inputs empty by direct deletion. The preceding proof works without this check.
+
+\head{Scope.}
+If one marginal dimension is zero its nonempty class has only one function, so the product has the other dimension. An infinite marginal dimension gives infinite product dimension. The construction concerns ordinary DS dimension with unrestricted finite alphabets for the examples. It makes no claim of optimal alphabet or witness size.
+
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open problem: Direct Sums in Learning Theory}.
+\emph{Proceedings of COLT}, PMLR 247, 2024. See Question 6.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}.
+Preprint, December 2026. See Theorems 6.1 and 6.2, Section 7 and Appendix D.
+\end{thebibliography}
+\endgroup
+\end{document}
+

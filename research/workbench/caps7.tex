@@ -1,0 +1,26 @@
+\secpage{How many entries can match the lists?}
+\begin{proof}[Proof of Theorem~\ref{ranks}]
+Let $V$ be a rank-$s$ pseudocube on $n>\ell=4qd$ inputs and draw a uniform row. Given $\ell$ entries on a set $R$, predict another entry $i$ by its $k$ most frequent labels conditional on them. If $R$ is uniform and $i$ is uniform outside $R$, the error probability is at most $d/(\ell+1)$. Indeed first draw $R\cup\{i\}$ and apply Lemma~\ref{weight} to this projection, with weights equal to the numbers of original rows, then leave out a uniform coordinate of the projection.
+
+Set $m=n-\ell$. Fix $R$ and observed labels so that the conditional expected number $M$ of matches among the remaining $m$ sites satisfies
+\[
+                        \mathbb E M\ge (1-1/(4q))m .
+\]
+The remaining row is uniform on a rank-$s$ pseudocube. Any prescription on $t$ sites holds with probability at most $q^{-t}$, since after each fixing every surviving line at a new site still has length at least $q$.
+
+On those $t$ sites there are at most
+\[
+             \sum_{j=0}^{\min(v,t)}\binom tj\binom{k}{q}^{j}s^{t-j}
+\]
+possible words that match all the fixed lists. This is the list version of Sauer's bound~\cite{cp}. For completeness, renumber each list inside $[k]$. A prefix with $u$ extensions contributes at most $s+\binom{u}{q}$. All prefixes together have dimension $\Nat_s\le v$. Those supporting a fixed set of $q$ extensions have $\Nat_s\le v-1$, since any shattered product extends by one coordinate. Induction on $t$ gives the sum, using the empty family when $v=-1$.
+
+Count all subsets of the matching positions. Jensen's inequality and the preceding bounds give
+\begin{align*}
+ 2^{(1-1/(4q))m}
+  &\le \mathbb E 2^M\\
+  &\le \sum_{t=0}^m\binom mt q^{-t}
+               \sum_{j=0}^{\min(v,t)}\binom tj\binom{k}{q}^j s^{t-j}\\
+  &= (2-1/q)^m\sum_{j=0}^{\min(v,m)}
+                  \binom mj\left(\frac{\binom{k}{q}}{2q-1}\right)^j .
+\end{align*}
+

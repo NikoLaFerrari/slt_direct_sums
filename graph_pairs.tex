@@ -1,0 +1,346 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Graph dimension with one factor fixed},
+pdfsubject={Question 6. Exact graph dimension for a dimension-one factor}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Graph dimension with one factor fixed}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Graph dimension with one factor fixed\par}
+\vspace{4mm}
+\newcommand{\GD}{\operatorname{Gdim}}
+\newcommand{\VC}{\operatorname{VC}}
+\newcommand{\st}{\mathfrak s}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\FA}{\mathcal A}
+\newcommand{\FB}{\mathcal B}
+\newcommand{\LL}{L_F}
+\newcommand{\MM}{M_F}
+\newcommand{\ap}{\alpha}
+Let $F,G$ be nonempty classes of total functions on nonempty domains. Their product predicts the pair $(f(x),g(z))$ at $(x,z)$. How large can its graph dimension be when the marginal graph dimensions are given? This is the graph case of Question 6 of Hanneke, Moran and Waknine~\cite{colt}.
+
+Write $M(a,b)$ for the maximum at dimensions $a,b$. Fixing the first class $F$, write $\MM(b)$ for the maximum over partners of dimension $b$. The \emph{star number} $\st(F)$ counts how many positions admit all single errors about one reference. It can be infinite.
+
+\begin{theorem}\label{top}
+For every integer $b\ge 0$,
+\[
+           \boxed{\quad M(1,b)=2b+1.\quad}
+\]
+In fact, for every fixed class $F$ of graph dimension one,
+\[
+              \MM(b)=b+\min\{\st(F),b+1\}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{star}
+For any $F$ of finite graph dimension,
+\[
+              b+\min\{\st(F),b+1\}\le\MM(b)\le b+\st(F).
+\]
+In particular a fixed class of finite star number contributes exactly its star number to the maximum as soon as $b\ge \st(F)-1$.
+\end{theorem}
+
+The construction is a walk with steps of size one. At its last visit to zero we can reflect a positive ending by deleting one bit. This gives a family of graph dimension $b$ that covers the whole $(2b+1)$-cube with the help of single errors. A laminarity argument gives the matching upper bound. Both parts of the finite set system identity underlying $M(1,b)$ are checked in Lean.
+
+We also determine the form of the interval of possible dimensions for a fixed first factor. For general $a,b\ge1$ we get $M(a,b)\ge 2(a+b)-2$ and the leading constant when the dimensions have different orders. The exact general maximum remains open here.
+
+\secpage{Reducing to a union of two set systems}\label{reduce}
+
+For a class $F\subseteq Y^X$, an ordered list of inputs $x_1,\ldots,x_m$ and reference labels $y_1,\ldots,y_m$ give an error family
+\[
+           \FA=\big\{\,\{i:f(x_i)\ne y_i\}: f\in F\,\big\}.
+\]
+The graph dimension $\GD(F)$ is the largest $m$ for which $\FA=\Pow([m])$, or infinity if unbounded. Here $[m]=\{1,\ldots,m\}$. Every shattered list has distinct inputs, since the empty pattern requires consistent labels and a single error must be possible at each position. The dimension is the VC dimension of the loss indicators on labeled inputs. For binary classes it is their ordinary VC dimension.
+
+\head{The finite problem.}
+On $m$ labeled product inputs the family of errors is
+\[
+               \FA\vee\FB=\{U\cup V:U\in\FA,\ V\in\FB\},
+\]
+where $\FB$ is the corresponding error family of $G$. A full cube requires $\varnothing$ in both families. Their VC dimensions are at most the graph dimensions of the two classes, including when a marginal input is repeated.
+
+Conversely, if two families on $[m]$ of VC dimensions at most $a,b$ give the full cube, take their binary indicator classes on $[m]$ and query the diagonal with reference $(0,0)$. Extra independent binary inputs on either side can increase its dimension to the specified value. This proves
+\[
+  M(a,b)=\max\{m:\exists\FA,\FB\subseteq\Pow([m]),\
+         \VC(\FA)\le a,\ \VC(\FB)\le b,\ \FA\vee\FB=\Pow([m])\}.
+\]
+At fixed $F$ we keep the actual first error family and can use this same binary realization for the partner alone. The empty ground set can always be replaced by a single constant input.
+
+\head{Finiteness and references.}
+For finite $a,b$ the maxima exist since the Sauer bound gives
+\[
+                 2^m\le\left(\sum_{i=0}^a\binom mi\right)
+                           \left(\sum_{j=0}^b\binom mj\right).
+\]
+Wang~\cite[Theorem 4.1]{wang} uses the union description and counting to give $M(a,b)=O(a+b)$. The exact coefficient with one dimension equal to one requires more than this count.
+
+\secpage{The upper bound with a dimension-one factor}\label{upper}
+
+Suppose $\FA\vee\FB=\Pow([m])$, $\VC(\FA)\le1$ and $\VC(\FB)\le b$. Restricting to fewer positions preserves all these properties. To exclude $m\ge 2b+2$ it suffices to take $m=2b+2$.
+
+For each position put $E_i=\{U\in\FA:i\in U\}$. These events are laminar. Intersecting incomparable events would give the patterns $11,10,01$ on two positions, while $\varnothing$ gives $00$.
+
+\head{The groups.}
+Take one root position for each distinct maximal nonempty event, and group with it every position whose nonempty event it contains. The maximal events are pairwise disjoint, so the groups partition the active positions. Give each empty event a separate one-point group with its own root. Two facts follow.
+\begin{enumerate}
+\item Every nonempty member of $\FA$ lies in one group and contains its root.
+\item The set of nonroot positions is shattered by $\FB$. Indeed every subset of these positions has to be produced with the empty member of $\FA$.
+\end{enumerate}
+There are at most $b$ nonroots, so the number of groups exceeds $m/2$.
+
+\head{A balanced cut.}
+The sizes of these groups have every subset sum between zero and $m$. To see this, order the sizes increasingly. If previous sizes realize all sums up to their total $S$, the next size $c\le S+1$ preserves the property. At a first failure the $k\ge1$ remaining sizes would all be at least $S+2$. Then
+\[
+                  m\ge S+k(S+2)\ge 2(S+k),
+\]
+at least twice the number of groups. This is impossible.
+
+Thus we can partition the groups into two parts, each with $b+1$ positions. On each part choose a pattern missing from the projection of $\FB$. Join the two patterns. A single member of $\FA$ can help on at most one part. The other part would have to be produced by $\FB$ alone, a contradiction.
+
+We conclude that $m\le2b+1$. The argument uses no bound on the number of hypotheses or the label sets.
+
+\secpage{A walk that attains the upper bound}\label{walk}
+
+Put $m=2b+1$. Read a binary word $x=x_1\cdots x_m$ from the left, starting at height $h_0=0$. Predict 1 at nonnegative height and 0 at negative height. Go up one on a match and down one on a mismatch. Thus
+\[
+ h_i=h_{i-1}+
+    \begin{cases}
+       1&x_i={\bf1}\{h_{i-1}\ge0\},\\
+      -1&\text{otherwise}.
+    \end{cases}
+\]
+Let $\FB$ consist of words ending at negative height. Identify words with sets of ones. Take $\FA$ to contain the empty set and all singletons.
+
+\head{Why the second family has VC dimension at most $b$.}
+For any $I=\{i_1<\cdots<i_{b+1}\}$ prescribe on $I$ the bits
+\[
+                  x_{i_j}={\bf1}\{2(j-1)\ge i_j-1\}.
+\]
+After $i_j$ steps every extension has at least $j$ matches. Inductively there are at least $j-1$ before $i_j$. If there are exactly $j-1$, the displayed bit matches the prediction. If there are more, the desired bound already holds. Thus this pattern forces a positive ending, so is absent from $\FB$.
+
+In fact the first $b$ positions are shattered. Extend any prefix of length $b$ by choosing the remaining $b+1$ bits to miss each prediction.
+
+\head{Why a single deletion suffices.}
+A word with negative ending is already in $\FB$. Otherwise its ending is positive since $m$ is odd. Let $t$ be the last time the walk visits zero, counting time zero. Bit $t+1$ is 1. Change it to 0. The new walk is now at $-1$ and the original at $+1$. On the rest of the word they make opposite predictions whenever their heights are opposite and nonzero. They therefore remain reflections of one another, since the original stays positive. The changed word is in $\FB$.
+
+Adding the singleton $\{t+1\}$ recovers the original. Thus $\FA\vee\FB$ is the full cube. This proves the numerical identity in Theorem~\ref{top}. The proof actually needs only the odd singletons, since $t$ is even.
+
+\secpage{A worked example and a stronger correction}\label{example}
+
+For $b=3$ consider the word $1000110$. The walk visits zero for the last time after four steps. The table shows both paths after we change bit five.
+\[
+\begin{array}{c|rrrrrrrr}
+  \text{time}        &0&1&2&3&4&5&6&7\\\hline
+  \text{word}        & &1&0&0&0&1&1&0\\
+  \text{height}      &0&1&0&-1&0&1&2&1\\
+  \text{new word}    & &1&0&0&0&0&1&0\\
+  \text{new height}  &0&1&0&-1&0&-1&-2&-1\\
+\end{array}
+\]
+
+\head{An exact count.}
+The match indicators determine the word, since they allow us to run the same walk and recover each input bit. Thus
+\[
+                     |\FB|=\sum_{i=0}^b\binom{2b+1}{i}=2^{2b}.
+\]
+The second family has the maximum possible size at its VC dimension.
+
+\head{Tying adjacent positions.}
+Group the positions into the $b$ successive pairs
+$\{1,2\},\ldots,\{2b-1,2b\}$ and the final singleton $\{2b+1\}$. Instead of all singletons the first family can consist of the empty set and these $b+1$ whole groups. Indeed if the deletion at $t+1$ is before the final position, the next bit must be 1. Otherwise the walk would immediately return to zero. The whole pair lies inside the target and can be added back, even though its second bit is already present in the changed word.
+
+\head{Repeating a position.}
+One may replace a position in this construction by a block of $k$ copies, always moving together on the first side. On the second side admit all words whose reduction belongs to $\FB$, using the logical AND of the $k$ bits as the reduced bit. For a target word use a decomposition of its reduction. If a first-side group covers that reduced bit, all the copies are 1 and can be covered together. For a reduced bit of 0 simply keep the actual bits on the second side. For a reduced target bit of 1, use the second side's assigned bit on all copies. This lifts every decomposition. The VC cost is at most $k-1$, as proved next.
+\secpage{A fixed first class and its star number}\label{fixed}
+
+Define $\st(F)$ as the supremum of the integers $s$ for which there are $s$ inputs, a reference $f_0\in F$ and witnesses $f_1,\ldots,f_s\in F$ with
+\[
+           f_i(x_j)\ne f_0(x_j)\quad\Longleftrightarrow\quad i=j
+                    \qquad(1\le i,j\le s).
+\]
+This is the single-error version of the star number~\cite{hy}, using disagreements with the reference for arbitrary label sets. In particular $\st(F)\ge\GD(F)$.
+
+\begin{proof}[Proof of Theorem~\ref{star}]
+For the upper bound take a shattered list of $m$ product inputs. In its first error family $\FA$ take an inclusion-minimal set $T$ of positions meeting every nonempty member. For each $i\in T$ some member meets $T$ exactly at $i$, since otherwise $i$ could be removed. Together with the empty member these patterns show $|T|\le\st(F)$. The positions outside $T$ are shattered by $\FB$ alone. Thus $m\le b+\st(F)$.
+
+For the lower bound assume $F$ has at least two distinct members. Let $s=\min\{\st(F),b+1\}\ge1$ and use a star of size $s$. Apply the paired construction on page~\pageref{example} with $2s-1$ positions. Use the same input from the star on the two positions of each pair, and the final input on the last position. Relative to $f_0$ all required first-side groups are available.
+
+Replace that last position by $k=b-s+2\ge1$ copies, as above. The new partner is binary on $m=b+s$ inputs. If a set of $b+1$ positions were shattered, then after discarding all partially observed blocks there would be at least $b+1-(k-1)=s$ completely observed blocks, counting every unrepeated position as a block. Arbitrary bits on the complete blocks lift to assignments constant on each of them. Reducing by AND would shatter those $s$ positions in the original walk family of VC dimension $s-1$. This is impossible.
+
+Thus the partner has dimension at most $b$ and we may pad it to dimension $b$. The product shatters $b+s$ positions. If $F$ has just one member, the product has exactly the dimension of $G$, as claimed.
+\end{proof}
+
+Together with page~\pageref{upper} this proves Theorem~\ref{top} in full.
+
+\secpage{The least possible dimension of a partner product}\label{least}
+
+Keep $F$ fixed with $\GD(F)=a<\infty$ and let $b\ge1$. Write $\LL(b)$ for the minimum of $\GD(F\otimes G)$ over all $\GD(G)=b$. Define
+\[
+                  \ap(F)=\max_{x,y:F_{x=y}\ne\varnothing}\GD(F_{x=y}),
+             \qquad F_{x=y}=\{f:f(x)=y\}.
+\]
+Fixing one position of a shattered list shows $\ap(F)\ge a-1$. We call an input constant across a class an \emph{anchor}.
+
+\begin{proposition}\label{min}
+The minimum $\LL(b)$ is attained by the full binary cube on $b$ inputs as the second class. It satisfies
+\[
+ \max\{a,b,b-1+\ap(F)\}\ \le\ \LL(b)\
+                    \le\ \max\{a,b+\ap(F)\}.
+\]
+With an anchor required in the second class, the minimum is exactly the right side.
+\end{proposition}
+
+\begin{proof}
+Every class of graph dimension $b$ has $b$ labeled inputs on which it can supply all error patterns. This simulates the full binary cube wherever it appears on a product list, including repetitions, whose reference labels have to be consistent. It proves minimality. With an anchor required the cube with one added constant input likewise gives a minimum.
+
+Each factor can be used alone. To see the remaining lower bound, fix an anchor value in $F$ retaining dimension $\ap(F)$, and fix one position on a shattered $b$-list of $G$, retaining dimension $b-1$. Query each free list opposite the other's fixed input. If $G$ has a constant input we can instead use all $b$ positions.
+
+For the upper bound take the cube with the added constant. If no variable second input occurs then $m\le a$. Otherwise mark one occurrence of each variable second input on the shattered product list. Any pattern avoiding all marks must keep the entire second word correct. The remaining positions are thus shattered by the first class with its values fixed at the marked inputs. At least one value was fixed, so at most $\ap(F)$ positions remain.
+\end{proof}
+
+\secpage{An exact test for the lower endpoint}\label{blocks}
+
+Here is a test using only patterns in $F$. It decides between the at most two values on page~\pageref{least}. In an error family $\FA$ on $m$ positions take a partition into $k\le b$ nonempty blocks $P_1,\ldots,P_k$. Require
+\[
+     \boxed{\quad S\subseteq[m],\ \ P_i\not\subseteq S\ \ (1\le i\le k)
+                          \quad\Longrightarrow\quad S\in\FA.\quad}
+\]
+Then $\LL(b)$ equals the largest $m$ for which some labeled first list and partition pass this test.
+
+Indeed against a binary cube the second errors are all unions of whole blocks, one block for each queried second input. Every set containing no block must be available from the first class. Conversely for any target remove all blocks contained in it, produce the residual set with the first class and add precisely the removed blocks with the second. The empty target guarantees consistent references. The availability of singleton joint errors ensures that all listed pairs are distinct.
+
+\head{A cube and a walk.}
+Take $F$ to be the full cube on $a\ge1$ inputs. For a product of two full cubes on $a,b$ inputs,
+\[
+                     \LL(b)=\max\{a,b,a+b-2\}.
+\]
+Here is a direct upper bound. Draw a bipartite graph with one vertex per input and an edge per position. To realize a singleton error the corresponding edge must have a degree-one end. Every component with edges is therefore a star. If there are at least two such components the number of edges is at most $a+b-2$, and a single star has at most $\max(a,b)$ edges. The matching lower bound follows from Proposition~\ref{min}.
+
+Instead let $F$ be the walk family on $2a+1$ positions. Now $\LL(b)=a+b$. Use the first $a+1$ positions as one block, and $b-1$ singleton blocks all querying first-side position $a+2$, with reference zero everywhere. Every proper subset of the long block has a mismatch among its first $a+1$ bits, since matching throughout would force all ones. If there are exactly $a$ matches, the height is $a-1\ge0$, so bit $a+2$ set to zero is a mismatch. Otherwise that bit still leaves at most $a$ matches. Choose all later bits to miss. This passes the test. The opposite inequality follows from Proposition~\ref{min}.
+\secpage{There are no gaps in the range}\label{interval}
+
+\begin{theorem}\label{range}
+For fixed $F$ of finite graph dimension and any finite $b$, the attainable product graph dimensions are exactly the integers from $\LL(b)$ to $\MM(b)$. A finite binary partner suffices for every value. At $b=0$ the interval is just $\{\GD(F)\}$.
+\end{theorem}
+
+\begin{proof}
+Suppose $b\ge1$. By page~\pageref{reduce}, a maximizing partner may be taken finite and binary. Adjoin a constant input. This preserves $b$, and maximality preserves the product dimension. Reserve that input together with a shattered set of $b$ inputs. Delete all other inputs one by one, restricting the functions. The partner dimension stays $b$ and the product dimension cannot increase.
+
+At each deletion the product dimension drops by at most one. Indeed take a shattered list before deleting $z$. If $z$ occurs, discard one occurrence and consider only patterns keeping that occurrence correct. All occurrences of $z$ must then be correct on the second side. Replace the remaining occurrences by the reserved anchor, using its fixed reference label. Every pattern on the remaining list still occurs, using the restricted functions. These positions are still distinct since every singleton error is available.
+
+At the end we have the full binary cube with an anchor. Its product gives the anchored minimum on page~\pageref{least}. Dropping that anchor can lower the value by at most one by Proposition~\ref{min}, and gives $\LL(b)$.
+\end{proof}
+
+\head{Varying both factors.}
+For positive $a,b$ the exact range is
+\[
+                [\max\{a,b,a+b-2\},M(a,b)]\cap\mathbb Z .
+\]
+The lower bound holds for every pair. A pair of cubes, followed by adjoining an anchor first on one side and then on both, realizes the lower endpoint up to $a+b$ without skipping any integer. Starting at finite maximizing binary classes with anchors, restrict both sides as in the proof, ending at anchored cubes. This realizes every remaining value.
+
+\secpage{Large and unequal dimensions}\label{asymptotic}
+
+\begin{theorem}\label{asym}
+For all $a,b\ge1$,
+\[
+          M(a,b)\ge 2(a+b)-2.
+\]
+If $1\le a\le b$ and $m=M(a,b)$, then
+\[
+           m\le 2b+\sqrt{2ma\ln(em/a)}.
+\]
+Consequently $M(a,b)=2b+O(\sqrt{ba\ln(eb/a)})$, and
+$M(a,b)/(a+b)\to2$ whenever $a/b\to0$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{top} covers $a=1$ or $b=1$. Otherwise use it on two disjoint blocks with budgets $(1,b-1)$ and $(a-1,1)$. Choose the binary patterns independently across the blocks on each side. VC dimensions add for such independent juxtaposition by projection and independent choice. Every union remains available. The numbers of positions add to $(2b-1)+(2a-1)$.
+
+For the upper bound assume $m>2b$. The first Sauer sum on page~\pageref{reduce} is at most $(em/a)^a$. The second is at most
+\[
+              2^m\exp\!\left(-\frac{(m-2b)^2}{2m}\right),
+\]
+by the lower tail bound for a fair binomial. For completeness, the moment generating function of one centered fair bit is $\cosh(t/2)\le\exp(t^2/8)$ by the power series. Apply Markov's inequality at $t=4(m/2-b)/m$ to the sum of the negatives of the centered bits. Cancelling $2^m$ gives the asserted inequality.
+
+Also $m=O(b)$ by bounding both sums by $(em/b)^b$ and solving $m/b\le2\log_2(em/b)$. Substitution gives the stated error term. For $a/b\to0$ we have $(a/b)\ln(eb/a)\to0$.
+\end{proof}
+
+\head{Squares.}
+For $a=b$ the maximum is attainable with identical factors. Take disjoint copies of the input domains of the two binary maximizers on page~\pageref{reduce}. Use either one of the classes extended by zero on the other part. Their union has VC dimension $a$, since no mixed pair can be shattered. Its square can simulate the maximizing product by using opposite parts.
+
+\secpage{Additional finite witnesses}\label{witness}
+
+The walk completely settles one marginal dimension. With both dimensions larger the following lower bounds improve by one on the two-block construction. They are \emph{existence} statements only.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$a$ & $b$ & Positions $m$ & $|\FA|$ & $|\FB|$ & Projections checked\\\midrule
+2 & 2 & 7  & 29 & 19 & 35\\
+2 & 3 & 9  & 46 & 71 & 126\\
+3 & 3 & 11 & 232 & 96 & 330\\\bottomrule
+\end{tabular}
+\end{center}
+
+Take $\FA$ to contain all subsets of size at most $a$. The file \texttt{search/graph\_pairs.py} stores the second family. Identify a subset with the integer given by its bit mask, starting at bit zero. Bit $x$ of the displayed hexadecimal integer is one exactly when $x\in\FB$. For instance the $7$-position second family is
+\begin{center}
+\texttt{1101000501102000000900000000705f}.
+\end{center}
+The verification expands the bits and checks that every union occurs. It also checks that no projection onto $b+1$ positions has all patterns, and that some projection onto $b$ positions does. The witnesses were found by satisfiability search, with a choice of one missing pattern per $(b+1)$-set. Checking them requires only the bit lists.
+
+\head{How the walk arose.}
+For the dimension-one problem the search gave witnesses up to $b=5$. The missing patterns often depended on where a selected index fell among the indices already selected. Counting the previous matches gives a deterministic rule that works for every $b$. The five earlier witnesses remain in the script as independent examples. No search outcome is used to prove an upper bound.
+
+\head{Remaining question.}
+Can one determine $M(a,b)$ for $a,b\ge2$? Even determining the limiting constant for $M(d,d)/d$ would sharpen the general graph case. The limit exists since juxtaposition gives superadditivity and the upper bound is linear. For a fixed $k$, write $d=qk+t$ with $0\le t<k$ and use $M(d,d)\ge qM(k,k)$. Taking the supremum over $k$ proves the limit assertion.
+\secpage{Verification and references}\label{checks}
+
+\head{Formal result.}
+The scripts \texttt{lean/GraphWalk.lean} and \texttt{lean/GraphCut.lean} use Lean 3.51.1 to prove the exact extremum for the finite union formulation on page~\pageref{reduce}, with budgets $1,b$. The theorem \texttt{ds.graph\_pair} says a full cube is possible at $2b+1$, and every possible length is at most that value. A word is a function from natural numbers to bits, using only the first $m$ bits. Shattering of a mask means every bit assignment there is attained by a member.
+
+The upper proof constructs a set of positions forced to the second side. When this set has size below half the list length, it proves that every cut size is available. The formal induction removes a group of size at least two, keeping the strict inequality for the rest. If no two positions can appear together on the first side, any partition works.
+
+To rebuild and check the exported theorem in a fresh directory, run
+\begin{verbatim}
+lean/check_graph_pair.sh /path/to/lean-3.51.1/bin
+\end{verbatim}
+The separate checker reported 536 declarations, with only choice, propositional extensionality and quotient soundness as axioms. The reduction to graph dimension and the further theorems about fixed classes, intervals and asymptotics are written arguments.
+
+\head{Finite checks.}
+Run \texttt{python3 -B search/graph\_pairs.py} from the project directory. In addition to the witnesses, the test covers 699,050 words of odd lengths through 19, 126,951 extensions of prescribed patterns through length 13, and 15,521 projections in the construction with repeated positions through $b=7$. It also checks 3,542 integer partitions satisfying the group-count condition through size 30.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024. Question 6.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint, Theorem 4.1.
+\bibitem{hy} S.~Hanneke and L.~Yang.
+\href{https://www.jmlr.org/papers/v16/hanneke15a.html}{Minimax Analysis of Active Learning}. JMLR 16 (2015), 3487--3602. Star number.
+\end{thebibliography}
+\endgroup
+\end{document}

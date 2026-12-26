@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={The maximum DS dimension of a product of two classes},
+pdfsubject={A sharp direct-sum theorem for ordinary DS dimension}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}The maximum DS dimension of a product}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 22 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries The maximum DS dimension\\[2pt]of a product of two classes\par}
+\vspace{4mm}
+
+We determine the possible ordinary Daniely--Shalev-Shwartz dimensions of a product when the two marginal dimensions are prescribed. The main step constructs finite classes attaining the upper bound of Wang~\cite[Theorem 6.2]{wang} in every positive dimension. In particular a class of dimension three can have a square of dimension eight.
+
+\head{The product.}
+For nonempty classes of total functions $F\subseteq Y^X$ and $G\subseteq V^U$ on nonempty domains, let $F\otimes G$ consist of the functions
+\[
+           (x,u)\longmapsto(f(x),g(u)),\qquad f\in F,\ g\in G.
+\]
+Write $M(a,b)$ for the largest $\DS(F\otimes G)$ when $\DS(F)=a$ and $\DS(G)=b$. We allow arbitrary alphabets.
+
+\begin{theorem}\label{main}
+For positive finite integers $a,b$,
+\[
+   \boxed{\quad M(a,b)=a+b+\min\{a,b\}-1.\quad}
+\]
+Every integer from $\max\{a,b,a+b-2\}$ to $M(a,b)$ occurs. All these values occur on finite domains with finite alphabets. If $a=b$ one can attain the maximum with $F=G$ on just $3a-1$ inputs.
+\end{theorem}
+
+This answers the extremal question for ordinary DS dimension in the product problem of Hanneke, Moran and Waknine~\cite[Open Question 6]{colt}. Wang proved both bounding inequalities, exhibited a five-input square in dimension two, and isolated the choice between seven and eight in dimension three~\cite[Sections 6--7]{wang}.
+
+\head{Idea of the construction.}
+A graph edge supplies a choice of endpoint on one of two inputs. A third input records the edge and which input is in use. The two factors can use opposite choices, giving three joint moves. We couple many such triples by a single additional input, called the color. To keep the dimension down we require each two-graph projection to admit a certain deletion order. To make the product work every complete edge tuple must have two colors.
+
+The key is a way of routing paths through disjoint copies of a table. It gives a second color to successively larger projections while preserving the existence of the deletion orders. The proof uses no computer search. A formal proof of Theorem~\ref{main} is included in \texttt{lean/Spectrum.lean}. The script \texttt{lean/check.sh} replays the proof with Lean 3.51.1 and its separate checker.
+
+\secpage{Definitions and the upper bound}\label{upper}
+A \emph{move} in a row of a finite table changes just one specified entry to obtain another row. A \emph{pseudocube} is a nonempty finite set of rows with a move at every input from every row. The ordinary dimension $\DS(H)$ is the supremum of the sizes of finite input sets on which the trace of $H$ contains a pseudocube. A pseudocube projects to one on every subset of its inputs. Also, fixing one input to any occurring value leaves one on the remaining inputs.
+
+For context and to fix the counting convention, we include the upper bound argument of Wang~\cite[Lemma D.1 and Theorem 6.2]{wang}.
+
+\begin{lemma}\label{density}
+Suppose a nonempty finite table $T$ of $N$ rows has dimension at most $a$, with $a\ge1$. Some row has moves at at most $2a-1$ inputs.
+\end{lemma}
+\begin{proof}
+All $\mathbb F_2$-valued functions on $T$ are spanned by functions of at most $a$ inputs. To see this, induct on the number of inputs. When there are more than $a$ inputs, consider a vector of row weights over $\mathbb F_2$ orthogonal to all functions on each one-input deletion. The weights sum to zero on every line, where a line fixes all entries except one. If the vector were nonzero, its support would be a pseudocube. Thus the functions on these deletions span, and induction applies to each deletion.
+
+Take a basis of such functions including the constant one, and choose a set of at most $a$ inputs for each basis element, empty for the constant. At most $|\proj_{-i}T|$ basis elements can avoid input $i$, since they factor through that deletion. Counting occurrences gives
+\[
+  \sum_i (N-|\proj_{-i}T|)=\sum_{\text{lines }L}(|L|-1)\le a(N-1).
+\]
+Each line of size $s\ge2$ accounts for $s\le2(s-1)$ moves, counting a row and an input only once. The average is strictly below $2a$.
+\end{proof}
+
+\head{Fixing a marginal row.}
+In an $m$-input product pseudocube take the first marginal table of participating rows. Repeated first inputs do not increase its dimension, since neither occurrence could change on its own in a pseudocube retaining both. Choose a row as in Lemma~\ref{density} and fix that entire first row. At each of its inactive inputs every joint move must keep the first row fixed. The second side in this fiber therefore projects to a pseudocube on at least $m-(2a-1)$ inputs. These second inputs are distinct because each moves separately. Hence
+\[
+                  m\le\min\{2a+b-1,\ a+2b-1\}
+\]
+by exchanging sides as well. This works even for infinite classes.
+

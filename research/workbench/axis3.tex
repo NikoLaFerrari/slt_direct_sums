@@ -1,0 +1,22 @@
+\secpage{A coloring lemma for diagonal pairs}\label{color}
+A relation is functional in one direction if one of its two coordinates determines the other. The direction may depend on the relation.
+
+\begin{lemma}\label{diagonals}
+For each $q\ge1$ there is $c(q)$ such that for every $p\ge1$ there are finite sets $U,V$ with systems of ordered $q$-tuples of distinct elements, and a coloring $\chi:U\times V\to[c(q)]$, satisfying both properties below.
+\begin{enumerate}
+\item On the product of \emph{any} two prescribed tuples each color class is functional in one direction.
+\item For every $p$-coloring of $U\times V$ there are prescribed tuples $(u_h),(v_h)$ such that all $(u_h,v_h)$, $1\le h\le q$, have the same color in this $p$-coloring.
+\end{enumerate}
+\end{lemma}
+
+In particular each side alone has a monochromatic tuple under any $p$-coloring, by ignoring the other side. The two palettes have different uses. The decoder reads $\chi$, while $p$ bounds all the answers of a competing decoder on certain finite layouts.
+
+\begin{proof}
+Use singletons for $q=1$. Otherwise fix a prime $\ell\ge q$, write $\zeta=\exp(2\pi\mathrm i/\ell)$, and choose $d$ with $2d-2\ge p(\ell-1)-1$. For a small radius $r>0$ to be chosen, let $U$ be a finite $r/2$-net on the unit sphere of $\CC^d$. Use every ordered tuple satisfying
+\[
+                   \|u_h-\zeta^h x\|<r\qquad(h\in[q])
+\]
+for a common unit vector $x$. These points are distinct for small $r$.
+
+Any $p$-coloring of $U$ gives a continuous map $F$ of the sphere into $\R^p$ by weighting the points $u$ proportionally to $\max(0,r-\|x-u\|)$ and taking the vector of weights by color. For some $x$ all $F(\zeta^i x)$, $0\le i<\ell$, coincide. Otherwise subtract their mean from each and normalize the concatenated vector. This gives an equivariant map for the cyclic action to the sphere of $\ell$ vectors of sum zero, of sphere dimension $p(\ell-1)-1$.
+

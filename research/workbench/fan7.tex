@@ -1,0 +1,32 @@
+\secpage{A two-parameter family of limiting rates}\label{rate}
+Put $\lambda_r=3r-P_r(H_{k,t})$, $L=(k+1)t+1$ and
+\[
+                          F(w)=(k+1)w+\fl{w/t}.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{top}]
+Take $k\ge3$. At a row as on page~\pageref{bridge} the covering formula gives
+\[
+           r\le b+kb+\fl{b/t}+2e=F(b)+2e.
+\]
+Write $\lambda=3r-n=2b+e$. Since $F(w+1)-F(w)\ge4$,
+\[
+                     r\le F(\fl{\lambda/2})+2(\lambda\bmod 2).
+\]
+This holds for any witness. Each removal on page~\pageref{bridge} decreases the number of factors by one and the loss by at least one, and the right side increases by at least two at each unit increase in loss. Zero factors have zero dimension. In particular $r\le\lambda L/(2t)$.
+
+Page~\pageref{class} applied to the full graph gives $P_L\ge3L-2t$. Repetition gives equality in the rate bound at all multiples of $L$. Filling a remainder by private squares costs at most $L-1$ further loss, proving the limit.
+\end{proof}
+
+\head{Integer rounding.}
+For the unique $w\ge0$ with $F(w)\le r<F(w+1)$ put $j=r-F(w)$. Then
+\[
+\begin{array}{c|ccccc}
+j & 0 & 1 & 2 & 3,\ldots,F(w+1)-F(w)-1\\ \hline
+\lambda_r & 2w & 2w+1 & 2w+1\text{ or }2w+2 & 2w+2
+\end{array}
+\]
+Indeed use $\fl{w/t}$ full groups of $L$ factors and $w\bmod t$ groups of $k+1$ using parallel edges alone. This attains $F(w)$ factors at loss $2w$. One further factor gives loss one more. For $2\le j\le k+1$ use $j-1$ parallel edges and one spare, adding exactly two to the loss. The inequality above gives the reverse bounds in the table.
+
+The graph for $t=2$ admits the sharper formula with loss $2w+2$ at $j=2$~\cite{three}. The argument here leaves that rounding question open in general.
+

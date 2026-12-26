@@ -1,0 +1,25 @@
+\newpage
+\section*{All compression widths of independent products}\label{pg:aw}
+Fix $s$ nonempty classes with positive finite compression widths $a_i$. For a vector $n$ of nonnegative multiplicities, write $b(n)$ for the minimum list width of compression on the product of $n_i$ independent copies of each class $i$. Use a bounded number of labeled training records and a fixed finite set of states, with both bounds allowed to depend on $n$. Denote the positions by $I_n$, their types by $\tau(j)$, and the multiplicities in a subset $S$ of the positions by $n(S)$.
+
+\paragraph{Exact characterization.}
+The companion \texttt{all\_widths.pdf} shows that all possible profiles are given by the following criterion. The function $b$ is nondecreasing, $b(0)=1$, $b(e_i)=a_i$, and for each nonzero $n$ there is a family
+\[
+     W_n\subseteq\prod_{j\in I_n}\{1,\ldots,a_{\tau(j)}\},
+       \quad |W_n|=b(n),
+       \quad |\operatorname{pr}_S W_n|\le b(n(S))\quad(S\subseteq I_n).
+\]
+There is no requirement that the different families agree. One can take each to be a downset. All profiles occur for countable partial classes on the marginal alphabets, with linear single-label covers on finite restrictions. They also occur for countable total classes allowing arbitrary alphabets.
+
+\paragraph{Construction.}
+In each stage use the whole word family as a set of hidden marks. An input on a given track has just one observed letter of its mark. For each pair of distinct tracks force the pair of marks to miss at least one of the four binary pairs under every test by disjoint subsets of marks. A matching of five or more distinct pairs passing these tests must be diagonal. Every other relation is either a smaller matching or contained in a row and a column. This bounds the number of observable words admitting simultaneous marks by the size of the corresponding projection. The construction uses the two coloring theorems of \texttt{width\_three.pdf}.
+
+\paragraph{Consequences.}
+For finitely many prescribed widths the criterion gives a finite decision procedure. The possible values at any one additional multiplicity form an integer interval. In particular every width from $a$ to $a^r$ is attainable on the $r$th power of a width-$a$ class. Two possible sequences with $a=2$ are
+\[
+                 2,4,7,7,7,\ldots \qquad\text{and}\qquad
+                 2,4,7,11,16,\ldots .
+\]
+The second sequence has $b(r)=1+r+\binom{r}{2}$.
+
+Lean checks necessity and the counting theorem. The existence argument has a written proof. See the guide in \texttt{lean/README.md} for details.

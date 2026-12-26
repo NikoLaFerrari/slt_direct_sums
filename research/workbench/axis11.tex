@@ -1,0 +1,17 @@
+\secpage{Encoding independent choices}\label{encode}
+In a nonempty one-track sample draw an arc from $x$ to $y\ne x$ when $\lambda(x,y)$ is wrong at $y$. Every arc projects to an arc between blocks. If a sink exists, its record predicts its own label and gives correct predictions everywhere else. Otherwise some directed cycle projects to a closed walk containing a cycle of blocks. The second case requires more than $T_0$ records in the sample.
+
+Starting at one block of that cycle, its forward distances around the cycle increase by at most one at a step and reach at least the girth minus one at its predecessor. Thus every $c\le M$ occurs. At that occurrence the reverse distance exceeds $c$ by the girth bound. Two actual records can therefore transmit any desired index in $[M]$ through the published pair distance. This proves property 2 and completes the finite stage.
+
+\begin{theorem}\label{family}
+Take a countable collection $\calD$ of nonempty finite word sets on tracks of prescribed types, with each type represented and bounded alphabet sizes. There are countable partial classes of the corresponding types whose product widths are
+\[
+       V(n)=\max\{|\pr_S D|:D\in\calD,\ S\subseteq\mathrm{tracks}(D),
+                                                     \ n(S)\le n\}.
+\]
+Each type needs only its largest single-track alphabet.
+\end{theorem}
+\begin{proof}
+Use disjoint stages for all nonempty projections of all word sets, each repeated with unbounded budgets. Put the tracks of each type in its class, using their own domains. Every concept is supported in just one track at one stage. At stage $j$ enlarge $M$ to index any collection of earlier concepts and stage tables needed for at most $j$ occurrences. This is possible on page~\pageref{stage} before choosing the blocks. The preceding lower bound and monotonicity imply $B(n)\ge V(n)$.
+
+Fix $m$ occurrences. On a nonempty product sample choose one consistent concept and template per occurrence. Treat the stages $j<m$ by finite states. If all remaining projections have sinks, keep one sink record per occurrence. Otherwise choose the latest stage with a cyclic projection and use one sink record per later occurrence.

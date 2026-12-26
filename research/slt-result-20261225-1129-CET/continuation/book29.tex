@@ -1,0 +1,22 @@
+\pg{profile}{List compression}{A test for every mixed product}
+Fix $s$ types of tasks. For $n\in\mathbb Z_{\ge0}^s$, let $I_n$ index $n_i$ independent copies of type $i$, and let $\tau(j)$ be the type of occurrence $j$. For $S\subseteq I_n$, write $n(S)$ for its multiplicity vector. A \emph{profile} gives the width $b(n)$ of every such product.
+
+\band{\textbf{Projection criterion.} Put $a_i=b(e_i)$, the singleton widths. A positive integer profile occurs exactly when $b(0)=1$, $b$ is coordinatewise nondecreasing, and for each $n\ne0$ there is a set of words
+\[
+           D_n\subseteq\prod_{j\in I_n}[a_{\tau(j)}],\qquad
+           |D_n|=b(n),\qquad
+           |\pi_S D_n|\le b(n(S))\quad(S\subseteq I_n).
+\]
+Here $[a]$ is an alphabet of size $a$. The sets may be chosen separately for each $n$.}
+
+\hd{Why it is necessary}
+Use an optimal scheme for every nonempty subproduct on the relevant projection of one sample. Send the finite list of states and one actual full record above every requested projected record. At a query, keep the words satisfying all projected lists. Every training label survives for the chosen message.
+
+If every resulting list were smaller than $b(n)$, this would improve the optimal width. Thus some message and query permit at least $b(n)$ words. Keep exactly that many. Their singleton lists provide the alphabets and all other lists give the projection bounds.
+
+\hd{A useful normal form}
+One may take $D_n$ downward closed in each coordinate. On each line, replace its letters by an initial segment of the same size. This cannot enlarge any projection, since a union of initial segments has size equal to the largest one. Shifting the coordinates successively preserves the earlier downward closures.
+
+For a finite downward-closed set of requested multiplicities this is a finite test. Realizing a whole infinite profile requires an argument beyond these individual tests.
+\seealso{\paper{compression_by_diagonals}{Projection criterion}\enspace /\enspace\paper{all_widths}{Original proof and downsets}}
+

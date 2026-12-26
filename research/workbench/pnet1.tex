@@ -1,0 +1,61 @@
+{\color{navy}\LARGE\bfseries Cycles at two private inputs\par}
+\vspace{2mm}
+In a product of two classes of ordinary DS dimension three, an eight-input witness might use two private inputs on each side and four shared inputs. We derive a restriction on the graph of private labels. The restriction holds in every dimension $a\ge3$ at minimum activity $2a-1$.
+
+\head{Definitions.}
+A row of a finite table has a \emph{move} at an input if another row differs there alone. A finite nonempty set of rows with every move at every row is a \emph{pseudocube}. The ordinary Daniely--Shalev-Shwartz dimension $\DS$ is the largest size of a projection containing a pseudocube.
+
+\begin{theorem}\label{main}
+Let $a\ge3$ and let $H$ have dimension at most $a$ on inputs $p,q$ and a finite list $X$. Require at least $2a-1$ moves at every row, including both $p,q$. Draw a bipartite graph $G$ on the labels at $p,q$, with one edge for each occurring pair. Omit isolated vertices.
+\begin{enumerate}
+\item Every component has cycle rank at least four. The cycle rank of a connected graph is its number of edges minus its number of vertices plus one.
+\item A graph consisting of any number of internally disjoint paths joining the same two endpoints is impossible as a component, regardless of length.
+\end{enumerate}
+\end{theorem}
+
+The second assertion also holds when one endpoint has additional edges to the rest of the graph. Theorem~\ref{apex} gives a more general statement for an arbitrary collection of trees attached through one label. A separate criterion on page~\pageref{test} can be applied to larger graphs.
+
+\head{Method.}
+Each word on $X$ supports a graph of private labels. Independent cycles on these graphs must remain independent after recording only the sums over words with prescribed labels on at most $a-2$ inputs. This leaves too little room for the cycles when the graph is simple enough.
+
+\secpage{Private moves in a product}\label{basis}
+At a pair of inputs $(u,v)$ a product member predicts $(f(u),g(v))$. Suppose two classes of dimension at most three give an eight-input pseudocube. Every participating marginal row has at least five moves. Indeed, otherwise fix that row. At each of four inactive inputs the joint moves change only the opposite side, giving a four-input pseudocube there by projection. A private input opposite a constant supplies its own move at every row. Thus Theorem~\ref{main} applies whenever a marginal has two such inputs. Repeated inputs in a marginal trace cannot increase dimension since copies cannot move independently.
+
+\head{Function spaces.}
+All linear spaces below use $\F$. For a finite nonempty table $S$, write $L_j(S)$ for the span of functions each depending on at most $j$ inputs, $R_j(S)$ for its dimension and $Z_j(S)=L_j(S)^\perp$ for the arrays annihilating such functions. A line fixes all inputs except one. Write $e(S)$ for the sum of $|L|-1$ over the nonempty lines $L$.
+
+\begin{lemma}\label{span}
+If $\DS(S)\le a$, then $R_a(S)=|S|$ and
+\[
+           e(S)\le a|S|-\sum_{j=0}^{a-1}R_j(S).
+\]
+\end{lemma}
+\begin{proof}
+For more than $a$ inputs, an array annihilating all functions omitting any one input sums to zero on every line. Its nonzero support would be a pseudocube. Thus those functions span, and induction on deletion projections proves the first assertion.
+
+Build a basis using indicators of prescribed tuples in order of increasing number of inputs. Those avoiding any given input are independent on the projection off that input. Thus at least $|S|$ minus the size of that projection must use the input. Summing these lower bounds gives $e(S)$. The number of input occurrences in the basis is $\sum_{j=1}^a j(R_j-R_{j-1})$, giving the bound.
+\end{proof}
+
+\secpage{The layers of the graph}\label{layers}
+For each edge $e$ let $S_e$ be the set of words $x$ on $X$ occurring with that pair of private labels. Use $S_v$ for the union of the incident layers at vertex $v$. For any such set $S$ write
+\[
+     \ell(S)=R_{a-2}(S),\qquad \tau(S)=\dim Z_{a-1}(S).
+\]
+Use subscripts for edges, as in $n_e=|S_e|$, $\ell_e=\ell(S_e)$, $\tau_e=\tau(S_e)$. Put $P_e=\ell_e-n_e/2$.
+
+\begin{lemma}\label{ranks}
+For every edge,
+\[
+           P_e\le\tau_e-1,\qquad P_e\le(\ell_e-1)/3.             \tag{1}
+\]
+Every vertex has degree at least two. At a vertex of degree two both layers are equal and both have $\tau_e=0$.
+\end{lemma}
+\begin{proof}
+Each layer has at least $2a-3$ moves per row. Since a line of size $s\ge2$ accounts for $s\le2(s-1)$ moves, $e(S_e)\ge(a-3/2)n_e$. Lemma~\ref{span} gives the first inequality by retaining $R_0=1$, $R_{a-2}=\ell_e$ and $R_{a-1}=n_e-\tau_e$ in the sum. They have distinct indices as $a\ge3$. Using $\tau_e\le n_e-\ell_e$ then gives $3P_e\le\ell_e-1$.
+
+At any vertex each word on one incident edge occurs on at least two incident edges, by a private move. This gives the degree statement. At degree two the common layer has dimension at most $a-1$, since any witness in it can be used at both labels of the other private input. Thus $\tau_e=0$ by Lemma~\ref{span}.
+\end{proof}
+
+\head{Context.}
+See \href{https://proceedings.mlr.press/v247/hanneke24c.html}{Hanneke et al., COLT 2024, Question 6} and \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{Wang, Theorems 6.1 and 6.2 and Appendix D}. The earlier \texttt{private\_paths.pdf} treats three paths by a different argument and gives a general lemma for covers by two classes.
+

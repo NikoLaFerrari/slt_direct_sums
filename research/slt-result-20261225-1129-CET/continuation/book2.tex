@@ -1,0 +1,21 @@
+\pg{register}{Orientation}{Results at a glance}
+\hd{The dimension-three square reaches eight}
+Two ordinary DS dimensions $a,b\ge1$ allow exactly the integer product dimensions
+\band{\centering$\displaystyle
+  \max\{a,b,a+b-2\}\ \le\ m\ \le\ a+b+\min\{a,b\}-1.$}
+For $a=b=3$ this gives every value from four through eight. At the upper endpoint the two copies can use the same class. The construction meets Wang's upper bound. The \go{interval}{full interval for any finite number of factors} and its extremal constructions have been checked in Lean.
+
+\hd{Graph dimension of a product}
+The largest graph dimension of a product at marginal dimensions $1,b$ is $2b+1$. The finite \go{walk}{walk identity} has a Lean proof. At equal dimensions $d$, the \go{gconst}{maximum divided by $d$} has a limit between $6.251$ and $8.383$.
+
+\hd{Realizable learning}
+In \go{pac}{distribution-free PAC learning}, the least limiting ratio to the union bound is $0.53227128\ldots$ at two tasks and $1/2$ from three tasks on. With \go{propgrowth}{proportional growth}, the limiting risk exists and is concave.
+At a \go{risk}{fixed input law}, the randomized one-task risk determines the leading deterministic product risk. With three candidates the \go{cthree}{exact interval classification} gives spread below $9/5$. At a purely atomic law the \go{atomlaw}{limits form an interval}. A mixed law permits \go{mixlaw}{arbitrary compact sets above $3/4$} even with a common deterministic one-task curve.
+
+\hd{Uniform convergence at an arbitrary power}
+With \go{ucthree}{three labels}, two fixed classes of the same finite graph dimension have identical uniform convergence curves and attain the \go{uamb}{largest product rate ratio} up to absolute constants. At binary dimension $D\ge2$ the largest factor over all $r,n$ is of \go{ubinary}{order $\sqrt D$}. There is also a \go{ugamma}{leading constant formula} and a \go{upairs}{sharp law under symmetry}.
+
+\hd{The two agnostic rates}
+With finite alphabets the \go{agn}{one-sample risk} detects which rate applies. With infinitely many labels, \go{agnequal}{three concepts per class} suffice for identical deterministic curves whose product risks differ by a factor of order $\sqrt{\min\{r,n\}}$. In the harder example \go{noiseeq}{noise costs nothing} at $r\ge20n$ with private randomness.
+
+\band[oat]{\small\textbf{Proof status.} These are research drafts. The \go{checks}{verification register} identifies individual theorems and their assumptions. A computer check of a finite example does not certify the surrounding general argument. No claim of independent peer review is intended.}

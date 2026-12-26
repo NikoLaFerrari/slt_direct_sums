@@ -1,0 +1,12 @@
+\secpage{The exact profile}\label{exact}
+Apply Lemma~\ref{uniform} to these tables and use the full grid of the selected template as the sample. Whatever the message, at most $rd$ record sites and blocks have occurred. Choose a common successor site and a common successor block. Every word in $D$ gives a query with the same answer there, forcing at least $|D|$ labels.
+
+For each diagram, each nonempty projection and each $d$, use one such stage for that projection. The stages are enumerated and disjoint. Each track in a stage is a separate part of the domain of its designated class. Every concept is supported in one such part. The lower bounds just proved and monotonicity give $B(n)\ge V_{\mathcal D}(n)$.
+
+\begin{proof}[Upper bound in Theorem~\ref{realize}]
+A full record of a nonempty sample identifies the stage and track in every coordinate. As in~\cite[Lemma 9]{corners}, in each projection either a sink predicts all labels using one record or two records can send any desired index in $[M]$. Indeed prediction errors point along block arcs. A directed cycle of errors projects to a closed walk containing a cycle. The distances from a vertex around that cycle reach every integer through $M$ and the reverse distances there exceed $M$.
+
+If every coordinate has a sink, decode all exactly. Otherwise choose the last stage with a cyclic projection. From one such projection send one index per earlier coordinate to identify a consistent earlier concept. Later coordinates have sinks. This leaves only the projections at the selected stage. If needed, use the same cyclic projection repeatedly to send one table per pair there, as in Section~\ref{uniformity}. Retain actual full records to do this. The layout and the indices of the participating coordinates require only a fixed finite state for this product.
+
+Within a single track, orient the functional pair constraints toward the determined coordinate. The tournament has a vertex reaching every other vertex~\cite[Lemma 3]{corners}. The corresponding letter determines the whole track group. For the set $S$ of represented tracks, the family of words on the determining positions passes the avoidance tests of Section~\ref{cuts}. Its size is at most $|\Proj_S D|$ for the stage diagram. This argument works at each query. Clip malformed messages to the required width. The full words are determined by these letters and the exact predictions, so $B(n)\le V_{\mathcal D}(n)$.
+\end{proof}

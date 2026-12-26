@@ -1,0 +1,18 @@
+\newpage
+\section*{Constructing labels by solving linear equations}\label{pg:lifts}
+
+Use a connected multigraph on row types. Each edge specifies the local slot to change and a permutation carrying slots to its other endpoint. The reverse uses the image slot and inverse permutation. Prescribe which sides change on each edge. To build a product, require all slots to have edges at each vertex and each edge to change at least one side.
+
+On a single side, let $E=\mathbb F_2^m$ for $m$ edges. Choose a relation space $B\le E$. Use row labels in $E/B$, adding the corresponding basis vector on each edge in its designated slot and carrying slots along the walk. Keep all rows reached from the zero row at vertex zero. The edge vectors must vanish precisely on edges silent on this side.
+
+\begin{theorem}
+For a fixed graph and prescription there is a complete search for binary vector increments of any dimension giving marginal dimension below $k$. Each branch has depth at most $m$.
+\end{theorem}
+
+Positions are pairs of a vertex and a $k$-set of local slots. Peel positions missing a move to a remaining position, allowing any walk changing just the desired entry on the transported set. The largest stable family is nonempty precisely when the generated table has dimension at least $k$. Indeed any two reached states are joined by a walk. A projected pseudocube supplies stable positions, and conversely all lifts of stable positions on a fixed actual input set give the required moves if any one lift occurs.
+
+To compute moves, carry the slots in order. On each component of the graph of ordered positions take tree path sums $p_u\in E^k$ and the span $Z$ of closed walk sums. All increments from $u$ to $v$ form $p_u+p_v+Z$. For a move at $j$, look for a nonzero vector in $E/B$ whose insertion at $j$ equals $p_u+p_v$ modulo $Z+B^k$.
+
+If the stable family is nonempty, branch on which position and slot will lack a move to the family. Set all the corresponding possible changes to zero by enlarging $B$. Each branch adds a relation. Any successful extension must make at least one of these choices since the present family must cease to be stable. Recompute the whole family after every extension.
+
+\texttt{linear\_lifts.pdf} proves the test and gives a graph with 16 vertices and 27 edges. After six subspace tests the search finds a 256-row table of dimension two with exactly three moves per row. Two copies give a 32,768-row pseudocube on five inputs. Graph size remains unrestricted for the open problem.

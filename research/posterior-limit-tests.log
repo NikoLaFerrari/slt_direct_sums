@@ -1,0 +1,9 @@
+.2604 < theta < .2605
+.3829 < rho < .3830
+.0323 < residual second moment < .0324
+.3374 < union second moment < .3375
+1.0690 < M1 < 1.0691
+.8252 < Re M2 < .8254
+-.0721 < Im M2 < -.0719
+1.00674 < M1 / sqrt(1+rho/3) < 1.00676
+All 900-coordinate comparisons passed.

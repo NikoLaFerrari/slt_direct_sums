@@ -1,0 +1,508 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Leading constants for uniform convergence of powers},
+pdfsubject={Question 2. A limit by anchored Gaussian experiments}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Leading constants for uniform convergence of powers}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 25 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Leading constants for uniform\\[2pt]convergence of powers\par}
+\vspace{4mm}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GD}{\operatorname{Gdim}}
+\newcommand{\Rlim}{\mathcal R}
+\newcommand{\Elim}{\mathcal E}
+\newcommand{\Ulim}{\mathcal U}
+\newcommand{\Ndim}{\operatorname{Ndim}}
+\newcommand{\wa}{w_{\rm a}}
+\newcommand{\gB}{\gamma_{\rm B}}
+\newcommand{\gp}{\gamma_{+}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\pow}{\otimes}
+Question 2 of Hanneke, Moran and Waknine~\cite{colt} asks how uniform convergence changes when $r$ learning tasks are combined. We study the leading coefficient when examples outnumber tasks by a factor tending to infinity. The class is fixed, both the power and sample size grow, and no relation beyond $r=o(n)$ is required.
+
+\begin{theorem}\label{top}
+For every nonempty hypothesis class $\HH$ on countable discrete spaces,
+\[
+       \boxed{\quad\lim_{\substack{r\to\infty\\r/n\to0}}
+           \sqrt{n/r}\,U_n(\HH^r)=\gamma(\HH).\quad}
+\]
+The limit exists in $[0,\infty]$. The same constant holds for either one-sided deviation. A formula by finite Gaussian experiments appears on page~\pageref{formula}.
+\end{theorem}
+
+The value is zero if no two distinct hypotheses agree anywhere, infinite for infinite star number, and positive and finite otherwise. For binary graph dimension $D\ge2$ the smallest possible value is exactly
+\[
+                        \sqrt{D-1}\,\gB ,
+\]
+where $\gB$ is the constant for one free bit and one fixed bit. For arbitrary labels we get a sharp asymptotic formula in terms of positive tests for the minimum.
+
+\head{A small exact separation.}
+Take the two binary classes
+\[
+           C=\{000,011,101,110\},\qquad
+           H=\{000,001,010,011\}.
+\]
+Both have dimension two. Every law gives the same absolute uniform deviation for the two classes, at every sample size and even for every sample. Yet $\gamma(H)=\sqrt2\,\gamma(C)>0$. We also describe their limiting curves at positive ratios of tasks to examples, including realizable and agnostic risks.
+
+The proof includes a quantitative Gaussian approximation uniform in the class. No sample size threshold depending on the number of hypotheses is required.
+\secpage{Success sets and Gaussian experiments}\label{formula}
+Let $\CC\subseteq Y^X$ be nonempty on nonempty countable discrete spaces. A record is $z=(x,y)$ and $S_h(z)=\ind\{h(x)=y\}$. With the empirical law $P_n$ of $n$ independent records of law $P$ put
+\[
+  U_n(\CC)=\sup_P\E\sup_{h\in\CC}|(P_n-P)S_h|,\qquad
+  U_n^\sigma(\CC)=\sup_P\E\sup_{h\in\CC}\sigma(P_n-P)S_h
+\]
+for $\sigma=\pm1$. Using loss interchanges the signs. The absolute quantity is unchanged. For products $\HH^r$ both input and label are tuples. One hypothesis is chosen separately per task and all outputs must be correct for success. The law of a labeled tuple is arbitrary.
+
+For these expectations it suffices to take finite laws. A change of total variation $\eta$ changes all population success probabilities by at most $\eta$ and the training sample can be coupled to agree except with probability at most $n\eta$. The same definitions on arbitrary spaces with suprema over finite laws give the same proofs.
+
+\head{Gaussian width.}
+For a finite law $P$ and independent standard normals $g_z$ use the uncentered linear functional
+\[
+    Z_P(f)=\sum_z\sqrt{P_z}\,g_z f(z),\qquad
+    w(\CC)=\sup_P\E\sup_{h\in\CC} Z_P(S_h).
+\]
+Here and throughout the Gaussian formulas the laws have finite support. There are only finitely many distinct restrictions on each such support. Call $z$ an anchor if $\CC_z=\{h:S_h(z)=1\}$ is nonempty. Put
+\[
+ \wa(\CC)=\sup_z w(\CC_z),\qquad
+ \boxed{\quad\gamma(\HH)=\sup_{j\ge1}\frac{\wa(\HH^j)}{\sqrt j}.\quad}
+\]
+The anchor is one known correct record for the entire block. It is not required to have positive mass under $P$.
+
+\head{Centered version.}
+Define $\sigma_{\rm abs}(\CC)$ by replacing $Z_P(S_h)$ in $w$ by $|Z_P(S_h-P S_h)|$, and $\sigma_{\rm one}(\CC)$ by using $Z_P(S_h-P S_h)$ without absolute values. Either sign gives the same one-sided Gaussian value.
+
+\secpage{Why the limit is a supremum}
+Write $d(\CC)=\GD(\CC)$ for the VC dimension of its success indicators. The two estimates needed to pass from the Gaussian definition to Theorem~\ref{top} are as follows. In these estimates take $d=\max(1,d(\CC))<\infty$. All unspecified constants are absolute. Logs in estimates are natural unless a base is given.
+
+\begin{theorem}\label{approx}
+For $n\ge d$, with $U$ either absolute or one-sided and $\sigma$ the corresponding centered Gaussian value,
+\[
+ \boxed{\ |\sqrt n\, U_n(\CC)-\sigma(\CC)|
+     \le C\sqrt d\left(\frac d n\right)^{1/6}
+                         \log^{2/3}(2n/d).\ }
+\]
+Also $|\sigma(\CC)-w(\CC)|\le C$ and
+\[
+                0\le w(\CC)-\wa(\CC)\le C\sqrt{\log(2d)} .
+\]
+\end{theorem}
+
+\head{Joining two experiments.}
+For $a,b\ge1$ put $w_j=\wa(\HH^j)$. Then
+\begin{equation}\label{super}
+                        w_{a+b}^2\ge w_a^2+w_b^2 .
+\end{equation}
+Use an anchored experiment on each block. With probability $p$ use the first law, giving the second block its anchor. Otherwise use the second law, giving the first its anchor. In the combined anchored class the two maxima are independent optimizations, since the inactive block always succeeds. Independent normals for the two parts give the sum of the two expected widths weighted by $\sqrt p$ and $\sqrt{1-p}$. If a record occurs in both parts the normals may be combined by adding their variances. Taking the suprema and optimizing $p$ proves~\eqref{super}.
+
+Consequently $w_r/\sqrt r\to\gamma(\HH)$, including infinite values. Indeed for any fixed $j$, using $\lfloor r/j\rfloor$ copies and discarding a nonnegative remainder bounds the limit inferior of $w_r^2/r$ below by $w_j^2/j$. The supremum over $j$ is an upper bound at every $r$.
+
+\secpage{Dimension per task}\label{dimension}
+Let $G_j=d(\HH^j)$. There is an extended limit
+\[
+              D_*=\lim_{r\to\infty}G_r/r
+                  =\sup_{j\ge1}(G_j-1)_+/j .
+\]
+Indeed, in a shattered list of $s\ge1$ records for $\HH^j$, require success on the first record. The remaining $s-1$ still admit all success patterns. They can be used in each of $\lfloor r/j\rfloor$ disjoint groups of tasks with the required record as filler. Leftover tasks always get a fixed possible record. Thus $G_r\ge\lfloor r/j\rfloor(G_j-1)_+$, which suffices for the limit. The same proof works with arbitrarily large finite shattered lists.
+
+\head{The three cases.}
+If no distinct pair agrees anywhere the product success sets are pairwise disjoint, so $G_r\le1$. Otherwise an agreeing pair yields $G_r\ge r$ using a disagreement input in one task at a time. The star number $s$ is the largest size of a list with an all-correct reference and all single errors. A shattered product list has at most $rs$ positions, by assigning each possible single error to a task making it. At infinite star number a matching construction gives $G_r\ge c r\log(2r)$, as in~\cite[pp.~6--7]{binary}. In particular $D_*=\infty$ exactly at infinite star number.
+
+\head{Proof of Theorem~\ref{top} from Theorem~\ref{approx}.}
+When $D_*<\infty$, $G_r=O(r)$, and after division by $\sqrt r$ the approximation and anchoring errors tend to zero in the stipulated limit. On $s$ shattered records with the uniform law the Gaussian width is at least $\sqrt{s/(2\pi)}$, by selecting the positive coordinates. The upper bound $w(\CC)\le C\sqrt d$ follows from the covering argument on the next page. Hence
+\[
+                  \sqrt{D_*/(2\pi)}\le\gamma(\HH)\le C\sqrt{D_*}.
+\]
+The lower bound holds also for infinite $D_*$. In that case the empirical result follows directly. Each signed or absolute value at $r$ is at least $c\min(1,\sqrt{G_r/n})$ by using a uniform law on shattered records and the binomial absolute moment~\cite{rates}. Multiplication by $\sqrt{n/r}$ gives divergence. This completes the proof subject to Theorem~\ref{approx}.
+
+\secpage{Approximating a VC class}\label{net}
+For a finite law $P$ let $\|f\|_P^2=P f^2$. Work with the finite restrictions of the indicators $\FF=\{S_h:h\in\CC\}$. For $0<u\le1$ the class has a net with centers in the class, radius $u$ in this norm and size at most
+\begin{equation}\label{size}
+                    \exp(Cd\log(2/u)).
+\end{equation}
+Indeed, for $K\ge2$ functions separated by more than $u$, a sample of size $l=\lceil 3u^{-2}\log K\rceil$ distinguishes every pair with positive probability. The miss probability per pair is at most $e^{-lu^2}$. The VC counting lemma yields $K\le(e(1+l/d))^d$, including $l<d$. Thus $x=(\log K)/d$ satisfies $x\le C+2\log(1/u)+\log(1+x)$, giving~\eqref{size}. A maximal separated set is a net.
+
+\head{A local Gaussian estimate.}
+If a finite set of functions $\mathcal D$ of norms at most $v\le1$ has nets of sizes as in~\eqref{size} at every radius, then
+\begin{equation}\label{residual}
+      \E\sup_{f\in\mathcal D}|Z_P(f)|
+                      \le C v\sqrt{d\log(2/v)}.
+\end{equation}
+The same holds after centering each function by its mean. Start at the zero vector and successively approximate each $f$ by nets of radii $v2^{-j}$ for $j=1,2,\ldots$. The increments have norms at most $3v2^{-j}$, also after centering. They come from at most the product of adjacent net sizes. The expected maximum of the absolute values of $M$ centered Gaussian variables of standard deviations at most $a$ is at most $a\sqrt{2\log(2M)}$ by the exponential moment bound. Summing this estimate proves~\eqref{residual}, since $\sum 2^{-j}\sqrt{j+1}<\infty$.
+
+The proof applies also to subclasses and to sets of differences, up to changing absolute constants. Use nets of radius $u/4$ in each component and choose one representative in the required subset for each occupied pair of net cells.
+
+\secpage{A comparison for finitely many columns}\label{smooth}
+Let $X_1,\ldots,X_n$ be independent copies of a centered $J$-dimensional vector with entries of magnitude at most one. Let $Y$ be centered Gaussian with the same covariance. For $\ell=\log(2J)\le n$,
+\begin{equation}\label{maxcmp}
+ \left|\E\max_i n^{-1/2}\sum_{a=1}^n X_{ai}
+                 -\E\max_i Y_i\right|\le C n^{-1/6}\ell^{2/3}.
+\end{equation}
+We give the smooth maximum argument to track the dependence on $J$. Compare the Lindeberg method in~\cite{chatterjee} and Gaussian approximations for maxima in~\cite{cck}.
+
+Use $F(x)=b^{-1}\log\sum_i e^{b x_i}$ with $b=(\sqrt n\,\ell)^{1/3}$. Its difference from the maximum is between zero and $\ell/b$. Replace each summand in turn by an independent copy of $Y/\sqrt n$. Conditional on the remaining sum $x$, the linear and quadratic Taylor terms cancel in expectation since means and covariances match.
+
+\head{Bounding the remainder without a maximum norm.}
+The third derivative of $F$ at $y$ in direction $v$ is $b^2$ times the third centered moment of $v_i$ under weights $p_i(y)=e^{by_i}/\sum_j e^{by_j}$. Its absolute value is bounded by $8b^2\sum_i p_i(y)|v_i|^3$. For $v=X_a$ the sum is at most one. For $v=Y$ and $0\le t\le1$, put $p_i=p_i(x)$, $\bar Y=\sum_i p_i Y_i$. Jensen gives
+\[
+  p_i(x+tY/\sqrt n)\le p_i\exp\!\left(\frac{bt}{\sqrt n}(Y_i-\bar Y)\right).
+\]
+Here $bt/\sqrt n\le1$ and the difference is centered Gaussian of variance at most four. By Cauchy--Schwarz and the sixth moment of $Y_i$, the expectation of the right side times $|Y_i|^3$ is at most $C p_i$. Integrate the third derivative in the Taylor remainder along the segment. The total comparison error is at most $C(b^2/\sqrt n+\ell/b)$, proving~\eqref{maxcmp}.
+
+\secpage{A net for the lower bound}
+Use the elementary bounds $U_n\le C\sqrt{d/n}$, $w,\sigma\le C\sqrt d$. The last two follow from page~\pageref{net} with $v=1$. For the empirical bound replace $P$ by an independent empirical sample in the centered process using Jensen. Exchange each pair of corresponding observations by an independent fair sign. Splitting the difference gives twice the bound for a single sample with independent signs. Conditional on the sample, the normalized signed sum $n^{-1/2}\sum_i\epsilon_i f(Z_i)$ has exponential moments bounded by those of a centered normal of variance $P_n f^2$. The proof on page~\pageref{net} therefore applies with $P_n$ as the metric law.
+
+\head{From a population Gaussian width to the empirical value.}
+Put $v=\sqrt{d/n}$. At any fixed finite law choose a population net in $\FF$ of radius $v$. Restriction to this net decreases the centered Gaussian quantity by at most
+\[
+                            C v\sqrt{d\log(2/v)}
+\]
+by~\eqref{residual} for the differences between functions and net representatives. Use the specified sign of the net or include both signs for the absolute value. The number of columns $J$ obeys $\log(2J)\le C d\log(2n/d)$.
+
+When $n/d$ is larger than a fixed constant, $\log(2J)\le n$. Apply~\eqref{maxcmp} to the centered observation vectors of the net. The full empirical supremum is at least the net value. Taking a supremum over finite laws gives
+\[
+ \sigma(\CC)\le\sqrt n\,U_n(\CC)+
+             C v\sqrt{d\log(2/v)}
+             +C n^{-1/6}(d\log(2n/d))^{2/3}.
+\]
+The two error terms are bounded by the error in Theorem~\ref{approx}. For bounded $n/d$ the elementary estimates at the top of this page suffice. The argument works without a lower bound on any individual cell probability.
+
+\head{For the other direction}
+A fixed population net need not approximate every empirical sample well. We replace the whole law by a random finite law before using the comparison. This avoids having to bound the empirical process over the residual class.
+
+\secpage{A random law for the upper bound}\label{randomlaw}
+For arbitrary finite $P$ form an empirical law $Q$ from
+\[
+                        M=\lceil n^2/d\rceil
+\]
+independent records. Now sample $n$ records from $Q$ by choosing independent indices in $[M]$. Every time an index has appeared previously, replace its new occurrence by a fresh independent $P$-record. Conditional on the indices alone this modified sample has law $P^n$. The expected number of replacements is at most $\binom n2/M$.
+
+Every replacement changes a normalized empirical supremum by at most $1/n$. Also $\E\sup_{f\in\FF}|Q f-P f|\le C\sqrt{d/M}$ by the empirical bound. Denote by $u_n(P)$ the expected deviation for the specified law and sign convention. Thus
+\[
+           u_n(P)\le \E u_n(Q)+\binom n2/(Mn)+C\sqrt{d/M}.
+\]
+Conditionally on $Q$ the entire class has at most $(eM/d)^d$ restrictions by the VC counting lemma. With either sign convention we again have $\log(2J)\le C d\log(2n/d)$. Apply~\eqref{maxcmp} using the actual centered process under $Q$. Its centered Gaussian value is bounded by $\sigma(\CC)$. This gives
+\[
+       \sqrt n\,U_n(\CC)\le\sigma(\CC)+
+             C n^{-1/6}(d\log(2n/d))^{2/3}
+                            +C d/\sqrt n
+\]
+for large $n/d$. For bounded $n/d$ use the elementary estimates as before. This proves the first assertion of Theorem~\ref{approx}.
+
+\head{A consequence for fixed classes.}
+The large-sample coefficient of every finite-dimensional class actually exists. In particular the statistic $\limsup_{n\to\infty}\sqrt n\,U_n$ used in the test for agreement in~\cite{ambiguity} equals $\sigma_{\rm abs}(\CC)$. For an infinite-dimensional class the coefficient is infinite by the shattered-list lower bound. This conclusion needs no fixed finite alphabet.
+
+\secpage{Centering and one known success}\label{anchoring}
+The raw and centered scores differ by at most $|Z_P(1)|$ simultaneously over all indicators. The two raw signed suprema have identical expectations. Each has variance at most one by the independent-coordinate variance inequality, since replacing $g_z$ changes the supremum by at most $\sqrt{P_z}$ times the change of that normal. Thus taking the larger of the two suprema instead of one changes the expectation by at most two. This proves the $O(1)$ centering and sign comparison in Theorem~\ref{approx}.
+
+\head{A Gaussian maximum over several subclasses.}
+If $V$ is a maximum of a set of raw Gaussian indicator scores, then
+\[
+                            \E e^{t(V-\E V)}\le e^{t^2}.
+\]
+Indeed reveal the independent normals in any fixed order. With earlier variables fixed the conditional expectation as a function of $g_z$ is $\sqrt{P_z}$-Lipschitz. For a function $F$ with Lipschitz constant $a$ and independent standard normals $g,g'$, Jensen and symmetry give
+\begin{align*}
+ \E e^{t(F(g)-\E F(g))}&\le \E\cosh(t(F(g)-F(g')))\\
+   &\le \E\cosh(ta(g-g'))=e^{t^2 a^2}.
+\end{align*}
+Iterate over the martingale differences using $\sum P_z=1$. In particular the expected maximum over $l$ such quantities is at most the largest mean plus $2\sqrt{\log l}$.
+
+\head{Finding anchors.}
+For a finite law take a net of radius $1/\sqrt d$ in the indicator class. Its logarithmic size is $O(d\log(2d))$. A list of $l=O(d^2\log(2d))$ records hits the success set of every net member of mass at least $1/d$. This follows by sampling independently and using the union bound with miss probability $e^{-l/d}$ per member.
+
+The expected largest score over these hit members is bounded by $\wa(\CC)+O(\sqrt{\log(2d)})$ using the anchors, allowing the constant zero score. The remaining members have variance at most $1/d$. Their expected maximum absolute score is $O(\sqrt{\log(2d)})$ by the net size. The residual after the net costs the same order by~\eqref{residual}. Taking the supremum over $P$ proves the last assertion of Theorem~\ref{approx} and completes Theorem~\ref{top}.
+
+\secpage{Two assignment constants}\label{assign}
+Let $\BB=\{00,01\}$ on two inputs. The first is fixed at zero. A concept of $\BB^l$ is a binary word of length $l$. A record either has empty success set or tests whether this word extends a specified assignment on a subset of its bits. Every such partial assignment is a possible test, with the empty assignment always correct. The latter is an anchor for the entire class.
+
+We distinguish the Gaussian widths of two sets of tests.
+\begin{itemize}
+\item Let $a_l$ be the raw width $w(\BB^l)$ with all partial assignments.
+\item Let $b_l$ be the raw width using only tests requiring a subset of the bits to be one. These are conjunctions of positive literals.
+\end{itemize}
+In either case constant tests can be discarded. They contribute a common term of mean zero and the remaining coefficients scale by the square root of the remaining mass. By~\eqref{super}, using the empty assignment as filler,
+\[
+   \gB=\gamma(\BB)=\lim_{l\to\infty}\frac{a_l}{\sqrt l}
+                      =\sup_l\frac{a_l}{\sqrt l},\qquad
+   \gp=\lim_{l\to\infty}\frac{b_l}{\sqrt l}
+                      =\sup_l\frac{b_l}{\sqrt l}.
+\]
+
+\head{Elementary bounds.}
+The uniform law on tests of one bit gives a width of $\sqrt{l/(2\pi)}$. For the upper bound subtract the common term $Z_P(1)/2$ from all scores. Each new score has variance $1/4$. The Gaussian bound for $2^l$ variables now gives
+\[
+             \frac1{\sqrt{2\pi}}\le\gp\le\gB\le\sqrt{\frac{\log 2}{2}} .
+\]
+Knowing whether tests of several bits can improve the first number is relevant even at the smallest positive dimension. We will use the two constants without assuming their equality.
+
+\head{Interpretation.}
+$\gB$ is a universal lower bound for $\gamma(\HH)$ whenever two distinct concepts agree somewhere. Restrict to that pair and to one agreement and one disagreement input. Relabeling the possible outputs at each input separately gives the two choices needed to simulate every assignment test.
+
+\secpage{A lower bound from every shattered block}\label{stack}
+For a class $\HH$, let $V_j=\Ndim(\HH^j)$, where Natarajan shattering asks for two distinct labels at each of a list of inputs, with every choice of one label per input realized by a hypothesis. As for graph dimension, fixing the label at one site gives the limit
+\[
+              V_*=\lim_{j\to\infty} V_j/j
+                               =\sup_{j\ge1}(V_j-1)_+/j .
+\]
+A shattered block includes its anchor in these definitions.
+
+\begin{theorem}\label{minbound}
+For every class,
+\[
+           \boxed{\quad\gamma(\HH)\ge
+                          \max\{\gp\sqrt{D_*},\gB\sqrt{V_*}\}.\quad}
+\]
+In particular a binary class of dimension $D\ge2$ satisfies $\gamma(\HH)\ge\gB\sqrt{D-1}$.
+\end{theorem}
+
+\begin{proof}
+Suppose $\HH^j$ shatters $s+1$ records in the graph sense. Keep one correct, giving an anchored class. Select one hypothesis for each of the $2^s$ remaining patterns and represent its pattern by $s$ bits. Use $l$ independent groups of $j$ tasks. Their chosen words are an arbitrary $l$ by $s$ array of bits.
+
+For each of the $s$ columns of this array we may query a positive assignment on its $l$ bits. Use that column's record in each tested group and the anchor elsewhere. Choose the column uniformly and use a law approaching $b_l$ within it. Since the choices in different columns are independent as optimization variables, the width is the sum of $s$ widths each scaled by $1/\sqrt s$. The whole construction is anchored by the repeated anchor. Therefore
+\[
+                 \wa(\HH^{jl})\ge\sqrt s\,b_l .
+\]
+For Natarajan shattering the chosen subfamily supplies either prescribed label at each of the $s$ inputs. Now either bit can be tested and the same argument gives $\sqrt s\,a_l$. Taking the suprema over $l,j$ proves the assertion. Binary graph and Natarajan dimension agree for a single task, which gives the last bound.
+\end{proof}
+
+\secpage{The minimum at fixed binary dimension}\label{full}
+Let $H_m$ on $m+1$ inputs consist of all binary words whose first bit is zero. Let $F_{m+1}$ consist of all binary words there without restriction. Both have a simple Gaussian calculation.
+\begin{proposition}\label{free}
+For $m\ge1$,
+\[
+            \gamma(H_m)=\gamma(F_{m+1})=\sqrt m\,\gB.
+\]
+Thus among binary classes of graph dimension $D\ge2$ the smallest possible constant is $\sqrt{D-1}\,\gB$, achieved by the full binary class on $D$ inputs.
+\end{proposition}
+
+\begin{proof}
+The first input of $H_m$ supplies a common anchor. Any one anchor of $F_{m+1}$ fixes exactly one bit, leaving a class equivalent to $H_m$ by input permutations and per-input relabeling. Every anchored product has this form coordinate by coordinate.
+
+A record on $H_m^r$ prescribes at most one bit in each of $r$ groups of $m$ bits, or is constantly incorrect. Thus all its success patterns are available on $\BB^{mr}$. Conversely, it can realize $m$ independent experiments on $\BB^r$, one per position within the groups. Use each experiment with mass $1/m$ as on page~\pageref{stack}. The constant tests can be taken from the first input. We obtain
+\[
+           \sqrt m\,a_r\le \wa(H_m^r)
+               =\wa(F_{m+1}^r)\le a_{mr} .
+\]
+Divide by $\sqrt r$ and take limits. The lower bound in Theorem~\ref{minbound} proves minimality.
+\end{proof}
+
+\head{Dimension one.}
+In dimension one a complementary pair has zero constant. If two distinct hypotheses must agree somewhere, the minimum is $\gB$ and is attained by $\BB$. In dimension zero all hypotheses coincide and the constant is zero.
+
+\head{Role of the first observation.}
+The distinction between $D$ and $D-1$ reflects the loss of one freely selectable bit when a full binary class is restricted to get a prescribed observation right. The construction also has an exact interpretation for the positive-ratio curves on page~\pageref{ratio}.
+\secpage{The minimum with arbitrary labels}\label{arbitrary}
+For an integer $D\ge2$ let $m_D$ be the infimum of $\gamma(\HH)$ over classes of graph dimension $D$ with arbitrary alphabets.
+\begin{theorem}\label{cantor}
+Absolute constants give
+\[
+              \gp\sqrt{D-1}\le m_D\le
+                        \gp\sqrt{D-1}+C\sqrt{\log(2D)} .
+\]
+Consequently $m_D/\sqrt D\to\gp$. Finite classes suffice for the upper bound.
+\end{theorem}
+
+\head{Proof of the lower estimate.}
+By page~\pageref{dimension} we have $D_*\ge D-1$. Apply Theorem~\ref{minbound}.
+
+\head{A finite class for the upper estimate.}
+Use the usual construction by subsets with private names~\cite{cantorref}. There are $D$ inputs. A predictor indexed by $a\in\{0,1\}^D$ gives a common label $0$ at the positions where $a_i=1$ and a label naming the entire word $a$ elsewhere. These names are all distinct and different from $0$. The all-zero reference labeling of the inputs gives graph shattering, so the dimension is exactly $D$.
+
+Anchor each task in a product of $r$ such classes. A name in the anchor fixes the entire word. A zero fixes just one bit. Relabel the free coordinates to use at most $D-1$ bits per task. The success indicator for a record is a product $f g$ of the following two tests.
+\begin{itemize}
+\item $f$ requires every bit in a designated subset of the $r(D-1)$ bits to be one.
+\item $g$ can require equality to a fixed word in some tasks. An impossible test can be treated as constantly false.
+\end{itemize}
+Fixed correct requirements can be dropped. We enlarge the class of tests over the record space by choosing the word parameters for the two factors independently. A smaller coupled family only decreases a supremum.
+\secpage{The cost of extra equality tests}
+Here is the bound for a product of two indicator classes used in Theorem~\ref{cantor}. Both classes have the same record domain, $f\in\FF$ and $g\in\mathcal G$, with VC dimensions at most $a,b\ge1$ respectively. Define their raw widths as on page~\pageref{formula}. Then
+\begin{equation}\label{factor}
+  w(\{fg:f\in\FF,g\in\mathcal G\})\le
+           w(\FF)+C\sqrt{b\log(2+a/b)} .
+\end{equation}
+
+\begin{proof}
+Use a finite law $P$ and take a net of radius $v=\sqrt{b/(a+b)}$ in $\mathcal G$. For a fixed net element $g_0$, the expected supremum over $f$ of $Z_P(fg_0)$ is at most $w(\FF)$. Indeed restrict $P$ to $\{g_0=1\}$ and multiply the width by the square root of the mass there, with zero if the mass vanishes. The maximum over net elements costs at most $C\sqrt{b\log(2/v)}$ more by page~\pageref{anchoring} and~\eqref{size}.
+
+The residuals $f(g-g_0)$ have norms at most $v$ for matched $g,g_0$. Their log covering numbers at radius $u$ are at most $C(a+b)\log(2/u)$ by taking separate nets for $f,g,g_0$ and using that their values are bounded by one. Thus~\eqref{residual} bounds the additional expected supremum by $Cv\sqrt{(a+b)\log(2/v)}$. This proves~\eqref{factor}.
+\end{proof}
+
+\head{Completion of Theorem~\ref{cantor}.}
+On page~\pageref{arbitrary} the first factor has width at most $b_{r(D-1)}$ and VC dimension at most $a=r(D-1)$ by counting its words. The equality factor has dimension at most $b=r$. Indeed on any shattered list a common assignment of words satisfies every equality. Each singly violated record must impose an equality in a task where no other record imposes one. Distinct such records need distinct tasks. Constantly false tests cannot occur on that list. Apply~\eqref{factor}, divide by $\sqrt r$ and take limits.
+
+The theorem makes no assumption that $\gp$ and $\gB$ are distinct. Deciding equality of these two assignment constants is a separate problem.
+
+\secpage{A stronger notion of equal curves}\label{pointwise}
+On the same binary domain, suppose two classes $C,H$ give the same expected absolute uniform deviation at one observation for \emph{each} finite law, before taking the worst law. This implies a rigid relation.
+
+\begin{proposition}\label{closure}
+The following are equivalent for binary classes on the same domain.
+\begin{enumerate}
+\item The one-observation expectations agree for each finite law.
+\item On every finite input set the two trace families become identical on adjoining the complement of every word.
+\item The absolute uniform deviations agree for every law and every sample, before averaging.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Fix a trace of $h\in H$ on $l+1$ distinct inputs for $l\ge1$. Give mass $1-\eps$ to the first input with label $h(x_0)$ and equal masses totaling $\eps$ to the others with labels opposite to $h$. The column $h$ has success bits $1,0,\ldots,0$, so the one-observation expectation for $H$ is at least $2\eps(1-\eps)$.
+
+In $C$, let $b$ be the greatest fraction of the $l$ light records whose success bits differ from the first bit in a single column. At the heavy record the largest deviation is $\eps b$. At the light records it is at most one. Therefore equality forces
+\[
+             2\eps(1-\eps)\le(1-\eps)\eps b+\eps .
+\]
+Sending $\eps$ to zero gives $b=1$. Thus either the requested trace or its complement is available in $C$. Interchanging the classes gives the other containment. A single input is automatic after adjoining complements.
+
+Complementing a binary predictor interchanges its successes and mistakes, preserving the absolute deviation. This proves equality for finite laws and arbitrary samples from the trace condition by including the sample in the finite set. Total variation approximation of the population law proves the same on countable spaces. The remaining implication follows by averaging.
+\end{proof}
+
+\secpage{The effect of allowing column complements}
+Under Proposition~\ref{closure}, on finite traces every predictor of $H^r$ can be obtained from some predictor of $C^r$ by a fixed label reversal in a subset of the tasks. The choice of subset may depend on the predictor. A union bound over the $2^r$ choices gives
+\[
+              |U_n(H^r)-U_n(C^r)|
+                         \le \sqrt{\frac{r\log 2}{2n}} .
+\]
+Indeed each choice defines a class whose expected supremum at a given law is at most $U_n(C^r)$ by reversing the corresponding labels of the observations. The empirical supremum has changes at most $1/n$ per draw. Its centered exponential moment at argument $t$ is at most $e^{t^2/(8n)}$ by the bounded differences argument. The expected maximum over the $2^r$ choices gives the stated error. Apply the same bound in the opposite direction.
+
+If one $\gamma$ is finite then both are, and
+\[
+                  |\gamma(H)-\gamma(C)|\le\sqrt{\log 2/2}.
+\]
+In fact the empirical rates are comparable with absolute factors under this stronger condition. If no pair agrees anywhere in $C$, its binary complement closure on finite traces contains only a word and its complement. The same holds for $H$ and both product dimensions are at most one. The absolute empirical values have order $1/\sqrt n$ in this case, even for singletons. Otherwise each class has a pair agreeing somewhere and differing elsewhere, and the lower bound of order $\min(1,\sqrt{r/n})$ absorbs the additive error.
+
+\head{Only the worst laws need agree in Question 2.}
+For equal worst-case curves alone, the ratio for binary classes can grow like the square root of the common graph dimension~\cite[Theorem~1]{binary}. Thus requiring equality at every law would change the question.
+
+\head{Can exact leading terms still differ?}
+Yes. The classes $C,H$ on page~1 each contain exactly one word from every complementary pair on three inputs. Their absolute deviations agree for every law and sample. We next compute their power dimensions and compare their limiting curves.
+\secpage{Four predictors and a square-root factor}\label{parity}
+The first class $C$ is the even-parity class on three inputs. The second is $H=H_2$. Both shatter two inputs and have only four columns. For $r\ge2$,
+\[
+                   \GD(C^r)=r,\qquad \GD(H^r)=2r .
+\]
+For $H^r$ the lower bound uses the two free inputs of each task on separate positions, with the fixed input in the other tasks. Counting the words gives the matching upper bound.
+
+For $C^r$ restricting to success at a chosen record leaves exactly two choices in each task. This gives a lower bound $r$ using one disagreement per task with the chosen record as filler. If $s$ records are shattered, fixing the first correct leaves $2^r$ choices requiring $s-1\le r$. Suppose $s=r+1$. Then these choices must give a bijection to the remaining success patterns. Conditional on the fixed record, under the uniform law on the remaining hypotheses each other record has success probability $1/2$.
+
+In any coordinate of another record, a repeated input must have the same label, since simultaneous success is possible. A different input gives probability $1/2$ of success by the parity constraint. Independence now forces exactly one different input. We may fix any record first, so every pair of input tuples has Hamming distance one. They can differ only in a common coordinate, since changes to two distinct coordinates from the first tuple would be at distance two. The varying coordinate gives only three input choices. Even on three records there can be at most five patterns, the four from that one task plus the empty success set. This rules out $s=r+1$ for every $r\ge2$.
+
+\head{The leading constants.}
+At any anchor of $C$ the two remaining hypotheses agree on the anchor input and differ on each other input. The two other tests are copies of one free bit, up to reversing their labels. The anchored experiment therefore gives exactly $\BB$, including its fixed input. Consequently
+\[
+                       \gamma(C)=\gB,\qquad
+                       \gamma(H)=\sqrt2\,\gB
+\]
+by Proposition~\ref{free}. Both are positive. This proves the claimed separation even with the two marginal dimensions and the two numbers of hypotheses equal.
+
+\secpage{Positive ratios of tasks to examples}\label{ratio}
+For $t>0$ denote the four limits of~\cite{prop} as $r,n\to\infty$ with $r/n\to t$ by $\Rlim_\HH(t),\Elim_\HH(t),\Ulim_\HH^+(t),\Ulim_\HH^-(t)$. The first two are the distribution-free realizable PAC risk and the agnostic excess risk. The other two are the signed deviations defined on page~\pageref{formula}. Write $L_\HH$ for any of the four and take the same convention on both sides of any identity. Then
+\begin{align*}
+ L_{H_m}(t)=L_{F_{m+1}}(t)&=L_\BB(mt),\\
+ L_C(t)=L_\BB(t),\qquad L_H(t)&=L_\BB(2t)
+                         \quad\text{for the pair on page~\pageref{parity}} .
+\end{align*}
+These identities also hold for the absolute limit, which is the maximum of the two signed limits.
+
+\head{Block formula used here.}
+In the two risk problems the learner sees ordered examples and gives an unrestricted prediction at a fresh independent input. For realizable risk the law must allow simultaneous correct labeling of every finite subset of its positive-mass records. For excess risk all laws are allowed and the benchmark is the best success of a hypothesis. The limits are the same with and without private randomization. By~\cite{prop}, each of the four limits is
+\[
+                 L_\HH(t)=\sup_{r\ge1,z}
+                           V_{r/t}\big((\HH^r)_z\big).
+\]
+Here $V_\lambda$ uses a Poisson sample of mean $\lambda$ and private randomization in the risk problems. The same law is used at every count. For signed deviations take the expected supremum of the signed sum centered at $\lambda P S_h$ and divide by $\lambda$. An anchor only restricts the comparator class and the consistency condition when present.
+
+For the repeated bit in $C$, the two distinct free inputs can be collapsed by relabeling, and a single free input can also be used alone. A reduction that forgets which copy of the input occurred can only make prediction harder, with comparator success unchanged. Conversely laws on just one copy already give the full two-input experiment. This proves the identity for $C$.
+
+\secpage{Simulating several blocks with one class}
+For $\BB^r$ and $H_m^r$ there is a record on which every predictor is correct. Thus the anchor restriction can be omitted from the supremum in their block formula, by monotonicity in the class. Every anchor of $F_{m+1}$ leaves $H_m$ up to relabeling.
+
+\head{Upper bound.}
+Map any record of $H_m^r$ into a record of $\BB^{mr}$. For each of the $r$ tasks with a free input, use the corresponding free bit in its group of $m$ tasks. Give all the other tasks in that group the fixed input with its correct label. For a fixed input use only fixed inputs, recording the original label at the first one in the group. This preserves success for every hypothesis under the natural correspondence of the bits. The inputs of the new record depend only on the old inputs. A prediction at them can be decoded by taking the bits where the original labels were recorded. Every correct expanded prediction decodes correctly. Consequently, in any of the four problems,
+\[
+                    V_{r/t}(H_m^r)\le V_{mr/(mt)}(\BB^{mr}).
+\]
+
+\head{Lower bound.}
+For the opposite comparison use $m$ independent experiments on $\BB^r$, each of Poisson mean $r/(mt)$. A record in experiment $j$ uses just the $j$th free input, or the fixed input, in each of the original $r$ tasks. Choose the experiment uniformly at each arrival. The counts split into the required independent Poisson variables. A product comparator can make all $m$ choices independently using its $m$ different bits per task.
+
+For a signed deviation the suprema add before normalization by the total mean. For the two risks, choose nearly worst priors on the laws independently in the $m$ experiments, using the finite-prior minimax argument of~\cite{prop}. Reporting the experiment indices to the learner can only help it. The other experiments then supply independent randomness only, and the Bayes risks average to the one-experiment risk. A realizable choice remains realizable by taking the $m$ corresponding bit assignments together. This gives $V_{r/t}(H_m^r)\ge V_{r/(mt)}(\BB^r)$. Taking the suprema over $r$ proves both identities.
+
+\secpage{Minimum curves and the small-ratio limit}
+\begin{corollary}\label{mincurve}
+If $\Ndim(\HH)\ge m+1$ for an integer $m\ge1$, each of the four positive-ratio limits satisfies
+\[
+                            L_\HH(t)\ge L_\BB(mt)
+                               \qquad(t>0).
+\]
+Equality is possible simultaneously for all $t$ and all four problems at dimension $m+1$. The same statement holds for the absolute deviation.
+\end{corollary}
+
+\begin{proof}
+Use a Natarajan-shattered list of $m+1$ inputs and require success at the first one, with a prescribed one of its two labels. This leaves an embedded copy of $H_m$. At the first input use the two original labels for the fixed bit and its opposite. At each other input use its own two labels. Each required array of $m$ bits has an extension to a concept in the anchored class. Use the same restriction independently per task.
+
+For risks, simulate any learner on the larger class on laws using these labels. A prediction outside the selected pair can be replaced by either selected label, which cannot decrease success. Realizability is preserved and the larger comparator can only have greater success. Signed suprema can only increase as well. The block formula and page~\pageref{ratio} give the inequality. The full binary class $F_{m+1}$ gives equality.
+\end{proof}
+
+\head{Recovering the coefficient from the limiting curves.}
+For either sign and for the absolute value,
+\[
+                     \lim_{t\downarrow0}\frac{\Ulim_\HH(t)}{\sqrt t}
+                     =\gamma(\HH)
+\]
+where $\Ulim_\HH$ denotes the selected limit function. Indeed, given any sequence $t_j\downarrow0$, take $r_j\to\infty$ sufficiently large and $n_j$ with $r_j/n_j\sim t_j$ so that the difference between the finite deviation and the value at $t_j$ is at most $\sqrt{t_j}/j$. Such choices exist by convergence at each fixed $t_j$. Now apply Theorem~\ref{top}. This also proves the statement when the coefficient is infinite.
+
+For the two four-concept classes the exact factor in the leading constant is therefore visible both in a simultaneous limit and in the small-ratio behavior of the limiting curves.
+
+\secpage{Checks and references}
+\head{Scope.}
+The finite checks in \texttt{search/gaussian\_powers.py} cover the complement argument, anchors, product shattering on small powers, simulation of partial assignments and the covariance of combined Gaussian experiments. The uniform approximation, the asymptotic minimum over unrestricted labels and the limit theorems are analytic statements.
+
+The general Gaussian formula is a supremum over finite experiments. It need not reduce to a single task. In particular testing one bit at a time gives a natural lower bound for the assignment constants. The companion paper \emph{Why testing pairs is optimal under permutation symmetry} (\texttt{pair\_tests.pdf}) proves that testing two bits at once improves this bound to more than $0.42178$.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{10}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, PMLR 247.
+\bibitem{cck} V.~Chernozhukov, D.~Chetverikov and K.~Kato.
+\href{https://arxiv.org/abs/1212.6885}{Gaussian approximation of suprema of empirical processes}. Annals of Statistics, 2014.
+\bibitem{chatterjee} S.~Chatterjee.
+\href{https://arxiv.org/abs/math/0508519}{A generalization of the Lindeberg principle}. Annals of Probability, 2006.
+\bibitem{cantorref} A.~Daniely and S.~Shalev-Shwartz.
+\href{https://proceedings.mlr.press/v35/daniely14b.html}{Optimal learners for multiclass problems}. COLT 2014, PMLR 35. First Cantor class.
+\bibitem{rates} Companion paper. \emph{Uniform convergence of powers and the star number}. File \texttt{uniform\_powers.pdf}.
+\bibitem{binary} Companion paper. \emph{Identical binary curves and the largest ambiguity under powers}. File \texttt{binary\_separation.pdf}.
+\bibitem{ambiguity} Companion paper. \emph{The largest ambiguity in uniform convergence under powers}. File \texttt{uniform\_ambiguity.pdf}.
+\bibitem{prop} Companion paper. \emph{Learning curves when tasks and sample size grow together}. File \texttt{proportional\_growth.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}

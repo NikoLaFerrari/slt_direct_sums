@@ -1,0 +1,13 @@
+\secpage{Forcing a forbidden release}\label{final}
+Order the six tags of each actor as $a,b,c,d,e,f$ if blue is its forbidden color, interchanging $a,b$ if green is forbidden. Each tag has a critical choice of color and slot at which any internal tag change goes to an earlier tag. The first uses its forbidden color at the root and the second uses red at the root. Use red at 1 for $c$, red at 2 for $d$, green at 2 for $e$ and blue at 3 for $f$. Only the first critical choice permits a release. This follows directly from the table on page~\pageref{class}.
+
+\head{A private tag.}
+Suppose $w$ is the slot of $X$, so its tag $u$ is private. A release of $X$ at its forbidden color can be excluded by choosing $J$ to block $u$. Indeed such a release would leave $X$ blank and $u$ uncovered. As long as $Y$ stays on its pair, every move in the triple of $Y$ has to come from $Y$ alone. An activation of $X$ or $J$ there would leave $u$ uncovered in a minimum row.
+
+Therefore $Y$ must be able to release at its forbidden color. Otherwise choose the earliest tag of $Y$ occurring with these blanks and $u$ uncovered. Its critical slot and color are forced and there is no tag move. At the forced release both forbidden colors hold. By page~\pageref{ordinary} $J$ cannot activate and $X$ cannot stay blank. But $X$ cannot activate at $w$, its slot, and any activation at $v$ leaves both $u,w$ uncovered, which was also excluded on page~\pageref{ordinary}. This proves the claim.
+
+\head{Finishing.}
+In $\mathcal R$ minimize the sum of the two tag ranks. Both colors and all private slots are freely switchable. No actor with private tag can have its critical slot, since we could then set its critical color and demand its tag move, using the preceding claim. If both slots are shared, a move there gives a critical slot. If one tag is shared with the other's slot, set the shared tag to its critical local state and block its private slot. It cannot release, since its slot would have no move. Hence the shared move changes the other slot to critical.
+
+Finally if both tags are shared, put both in their critical states. One release alone leaves a private slot uncovered, so if only one can release, block its slot. If both can release, both forbidden colors hold and page~\pageref{ordinary} excludes any release. Every internal change decreases the sum. This final contradiction proves Theorem~\ref{main} by Proposition~\ref{reduce} and the table on page~\pageref{residue}.\hfill$\square$
+

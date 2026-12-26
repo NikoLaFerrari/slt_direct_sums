@@ -1,0 +1,406 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Limits of randomized posterior sampling},
+pdfsubject={The two-sample coverage problem in agnostic learning}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Limits of randomized posterior sampling}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 26 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Why randomized summaries can still cost too much\par}
+\vspace{2mm}
+{\large\color{navy}The two-sample coverage problem in agnostic learning\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ii}{\mathrm i}
+Let three random subsets of $[r]$ have the same prescribed law $\mu$. One is the test, required to be contained in the union of the other two. How little dependence is enough? The question determines the exponential rate of an agnostic learning curve for a product class in Question 3 of Hanneke, Moran and Waknine~\cite{colt}.
+
+A natural construction first couples two rows $X,Y$, sends a message $M$ about them and draws the last row $Z$ from the conditional law of $X$ given $M$. This guarantees the right marginal for $Z$. With suitable messages it also ensures coverage. On independent coordinates it can give the best possible joint law.
+
+\begin{theorem}\label{top}
+There are strictly positive laws on $900$ coordinates, arbitrarily close to the hardest independent law, for which the following hold. Write $c$ for the largest one-coordinate minimum cost, about $0.25306$ nats.
+\begin{itemize}
+\item Some covering coupling has cost strictly below $900c$.
+\item Every covering coupling by this posterior construction has cost strictly above $900c$. The first pair can be arbitrary, the message can use any private randomness and any row can be designated the test.
+\end{itemize}
+Both gaps grow at least linearly under independent repetitions of the row law, even with one joint message for all the copies.
+\end{theorem}
+
+Cost means relative entropy to three independent rows with the same marginals. The theorem rules out a method of proving the proposed rate. The unrestricted rate remains open. The proof uses a single bounded function of three rows to detect a restriction imposed by conditional sampling. No search over message spaces is needed.
+
+\secpage{The rate and the couplings}\label{cost}
+There are $r$ tasks and a countable infinity of names. A word assigns a name to each task. An example reveals a subset with proposed names on it. A learner sees two examples and the test subset. Success requires its entire test assignment to be correct. In the agnostic problem its error is compared with that of the best word. Examples and test are independent with the same arbitrary law. This partial-assignment class occurs in the classification of products with identical marginal learning curves~\cite{powers}.
+
+In the realizable experiment on a given subset law, the best worst-case success probability with private randomness is the probability that the test is covered by the two training subsets. Copying names attains the lower bound. Uniform hidden words on finite alphabets of increasing size give the converse.
+
+\head{The unrestricted cost.}
+A coupling $Q$ is feasible if all its row marginals equal $\mu$ and it covers the test almost surely. Let
+\[
+  J(Q)=\KL(Q\Vert\mu^{\otimes3}),\qquad C_r(\mu)=\min_Q J(Q)
+\]
+over feasible laws, with logarithms to base $e$. The companion results~\cite{sat,ent} give, for minimax agnostic excess $E_r$,
+\[
+       \lim_{r\to\infty}(1-E_r)^{1/r}=
+                    \inf_{r,\mu}\exp\{-C_r(\mu)/r\}.
+\]
+This holds with ordered deterministic learners or private randomness. The coupling is a device for bounding probabilities under independent draws.
+
+\head{The open bound.}
+Is $C_r(\mu)\le rc$ always true, where $c=\max_\mu C_1(\mu)$? A positive answer would evaluate the limit above as $e^{-c}$, about $0.77642$. It holds for two coordinates~\cite{blocks}. A deterministic summary is insufficient already on three coordinates~\cite{msg}. We will allow a randomized message of any size, which changes the cost and requires a different argument.
+
+\secpage{The one-coordinate reference law}\label{reference}
+Let $q\in(0,1)$ solve $q^3+2q^2=2$. Put
+\[
+ p=1-q,\quad D=1-q^2,\quad \Lambda=1+pq=q+D,\quad
+ \theta=D/\Lambda,\quad \pi=\Ber(\theta).
+\]
+Here $p=D^{3/2}$ by the cubic. We use $c=2\log\Lambda$, the one-coordinate maximum computed in~\cite{ent,blocks}. The maximizing marginal is $\pi$.
+
+Define $R_1$ on a test bit $T$ and training bits $U,V$. Give $T$ law $\pi$. Given $T$, draw two independent $\Ber(p)$ bits conditioned to cover $T$, so the all-zero pair is excluded exactly when $T=1$. The three marginal means are $\theta$ since $(1-\theta)p+\theta p/D=\theta$. Straight substitution gives
+\[
+ \rho=\operatorname{corr}(T,U)=\operatorname{corr}(T,V)=q^2/(1+q),
+ \qquad
+ \tau=\operatorname{corr}(U,V)=-\frac{\theta}{1-\theta}\rho.
+\]
+We have $0<-\tau<\rho<0.383$. Use $R=R_1^{\otimes r}$ on columns and $\nu=\pi^{\otimes r}$ on a single row.
+
+\head{Comparing costs to the reference.}
+The ratio of $R_1$ to $\pi^{\otimes3}$ at a covered triple is $\Lambda^2D^{-T+(U+V)/2}$ by the definition and $p=D^{3/2}$. Its expected logarithm is $c$ under any law with coverage and three equal bit means. Summing over the coordinates gives for any feasible coupling
+\[
+              J(Q)=rc+\KL(Q\Vert R)-3\KL(\mu\Vert\nu).            \tag{1}
+\]
+In particular $C_r(\nu)=rc$. Every feasible triple has positive reference probability. We use real inner products and norms under $R$ for functions of the three rows, and under $\nu$ for functions of one row.
+
+\secpage{What posterior sampling forces}\label{summary}
+Fix an assignment of the physical rows to the roles $X,Y,Z$. After coupling $X,Y$, the procedure may use a randomized message $M$ depending on both. It then samples $Z$ independently of $(X,Y)$ given $M$, with the conditional law of $X$ given $M$. Thus $X,Z$ are conditionally independent and identically distributed given $M$. Messages can be arbitrary since the conditional probabilities of the finitely many values of $X$ suffice below.
+
+Let $\mathcal S_M$ be the support of the posterior law of $X$. For almost every pair and message, every possible value of $Z$ in $\mathcal S_M$ must give coverage. This gives three cases as in~\cite{msg}.
+\begin{itemize}
+\item If $X$ is the test, take $W=\bigcap_{x\in\mathcal S_M}x$. With $W_0=X\setminus Y$ we have $W_0\subseteq W\subseteq X$. Call this the residual case.
+\item If $Z$ is the test, take $W=\bigcup_{x\in\mathcal S_M}x$. With $W_0=X\cup Y$ we have $X\subseteq W\subseteq W_0$. Call this the union case.
+\item If $Y$ is the test, then $Y\subseteq X$ since $Z=X$ is always possible. The marginals agree, so $X=Y$ and $J(Q)\ge\Ent(\mu)$.
+\end{itemize}
+
+In the first two cases we will use just two properties. First, $X$ and $Z$ have the same conditional law given $W$. Second, for any real $u$ and each coordinate,
+\[
+  \E[(X_i-u)(Z_i-u)\mid M]=
+                           (\E[X_i\mid M]-u)^2\ge0.               \tag{2}
+\]
+In particular conditional covariances of matching bits given $W$ are nonnegative. It would suffice to assume these covariances are nonnegative and the two conditional row laws given $W$ are equal, along with the stated inclusions. The message itself will disappear from the lower bound.
+
+\secpage{Distributions at the reference point}\label{table}
+Under $R$ use $W_0$ from page~\pageref{summary}. On each column its two conditional laws for $X,Z$ are equal and these bits are independent given $W_0$. More precisely $Z$ is independent of $(X,Y)$ given $W_0$. Write $\lambda$ for the common conditional probability of a one on the unforced value of $W_0$.
+\[
+\begin{array}{c|c|c|c|c}
+  & (X,Y,Z)&W_0& \text{forced value of }W_0 &\lambda\\\hline
+ \text{residual}&(T,U,V)&T\setminus U&1&p\\[2pt]
+ \text{union}&(U,V,T)&U\cup V&0&1/(1+q)
+\end{array}
+\]
+On a forced column $X=Z=W_0$. In the residual case $Z$ must be one on the uncovered part and has law $\Ber(p)$ elsewhere. In the union case, given $X,Y$ with at least one of the two bits equal to one, the odds that the test is one are $\theta/((1-\theta)D)=1/q$. This gives the two displayed conditional probabilities for $Z$. The same probabilities for $X$ follow from equality of its mean with the mean of $Z$ and agreement on the forced columns. The statements multiply over coordinates.
+
+\head{A measurable discrepancy.}
+Put $b=1$ in the residual case and $b=0$ in the union case, so $b$ is the forced bit. Identify a set with its bit vector. Define
+\[
+      A_i=\frac{(X_i-\lambda)(Z_i-\lambda)}{(b-\lambda)^2}
+                         -\one_{\{(W_0)_i=b\}},\qquad A=\sum_i A_i .
+\]
+Under $R$ these are independent over $i$ and have mean zero, since equality on the forced bit and independence on the other bit give conditional mean zero. In either case
+\[
+             \|A_i\|_2<0.6,\qquad \|A\|_2\le0.6\sqrt r.           \tag{3}
+\]
+The two second moments are below $0.033$ and $0.338$ respectively, by summing the seven covered outcomes as detailed on page~\pageref{checks}.
+
+\secpage{A linear inequality for every randomized message}\label{linear}
+Let $v(x,w)$ be any function with absolute value at most one. Define
+\[
+             B=v(X,W_0)-v(Z,W_0),\qquad L=B-4A .
+\]
+The test function $L$ uses only the three physical rows.
+
+\begin{lemma}\label{test}
+For every posterior construction in the specified case,
+\[
+           \E_Q L\le0,\qquad
+           \E_R L=0,\qquad \|L\|_2\le 2+2.4\sqrt r .
+\]
+\end{lemma}
+\begin{proof}
+In either case, $\{(W_0)_i=b\}\subseteq\{W_i=b\}$. By (2), when $W_i=b$ the conditional expectation of the fraction in $A_i$ is one, and on the remaining event it is nonnegative. Consequently
+\[
+  \E_Q A_i\ge\Prb_Q\{W_i\ne(W_0)_i\},\qquad
+  \E_Q A\ge\Prb_Q\{W\ne W_0\}.
+\]
+For these estimates include the message in the probability space. Replacing $W_0$ by $W$ in $B$ gives a function of mean zero since $X$ and $Z$ have the same conditional law given $W$. The replacement costs at most four on the event of a change, so $\E_Q B\le 4\E_Q A$. This proves the claimed inequality. At the reference, use page~\pageref{table} and (3) for the mean and triangle bound.
+\end{proof}
+
+A deterministic summary argument could charge the cost of all the information in the message to the coupling. For a randomized message the amount lost by discarding it can be large. Lemma~\ref{test} avoids this issue by bounding the effects of changing $W_0$ directly. We will choose $v$ for which its restriction is expensive near $R$.
+
+\secpage{A perturbation built from one complex product}\label{function}
+Take $r=900$ from now on. Use the standardized bit $\psi$ and product functions $\psi_I$ given by
+\[
+      \psi(x)=\frac{x-\theta}{\sqrt{\theta(1-\theta)}},
+                 \qquad\psi_I(x)=\prod_{j\in I}\psi(x_j).
+\]
+The $\psi_I$ form an orthonormal basis for a single row under $\nu$. For our row law use
+\[
+ F(x)=\Rea\prod_{j=1}^r\left(1+\frac{\ii}{\sqrt3}\psi(x_j)\right)-1,
+       \qquad
+ \mu_t(x)=\nu(x)(1+tF(x)),                                      \tag{4}
+\]
+where $\ii^2=-1$ and $t>0$ is sufficiently small. The expansion of $F$ has only positive even degrees, with coefficient $f_I=(-1/3)^{|I|/2}$ at each such set. In particular it has mean zero and the perturbation preserves every one-bit marginal. It defines a strictly positive probability law for all sufficiently small $t$ because the cube is finite.
+
+\head{Three scales.}
+Let $\mathcal I$ consist of the nonempty even subsets. Write
+\[
+ V_F=\sum_{I\in\mathcal I}f_I^2,\quad
+ S_z=\sum_{I\in\mathcal I} f_I^2 z^{|I|}
+     =\frac{(1+z/3)^r+(1-z/3)^r}{2}-1,\quad
+ H=(1+\rho/3)^{r/2}.
+\]
+Thus $V_F=\|F\|_2^2$, $0<S_\tau\le S_\rho<H^2/2$ and $H>1$. Under $R$, for
+\[
+                             G=F(T)+F(U)+F(V),
+\]
+independence of columns and centering give
+\[
+                         \|G\|_2^2=3V_F+4S_\rho+2S_\tau .           \tag{5}
+\]
+Indeed the covariance of two copies of $F$ is $S_z$ for rows with one-bit correlation $z$. Also $\langle A,G\rangle=0$ in both labelings since each $A_i$ uses one column and every term of $G$ uses at least two centered columns.
+
+\secpage{Choosing the test function}\label{projection}
+Take all conditional expectations on this page under $R$. Write
+\[
+       a(X,W_0)=\E[F(Y)\mid X,W_0],\qquad
+       a_0(W_0)=\E[F(Y)\mid W_0].
+\]
+Choose $v(x,w)=\operatorname{sign}a(x,w)$, taking zero on impossible pairs or zero values. Conditional symmetry of $X,Z$ given $W_0$ implies
+\[
+                    \E[B(F(X)+F(Z))]=0 .
+\]
+Moreover $Z$ is independent of $(X,Y)$ given $W_0$. With (5) and the orthogonality on page~\pageref{function} we find
+\[
+ \begin{split}
+ \langle L,G\rangle&=\E[B F(Y)]\\
+              &=\E\big[v(X,W_0)(a(X,W_0)-a_0(W_0))\big]\\
+              &\ge\E|a(X,W_0)|-\|a_0\|_2 .                       
+ \end{split}\tag{6}
+\]
+
+\head{The cost of averaging over $X$.}
+For a single bit put $s(W_0)=\E[\psi(Z)\mid W_0]$. Its variance is $\rho$ since $X,Z$ are independent and identically distributed given $W_0$, with correlation $\rho$. The mean-zero function $\E[\psi(Y)\mid W_0]$ is a multiple of $s$ because the space of centered functions of a bit has dimension one. The multiplier is $\operatorname{corr}(Y,Z)/\rho$ by conditional independence. This has magnitude at most one by page~\pageref{reference}.
+
+Using the expansion in (4), the summands in $a_0$ are products of these centered functions on different subsets and hence pairwise orthogonal. Their squared norms are bounded using the one-bit variance. This proves
+\[
+                              \|a_0\|_2^2\le S_\rho<H^2 .
+\]
+We next show that keeping $X$ in the conditioning yields a much larger first absolute moment. This is the reason for the product in (4).
+\secpage{Comparing the two ways to condition}\label{erasure}
+Consider a single column under $R$. Both cases have $Y$ a training bit of law $\pi$. The observation $(X,W_0)$ contains precisely the following information about $Y$.
+\begin{itemize}
+\item In the residual case, if $X=1$, then $Y=1-W_0$. If $X=0$, then $W_0=0$ and $Y$ has law $\Ber(p)$. This latter event has probability $1-\theta$.
+\item In the union case, if $X=0$, then $Y=W_0$. If $X=1$, then $W_0=1$ and $Y$ has law $\Ber(p)$ since $\E XY=p\theta$ for the training pair. This latter event has probability $\theta$.
+\end{itemize}
+Call the latter event an erasure in each case. Thus the output is either the value of $Y$ or an erasure, from which the conditional probability of a one is $p$. The two experiments differ only in their erasure probabilities.
+
+The residual observation can be simulated from the union observation by additional erasures. Keep all existing erasures. For a revealed bit $y$ erase it with probability
+\[
+   \frac{(1-2\theta)\Prb\{\Ber(p)=y\}}
+              {\pi(y)-\theta\Prb\{\Ber(p)=y\}}.
+\]
+The numerator is nonnegative since $\theta<1/2$. Subtracting it from the denominator gives the mass of revealed $y$ in the residual experiment, which is positive. The resulting observation together with $Y$ has exactly the required law.
+
+Apply this simulation independently on each column. The conditional expectation under the residual observation is an average of conditional expectations under the union observation. Jensen's inequality for absolute value proves
+\[
+       \E_{\rm union}|a(X,W_0)|\ge \E_{\rm residual}|a(X,W_0)|.
+\]
+It suffices to estimate just the residual experiment. The same row law $\mu_t$ will then obstruct both.
+
+\secpage{Amplification in the absolute moment}\label{amplify}
+In the residual experiment let $d=\E[\psi(Y)\mid X,W_0]$ on one bit. Its distribution is
+\[
+\begin{array}{c|ccc}
+ &\text{erasure}&\text{revealed zero}&\text{revealed one}\\ \hline
+ d&(p-\theta)/\sqrt{\theta(1-\theta)}&
+       -\sqrt{\theta/(1-\theta)}&\sqrt{(1-\theta)/\theta}\\[2pt]
+ \Prb&1-\theta&\theta q/(1+q)&\theta/(1+q)
+\end{array}
+\]
+Write $z=1+\ii d/\sqrt3$, $M_1=\E|z|$ and $M_2=\E(z^2/|z|)$. The one-column estimates on page~\pageref{checks} give
+\[
+       M_1>1.0067\sqrt{1+\rho/3},\qquad |M_2|<0.9 M_1.           \tag{7}
+\]
+The gain in the first comparison is small but it multiplies across coordinates. The second comparison controls the loss from taking real parts.
+
+For the product $P$ of the $r$ independent copies of $z$, (4) and independence give $a=\Rea P-1$. Write $P=|P|e^{\ii\alpha}$. Since $|\cos\alpha|\ge\cos^2\alpha$,
+\[
+ \E|a|\ge\tfrac12\E\left[|P|+\Rea(P^2/|P|)\right]-1
+          \ge\tfrac12(M_1^r-|M_2|^r)-1
+          \ge0.49\,M_1^r-1 .
+\]
+Now $(1.0067)^{900}>407$. Combining with (6) and page~\pageref{erasure} proves, for each of the two assignments of roles,
+\[
+        \boxed{\quad \langle L,G\rangle\ge195H,\qquad
+                              \|L\|_2\le74 .\quad}              \tag{8}
+\]
+Here the norm bound is Lemma~\ref{test} with $\sqrt r=30$. The function $L$ depends on the labeling, whereas $G$ and the marginal perturbation are common.
+
+\secpage{An entropy penalty for all posterior rules}\label{lower}
+For any feasible coupling $Q$ with row law $\mu_t$ we have $\E_Q G=3tV_F$. For a posterior construction in the residual or union case we also have $\E_Q L\le0$. Use the centered function
+\[
+                         J_0=G-\frac{195H}{74^2}L .
+\]
+Under $R$, equations (5) and (8) give
+\[
+ \begin{split}
+ \|J_0\|_2^2
+   &\le3V_F+4S_\rho+2S_\tau-(195/74)^2 H^2\\
+   &\le3 V_F-3 H^2 .
+ \end{split}
+\]
+Indeed $4S_\rho+2S_\tau\le 3H^2$ and $(195/74)^2>6$.
+
+By comparison with the law of density proportional to $e^{tJ_0}$ relative to $R$,
+\[
+ \begin{split}
+ \KL(Q\Vert R)&\ge t\E_Q J_0-\log\E_R e^{tJ_0}\\
+             &\ge 3t^2 V_F-\tfrac12 t^2\|J_0\|_2^2-O(t^3).
+ \end{split}
+\]
+All Taylor estimates here concern fixed bounded functions on finite spaces. In particular the remainder is uniform in $Q$ and in its possible messages. Also $\KL(\mu_t\Vert\nu)=t^2V_F/2+O(t^3)$ by (4). Inserting these estimates into (1) gives
+\[
+                   J(Q)\ge rc+\tfrac32 H^2t^2-O(t^3).
+\]
+This is at least $rc+H^2 t^2$ for all sufficiently small $t>0$.
+
+If the test is $Y$, page~\pageref{summary} gives $J(Q)\ge\Ent(\mu_t)$. This tends to $r\Ent(\pi)>rc$ since $0.26<\theta<0.27$ and $c<0.26$. Thus the same lower bound holds after decreasing the threshold on $t$ if needed. No bound on the number, precision or randomization of messages has entered the argument.
+
+\secpage{A better coupling without the sampling restriction}\label{upper}
+We use the local construction of~\cite{ent,msg} on all the modes of $F$. For each $I\in\mathcal I$, let $P_I$ be the column vector with entries $\psi_I(T),\psi_I(U),\psi_I(V)$. Put $a_I=\rho^{|I|}$ and $b_I=\tau^{|I|}$. The covariance matrix under $R$ is
+\[
+       K_I=\begin{pmatrix}1&a_I&a_I\\
+                     a_I&1&b_I\\a_I&b_I&1\end{pmatrix}.
+\]
+These matrices are positive definite by strict diagonal dominance since $0<b_I<a_I<0.15$. Different modes are orthogonal. Set
+\[
+        J_1=\sum_{I\in\mathcal I} f_I\,\one^{\mathsf T}K_I^{-1}P_I,
+                     \qquad Q_t=R(1+tJ_1).
+\]
+This is a probability law for all sufficiently small $t>0$, with coverage on its support. Given one row, the conditional mean of a component of $P_I$ is the corresponding covariance with that row's component times its $\psi_I$ value. For one column this follows by centering on a binary space, then take products. Consequently the conditional mean of $J_1$ given any row is $F$ of that row. All three marginals are exactly $\mu_t$.
+
+Solving the two equations after using the symmetry of the training rows gives
+\[
+ 3-\one^{\mathsf T}K_I^{-1}\one=
+          \frac{2(2a_I+b_I-3a_I^2)}{1+b_I-2a_I^2}>0 .
+\]
+Thus $\|J_1\|_2^2=\sum_I f_I^2\one^{\mathsf T}K_I^{-1}\one<3V_F$. By (1),
+\[
+                J(Q_t)=rc+\tfrac12t^2(\|J_1\|_2^2-3V_F)+O(t^3)
+                         <rc
+\]
+for all sufficiently small $t>0$. The improvement has order $t^2$.
+
+\secpage{A joint message across many blocks}\label{repeat}
+Fix any sufficiently small $t>0$ from pages~\pageref{lower}--\pageref{upper} and put $\mu=\mu_t$. Take $k$ disjoint blocks of $r=900$ coordinates each, with the marginal on every row equal to $\mu^{\otimes k}$. Let $Q$ be any covering coupling of the three rows, and let $Q_j$ denote its three-row marginal on block $j$. Splitting the log likelihood gives
+\[
+  \KL\big(Q\Vert(\mu^{\otimes k})^{\otimes3}\big)
+    =\sum_{j=1}^k\KL(Q_j\Vert\mu^{\otimes3})
+                  +\KL\Big(Q\ \Big\Vert\ \bigotimes_{j=1}^k Q_j\Big).
+\]
+Here the order of the entries is identified in the two ways of writing the product space. This identity and independent copies of an optimum give $C_{kr}(\mu^{\otimes k})=k C_r(\mu)$.
+
+\head{Restricting the posterior rule to one block.}
+If the whole coupling is obtained by a posterior construction with message $M$, then $Z_j$ is drawn from the conditional law of $X_j$ given $M$, independently of $(X_j,Y_j)$ given that message. The conditional law of $M$ given $(X_j,Y_j)$ is a valid randomized message for the smaller problem. It can absorb all remaining blocks into the randomization. Thus the marginal $Q_j$ is itself allowed by the single-block restriction. This step uses the full allowance for randomized summaries.
+
+Applying the lower bound of page~\pageref{lower} and dropping the last nonnegative term above gives a total cost of at least
+\[
+                               k(rc+H^2t^2).
+\]
+On the other hand, independent copies of page~\pageref{upper} save $k$ times a strictly positive amount relative to $krc$. This proves Theorem~\ref{top}.
+
+The example can also be made arbitrarily close to the product law for any fixed $k$ by choosing $t$ small. The positive gap per copy is then allowed to depend on $t$.
+
+\secpage{A finite parameter choice and scope}\label{explicit}
+Although the proof only needs small $t$, one may take any $0<t\le2^{-5000}$. Here are conservative bounds to make the example explicit.
+
+For $r=900$ we have $\|\psi\|_\infty<2$. The sum of absolute values of the expanded terms of $F$ at any point is at most $(1+2/\sqrt3)^{900}<2^{1100}$. The entries of $K_I^{-1}\one$ have absolute values at most two, by using the coordinate of largest magnitude in $K_I v=\one$ and the off-diagonal row sums below $0.3$. Also $H\le 2^{450}$, and $|A_i|\le5$ from page~\pageref{table}. Hence $F,J_0,J_1$ all have absolute value at most $M=2^{1110}$.
+
+For any centered $U$ so bounded under its reference law, $tM<1/2$ gives
+\[
+ \begin{split}
+ \log\E e^{tU}&\le t^2\E U^2/2+t^3 M^3,\\
+ \big|\E(1+tU)\log(1+tU)-t^2\E U^2/2\big|&\le t^3M^3.
+ \end{split}
+\]
+Use the third derivatives on $[-1/2,1/2]$ and $\log(1+x)\le x$. The errors in either cost comparison total at most $4t^3 M^3<t^2/10$. For page~\pageref{upper} the displayed saving per mode exceeds $a_I$ since $b_I<a_I<0.15$. Their weighted sum exceeds one already at degree two. For $Y$ the test, $\Ent(\mu_t)=r\Ent(\pi)-\KL(\mu_t\Vert\nu)$ by equality of the one-bit marginals. The last divergence is below one and $\Ent(\pi)>1/2$, so the claimed inequalities hold with this explicit choice.
+
+\head{What is excluded.}
+The coupling may send unlimited information and use arbitrary extra randomness when drawing $M$. The restriction is the final draw from the posterior of a designated earlier row. A general coupling can choose a different final conditional law. The example exploits this difference and is consistent with the proposed bound $C_r(\mu)\le rc$.
+
+\secpage{Checks and references}\label{checks}
+\head{Single-column bounds.}
+The polynomial $q^3+2q^2-2$ is strictly increasing on $(0,1)$ and has opposite signs at $0.83928675$ and $0.83928676$. Substitution with interval arithmetic gives the following enclosures, rounded outwards.
+\[
+ \begin{array}{c|c}
+  \text{Quantity}&\text{Interval}\\\hline
+   \theta&(0.2604,0.2605)\\
+   \rho&(0.3829,0.3830)\\
+   \E_R A_i^2\text{ in the residual case}&(0.0323,0.0324)\\
+   \E_R A_i^2\text{ in the union case}&(0.3374,0.3375)\\
+   M_1&(1.0690,1.0691)\\
+   \Rea M_2&(0.8252,0.8254)\\
+   \operatorname{Im} M_2&(-0.0721,-0.0719)
+ \end{array}
+\]
+For (7) use the more precise direct ratio bound $1.00674<M_1/\sqrt{1+\rho/3}<1.00676$. The following command replays all these rational bounds from the root of the project.
+\begin{verbatim}
+python3 -B search/posterior_limit.py
+\end{verbatim}
+The script sums over the seven allowed bit triples and the three observations on page~\pageref{amplify}. Square roots are enclosed by integer comparisons. The inequalities involving the 900th powers are checked by integer powers of rationals. No table of size $2^{900}$ is needed.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, Question 3.
+\bibitem{powers} \emph{Agnostic learning curves under powers}. Companion draft.
+\bibitem{sat} \emph{Agnostic excess risk near one}. Companion draft.
+\bibitem{ent} \emph{An entropy bound for the coverage exponent}. Companion draft.
+\bibitem{blocks} \emph{Two-coordinate blocks and the coverage exponent}. Companion draft.
+\bibitem{msg} \emph{Posterior couplings in the coverage problem}. Companion draft.
+\end{thebibliography}
+\endgroup
+\end{document}
+

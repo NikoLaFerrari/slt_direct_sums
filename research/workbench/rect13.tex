@@ -1,0 +1,23 @@
+\secpage{A finite test for incomplete data}\label{finite}
+Fix $k\le h\le a$. Prescribe $p_l$ on a finite set $L$, $b_m$ on $C$ and $r_j$ on $J$. Include the unit vectors in $C,J$ with common values $a_i$. Take positive integer values with the convention that any prescribed empty product has value one. Put
+\begin{align*}
+ \mathcal V_* &=\{v:h\le v\le a,\ v^j\le r_j\ (j\in J)\},\\
+ \U_* &=\{u:k\le u\le a,\ u\vee h\in\mathcal V_*,
+                            \ (u\vee h)^m\le b_m\ (m\in C)\}.
+\end{align*}
+In $\U_*$ retain only vectors with $u^l\le p_l$ on $L$. Reject empty sets. Let $p_*(n),r_*(n)$ be the two resulting maxima of monomials. For each $n$ maximize $|D|$ over nonempty word sets on the alphabets of a single $v\in\mathcal V_*$ subject to
+\[
+           |\pr_S D|\,h^{m-n(S)}\le b_m\qquad
+                  (m\in C,\ S\subseteq I_n,\ n(S)\le m).
+\]
+Call the maximum $b_*(n)$. A singleton is feasible since $\U_*$ is nonempty.
+
+\begin{corollary}\label{test}
+The data are feasible exactly when $p_*,b_*,r_*$ agree with all the prescribed values in their respective sets. When feasible these profiles give the greatest simultaneous extension.
+\end{corollary}
+\begin{proof}
+Every possible base for $r$ must lie in $\mathcal V_*$ if at least $h$. For a base $u$ for $p$, split the exponents where $u_i<h_i$ to see that $(u\vee h)^m\le b(m)$. This proves necessity for both sets of bases. The word bound follows from Theorem~\ref{complete} and the same lower floor for $b$.
+
+Conversely, projections of admissible diagrams are admissible. Appending a box on $h_i$ letters for each added occurrence preserves admissibility since each new projected side cancels a factor of the displayed power. Each $u\in\U_*$ supplies full boxes in its allowed alphabets. Thus $b_*\ge p_*$, $b_*(n+t)\ge b_*(n)h^t$ and $b_*\le r_*$. Apply Theorem~\ref{complete}.
+\end{proof}
+

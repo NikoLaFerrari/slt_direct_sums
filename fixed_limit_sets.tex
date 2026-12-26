@@ -1,0 +1,496 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Limit sets at a fixed input law},
+pdfsubject={Atomic intervals and prescribed compact sets}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Limit sets at a fixed input law}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 25 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Limit sets for direct sums\\[2pt]at a fixed input law\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ev}{\mathsf e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lim}{\operatorname{Lim}}
+\newcommand{\clo}{\operatorname{cl}}
+\newcommand{\sat}[1]{T_{#1}}
+Let $D_r(n)$ denote the deterministic realizable risk of $r$ copies of a task with a fixed input distribution. One wrong answer incurs the full loss. Question 1 at COLT 2024~\cite{colt} asks if one can improve on the union bound $rD_1(n)$. We study the set of subsequential limits of
+\[
+                       \frac{D_r(n)}{rD_1(n)}
+                        \quad\text{for fixed }r\ge2.
+\]
+Use ordered independent observations, a standard Borel input space and countably many labels. Assume positive one-task risk at every sample size and $D_1(n)\to0$.
+
+\begin{theorem}\label{atomic}
+For a purely atomic input law the limit set is a closed interval. If it contains $1/2$ then it equals $\{1/2\}$. Every closed interval contained in $(1/2,1]$ is possible, as is $\{1/2\}$.
+\end{theorem}
+
+\begin{theorem}\label{mixed}
+For any nonempty compact $K\subset(3/4,1]$ there is a mixed input law and a countable class for which the limit set is exactly $K$, simultaneously for every fixed $r\ge2$.
+\end{theorem}
+
+The second theorem can hold for different limit sets with \emph{identical deterministic one-task risks at every sample size}. The examples use four atoms and an interval. An observation can give one equation in a finite vector space. A component with a sufficiently large field becomes easy within one additional sample. We arrange these transitions so that one task count sequence can have a limit separated from all the others.
+
+The first theorem removes the bounded-candidate hypothesis of the earlier interval theorem~\cite{osc} on purely atomic spaces. The second shows that the unrestricted interval claim is false. We give no necessity claim for the threshold $3/4$.
+
+\secpage{Setup and the product comparison}\label{setup}
+
+Let $\HH$ be a nonempty family of Borel functions from the input space to a countable discrete label space. Under target $f$ a labeled example is $(X,f(X))$ with $X\sim D$. In $r$ columns choose any tuple of targets, and sample the inputs independently across columns and observations. A jointly Borel learner receives the ordered $n$ labeled rows and the test inputs. Its loss is one if the predicted label tuple differs from the true tuple. We allow improper learners.
+
+Write $D_r(n)$ for the infimum of worst-target expected loss for deterministic learners. Write $e_n$ for the one-column value for learners with private randomness and set
+\[
+                        \theta_n=e_n/D_1(n).
+\]
+The following comparisons are proved in~\cite{fixed}, using the randomized product argument in~\cite{wang}. With $T_r(e)=1-(1-e)^r$ and $\kappa_n$ the expected reciprocal number of distinct orders of the $n$ input observations,
+\[
+   \frac12\le\theta_n\le1,\qquad
+   T_r(e_n)\le D_r(n)\le(1+\kappa_n^{r-1})T_r(e_n)
+                                    \qquad(r\ge2).
+\]
+The order count is for one column. Its expected reciprocal tends to zero for every non-point-mass input law. A point mass would give zero risk after one observation. Consequently
+\[
+              \frac{D_r(n)}{rD_1(n)}=\theta_n+o(1)
+                  \quad\text{if } r=r_n\ge2,\ \ r_nD_1(n)\to0 .
+\]
+
+\head{Countability of the targets.}
+We may work with a countable class whose members are distinct up to almost sure equality. Indeed there is a countable dense subfamily in the disagreement metric by separability of measurable sets in probability and approximation of finitely many label cells. For each fixed rule, replacing a target by another within disagreement $\eta$ changes the expected loss by at most $(n+1)\eta$ per replaced column, by coupling the inputs. Taking the supremum over the dense subfamily therefore preserves all the values. The largest pair agreement below is defined on distinguishable targets.
+
+\secpage{Two elementary risk bounds}\label{pair}
+Put $p=\sup_{f\ne g}D\{f=g\}$ over distinct targets of the countable class. By positive risk there are at least two targets and $p>0$. Indeed if $p=0$, a single example identifies the true target almost surely by countability. For each agreement mass $s$ a uniform prior on the two targets yields
+\[
+                          e_n\ge (1-s)s^n/2 .
+\]
+They agree on the training sample and disagree at the test with probability $(1-s)s^n$, and on that event even a randomized learner has mean error at least $1/2$. In particular when $p<1$,
+\[
+                  D_1(n)\ge e_n\ge (1-p)p^n/2.                 \tag{1}
+\]
+
+\head{Using the order of the observations.}
+On a multiset with $J$ distinct orders, take the probabilities of a randomized prediction averaged over these orders. The actual order is uniform conditional on the multiset. Use it to select among $J$ predictions so that for every possible true label the error is at most $1+1/J$ times its original conditional error. To see this, order the labels and take quantiles at $i/(J+1)$ for $1\le i\le J$. A label of probability $u$ receives at least $(J+1)u-1$ of the quantiles. The procedure is Borel. A nonconstant sample of size $n$ has $J\ge n$.
+
+\head{The case $p=1$.}
+If $d$ is the largest atom mass of the input law, with zero used in the atomless case, the probability of a constant input sample is at most $d^{n-1}$ for $n\ge2$. The preceding rounding gives
+\[
+                 D_1(n)\le (1+1/n)e_n+d^{n-1}.
+\]
+Choose a pair with $d<s<1$ since $p=1$ and the law is not a point mass. The pair bound implies $\theta_n\to1$. Under the assumption $D_1(n)\to0$ this gives limit one in Theorem~\ref{atomic}.
+
+The rest of the atomic proof assumes $0<p<1$. In this case it also gives $D_1(n)\to0$ without adding that as a hypothesis.
+
+\secpage{The mass already seen in the sample}\label{mass}
+Suppose $D$ is purely atomic, and let $V$ denote the mass of the distinct inputs already seen in a sample of size $n$. On any ambiguous sample one has $V\le p$. Indeed the true target and any other compatible target agree on the entire observed set.
+
+Fix $0<\delta<p/2$. Choose $J$ atoms of combined mass at least $1-\delta$. Then
+\[
+                   \Prob\{V<p-2\delta\}\le 2^J(p-\delta)^n
+                                      =:u_n.                  \tag{2}
+\]
+To see this, enumerate the subsets of these $J$ atoms that have mass less than $p-2\delta$. All observations must lie in one such subset together with the tail, a set of mass at most $p-\delta$. The estimate is independent of the labels and the number of compatible targets. For fixed $\delta$, $u_n=o(p^n)$.
+
+\head{One additional observation.}
+Write
+\[
+     \tau(t)=\sum_{x:\,0<D\{x\}\le t} D\{x\} .
+\]
+This tends to zero with $t$. If $p-2\delta\le V\le p$, a new observation can leave ambiguity only if its input is already observed or is an atom of mass at most $2\delta$. A larger fresh atom would bring the observed mass above $p$. Thus the conditional probability of continued ambiguity is at most $p+\tau(2\delta)$.
+
+Let $R_n$ stand for either $D_1(n)$ or $e_n$. Use an $n$-sample rule at size $n+1$ unless the whole sample identifies the target, in which case predict that target. The last training observation is independent of the test input, the first $n$ observations and any private randomness. Conditional on the first $n$ observations, the bound on continued ambiguity applies separately for every target. Hence, after taking infima,
+\[
+                  R_{n+1}\le(p+\tau(2\delta))R_n+u_n .         \tag{3}
+\]
+The consistency operations here are Borel since the chosen subfamily is countable. Arbitrary behavior on data inconsistent with the entire class has no effect on the realizable risk.
+
+\secpage{Simulating an extra example}\label{simulate}
+
+For the reverse inequality start with a rule at size $n+1$. When $V\ge p-2\delta$, generate a last example using $D$ conditioned on the set already observed. The label there is known. Conditional on the original sample, the expected error of the rule on this extension is at most its error averaged over an unrestricted last example divided by $p-2\delta$. This follows by nonnegativity of the loss and the lower bound on $V$. When $V<p-2\delta$ answer arbitrarily.
+
+For randomized rules this is an admissible simulation. For deterministic rules, if the original sample is constant the extra observation is forced. Otherwise average the simulated prediction over the distinct orders of the original sample, conditional on its multiset and the test point. Use the actual order and the quantile construction on page~\pageref{pair}. The loss is multiplied by at most $1+1/n$. Thus for either risk,
+\[
+                 R_n\le \frac{1+1/n}{p-2\delta}R_{n+1}+u_n .   \tag{4}
+\]
+
+\begin{proposition}\label{ratios}
+For a purely atomic law and $0<p<1$,
+\[
+          \boxed{\quad \frac{D_1(n+1)}{D_1(n)}\longrightarrow p,\qquad
+                   \frac{e_{n+1}}{e_n}\longrightarrow p .\quad}
+\]
+\end{proposition}
+\begin{proof}
+Divide (3) and (4) by $R_n$ and apply (1) and (2) to discard the error for each fixed $\delta$. The lower limit of $R_{n+1}/R_n$ is at least $p-2\delta$ and its upper limit is at most $p+\tau(2\delta)$. Let $\delta$ decrease to zero.
+\end{proof}
+
+Each risk therefore tends to zero and $\theta_{n+1}/\theta_n\to1$. Since $\theta_n$ is bounded, consecutive differences tend to zero. A bounded sequence with this property has every value between its lower and upper limits as a subsequential limit, by taking successive crossings. This proves the interval assertion without a bound on the sizes of the compatible sets.
+
+\secpage{The exceptional endpoint}\label{half}
+
+We recall why a nonconstant interval cannot reach $1/2$. Suppose $D$ has at least three support points, in the purely atomic problem, with $p<1$. Nonconstant samples permit loss inflation at most $1+1/n$. Constant ambiguous samples at atoms of mass below $p$ have total probability at most $d_0^{n-1}$ for some $d_0<p$, since there are finitely many atoms of mass above $p/2$. Larger atoms cannot give ambiguity.
+
+At a shared atom of mass $p$ the targets with the observed label disagree pairwise almost surely off that atom. Correct the prediction on the atom itself. On its complement the conditional success shares of a randomized rule sum to at most one. Choose a partition of the complement into two parts each with conditional mass at least $\delta>0$. One $\delta$ works for all the finitely many relevant atoms.
+
+Fix $0<\eps<\min(\delta/2,1/8)$. If at most one target has share greater than $1/2-\eps$, follow that target everywhere, or any compatible target if none qualifies. Loss inflation is at most $1/(1/2+\eps)$ for all other targets. If two qualify, follow them on the two parts of the partition. Their original shares are at most $1/2+\eps$, so their losses grow by at most $(1-\delta)/(1/2-\eps)$. Other shares are at most $2\eps$, and their losses grow by at most $1/(1-2\eps)$.
+
+All these factors are strictly below two. Hence (1) gives $\liminf\theta_n>1/2$. With at most two support points, convergence follows from the finite-support result of~\cite{fixed}. This proves the endpoint restriction.
+
+\head{Attainment.}
+The constructions of~\cite{osc} use countably many atoms and give every nontrivial interval strictly above $1/2$. For a singleton $\ell\in[1/2,1]$ use a pair of targets agreeing on one atom of mass $p$ and disagreeing elsewhere. Give the complement two conditional masses $1/(2\ell)$ and $1-1/(2\ell)$, discarding a zero mass. The optimal deterministic split and the randomized half split give $\theta_n=\ell$. This completes Theorem~\ref{atomic}.
+
+\secpage{A stronger statement for a mixed law}\label{schedule}
+We next prove a version of Theorem~\ref{mixed} that controls the sample sizes at which the ratio can depart from its usual value.
+
+\begin{theorem}\label{program}
+Fix $3/4<c_0\le1$. There exist one input law $D$, one countable label space, a countable class $\HH_0$ and integers $N_j$ tending to infinity such that the following holds for every $c\in[c_0,1]$ and every sequence $v_j\in[c,1]$.
+
+There is a countable class $\HH\supseteq\HH_0$ for which
+\[
+               D_1(n\mid\HH)=D_1(n\mid\HH_0)
+                         \quad\text{for all integers }n\ge1 .
+\]
+This common curve tends to zero and is positive. Put
+\[
+               t_n=
+               \begin{cases}
+                    v_j & n=N_j,\\
+                    c   & n\notin\{N_1,N_2,\ldots\}.
+               \end{cases}
+\]
+Then $\theta_n=t_n+O(1/n)$. For every fixed $r\ge2$,
+\[
+                   \frac{D_r(n\mid\HH)}{rD_1(n\mid\HH)}
+                                    =t_n+o(1).
+\]
+\end{theorem}
+
+\head{The mechanism.}
+The common class uses a finite graph for deterministic ambiguity on atoms and an independent vector parameter for ambiguity on an interval. An example in a specified part of the interval reveals one random linear measurement. A vector of dimension $N_j$ can be recovered with high probability after $N_j$ such measurements. With even one fewer measurement, many values remain possible. The deterministic curve changes sharply at this threshold.
+
+We add classes without the graph to choose the randomized curve just below the prescribed deterministic one. All components can be distinguished from their first labels. For a countable union with this property either minimax risk at $n\ge1$ equals the supremum of its component risks. Restriction gives one inequality, and combining component rules within the same arbitrarily small tolerance gives the other.
+
+\secpage{The law and a finite graph}\label{graph}
+Choose $k\ge2$ large and $p>0$ small. Put
+\[
+   M=4k+1,\quad q=1-6p,\quad
+   b=2q,\qquad \ev=(1-p)(M+1)/M .
+\]
+We require $b>1.8$, $q>15p$, $\ev>1/2$ and
+\[
+                         c_0(b+2)>\max\{\ev+2,b+1\}.            \tag{5}
+\]
+These choices are possible since $b$ approaches two and $\ev$ approaches one. We use $p$ for the largest agreement probability in this construction. Take three atoms of mass $p$, called colors, one atom of mass $q$, and the interval $[0,3p)$ with ordinary Lebesgue measure. The total is one.
+
+\head{The graph.}
+Take cycles of lengths $2k+1$ and $2k$, joined by one edge called the bridge. There are $M$ vertices and $M+1$ edges. Give the edges a proper coloring with the three colors. Alternate the first two colors on the even cycle. On the odd cycle give color three to one edge away from the bridge endpoint and alternate on the remaining path. Give the bridge color three.
+
+At a color atom the type of a target is its vertex, revealed up to the pairs along edges of that color. Unpaired vertices are distinguished. At other inputs reveal the type fully. Thus two adjacent vertices agree only on their edge's color. Holding all other parameters fixed, ambiguity about a type arises when the whole training sample is at such an atom.
+
+\head{Counting forced errors.}
+Every edge gives a training event of probability $p^n$ under each endpoint. Away from its color the two endpoints have different labels. Under a uniform type, every rule therefore incurs at least $\ev p^n$ error from these events. A deterministic rule must miss at least one endpoint at the large test atom for each edge. Some vertex is missed at least twice there. It incurs at least $bp^n$ error.
+
+The next page gives matching upper bounds and explains how to add the vector parameter without altering this counting argument.
+
+\secpage{Combining types with a vector parameter}\label{components}
+
+\head{Attaining the two graph costs.}
+Assign a miss on each edge to one endpoint. Direct each cycle cyclically, giving a miss to the head, and give the bridge miss to the endpoint on a specified cycle. There is one extra miss there. Move it to any desired vertex of that cycle by reversing successive edges, each reversal moving a miss from its present vertex to the next. Thus there is an assignment with two misses at any prescribed vertex and one at each other vertex. Averaging over the doubled vertex gives a randomized rule of cost $\ev p^n$.
+
+For a deterministic rule, use one of these assignments at the large test atom. On residual tests outside that atom and the training color, choose the doubled vertex whenever it is an endpoint, breaking other ties arbitrarily. This adds nothing to the cost there. Every other vertex has degree at most three, and the residual test mass on each edge is $5p$. Its normalized cost is at most $q+15p\le2q$. At the training color the common label is known. This achieves $bp^n$.
+
+\head{The vector parameter.}
+Fix an integer $d\ge1$, a prime $L$ and a length $s\le3p$. A component has a vector $w\in\FF_L^d$, either with the graph of types above or with just one type. Always use labels identifying the component. These are the remaining label entries.
+\begin{itemize}
+\item Off $[0,s)$ give $w$ in full and the type information specified on page~\pageref{graph}. For a single type there is no type ambiguity.
+\item On $[0,s)$ give the type in full and the scalar $\langle z(x),w\rangle$ in $\FF_L$. The function $z$ is constant on equal half-open subintervals, taking each of the $L^d$ vectors once.
+\end{itemize}
+
+Conditional on an input in $[0,s)$, its known direction $z(x)$ is uniform. All targets are Borel. Two different vectors agree with probability at most $s/L$. Equal vectors with different types can agree only at their common color. We take $L>3$ throughout. The largest agreement across all components using the graph is exactly $p$.
+
+\secpage{How the difficulty changes in one observation}\label{measure}
+The all-interval training event, in which every input lies in $[0,s)$, has probability $s^n$. It is disjoint from all the color events. All remaining histories identify the target, apart from the color ambiguities already counted. Indeed a single observation outside the interval identifies the vector. A type is then identified unless all the inputs give the same ambiguous pair of types.
+
+\head{Before $d$ measurements.}
+If $n<d$, under a uniform vector and a fixed type the posterior on the all-interval event is uniform on an affine space of size at least $L$. A test outside the interval requires the full vector, so success there is at most $1/L$. On the interval the new direction is in the span of the observed directions with probability at most $1/L$. Otherwise the correct scalar is uniform. Thus even a randomized rule has success at most $2/L$ on this training event.
+
+\head{At and after $d$ measurements.}
+If $n\ge d$, failure of the directions to span requires some nonzero vector orthogonal to all of them. One line of possible vectors has probability $L^{-n}$ of this event. There are $(L^d-1)/(L-1)$ lines. Thus the failure probability is at most
+\[
+                            L^{d-n}/(L-1).
+\]
+On success recover $w$ by solving the linear equations. Both estimates hold for any input distributions within the remaining portion of the space, since only their labels are used.
+
+\head{One type.}
+For a component without graph ambiguity, the two risks $R_n=e_n,D_1(n)$ therefore satisfy, with $a=s/p$,
+\[
+ \begin{array}{ll}
+ (1-2/L)a^n\le R_n/p^n\le a^n, & n<d,\\[2pt]
+ 0\le R_n/p^n\le a^n L^{d-n}/(L-1), & n\ge d .
+ \end{array}                                                    \tag{6}
+\]
+The lower bound averages over a prior to bound the worst case. The upper rule works for every target. Increasing $L$ makes the change between $d-1$ and $d$ as sharp as desired.
+
+\secpage{Adding the two sources of error}\label{joint}
+Now include the graph. Use $a=s/p$ as on the preceding page. If $n<d$ then
+\[
+ \begin{aligned}
+   \ev+(1-2/L)a^n
+        &\le e_n/p^n \le \ev+a^n,\\
+      b+(1-2M/L)a^n
+        &\le D_1(n)/p^n \le b+a^n .
+ \end{aligned}                                                    \tag{7}
+\]
+The upper bounds are the graph rules on the color events and the trivial error bound on the all-interval event. For the randomized lower bound use a uniform independent type and vector. The all-interval success bound holds for every fixed type, and the graph bound holds for every fixed vector.
+
+\head{Why the deterministic lower bound also adds.}
+For an arbitrary deterministic rule and each $w$, choose a type $v(w)$ having two or more misses at the large atom on the ambiguous color histories. The graph argument guarantees such a vertex. Draw $w$ uniformly and use this type. The color events now contribute at least $bp^n$.
+
+The type can reveal information about $w$. For the all-interval event let $P_v(w)$ be the rule's conditional success when the vector is $w$ and the type is $v$. By page~\pageref{measure},
+\[
+          L^{-d}\sum_w P_{v(w)}(w)
+                \le\sum_v L^{-d}\sum_w P_v(w)
+                \le 2M/L .
+\]
+This bound holds for any choice of $v(w)$. It gives the deterministic lower bound in (7) for this rule. Take the infimum over rules.
+
+\head{After recovery becomes possible.}
+For $n\ge d$, the upper bounds in (7) become
+\[
+       e_n/p^n\le\ev+a^n L^{d-n}/(L-1),\qquad
+       D_1(n)/p^n\le b+a^n L^{d-n}/(L-1).                      \tag{8}
+\]
+They follow from the same graph rules and direct solution of the vector equations on the all-interval event. No corresponding lower estimate at these sample sizes is needed.
+
+\secpage{The common deterministic curve}\label{base}
+Choose sufficiently large integers $n_0$ and $N_1$ with $N_1>n_0^2$, making further choices precise below. Set $N_{j+1}=N_j^2$. For each $j\ge1$ include a component with graph and parameters
+\[
+             d=N_j,\qquad s=p\,2^{1/N_j},\qquad
+             L=L_j\ \text{prime},\quad L_j\ge100M N_j^2 .
+\]
+Their disjointly labeled union is $\HH_0$. Define
+\[
+        i(n)=\min\{j:N_j>n\},\qquad X_n=2^{n/N_{i(n)}} .
+\]
+Thus $1<X_n<2$. The value increases to nearly two before each $N_j$ and returns to nearly one at $N_j$ itself.
+
+\begin{proposition}\label{envelope}
+For all $n\ge1$,
+\[
+ \begin{aligned}
+  b+X_n-\frac{1}{10n^2}
+       &\le D_1(n\mid\HH_0)/p^n\le b+X_n,\\
+  \ev+X_n-\frac{1}{10n^2}
+       &\le e_n(\HH_0)/p^n\le\ev+X_n.
+ \end{aligned}
+\]
+Also $D_1(n\mid\HH_0)\ge(b+1)p^n$ for every $n\ge1$.
+\end{proposition}
+\begin{proof}
+Among $N_j>n$, the largest value of $2^{n/N_j}$ is $X_n$. Apply (7) to the component with index $i(n)$ for the lower estimates. Its possible loss of $2M X_n/L_{i(n)}$ is smaller than $1/(10n^2)$.
+
+For every $N_j\le n$, the last summand of each upper estimate in (8) is at most $2/(L_j-1)$, since it is this quantity at $n=N_j$ and decreases thereafter. This is less than one. Taking the supremum gives the upper bounds. Finally let $j\to\infty$ at fixed $n$ in the deterministic lower bound of (7).
+\end{proof}
+
+\secpage{Choosing the randomized curve}\label{other}
+Fix $c$ and the sequence $v_j$ in Theorem~\ref{program}. For $n\ge n_0$ put
+\[
+                    Y_n=(1-1/n)t_n(b+X_n).
+\]
+We need three properties. The initial choices of $n_0,N_1$ can be made uniformly for all the stated $c,v_j$ so that
+\[
+ \begin{gathered}
+                  \ev+X_n<Y_n<b+X_n-1/(10n^2),\\
+                  Y_{n_0}\le b+1,\qquad
+                  Y_n^{1/n}\ \text{is nonincreasing}.            \tag{9}
+ \end{gathered}
+\]
+Indeed $c_0(b+x)-(\ev+x)$ is minimized for $1\le x\le2$ at $x=2$ and has positive minimum by (5). This gives the first lower inequality for all large $n_0$. The upper one follows from $t_n\le1$. Taking $N_1$ sufficiently large after $n_0$ makes $(1-1/n_0)(b+2^{n_0/N_1})\le b+1$.
+
+\head{Monotonicity away from a change of dimension.}
+For a fixed $N$ and $n_0\le x\le N$ write
+\[
+             g(x)=\log\big((1-1/x)c(b+2^{x/N})\big).
+\]
+Here and below logarithms are natural. We have
+\[
+       xg'(x)\le \frac1{x-1}
+                    +(\log 2)\frac{2}{b+2}
+                        <g(x)
+\]
+for large $n_0$, since $b>1.8$ and $c>3/4$. Thus $g(x)/x$ decreases. This handles each ordinary step. At a step from $N_j$ to $N_j+1$ the starting value is at least the one given by $c$, so the same comparison applies.
+
+\head{The step to $N_j$.}
+At $n=N_j-1$ the lower bound for $Y_n$ tends to $c_0(b+2)$ as $N_j$ grows. At $n=N_j$ its upper bound tends to $b+1$. The strict gap in (5) ensures an actual decrease for all sufficiently large $N_1$. Since $Y_n>1$, taking the next root preserves the decrease. This proves (9).
+
+\secpage{One additional component per sample size}\label{extensions}
+
+For each integer $u\ge n_0$, add a single-type component with parameters
+\[
+             d=u+1,\qquad s=pY_u^{1/u},\qquad
+               L=L'_u\ \text{prime},\quad L'_u\ge100u^2 .
+\]
+The length $s$ lies in the available interval since $Y_u\le b+2<4$ and $n_0$ is large. Give these components distinct labels from each other and from $\HH_0$. The alphabet can be fixed in advance. It needs only the component kind and index, the type information and finite vectors or measurement values. Changing $s$ changes the functions without changing the alphabet.
+
+\head{Their costs at sample size $n$.}
+For $n\le u$, both normalized risks are at most $Y_u^{n/u}$ by (6). When $n\ge n_0$ this is at most $Y_n$ by (9). When $n<n_0$ it is at most $Y_{n_0}^{n/n_0}\le b+1$. For $n>u$, (6) bounds either normalized risk by at most
+\[
+                         Y_u^{1+1/u}/(L'_u-1)<1 ,
+\]
+using the value at $u+1$ and the decay thereafter. At $n=u$ both normalized risks are at least $(1-2/L'_u)Y_u$.
+
+\head{Exact equality of the deterministic curves.}
+These upper bounds never exceed the common deterministic risk divided by $p^n$, by Proposition~\ref{envelope} and (9). Taking the union $\HH$ with $\HH_0$ therefore preserves \emph{every} value of its deterministic curve, including those at $n<n_0$. This is an exact equality without needing a closed formula for the risk of each individual component.
+
+\head{The randomized values.}
+By (9) the common class contributes at most $\ev+X_n<Y_n$ at $n\ge n_0$. The component indexed by $u=n$ gives the lower bound. Hence
+\[
+                  (1-2/L'_n)Y_n\le e_n(\HH)/p^n\le Y_n
+                              \qquad(n\ge n_0).
+\]
+
+\secpage{The limit set and identical marginal values}\label{distribution}
+Combining the two curves gives
+\[
+       \theta_n
+            =\frac{(1-1/n)t_n(b+X_n)+O(n^{-2})}
+                   {b+X_n+O(n^{-2})}
+            =(1-1/n)t_n+O(n^{-2}).
+\]
+The constants are uniform over all the choices in Theorem~\ref{program}. The common deterministic curve lies between $(b+1)p^n$ and $(b+2)p^n$. The comparison on page~\pageref{setup} gives the claimed product ratios. In fact the conclusion with $o(1)$ also holds for all sequences of powers $r_n\ge2$ with $r_n p^n\to0$. This proves Theorem~\ref{program}.
+
+\head{Arbitrary compact sets in the stated range.}
+For a nonempty compact $K\subset(3/4,1]$ take $c_0\in(3/4,\min K]$, put $c=\min K$, and choose $v_j$ in $K$ with subsequential limit set $K$. For example, concatenate finite $1/i$-nets of $K$ for $i=1,2,\ldots$. The nonexceptional sample sizes supply $c$, already in $K$. Thus the limit set is exactly $K$. This proves Theorem~\ref{mixed}.
+
+For two or more such sets with a common lower bound strictly greater than $3/4$, we can keep $\HH_0$, the law, the label space and the exceptional sequence fixed. The added components may differ. More generally, if $c,v_j$ are increased coordinate by coordinate, we may include the old components in the new class. Their risks are bounded by the new envelopes, so all conclusions still hold. This gives nested examples for any finite chain of such choices.
+
+\head{A growing number of tasks.}
+If $r_n p^n\to u\in(0,\infty)$ and along a subsequence $(X_n,t_n)\to(x,t)$, then
+\[
+                  D_{r_n}(n\mid\HH)\longrightarrow
+                                  1-\exp(-u t(b+x)).
+\]
+Indeed $r_ne_n\to u t(b+x)$ and $e_n\to0$. Apply the product comparison directly. The limiting one-task coefficient and the correction can therefore be separated even when the product has nonvanishing risk.
+
+\secpage{A two-point example with explicit parameters}\label{example}
+
+Set $k=4$, $p=1/200$, $c_0=c=4/5$, $n_0=100$ and $N_1=10^6$. Then $q=0.97$, $M=17$, $b=1.94$, $\ev=(199/200)(18/17)$, and
+\[
+             c_0(b+2)=3.152>\max\{\ev+2,b+1\}.
+\]
+Take $N_{j+1}=N_j^2$ and every $v_j=1$. The resulting product ratios have limit set $\{4/5,1\}$. A second class with $v_j=4/5$ for every $j$ has a convergent ratio and exactly the same deterministic marginal values. They can be taken nested by the preceding page.
+
+\head{Checking the thresholds.}
+For $n\ge100$, $(1-1/n)c_0(b+2)>\ev+2$ and $(1-1/n)c_0(b+1)>2$. The derivative comparison on page~\pageref{other} follows already from $1/99+2(\log 2)/(b+2)<\log 2$. At the starting index use $2^{1/10000}\le1+1/10000$. At any transition $N=N_j$, use
+\[
+         2^{1-1/N}\ge2(1-1/N),\qquad 2^{1/N}\le1+1/N.
+\]
+Thus $Y_{N-1}>3.1$ while $Y_N<3$. These inequalities require only the chord bound for $2^t$ on $[0,1]$ and $1/(1+x)\ge1-x$.
+
+\head{What changes in one step.}
+The table shows limiting coefficients after dividing each risk by $p^n$, as $j\to\infty$ in the class with all $v_j=1$.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Sample size & Deterministic & Randomized & Ratio\\\midrule
+$N_j-1$ & $3.940$ & $3.152$ & $0.8$\\
+$N_j$   & $2.940$ & $2.940$ & $1$\\
+$N_j+1$ & $2.940$ & $2.352$ & $0.8$\\\bottomrule
+\end{tabular}
+\end{center}
+Both raw risks continue to decrease. The change concerns the relative improvement that is possible in the product.
+
+\secpage{How to read the two transitions}\label{plot}
+
+For the example on page~\pageref{example} consider the five sample sizes $N_j+i$, $i=-2,-1,0,1,2$. The diagram gives the limits as $j$ grows. It shows the two different times at which the dominating vector problems change.
+
+\begin{center}
+\begin{tikzpicture}[x=2.23cm,y=2.2cm,font=\sffamily\small]
+\foreach \x in {0,...,4}
+  \draw[navy!12] (\x,0)--(\x,2.1);
+\foreach \y/\z in {0/2,1/3,2/4}{
+  \draw[navy!20] (0,\y)--(4,\y);
+  \node[anchor=east] at (-.05,\y) {\z};}
+\draw[navy,very thick] (0,1.94)--(1,1.94)--(2,.94)--(4,.94);
+\draw[teal,very thick,dashed] (0,1.152)--(1,1.152)--(2,.94)--(3,.352)--(4,.352);
+\foreach \x/\y in {0/1.94,1/1.94,2/.94,3/.94,4/.94}
+   \fill[navy] (\x,\y) circle (2.6pt);
+\foreach \x/\y in {0/1.152,1/1.152,2/.94,3/.352,4/.352}
+   \draw[teal,thick,fill=white] (\x,\y) circle (1.7pt);
+\node[navy,anchor=west] at (2.65,1.3) {Deterministic};
+\node[teal,anchor=west] at (.03,.83) {Randomized};
+\node[navy,anchor=east] at (4,2.28) {One-task risk divided by $p^n$};
+\begin{scope}[yshift=-3.6cm,y=11cm]
+\foreach \y/\z in {0/0.8,.2/1}{
+   \draw[navy!20] (0,\y)--(4,\y);
+   \node[anchor=east] at (-.05,\y) {\z};}
+\draw[copper,very thick] (0,0)--(1,0)--(2,.2)--(3,0)--(4,0);
+\foreach \x/\y in {0/0,1/0,2/.2,3/0,4/0}
+    \fill[copper] (\x,\y) circle (2.4pt);
+\foreach \x/\z in {0/{-2},1/{-1},2/0,3/1,4/2}
+    \node[anchor=north] at (\x,-.013) {$\z$};
+\node[anchor=north] at (2,-.057) {Sample size relative to $N_j$};
+\node[copper,anchor=east] at (4,.236) {Product ratio};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Only the marked points represent sample sizes. The lines show their order. At $N_j$ the component with the graph and vector dimension $N_j$ loses its vector contribution. The additional component with dimension $N_j+1$ can still attain the larger randomized coefficient. One observation later it too loses that contribution.
+
+This construction does not rely on an infinite number of candidates after a particular observation. In each component there are only finitely many targets and the first label identifies the component. Their sizes are unbounded across components. There can be no uniform bound on the expected number of compatible rivals at any fixed sample size here, by the interval theorem of~\cite{osc}.
+
+\secpage{Checks and scope}\label{checks}
+
+\head{Finite calculations.}
+From the project directory run
+\begin{verbatim}
+python3 -B search/fixed_limit_sets.py
+\end{verbatim}
+The program checks repeated-input probabilities for finite atomic laws, the graph assignments, the posterior success bounds in small vector spaces and the full-rank estimate by enumeration. It verifies rational threshold inequalities for the example and the order comparison for a collection of finite curves. These checks are independent of the proofs of the limits.
+
+\head{What the hypotheses do.}
+A countable alphabet leaves room for infinitely many distinguished components. Atoms can prevent a deterministic rule from sharing a single ambiguous observation between two targets as efficiently as a randomized rule. A nonatomic interval can supply arbitrarily many equally probable directions for different components. All input directions in this construction are deterministic functions of the observed test or training input. There is no auxiliary randomness in the observation rule.
+
+For a law without any atoms, even one column can use the order of the sample, with $n!$ distinct orders almost surely. Thus $\theta_n\to1$ whenever the risk stays positive. For a purely atomic law the consecutive-ratio argument applies. The examples with arbitrary compact limit sets use both types of mass.
+
+\head{Remaining scope.}
+The results leave open the precise restrictions on disconnected sets whose minimum is at most $3/4$. The proof does not give a single class producing all these limit sets. It gives a common law and a common deterministic curve for a family of different classes.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024. Question 1.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint, Theorem 2.2 and Appendix A.
+\bibitem{fixed} \emph{Deterministic learning at a fixed input distribution}. Companion draft, \texttt{fixed\_marginal.pdf}, pp.\ 1--7.
+\bibitem{osc} \emph{Oscillation at a fixed input law}. Companion draft, \texttt{fixed\_oscillation.pdf}, pp.\ 1--9 and 14--18.
+\end{thebibliography}
+\endgroup
+\end{document}
+

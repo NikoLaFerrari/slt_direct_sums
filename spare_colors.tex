@@ -1,0 +1,343 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Covering edges with a pseudocube of spare colors},
+pdfsubject={Graph bounds on the DS dimensions of powers}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Covering edges with a pseudocube of spare colors}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Covering edges with a pseudocube\\[2pt]of spare colors\par}
+\vspace{4mm}
+\newcommand{\capG}{\operatorname{cap}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+
+We study the ordinary Daniely--Shalev-Shwartz dimension $P_r(H)=\DS(H^{\otimes r})$ of independent powers of a single class. A covering problem on graphs gives both upper bounds and constructions.
+
+\begin{theorem}\label{top}
+For integers $k\ge3$ and $t\ge2$ there is a finite class $H_{k,t}$ of dimension two with
+\[
+           \boxed{\quad\lim_{r\to\infty}\frac{P_r(H_{k,t})}{r}
+                   =3-\frac{2t}{(k+1)t+1}.\quad}
+\]
+Equality with the limiting rate holds at every multiple of $(k+1)t+1$. The upper and lower bounds on page~\pageref{rate} determine the other powers to within one position.
+\end{theorem}
+
+\begin{theorem}\label{four}
+The four-color example of~\cite{four} has limiting rate $27/11$. The same rate holds exactly at every multiple of eleven.
+\end{theorem}
+
+\begin{theorem}\label{gap}
+The class $H_{2,4}$ has $P_{14}=33$. The class $H_{2,5}$ has $P_{17}=40$. Thus for $2\le r\le14$ and for $r=17$ the possible dimensions at power $r$ for a class of dimension two are exactly
+\[
+                      \{r,r+1\}\cup\{2r,2r+1,\ldots,3r-1\}.
+\]
+\end{theorem}
+
+The construction uses an ordinary input pair for every edge of a graph. At a critical row of a product witness, a spare factor must be ready to occupy a particular pair when its owner releases it. The spare factors have independent color moves, with possibly correlated choices. This leads to a covering problem that can be studied separately from DS dimension.
+
+The product question is due to~\cite{colt}. The local rule derives from the tag and slot construction of~\cite{many}. We use the square and replacement lemmas in~\cite{four}. The rest of the counting argument is given here.
+
+\secpage{A covering problem for a graph}\label{cover}
+
+A pseudocube on $b$ positions is a nonempty finite set of rows such that every row has a neighbor differing at each specified position alone. In particular every nonempty line, with all but one entry fixed, has size at least two.
+
+Take a finite loopless multigraph $G$ on at least two vertices. In each of $b$ coordinates take a copy of $G$. Give some edges in that copy distinct names from a common set of $m$ names. The same name can occur on different edges in different copies. At most one edge in a given copy bears a particular name.
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1cm,thick,font=\small]
+\foreach \x/\lab in {0/1,3/2}{
+ \coordinate (A) at (\x,0);
+ \coordinate (B) at (\x+1.6,0);
+ \coordinate (C) at (\x+.8,1.3);
+ \draw[navy] (A)--node[below] {$i$} (B)--node[above right] {$j$} (C)--node[above left] {$k$} (A);
+ \foreach \z in {A,B,C}\node[fill=navy,text=white,circle,inner sep=2pt] at (\z){$\z$};
+ \ifnum\lab=1 \draw[teal,line width=1.5pt] (A) circle (5.8mm);
+ \else\draw[teal,line width=1.5pt] (C) circle (5.8mm);\fi
+}
+\end{tikzpicture}\\
+\small The row $(A,C)$ covers all three names. All six ordered pairs of\\
+\small distinct vertices form a pseudocube with this property.
+\end{center}
+
+A row of vertices \emph{covers} a name if in some copy its vertex is an endpoint of the edge carrying that name. Let $\capG_G(b)$ be the largest $m$ for which a pseudocube of vertex rows covers all $m$ names at every row. Take $\capG_G(0)=0$.
+
+\head{Lower bound.}
+For a subgraph on $q$ vertices with $M$ edges use $q-1$ copies with identical names on those edges. All ordered tuples of distinct vertices work. They miss just one vertex, so they cover every edge. In each coordinate one can switch to the missing vertex. In particular
+\[
+           \capG_G(q-1)\ge M,\qquad
+           \capG_G(b+c)\ge\capG_G(b)+\capG_G(c).
+\]
+The second inequality uses disjoint sets of names in independent groups.
+
+\secpage{Two deletions and an exact formula}\label{delete}
+Let $U_j$ be the set of vertices occurring in coordinate $j$ of a covering pseudocube.
+
+\head{Discard incomplete edges.}
+In each copy retain only named edges with both endpoints in $U_j$. Coverage still holds. Indeed if a name is lost at a row, go through its occurrences with a single available endpoint. Whenever the current vertex is that endpoint, change it alone. Earlier coordinates are undisturbed. This would produce a row missing the original name.
+
+\head{Freeze one vertex.}
+One may now fix any coordinate $j$ at any $v\in U_j$ and discard the names met by $v$ in that copy. The slice on the remaining coordinates is a pseudocube and covers all remaining names. The cost in lost names is at most the degree of $v$ in the retained graph. The operations can be repeated after any restriction.
+
+\head{The graph $G_{k,t}$.}
+Use a path on $t$ vertices and an additional vertex $H$. Join each endpoint of the path to $H$ by $k$ edges and each internal vertex to $H$ by $k-1$ edges. Here $k\ge1$ and $t\ge2$. There are $kt+1$ edges. The path vertices all have degree $k+1$.
+\begin{center}
+\begin{tikzpicture}[thick,x=1.35cm,y=1.12cm,font=\small]
+\coordinate (H) at (1.5,1.75);
+\draw[teal] (0,0)--(3,0);
+\foreach \i/\m in {0/2,1/1,2/1,3/2}{
+ \draw[navy] (\i,0)--(H);
+ \ifnum\m=2 \draw[navy] (\i,0) to[bend left=12] (H);\fi
+ \node[fill=teal,text=white,circle,inner sep=2pt] at (\i,0) {$v_{\the\numexpr\i+1\relax}$};
+}
+\node[fill=navy,text=white,circle,inner sep=2pt] at (H) {$H$};
+\end{tikzpicture}\\
+\small $G_{2,4}$ has nine edges. Four spares can cover all nine.
+\end{center}
+
+\begin{theorem}\label{fan}
+For all $b\ge0$ one has
+\[
+               \boxed{\quad\capG_{G_{k,t}}(b)=kb+\fl{b/t}.\quad}
+\]
+\end{theorem}
+
+For $k=1$ the graph is a cycle. For $t=2$ this recovers the graph in~\cite{three}.
+
+\secpage{How to make one deletion pay for the next}\label{cascade}
+\begin{proof}[Proof of Theorem~\ref{fan}]
+In groups of $t$ coordinates use all $kt+1$ edges as on page~\pageref{cover}. Each leftover coordinate covers $k$ new names with a pair of vertices joined by $k$ edges. This proves the lower bound.
+
+For the converse, observe that in a copy on at least two available vertices, minimum degree greater than $k$ forces \emph{every} edge of $G_{k,t}$ to be available and named. Indeed some path vertex is present. Every incident edge at it must be present. Propagating along the path requires every path vertex and every incident edge there, which gives the claim.
+
+Induct on $b$ starting with zero. In a counterexample discard any excess names so that exactly
+\[
+                            m=kb+\fl{b/t}+1
+\]
+remain. Discard incomplete edges. If any available vertex in any copy has degree at most $k$, freeze it and apply induction. This would give at most $k+k(b-1)+\fl{(b-1)/t}<m$ names. Consequently all $b$ copies use every edge. Since $m\ge kt+1$, one has $b\ge t$.
+
+Some name occurs in at least $t$ copies. Otherwise
+\[
+    b(kt+1)\le(t-1)m\le(t-1)(kb+b/t+1)< b(kt+1),
+\]
+where the last difference is $kb+b/t-(t-1)>0$.
+
+Freeze one of these copies at a path endpoint of the edge carrying this name. This means an endpoint lying on the path, possibly an internal path vertex. The cost is $k+1$. The name is now discarded and its edge unavailable for counting in every other copy that carried it. Freeze $t-1$ such copies in succession. Each has a vertex of degree at most $k$ by the initial observation. Later deletions cannot restore an edge. Induction therefore gives
+\[
+       m\le(k+1)+(t-1)k+k(b-t)+\fl{(b-t)/t}=kb+\fl{b/t}.
+\]
+This final contradiction proves the result.
+\end{proof}
+
+The proof uses only the individual moves in the pseudocube. It permits arbitrary correlations among the vertex choices and arbitrary renamings of the edges across coordinates.
+
+\secpage{From the graph to dimensions}\label{class}
+We recall the class $H(G)$ of~\cite[pages 2--6]{four}. For every edge of $G$ use two inputs, its tag and its slot. Add a color input and a constant input. A blank row has a vertex color and zeros at all ordinary inputs. An occupied row uses one edge $i=vw$ and has zeros on all other pairs. Its nonblank pair and color use the following table, with a different red $R_i$ per edge.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Tag & Slot & Color\\\midrule
+$a$ & $0,1$ & $R_i,v$\\
+$b$ & $0,2$ & $R_i,w$\\
+$c$ & $1,3$ & $R_i,w$\\
+$d$ & $2,3$ & $R_i,v$\\
+$e$ & $1,2$ & $v,w$\\
+$f$ & $1,3$ & $v,w$\\\bottomrule
+\end{tabular}
+\end{center}
+For each tag the slot and color choices are independent. There are $24|E|+|V|$ functions and $2|E|+2$ inputs. With at least one edge the marginal and square dimensions are two and four~\cite[Lemma 3 and page 2]{four}. Write $H_{k,t}=H(G_{k,t})$.
+
+\head{Lower bound.}
+For a subgraph on $q$ vertices with $M$ edges use $l=M+q-1$ copies, align the $M$ pairs across all copies and give each copy a private color position with constants elsewhere. Assign a different owner to each pair. The $q-1$ unused factors are blank at distinct vertex colors. Keep all assignments and legal rows of this form.
+
+Each slot and every color can move. A tag has a move except at a zero slot with vertex color. There the pair can be transferred to a spare at the owner's color, or at the other endpoint if that color was missing. The owner becomes blank, preserving the distinct spare colors. Only the joint tag changes. Thus
+\[
+                          P_l\ge 3l-2(q-1).
+\]
+Groups can be combined with constants on the inputs of other groups. Each additional factor on its own contributes two positions. This is the construction of~\cite[page 3]{four}.
+
+\secpage{The upper bound from covering}\label{bridge}
+Fix an $n$-position product pseudocube in $r$ copies. If a participating marginal row has at most two movable positions, fix that row and delete those positions. Moves at all remaining positions preserve the fixed marginal. Thus the remaining factors have a witness on at least $n-2$ positions. Repeat until every participating marginal row has at least three moves or there are no factors left.
+
+For now assume no removal was needed. Use the row choice in~\cite[pages 4--6]{four}. Each occupied factor has its current pair and its color queried just once apiece. Its support is these three positions, counting a slot even at value zero. A blank has just the color position as support. Choose a joint row minimizing the number $b$ of blanks, then the number of blanks whose color is in another support. Call all other blanks private. The supports cover the $n$ positions since a move elsewhere would have to activate a blank. The excess number of incidences is
+\[
+                           e=3r-2b-n\ge0 .
+\]
+
+Join factors with overlapping supports. Let $S$ count isolated occupied factors and $D$ count components of two occupied factors with one overlap. All other components with $u$ occupied factors have at least $2u/3$ excess incidences, by connectivity for $u\ge3$ and the definition of the exceptions for $u\le2$. Thus
+\[
+           r-b\le S+\tfrac32 e+\tfrac12D,\qquad D\le e.
+\]
+
+\head{A covering problem inside the witness.}
+Fix all occupied and nonprivate factors. Keep the private blanks blank. Their colors form a pseudocube since a move at a private color must change just that color, by minimality of $b$. Each such row still attains both minima.
+
+Give a name to each isolated occupied factor. In a private blank copy name an edge by that factor when its tag and slot are queried once each and use precisely that factor's two ordinary positions, possibly reversed. This is unambiguous in both directions. By the aligned replacement lemma~\cite[Lemma 4]{four}, every name must be met at every row. Briefly, force the isolated owner to release at a zero slot. At that step or at the ensuing slot move a blank must activate. When the blank count returns to its minimum, its pair must cover exactly the two vacated positions. The second minimum makes the activating blank private. Hence $S\le\capG_G(b)$, even with only the private blanks counted in the argument.
+
+\secpage{A two-parameter family of limiting rates}\label{rate}
+Put $\lambda_r=3r-P_r(H_{k,t})$, $L=(k+1)t+1$ and
+\[
+                          F(w)=(k+1)w+\fl{w/t}.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{top}]
+Take $k\ge3$. At a row as on page~\pageref{bridge} the covering formula gives
+\[
+           r\le b+kb+\fl{b/t}+2e=F(b)+2e.
+\]
+Write $\lambda=3r-n=2b+e$. Since $F(w+1)-F(w)\ge4$,
+\[
+                     r\le F(\fl{\lambda/2})+2(\lambda\bmod 2).
+\]
+This holds for any witness. Each removal on page~\pageref{bridge} decreases the number of factors by one and the loss by at least one, and the right side increases by at least two at each unit increase in loss. Zero factors have zero dimension. In particular $r\le\lambda L/(2t)$.
+
+Page~\pageref{class} applied to the full graph gives $P_L\ge3L-2t$. Repetition gives equality in the rate bound at all multiples of $L$. Filling a remainder by private squares costs at most $L-1$ further loss, proving the limit.
+\end{proof}
+
+\head{Integer rounding.}
+For the unique $w\ge0$ with $F(w)\le r<F(w+1)$ put $j=r-F(w)$. Then
+\[
+\begin{array}{c|ccccc}
+j & 0 & 1 & 2 & 3,\ldots,F(w+1)-F(w)-1\\ \hline
+\lambda_r & 2w & 2w+1 & 2w+1\text{ or }2w+2 & 2w+2
+\end{array}
+\]
+Indeed use $\fl{w/t}$ full groups of $L$ factors and $w\bmod t$ groups of $k+1$ using parallel edges alone. This attains $F(w)$ factors at loss $2w$. One further factor gives loss one more. For $2\le j\le k+1$ use $j-1$ parallel edges and one spare, adding exactly two to the loss. The inequality above gives the reverse bounds in the table.
+
+The graph for $t=2$ admits the sharper formula with loss $2w+2$ at $j=2$~\cite{three}. The argument here leaves that rounding question open in general.
+
+\secpage{A small-degree application}\label{small}
+\begin{proof}[Proof of Theorem~\ref{gap}]
+Take $k=2$ and $t=4$ or $5$. The full graph uses $L=3t+1$ factors at loss $2t$. Appending one more factor gives $r=3t+2$ at loss $2t+1$. Suppose instead that loss at most $2t$ is possible.
+
+Remove $h$ factors as on page~\pageref{bridge}, reaching $r'=3t+2-h$ factors with loss at most $2t-h$. In particular $r'>0$. Write $o$ for the number of nonprivate blanks at the chosen row. By Theorem~\ref{fan},
+\[
+  S\le 2(b-o)+\fl{(b-o)/t},\qquad e\le 2(t-b)-h.
+\]
+If $b=t$, then $h=e=0$ and $r'\le3t+1$, impossible. Thus $b<t$. Substitution in the component bound gives
+\[
+          3t+2-h\le b+2(b-o)+\tfrac32(2t-2b-h)+D/2,
+          \qquad D\ge4+h+4o.
+\]
+If $o>0$, then $D\ge8$ and $e\ge D+1$ since some overlap is outside the double components. But $e\le2(t-b)\le8$. Hence all blanks are private.
+
+Choose a path color at each blank, changing it if necessary. This can be done in succession since every blank has an alternative and only $H$ is outside the path. Each then has at most three possible tag activations. Every double component needs such a contact within its positions, since otherwise freezing the other factors would leave five positions in a square. Each isolated actor also needs a contact. Distinct components use distinct positions, so $S+D\le3b$. Using $S\le2b$ gives
+\[
+         r'\le b+\tfrac32e+\tfrac12(S+3b)
+                \le3t+\tfrac12b-\tfrac32h .
+\]
+Thus $b\ge4+h$. Yet $e\ge4+h$ and $e\le2(t-b)-h$ give $b\le t-2-h$, impossible for $t\le5$.
+
+The earlier spectrum through $r=13$ is in~\cite{four}. For $r=14,17$ the previous formulas supply all gains except $5,6$ respectively, as checked on page~\pageref{tests}. This proves the assertion.
+\end{proof}
+
+\secpage{The four-color graph}\label{fourproof}
+Let $G$ be $K_4$ with the two edges of a perfect matching doubled. Call those parallel edges strong and the other four edges weak. Call the matching neighbor of a vertex its mate.
+
+\begin{lemma}\label{capfour}
+Consider any covering pseudocube on $b$ copies of $G$ with $S$ names. At any row let $d_j$ be the number of named edges met by the vertex in copy $j$. Put $u=\sum_j(4-d_j)$. Then
+\[
+                               3S+u\le8b .
+\]
+\end{lemma}
+\begin{proof}
+A name is sole at $j$ if met there alone in this row. Let $s_j$ be their number. Any permitted change at $j$ alone must retain every sole name. Thus $s_j\le2$. Say $j$ is full when $s_j=2$. In that case both strong edges are sole and a change at $j$ must go to its mate.
+
+\head{Claim.}
+Fix $j$. Count the names met exactly twice, at $j$ and at a full copy $k\ne j$. Their number is at most $2-s_j$.
+
+Change $j$ to any permitted alternative. Among these names it retains at most $2-s_j$ if moving to its mate and at most $1-s_j$ otherwise. This uses the multiplicity between the two vertices and the $s_j$ retained sole names.
+
+If it loses such a name, that name becomes sole at $k$, on a weak edge since $k$ was full. A permitted move of $k$ now has to go along that weak edge. So neither former strong sole name of $k$ can still be sole. Both must have been newly met by $j$.
+
+The change at $j$ cannot lose two of the counted names with the same $k$, since then $k$ would have two weak sole names. Nor can it lose two with different $k$'s, since that would require four newly met names and a change at $j$ introduces at most three.
+
+If $j$ moved to its mate, both newly met names needed for a loss are on weak edges in $j$. Now change $k$ along its forced weak edge. This makes both of those names sole at $j$, impossible. Thus a mate move loses none and any other move loses at most one, proving the claim.
+
+\clearpage
+\head{Counting.}
+Write $T$ for the number of full copies and $A=\sum_j(2-s_j)$. If $n_i$ copies meet name $i$, put $E=\sum_i\max(n_i-2,0)$. Counting each sole name a second time gives
+\[
+                 2S=6b-A-u-E,\qquad T\ge b-A .
+\]
+Each full copy has two remaining incidence slots after its two sole names. Unused slots contribute at most $u$. Slots meeting a name of multiplicity two contribute at most $A$, by counting at the other copy using the claim. Those of multiplicity at least three contribute at most $3E$, since $n\le3(n-2)$ there. Thus
+\[
+                        2b\le2T+2A\le u+3A+3E .
+\]
+Combining the two displays gives $3S\le8b-u$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{four}]
+Return to the row of page~\pageref{bridge}. Include the nonprivate blanks as copies with no names, giving them independent dummy color choices for the covering argument. Then $u\ge D$. Indeed every double component needs a contact from a blank, and a contact reaching that component cannot be one of the aligned contacts to an isolated actor. The four blank incidences in a dummy copy are all available for this count.
+
+Consequently
+\[
+ r\le b+\frac{8b-D}3+\frac32e+\frac D2
+                 \le \frac{11}3b+\frac53e .
+\]
+With $\lambda=3r-n$ this gives
+\[
+                     3r\le11\fl{\lambda/2}+5(\lambda\bmod 2).
+\]
+Each removal of a factor with at most two moves decreases the left side by three and the right side by at least five. Thus the bound holds without the minimum-move assumption. It gives $\lambda\ge6r/11$, or $P_r\le27r/11$.
+
+The eleven-factor construction on page~\pageref{class} uses all eight edges and three spares, and attains 27. Combining copies and appending private squares proves the limiting rate and all the stated equalities.
+\end{proof}
+
+For the pure covering problem the same construction gives $\capG_G(3)=8$, so the limiting ratio $\capG_G(b)/b$ is $8/3$.
+
+\secpage{Checks and further questions}\label{tests}
+
+For the two new powers, the gains $P_r-2r$ already supplied by~\cite{powers,windows,three} are shown below. The parameters in those formulas range from 2 through $r$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Power & Previous positive gains & Added here\\\midrule
+14 & $1,\ldots,4$ and $6,\ldots,13$ & $5$\\
+17 & $1,\ldots,5$ and $7,\ldots,16$ & $6$\\\bottomrule
+\end{tabular}
+\end{center}
+The examples use 221 functions on 20 inputs for $t=4$ and 270 functions on 24 inputs for $t=5$. The companion program \texttt{search/spare\_colors.py} checks the marginal triples, the local moves for every spare color set, the degree deletion rule on small graphs, the rounding inequalities and the displayed gains. It also checks the local alternatives in the four-color proof.
+
+\head{A question about the graph.}
+For a graph $G$, does the limiting ratio $\capG_G(b)/b$ always equal the maximum of $|E(J)|/(|V(J)|-1)$ over its subgraphs on at least two vertices? Disjoint groups give the lower bound. The limit exists by superadditivity and the trivial degree bound. The two graph families in this note meet the proposed bound. An upper bound for this covering problem would still need to account for overlapping supports in the power problem.
+
+\head{Proof status.}
+These are written proofs. The earlier Lean theorems for ordinary DS dimension of products cover the general extremal interval, independently of the results here.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. 2024.
+\bibitem{many} \emph{Sharp bounds for the DS dimension of finite products}. Companion draft, \texttt{many\_ds\_products.pdf}.
+\bibitem{powers} \emph{Powers of a single DS class}. Companion draft, \texttt{ds\_powers.pdf}.
+\bibitem{windows} \emph{Moving windows and exact delays in powers of a DS class}. Companion draft, \texttt{cycle\_windows.pdf}.
+\bibitem{three} \emph{Three colors for the spare factors in a power of a DS class}. Companion draft, \texttt{gated\_pairs.pdf}.
+\bibitem{four} \emph{The missing value at the twelfth power of a DS class}. Companion draft, \texttt{four\_color\_pairs.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

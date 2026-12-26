@@ -1,0 +1,35 @@
+\secpage{A class at exactly one above the anchored sum}\label{cycle}
+On the positive integers let $C$ consist of the indicators of all initial and final segments, including the empty and full sets. For $k\ge1$ put
+\[
+           C_k=\{x\mapsto(c_1(x),\ldots,c_k(x)):c_i\in C\}.
+\]
+The $k$ bits here are evaluated on a single input. In the $r$th power there are $r$ independently selected inputs.
+
+\begin{theorem}\label{token}
+For every $k,r\ge1$ we have $\DS(C_k)=k+1$, $A(C_k)=k$ and
+\[
+                             \DS(C_k^{\otimes r})=kr+1 .
+\]
+Restricting to the first $kR+1$ integers gives the same conclusion for $1\le r\le R$.
+\end{theorem}
+\begin{proof}
+Fixing one bit on a specified input in $C$ leaves dimension at most one. For any two further inputs, one of the forbidden patterns $010$ and $101$ in sorted order has the specified bit. A binary pseudocube on the two inputs would require all four pairs. Therefore each slice of $C_k$ is a restriction to the diagonal of a product of $k$ classes of dimension at most one, so its dimension is at most $k$. Fixing one full product label shows that the power has dimension at most $kr+1$.
+
+For the converse set $m=kr+1$ and query the $m$ diagonal inputs $(i,\ldots,i)$ for $1\le i\le m$. The $2m$ binary rows of $C$ on these inputs form a cycle. Start at the all-zero row and flip bits $1$ to $m$ in order twice. Project this cycle onto a cycle of length $m$ by identifying antipodal vertices. Its edges are still labeled $1,\ldots,m$ in order. When $m=2$, use two parallel edges.
+\begin{center}
+\begin{tikzpicture}[scale=.90,font=\small]
+\foreach \x/\lab in {0/1,1/2,2/3,3/4,4/5}{
+ \coordinate (v\x) at ({90-72*\x}:1.15);
+ \coordinate (w\x) at ($(v\x)+(5,0)$);}
+\foreach \x/\y/\lab in {0/1/1,1/2/2,2/3/3,3/4/4,4/0/5}{
+ \draw[navy,thick] (v\x)--node[fill=white,inner sep=1pt]{\lab}(v\y);
+ \draw[navy,thick] (w\x)--node[fill=white,inner sep=1pt]{\lab}(w\y);}
+\foreach \p/\u in {v0/A,v1/B,v2/C,v4/D,w0/A,w1/C,w2/B,w4/D}
+  \node[circle,fill=teal,text=white,minimum size=5.5mm,inner sep=.5pt] at (\p){\u};
+\foreach \p in {v3,w3} \node[circle,draw=teal,fill=white,minimum size=5.5mm] at (\p){};
+\draw[thick,->,copper] (1.7,0)--node[above]{flip $2$}(3.3,0);
+\end{tikzpicture}
+\end{center}
+Put the $kr$ named bits at distinct vertices of the shorter cycle, with an arbitrary lift of each to the longer one. There is one vacancy. To change position $i$, move every bit at an endpoint of edge $i$ across that edge, lifting the step. At least one bit moves. Two bits exchange places if both endpoints are occupied. The new positions are distinct and only entry $i$ changes. This proves the lower bound. Taking $r=1$ and pinning one entry gives $A(C_k)=k$.
+\end{proof}
+

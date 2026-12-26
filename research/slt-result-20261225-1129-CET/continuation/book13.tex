@@ -1,0 +1,23 @@
+\pg[0]{obstructions}{Earlier search}{What remains useful from the search}
+Before a construction was known, the aim was to exclude an eight-input product of two dimension-three classes. The restrictions found then describe how complicated a successful example must be. None of these restrictions contradicts the present example.
+
+\hd{Labels and rows}
+For an eight-position joint witness $W$, one position must use at least five distinct ordered pairs of labels, with neither coordinate projection injective. Even if one position has an arbitrary alphabet, the other seven cannot all use the four symbols
+\[
+                    (0,*),\quad (1,*),\quad (*,0),\quad (*,1)
+\]
+up to separate relabeling. These results concern the pairs actually used by $W$.
+
+The volume estimate for a witness on $m$ positions whose two marginal dimensions sum to $s<m$ gives
+\[
+                      |W|\ge4\cdot 2^m\,2^{m-s-1}.
+\]
+Fix a joint symbol at the position with at least five choices. Each slice still has seven positions and $s\le6$, hence at least 512 rows. In particular $|W|\ge2{,}560$. The alphabet and volume arguments use finite computations.
+
+\hd{A parity test}
+A subset is even if it meets every line in an even number of rows. A pseudocube on $m$ positions with no nonempty even subset needs at least $(43/16)2^m$ rows. A 43-row example on four ternary inputs attains equality. Multiplying by binary cubes preserves the property.
+
+\hd{Symmetry has a cost}
+A row-transitive table of dimension at most three on at most eight inputs has at most four moves per row. The \go{bounds}{five-move requirement} therefore excludes transitivity on either participating marginal. Other tests using orbits, squares, private inputs and cycle spaces are indexed in the catalogue.
+\seealso{\paper{four_label_bound}{Labels}\enspace /\enspace \paper{volume_four}{Volume}\enspace /\enspace\paper{parity_size}{Parity}\enspace /\enspace\paper{orbit_bound}{Symmetry}\enspace /\enspace\go{catbuild}{Early constructions}}
+

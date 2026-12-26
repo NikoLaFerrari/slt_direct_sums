@@ -1,0 +1,17 @@
+\secpage{Two finite ingredients for the construction}\label{components}
+Here we use the three-corner theorem and diagonal theorem proved in~\cite[Theorems 4 and 5]{corners}. The following are their precise roles. Each ingredient supplies two finite sets and prescribed ordered tuples of distinct elements on each side.
+
+\head{Between tracks.}
+For any palette size $p$, the first ingredient supplies ordered pairs. There is a fixed four-coloring on the product of the two sets which is nonconstant on every product of two prescribed pairs. For \emph{every} $p$-coloring on the same product there are prescribed pairs whose three corners $00,01,10$ have one color.
+
+\head{Within a track.}
+For $q$ letters, the second ingredient supplies ordered $q$-tuples. There is a fixed coloring with $c(q)$ colors, independent of $p$, whose color classes on every product of two prescribed tuples are functional in one direction. For \emph{every} $p$-coloring there are prescribed tuples whose $q$ diagonal entries all have one color. In either ingredient a $p$-coloring of only one side therefore admits a monochromatic tuple.
+
+\head{Sites and symbols.}
+Fix one diagram with $r$ tracks and an integer $d\ge1$. Choose a finite loopless directed graph on $L$ sites with no opposite arcs, in which any at most $rd$ sites have a common out-neighbor. A large random tournament suffices by a union bound. At each site associate a symbol to each letter of each track. A symbol is a vector of public entries. The indexing letter is private. A configuration chooses all the ordered tuples below.
+\begin{itemize}
+\item For every pair of distinct tracks, in a fixed order, every ordered site pair $i,j$ and every test in Section~\ref{cuts}, use a separate first ingredient. Its chosen pairs $(u_0,u_1)$ and $(v_0,v_1)$ supply entry $u_{\1_{h\in A}}$ at letter $h$ on the first track at $i$, and $v_{\1_{l\in B}}$ at letter $l$ on the second at $j$.
+\item For each track and every ordered site pair $i,j$ use a separate second ingredient. The two chosen tuples assign their entries by letter at $i$ and $j$, using separate entries even when the sites coincide.
+\end{itemize}
+
+Choose an integer $M$ large enough to encode a table of lists for every site pair and every vector of fixed colors for any one pair of tracks. The track identities will be known. This bound depends only on the diagram, $L$ and the small palettes.

@@ -1,0 +1,27 @@
+\newpage
+\section*{Remaining cases with four joint labels or fewer}\label{pg:current}
+
+\textbf{What the reductions leave.}
+For each factor there must be at least four positions with more than two labels. This statement has no cap on the joint alphabet. Under the four-label cap, if a factor has exactly four such positions, then it has no constant positions. This follows by combining pages~\pageref{pg:mixedtwo} and \pageref{pg:mixedthree} with the requirement of at least six nonconstant positions.
+
+The counts below continue the table on page~\pageref{pg:small}. The headings 6, 7 and 8 give the number of positions using four joint labels. The first group counts profiles before erasure. The second counts their distinct reduced images. Each surviving original profile passes the tests at every possible erasure.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Original}&\multicolumn{4}{c}{Reduced}\\
+Four-label inputs&6&7&8&Total&6&7&8&Total\\
+\midrule
+After page~\pageref{pg:charge}&448&3,119&4,340&7,907&154&519&598&1,271\\
+Also page~\pageref{pg:mixedtwo}&340&2,303&3,305&5,948&140&471&558&1,169\\
+Also page~\pageref{pg:disjointend}&340&2,303&3,304&5,947&140&471&557&1,168\\
+Also page~\pageref{pg:onebbend}&340&2,303&3,303&5,946&140&471&556&1,167\\
+Also page~\pageref{pg:mixedcheck}&286&1,899&2,696&4,881&102&355&468&925\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Reproduction.}
+The profile enumeration is in \texttt{search/normalize\_profiles.py}. It reproduces both sets of counts and exports the last reduced list. Earlier exports remain available for comparison. The checker on page~\pageref{pg:mixedtwo} takes no arguments. The one on page~\pageref{pg:mixedcheck} takes the corresponding text file of integer prices and writes the list of residual cases to standard output. Pass that list and the path to \texttt{drat-trim} to the Python verifier. The ordered commands and file names are in \texttt{laptop\_search.md}.
+
+\textbf{Scope.}
+The remaining profiles are candidates for the allowed labels at each input. A witness still needs a nonempty selection of joint rows with every move present and both dimensions at most three. The count proves no existence assertion. Larger joint alphabets are outside this enumeration. The unrestricted maximum for two factors of dimension three remains either seven or eight.

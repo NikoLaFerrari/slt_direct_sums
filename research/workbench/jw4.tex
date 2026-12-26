@@ -1,0 +1,16 @@
+\secpage{Combining the two constructions}\label{parts}
+We prove sufficiency. We recall exactly the properties of the finite constructions used below. Each finite stage has finitely many tracks on separate domains. A concept occupies one track and is undefined elsewhere. Each track belongs to one marginal type $i$. Use labels in $[a_i]$.
+
+At stage $j\ge1$ choose an integer $M_j$ at least one and large enough to index all earlier finite-stage concepts, including their track identities. Use a strictly increasing cutoff $T_j$ greater than $j$ and the total number of earlier finite-stage concepts. We interleave two kinds of stages.
+
+\head{Stages for $p$.}
+Visit each $u\in\U$ infinitely often. Use the delayed blocks of~\cite[Appendix C.3]{wang} in the simultaneous form of~\cite[page 14]{caps}, with exponent $j$. For each $i$ with $u_i>1$ there is a track on $u_i$ labels. At some common input size bound $L$, width $u_i-1$ requires more than $(L+1)^j$ predictors on a restriction to at most $L$ inputs in each such track.
+
+\head{Stages for $b$.}
+Visit each nonempty projection of each $D_n$ infinitely often. For this diagram use the finite construction of~\cite[pages 7--14]{all}, with budget $j$ records and $2^j$ states. Its tracks correspond to the positions of the diagram, with the associated types. On a product using every track once, the stage defeats every decoder of those budgets and width less than the size of the diagram. Each track on $t$ inputs has a single-label cover of size at most $1+(a_i+1)t$ by the sparse version of that construction.
+
+\head{Shared properties.}
+In either kind, a nonempty sample on one track admits exact prediction by a uniformly bounded message or can transmit \emph{any} index in $[M_j]$ by a uniformly bounded number of actual records and states. The exact option is available for every sample of size at most $T_j$. These assertions use the sink or directed cycle alternatives in the two constructions. The girth can be increased to exceed $T_j$. For diagram stages increase $M_j$ as needed for every pair table before choosing the large palettes. This order of choices is allowed by~\cite[pages 9--11]{all}.
+
+At a diagram stage one coordinate in the transmission case suffices to send a table for every pair of occurrences using that stage. For any choices of those occurrences, including repeats, the resulting lists have width at most the size of the diagram projected to the represented tracks~\cite[page 13]{all}. Use one consistent template for each occurrence throughout.
+

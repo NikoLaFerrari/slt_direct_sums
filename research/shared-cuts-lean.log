@@ -1,0 +1,6 @@
+Lean (version 3.51.1, commit cce7990ea86a, Release)
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+theorem ds.shared_cuts : Π {U W I L : Type}, Π x : I -> W -> U, Π lab : I -> U -> L, (Π i j : I, i ≠ j -> ds.shared.tests (x i) (x j)) -> function.injective (λ w : W, λ i : I, lab i (x i w)) -> nonempty W -> ds.shared.three W -> Exists (λ h : W -> U, (Π i : I, ds.shared.varies (x i) -> x i = h) /\ function.injective (λ w : W, λ i : subtype (λ j : I, ds.shared.varies (x j)), lab (subtype.val i) (h w)))
+checked 138 declarations

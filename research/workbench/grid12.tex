@@ -1,0 +1,27 @@
+\secpage{The gain from a proper overlap}\label{middle}
+In the middle regime suppose $1\le h<g$. As on the preceding page first replace different branches in a shared factor by independent masks. Fix both choices of levels or missing sets. Write $t=h/g$, $w=\min(t,1-t)$, and let $u$ be the sum of the second tuple's $\xi_i/g$ over the $h$ common branches. Then $|u-t|\le\eta w$, using the complementary sum as well.
+
+Expose the first tuple and all data of the common branches, including any different levels used by the second tuple. The first core union has its prescribed value with probability $2^{-L}$. For the second tuple, the common cores must cover some $d$ positions within its required union, with $d\le(\alpha(u)+\varepsilon)s$. The other pools are independent of what was exposed. Their union has per-position probability $1-2^{-(1-u)}$.
+
+With $z=2^{1-u}-1$, the probability of completing the second core union, if it needs $s'$ positive points in total, is
+\[
+                    2^{-(1-u)(L-d)}z^{s'-d},
+             \qquad s-g\le s'\le s .
+\]
+Taking logs of the joint bound relative to $2^{-2L}$ gives at most
+\[
+ uL+s\big((1-z)\log(1+z)+z\log z\big)
+           +\varepsilon s\log((1+z)/z)+g\log(1/z),
+\]
+since $\alpha(u)=1-z$. The crucial term is strictly negative. In fact
+\[
+ (1-z)\log(1+z)+z\log z
+       \le-\frac{z(1-z)}{8\ln2}\le-\frac{u(1-u)}8 .
+\]
+The two arguments have weighted mean one and variance $z(1-z)$. Use the tangent at one with the second derivative of $\ln$ at most $-1/4$ on $(0,2]$. Also $z\ge(1-u)\ln2$ and $1-z\ge u$.
+
+Now $u(1-u)\ge0.49w$, $s\ge L/8$ and $\log((1+z)/z)\le 5\ln(eg)$. Since $w\ge1/g$, the log ratio is at most
+\[
+                          tL-0.005wL+O(g\log g).
+\]
+Summing over the two choices of levels or missing sets replaces the baseline $2^{-2L}$ by $J^2$. No assumption that common branches use the same level was necessary.

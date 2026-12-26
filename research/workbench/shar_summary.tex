@@ -1,0 +1,19 @@
+\newpage
+\section*{Two switches with a shared color}\label{pg:shar}
+
+\begin{theorem}
+For every $L\ge1$ a class $H_L$ of $256L+1{,}360$ rows has dimension three and $\DS(H_L\otimes H_L)=7$. On a particular list of eight pairs the full product takes $2L+1$ simultaneous deletion rounds to become empty. Even an arbitrary additional input on any subtable cannot give five moves everywhere while keeping dimension three.
+\end{theorem}
+
+Use two rooted graphs, two tags $A=(i,e)$ and $B=(j,f)$ specifying bits and edges, and a private color $Z$. Use the endpoints of $e$ as values on $X_i$ and put zero in $X_{1-i}$. Do the same for $f$ on $Y_j,Y_{1-j}$. A color specifies a set of edge pairs. Within each set, every nonroot endpoint admits another edge there with the opposite edge fixed. At zero one can flip the corresponding bit. Taking opposite bits on the two sides gives all six shared moves. Pair each private input with a constant on the other side.
+
+The second graph starts with a path of length $L$ ending in three copies of $K_4$, one for each color. Above the path each first edge in use has two colors. Beyond it a relation of 23 cells in $K_4\times K_4$ and two connecting paths supply the nonroot moves without introducing a four-input pseudocube. Exactly 85 cells have just one color, accounting for $1{,}360$ marginal rows.
+
+The first deletion round leaves opposite bits and both second edges on the path. Number its incidences consecutively $0,\ldots,M$, where $M=2L-1$. The row indexed by $(r,s)$ disappears at round
+\[
+                        2+\min(M-|r-s|,2M-r-s).
+\]
+The minimum is the grid distance to the nearest of three corners. At positive distance every direction can move with distance loss at most one, and some direction has only moves to smaller distances.
+
+See \texttt{shared\_color.pdf} for the construction, dimension tests and extension proof. A second family gives arbitrarily many private colors at every cell and passes all four-input tests retaining $Z$. It fails exactly at the four sets $A,X_i,B,Y_j$. Neither family resolves the unrestricted question.
+

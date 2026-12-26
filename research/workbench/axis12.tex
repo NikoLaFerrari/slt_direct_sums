@@ -1,0 +1,16 @@
+\clearpage
+For all occurrences at the selected stage let $S$ be their set of tracks. Send a single index by two records from one cyclic projection. It specifies all earlier concepts and one table per pair of occurrences at the selected stage. Keep the words arising from simultaneous hidden values satisfying the indicated relations of Section~\ref{symbols} at the query. Every training tuple survives, since the template choices were made once per occurrence. By Section~\ref{lists} the list size is at most $|\pr_S D|$, which is at most $V(n)$, even for repetitions. This also handles a single unsolved occurrence using its whole track alphabet.
+
+If only one occurrence is at or before the selected stage, no index is needed. Use its whole track alphabet. Otherwise the two retained records and at most $m-2$ later sink records suffice. Each requested projected record is sent by a full record above it. One such record identifies all stages and tracks. If none was needed, retain any one for identification. Thus at most $m$ records suffice, with bounded states for the cases and layouts. Malformed messages can be assigned empty lists and extraneous lists clipped to the bound.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{main}]
+Choose one witness $D_n$ from the criterion for every $n\ne0$. Use them all in Theorem~\ref{family}. Their projection inequalities and monotonicity give $V(n)\le b(n)$. The word set $D_n$ gives equality. The singleton witnesses give the stated alphabet sizes.
+
+For total classes, give each partial concept an exclusive new label at all its undefined inputs~\cite[Lemma C.1]{wang}. If such a label appears in any projection of a sample, one record identifies that whole concept. Compress the remaining ordinary subproduct, using monotonicity. The converse follows by restricting to ordinary samples. There are only countably many new labels.
+\end{proof}
+
+\head{Consequences.}
+For a specified product of marginal widths $a_1,\ldots,a_m$, choose any $w$ distinct words of the full rectangle, where $\max_i a_i\le w\le\prod_i a_i$. Add singleton diagrams for the margins and use Theorem~\ref{family}. This gives exactly $w$, even after adding arbitrary further copies of the participating classes. For an $m$th power with common width $a$, use just one type. In particular every $a\le w\le a^2$ occurs as the width of \emph{all} powers from the square onward.
+
+Thus for width three the two-track example of Section~\ref{lists} suffices by itself. For the sequence $2,4,7,7,\ldots$ use as one diagram the seven binary triples other than $111$.

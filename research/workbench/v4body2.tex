@@ -1,0 +1,110 @@
+\secpage{Enumerating pairs and triples}\label{generate}
+A local table of width $q$ is a pair of noninjective partitions of the $q$ symbols. Their common refinement must be discrete. No class can have size $q-1$, by Section~\ref{reduce}. If $k$ symbols have even the full set of other symbols covered, Section~\ref{even} gives $q+2k<8$. Enumerating the two partitions in order of first appearance gives
+\[
+\begin{array}{c|rrrr}
+ q&4&5&6&7\\ \hline
+ \text{tables}&6&530&10{,}400&226{,}002 .
+\end{array}
+\]
+The six tables at width four have the form $(0,*),(1,*),(*,0),(*,1)$ up to relabeling. Any two alternatives to a fixed symbol are covered. If two symbols never share a line in a projection, both have covered alternatives, impossible. Also, the pairs sharing an endpoint form a matching.
+
+For each pair of widths $4\le m\le n\le7$, generate all bipartite graphs of minimum degree two with at most 15 edges up to vertex permutations within each part. Order rows by degree and then by integer bit mask. Among such row lists take a lexicographic minimum under column permutations. When two columns agree so far, a new one must go to the lower bit first, since swapping would decrease the first differing mask. The checker identifies remaining equivalent lists by permuting equal-degree rows and sorting the columns.
+
+Apply the width-four restrictions and the pair block rule. On each side the vertices of a nonsingleton block must belong to one class, which has size at most $q-2$. Require this size bound, consistency with the matching at width four, and absence of cycles within a block. This leaves 1,699 graphs, all with at least ten edges.
+
+Choose the pair of minimum edge count $\ell$ within the triple. For each third width $k=4,\ldots,7$, choose a multiset of $k$ nonempty layers on this graph. A layer has no vertex of degree one. Every edge must be covered at least twice, with total size $N\le31$. Both other pair projections must be among the retained graphs and have at least $\ell$ edges. If a pair has $p$ edges, the sum of its line lengths in excess of two is $N-2p\le31-2\ell$. These nonnegative excesses allow early pruning.
+
+\secpage{Checking a triple with labels}\label{local}
+Fix a triple $T$ of size $N$ between 20 and 31. Given a complete residual word $u$ on the other positions, let $h(u)$ be the set of blocks whose completion sets contain $u$. If nonempty, its union of cells is a pseudocube on the three positions. Call any such union a layer, and identify it with its set of blocks. Every two-point line already obeys the neighbor condition. On each longer line the layer may take any number of cells except one.
+
+\head{Implications.}
+For each block $i$ find the cells $S_i$ in every layer containing $i$. To test whether block $j$ is required, remove $j$ and repeatedly delete the block of any cell now alone on a line. No valid layer avoiding $j$ can lose a block during this process. If block $i$ disappears, all its completions require block $j$. Otherwise the remaining cells themselves form a layer.
+
+Discard $T$ if some $S_i$ is a pseudocube. For $|S_i|\ge4$ we have $N+3|S_i|\ge32$, so the marginal ranks sum to at most two by (1). When both marginals vary, every pair graph in either marginal of $S_i$ must be a forest. We check this using the assigned labels.
+
+A preliminary test uses rectangles in any joint pair projection of $S_i$. In a rectangle with two or more choices on each side, each side must be constant in one marginal. Indeed a side varying in both would supply two units of rank and the other side at least one more. This filters individual table choices. We also impose the pair block rule of Section~\ref{blocks} on all three pairs.
+
+\head{Adding the slice bounds.}
+If the level of $p$ in $T$ has $h_p$ cells, it costs at least $h_p$ in units of $2^{d-3}$. Increase its lower bound to $12$ if all displayed alternatives are covered. Use Section~\ref{moves} to test the possibility of a nonempty even subset at this level. If it fails, increase the bound to at least $43/4$, or $12$ when a displayed width in the level is at least four. At each position separately require the sum of these lower bounds to be strictly below 32. The program multiplies by four for integer arithmetic.
+
+\secpage{Parity in the full product}\label{lift}
+The following test applies to any proper projection $T$ on $r$ positions. Let $m$ be its number of blocks, of sizes $s_i$ and with completion sets $R_i$. A nonbox $R_i$ adds at least $s_i/2$ units to $|T|$ in the cost of $W$. Therefore the indices of the nonboxes lie in some inclusion-maximal set $D$ with
+\[
+                    \sum_{i\in D}s_i < 2(4\cdot 2^r-|T|).
+\]
+Test every such $D$. For $B=[m]\setminus D$ the sets $R_i$, $i\in B$, are binary boxes. Denote the incidence vector of a layer on $B$ by $z(h)$.
+
+For a layer $h$, let $P(h)$ be the product of its two marginal projections. Let $L$ be a binary matrix with columns indexed by $B$ and rows by the joint cells of $T_F\times T_G$. Impose the following homogeneous equations.
+\begin{enumerate}
+\item Every column is even on every line of the $r$ displayed positions.
+\item For every possible layer $h$, the vector $Lz(h)$ vanishes outside $P(h)$.
+\end{enumerate}
+
+\begin{lemma}
+For every occurring layer $h=h(u)$ and every matrix satisfying these equations, $Lz(h)=0$.
+\end{lemma}
+\begin{proof}
+Place $Lz(h(u))$ above each residual word $u$, using zero outside the projection of $W$ onto the remaining positions. Every resulting row belongs to $F\times G$. Indeed a first displayed word in the layer extends by the first part of $u$, and a second displayed word in the layer extends by its second part. The product allows their pairing. Each displayed line is even by the column equations. At each fixed displayed cell the function of $u$ is a linear combination of the binary box indicators $\one_{R_i}$ for $i\in B$, hence is even in all remaining directions. Section~\ref{even} forces the entire array to vanish.
+\end{proof}
+
+Delete every layer for which one such matrix gives a nonzero vector. If the remaining layers fail to cover every block, $D$ is impossible.
+
+\secpage{Why enlarging the support helps}\label{example}
+Here is a four-position example illustrating the last step. Write $c=(*,*)$ and let $p$ range over $(0,*),(1,*),(*,0),(*,1)$. Form four disjoint blocks
+\[
+               C_p=\{c,p\}^4\setminus\{(c,c,c,c)\}.
+\]
+The displayed trace has 60 cells. The long lines occur where three positions are $c$. They meet each block once. Hence every nonempty layer contains at least two blocks. Below the budget of 64 units, all four $R_p$ are boxes because a nonbox would add at least $15/2$ units.
+
+Take as the column for $p$ the full binary box $\{c,p\}^4$. This column uses the missing center. The output on a layer includes its original blocks and includes the center precisely when three blocks occur. Any three contain both a first-side and a second-side sign. They supply the all-star word on both sides, so the center is available in the product. This yields an even subset, although the original trace did not contain the center.
+
+\head{How the checker solves the equations.}
+First try matrices with outputs constant on blocks, supported inside the original layer. On each long line count the repeated block indices with multiplicity. For each output entry and layer check whether its evaluation is in the span of the constraint rows. Any failure removes that layer.
+
+For the remaining cases, use the larger product support. For each candidate output cell $(f,g)$, its row lies in the orthogonal complement of
+\[
+          \operatorname{span}\{z(h): f\notin h_F\ \text{or}\ g\notin h_G\}.
+\]
+Choose a basis of this complement. The coefficients in these bases are the variables of the column parity equations. Gaussian elimination gives a basis of admissible maps. A layer must be annihilated by every one of them.
+
+One may first retain just the pivot coordinates of the span of the $z(h)$. Every removed coordinate agrees on that span with a linear combination of the retained coordinates. Conversely, setting all omitted columns of $L$ to zero lifts a map on the retained coordinates. All calculations use binary arithmetic.
+
+\secpage{Verification and conclusion}\label{check}
+The first part of the proof uses the size and cover results of~\cite{parity}. To reproduce the finite checks from the project directory, use Python 3.10 or later and a C++20 compiler. The Python files need only the standard library.
+{\small
+\begin{verbatim}
+python search/parity_size.py
+python search/parity_spectrum.py
+c++ -O3 -std=c++20 search/volume_four.cpp -o /tmp/volume_four
+python search/volume_four.py /tmp/volume_four
+\end{verbatim}
+}
+The Python driver supplies the pair graphs and receives the surviving triples and tables from the C++ program. Counts include equivalent layer multisets and are given before identifying equivalent assignments in the last step.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Stage & Count\\ \midrule
+Pair graphs before and after the pair tests & $2{,}689\ \longrightarrow\ 1{,}699$\\
+Layer multisets with a minimum-size base pair & $33{,}640{,}356$\\
+All three pairs retained & $16{,}918{,}751$\\
+After removing forced pseudocubes & $10{,}352{,}628$\\
+Triples with nonempty individual table domains & $629{,}630$\\
+Assignments after checking pair rules and forests & $747{,}428$\\
+Triples and assignments after slice tests & $9{,}577\quad 100{,}588$\\
+Triples and assignments requiring product support & $1{,}847\quad 4{,}516$\\
+Surviving assignments & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the product test, explicit relabelings, permutations of the three positions and exchange of factors reduce the final 4,516 assignments to 745 checks with 1,849 systems. The option \code{--repeat} checks all 4,516.
+
+Thus a minimal counterexample cannot exist. For $d-s>1$, split at a position with at least four symbols and repeat on each slice until $s+1$ positions remain. Such a position exists by the general joint-label bound~\cite{joint}. Each split doubles the guaranteed ratio. This gives Theorem~\ref{main}. \hfill$\square$
+
+\begin{thebibliography}{5}\small
+\bibitem{hmw} S. Hanneke, S. Moran and T. Waknine. \href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open problem: Direct sums in learning theory}. COLT, 2024. Question 6.
+\bibitem{wang} M. Wang. \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When learning tasks meet: Direct sums for risk, list width, and dimension}. Theorem 6.2 and Proposition E.1.
+\bibitem{parity} Companion note \code{parity\_size.pdf}, Theorems 1--2 and Lemma 3.
+\bibitem{four} Companion note \code{four\_label\_bound.pdf}, Theorem 1.
+\bibitem{joint} Project notes \code{ds\_product\_witnesses.pdf}, pp.\ 1--2.
+\end{thebibliography}
+\end{document}

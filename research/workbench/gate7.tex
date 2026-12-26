@@ -1,0 +1,17 @@
+\secpage{The restriction on a fully used spare}\label{over}
+\begin{lemma}\label{fully}
+Suppose a private blank actor $j$ has $k+1$ contacts going to distinct isolated occupied triples, each of which receives just that one contact. Its color position receives a contact from another blank actor.
+\end{lemma}
+\begin{proof}
+Suppose there is no such contact. The low color of $j$, say $A$, uses all $k+1$ incident pairs. One of them is the only edge between $A$ and $B$. Let $i$ be the actor on the triple receiving this contact. Use Lemma~\ref{switch} to make $i$ blank at a low color, which is possible because every edge has at least one low endpoint.
+
+The old $k+1$ triples remain isolated with just one change. The triple of $i$ is replaced by the triple of $j$ on the same pair of ordinary positions and the old color position of $j$. Since this color position had no incoming contact, none of the other unchanged blanks contacts any of these triples. Each triple must receive a contact. The new blank $i$ has at most $k+1$ contacts, so each triple receives exactly one.
+
+Apply Lemma~\ref{switch} to the triple now owned by $j$. Its pair is the edge between $A$ and $B$, so return $j$ to blank at $B$. The same $k+1$ triples as at the outset must again receive exactly one contact each from $j$. In both configurations Lemma~\ref{switch} forces the contacted pair of $j$ to use the same two ordinary positions as the receiving actor. These positions specify a unique input pair in $j$, even if the orientation is reversed. Hence $A$ and $B$ would both meet the same $k+1$ edges. They share only one.
+\end{proof}
+
+\head{Counting.}
+Distribute weight one for each of the $S$ isolated triples equally among its contacts, and weight $1/2$ for each of the $D$ double components equally among its contacts. By Lemma~\ref{switch} a nonprivate blank receives at most $1/2$ per contact. A private blank receives at most $k+1/2$ unless all $k+1$ contacts receive one each.
+
+Reserve $1/2$ on the sending side of each contact reaching a private blank color. This keeps the total received and reserved by a nonprivate blank at most $k$. A private blank making $p\ge1$ such contacts receives and reserves at most $k+1-p+p/2\le k+1/2$.
+

@@ -1,0 +1,6 @@
+Direct derivative identities and bounds 272 including 56 balanced grid cases
+Normalized derivative range in these tests -1/24 4/3
+Median and two sign gains 2197 triples, rounded means 11025
+Two-symbol benchmark checks 665
+Finite graph examples and upper-bound pair condition for d=1,2,3,4
+All checks passed.

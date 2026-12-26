@@ -1,0 +1,23 @@
+\clearpage
+Every private blank whose $k+1$ contacts each received one has an incoming reservation by Lemma~\ref{fully}. These reservations are distinct since the color positions are private. Paying for the extra half units this way gives
+\[
+                 S+\tfrac12D\le (k+\tfrac12)b-\tfrac12 b_o .
+\]
+
+Every other connected component with $u$ occupied actors accounts for at least $2u/3$ repeated incidences. For $u\ge3$, connectivity costs at least $u-1\ge2u/3$. For $u=1$ the component contains another actor. For $u=2$ it has at least two repeated incidences since the double components were counted separately. Consequently
+\begin{align*}
+ r-b &\le S+2D+\tfrac32(e-D)\\
+     &\le (k+\tfrac12)b+\tfrac32e-\tfrac12 b_o,\\
+                        2r&\le (2k+3)b+3e-b_o .
+\end{align*}
+
+\section{Rounding the loss}\label{round}
+Put $\Delta=3r-n$ and $l=2k+3\ge7$. Since $\Delta=2b+e$ we have proved
+\begin{equation}\label{bound}
+       \boxed{\quad 2r\le l\lfloor\Delta/2\rfloor+3(\Delta\bmod 2).\quad}
+\end{equation}
+Indeed, two units spent on $b$ contribute $l$ while two on $e$ contribute six.
+
+To see that the bound holds in general, induct on $r$ starting with zero factors. If a participating marginal row has at most two moves, discard that factor by page~\pageref{strip}. The remaining loss $\Delta'$ is at most $\Delta-1$. The right side in~\eqref{bound} increases by at least three for each unit increase in loss. Thus induction gives~\eqref{bound}, strictly in this case. Otherwise the preceding argument applies. The loss is nonnegative throughout.
+
+It follows that $\Delta\ge4r/l$ since $3\le l/2$. This gives the upper bound in Theorem~\ref{main}. The example of page~\pageref{lower} and grouping prove equality for every multiple of $l$ and the asserted limit. At $k=2,r=8$ the loss is at least five and grouping seven factors and one more attains it. To get the full formula we must exclude equality for one more residue class.

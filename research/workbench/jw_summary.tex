@@ -1,0 +1,25 @@
+\newpage
+\section*{Joint widths and gaps in list compression}\label{pg:jw}
+The companion manuscript \texttt{joint\_widths.pdf} gives the simultaneous criterion for the realizable PAC width $K$, the compression width $\beta$ with a sample size bound, polynomial local covering width $P$, and ordinary compression width $B$. Suppose a fixed list of finite-alphabet partial classes has multiplicities $n$ and use $u^n=\prod_i u_i^{n_i}$.
+
+The simultaneous possibilities are exactly
+\[
+       K(n)=k^n,\qquad \beta(n)=h^n,\qquad
+       P(n)=\max_{u\in\mathcal U}u^n,\qquad B(n)=b(n).
+\]
+Here $k\le h$ are positive integer vectors, the finite nonempty set $\mathcal U$ consists of positive integer vectors $u\ge k$, and
+\[
+                  b(0)=1,\qquad P(n)\le b(n),\qquad
+                  b(n)h^t\le b(n+t).
+\]
+The remaining condition is the word criterion on page~\pageref{pg:aw}. It uses one downset of size $b(n)$ for every $n$ whose projections have at most the widths of their subproducts. Page 7 of the companion manuscript gives a finite decision test.
+
+\paragraph{Sharp pair restriction.}
+If a family of words from $[h+1]^r$ has at most $h(h+1)+v$ different pairs on each two positions for $0\le v\le h$, then
+\[
+                        |W|\le h^r+\sum_{j=0}^{r-1}h^{r-1-j}v^j .
+\]
+This bound is sharp. Take $[h]^r$, and allow one top letter with earlier positions restricted to $[v]$. The upper proof charges base words with exactly one failed pair and counts sources of a random induced directed graph.
+
+\paragraph{Gaps.}
+If $B(H)=h+1$ and $\beta(H)=h$ then $B(H^{\otimes 2})=h(h+1)$ forces $B(H^{\otimes r})=(h+1)h^{r-1}$ at every $r$. Any larger square gives at least $h^{r-2}$ additional labels. At $B(H)=3$, $\beta(H)=2$, the third power can have width 12 or any integer from 14 through 27. The complete third-power criterion is on pages 13--14 of the companion manuscript, with checks in \texttt{search/joint\_widths.py}.

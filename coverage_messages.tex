@@ -1,0 +1,453 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Posterior couplings in the coverage problem},
+pdfsubject={The cost of choosing the last row from a summary}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Posterior couplings in the coverage problem}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 26 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Posterior couplings in the\\[2pt]coverage problem\par}
+\vspace{2mm}
+{\large\color{navy}The cost of choosing the last row from a summary\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\Info}{\mathsf I}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+A test asks for the values of an unknown word on a subset of $r$ tasks. Two training examples give the values on two other subsets. In a rate problem arising from Question 3 of Hanneke, Moran and Waknine~\cite{colt}, we seek a joint distribution on these three sets. Each must have a prescribed law $\mu$, and the training sets must cover the test. The cost is relative entropy to three independent draws from $\mu$.
+
+A natural construction chooses two rows with the right marginals, keeps a summary of them and draws the last row from the conditional law of the first given the summary. It works exactly at the conjectured extremal product law. We allow any dependence between the first two rows, any deterministic summary and any fixed assignment of the three roles.
+
+\begin{theorem}\label{top}
+There is a law on three tasks for which the unrestricted minimum cost is less than $0.710$, the proposed bound is between $0.759$ and $0.760$, and every construction above costs more than $0.7639$.
+
+On ten tasks there are such separations arbitrarily close to the extremal product law. Every proper marginal of the ten-task law is unchanged. For $k$ independent copies the excess cost over the proposed bound grows at least linearly in $k$, even if the construction uses a single summary for all $10k$ tasks.
+\end{theorem}
+
+The second assertion extends to randomized summaries using sublinear conditional entropy. We give an exact formula for the best cost at each fixed deterministic summary. The obstruction concerns a proof strategy for the unrestricted rate. The examples themselves satisfy the proposed bound strictly.
+\secpage{The single-coordinate proposal}\label{problem}
+Write $C_r(\mu)$ for the minimum of $\KL(Q\Vert\mu^{\otimes3})$ over couplings of three copies of $\mu$ for which the test is contained in the union of the two training rows. Logs are natural. Coupling all three rows identically is always possible.
+
+In the partial-assignment experiment with countably many names, two training examples and independent rows, optimal worst-case realizable success at a fixed input law is the probability of coverage. One can copy the revealed names. For the other direction use a uniform hidden word on successively larger finite alphabets. If $E_r$ denotes the unrestricted minimax agnostic excess risk for the same product, the rate formula of~\cite{sat,ent} gives
+\[
+  \lim_{r\to\infty}(1-E_r)^{1/r}
+    =\inf_{r\ge1,\,\mu}\exp\{-C_r(\mu)/r\}.
+\]
+It applies both to ordered deterministic prediction and to learners with private randomness. This model occurs in the classification of classes with identical one-task agnostic curves and different rates under products~\cite{powers}.
+
+Let $q\in(0,1)$ satisfy $q^3+2q^2=2$. Put
+\[
+ p=1-q,\quad D=1-q^2,\quad \Lambda=q+D=1+pq,\quad c=2\log\Lambda .
+\]
+Then $p=D^{3/2}$, by squaring and using the cubic. Equivalently $\Lambda$ is the maximum of $v+\sqrt{(1-v)/(1+v)}$ for $0<v<1$, by differentiation. The largest one-coordinate cost is $c$, attained at the law specified on page~\pageref{scalar}.
+
+\head{The question.}
+Is $C_r(\mu)\le rc$ for every $r,\mu$? This would give the exact rate $e^{-c}$, about $0.77642$. It holds in dimensions one and two~\cite{blocks}. A constructive proof would need to produce a coupling of cost at most $rc$ for each $\mu$. This paper examines how much information a sequential construction must retain.
+
+\secpage{Choosing the last row}\label{messages}
+Let $X,Y$ have any joint law with both marginals $\mu$ on $S=\supp\mu$. Form a finite message $M$, possibly at random given $(X,Y)$. Given $M$, draw $Z$ from the conditional law of $X$ given $M$, independently of $(X,Y)$. Thus $Z$ also has law $\mu$. Write $J$ for the cost of the resulting triple. The chain rule gives
+\[
+ \begin{split}
+ J&=\Info(X;Y)+\Info(X,Y;Z)\\
+  &=\Info(X;Y)+\Info(X;M)-\Info(Z;M\mid X,Y).
+ \end{split}                                                     \tag{1}
+\]
+Indeed $\Info(Z;M)=\Info(X;M)$ and $\Info(Z;X,Y\mid M)=0$. The last term vanishes for a deterministic message. For a randomized one its size is at most $\Ent(M\mid X,Y)$.
+
+For each message of positive probability let $S_m$ consist of the possible first rows given $M=m$. All of them are possible values of $Z$ at every pair $(x,y)$ producing $m$ with positive probability. This gives three cases.
+\begin{itemize}
+\item If $X$ is the test, take $W=\bigcap_{z\in S_M}z$. Then
+\[
+                          X\setminus Y\subseteq W\subseteq X.
+\]
+We call this the residual case.
+\item If $Z$ is the test, take $W=\bigcup_{z\in S_M}z$. Then
+\[
+                          X\subseteq W\subseteq X\cup Y .
+\]
+We call this the union case.
+\item If $Y$ is the test then $Y\subseteq X$, since $Z=X$ is always possible. The marginals agree, so $Y=X$ almost surely and $J\ge\Ent(\mu)$.
+\end{itemize}
+In the first two cases $\Info(X;M)\ge\Info(X;W)$. Conversely any $W$ in the indicated interval serves as a valid message on its own. For deterministic rules it therefore suffices to minimize over interval-valued choices of $W$.
+
+\secpage{A lower bound for a fixed summary}\label{aff}
+Fix a map $f:S^2\to\mathcal W$, write $W=f(X,Y)$ and put
+\[
+      J_f(\mu)=\min_{P_X=P_Y=\mu}
+                \{\Info(X;Y)+\Info(X;W)\}.
+\]
+The following calculation works for any map on any finite set. For strictly positive weights $\eta,u$ on $S$ define
+\[
+ R_x(w)=\sum_{y:f(x,y)=w}\eta_y,\quad
+ h(w)=\sum_x u_x\sqrt{R_x(w)},\quad A=\sum_w h(w)^2 .
+\]
+Use the notation $D_\mu(v)=\sum_x\mu_x\log(\mu_x/v_x)$ even for unnormalized weights.
+
+\begin{theorem}\label{dual}
+The exact minimum is
+\[
+       J_f(\mu)=\max_{\eta,u>0}\{-\log A-2D_\mu(u)-D_\mu(\eta)\}.
+                                                               \tag{2}
+\]
+Consequently the supremum of $J_f(\mu)$ over positive laws on $S$ is
+\[
+            \sup_{\eta,u>0}\log
+            \frac{(\sum_x u_x^{2/3}\eta_x^{1/3})^3}{A}.
+\]
+\end{theorem}
+
+\begin{proof}\renewcommand{\qedsymbol}{}
+For a pair law write $\gamma_x$ for the law of $Y$ given $X=x$, $L_x$ for that of $W$ given $X=x$, and $\sigma$ for the law of $W$. Express the first information as $\E D_{\gamma_X}(\eta)-D_\mu(\eta)$. Grouping by $w$ gives
+\[
+ \Info(X;Y)+\Info(X;W)+D_\mu(\eta)
+          \ge \E[D_{L_X}(R_X)+D_{L_X}(\sigma)]
+          \ge -2\E\log b_X,
+\]
+where $b_x=\sum_w\sqrt{R_x(w)\sigma(w)}$. The second inequality subtracts twice the divergence to the normalized geometric mean. Both arguments allow unnormalized $\eta$ by scaling.
+\end{proof}
+
+\secpage{Why the formula is exact}\label{attain}
+\begin{proof}[Proof of Theorem~\ref{dual}, continued]
+The log sum inequality and then Cauchy--Schwarz give
+\[
+ \E\log b_X\le D_\mu(u)+\log\sum_xu_x b_x
+       = D_\mu(u)+\log\sum_w h(w)\sqrt{\sigma(w)}
+       \le D_\mu(u)+\tfrac12\log A.
+\]
+This proves the lower bound in (2). For equality take a minimizing pair law, which exists by continuity on a compact set. It has positive mass at every pair. Otherwise moving toward the independent law gives right derivative $-\infty$ in $\Info(X;Y)$, while the increase of $\Info(X;W)$ is at most linear by convexity in the conditional law at fixed first marginal. This convexity follows by the log sum inequality.
+
+Differentiate with both marginals fixed. The array
+\[
+       \log\frac{\gamma_x(y)}{\mu_y}
+                  +\log\frac{L_x(f(x,y))}{\sigma(f(x,y))}
+\]
+is the sum of a function of $x$ and a function of $y$, since every alternating sum over a two-by-two rectangle vanishes. Absorbing the second function into positive $\eta_y$ gives
+\[
+    \gamma_x(y)\,L_x(f(x,y))
+                  =c_x\eta_y\,\sigma(f(x,y)).
+\]
+Thus $\gamma_x$ conditional on $w$ is proportional to $\eta$ on that fiber. Summing gives $L_x(w)^2=c_x R_x(w)\sigma(w)$, so $\sqrt{c_x}=1/b_x$. Both inequalities on page~\pageref{aff} are equalities.
+
+Take $u_x=\mu_x/b_x$. Summing $\mu_x L_x(w)$ over $x$ gives $h(w)=\sqrt{\sigma(w)}$ on all used messages, and both sides vanish on unused ones. The two remaining inequalities are equalities. Finally at fixed $\eta,u$ the best $\mu$ in (2) is proportional to $u^{2/3}\eta^{1/3}$ by nonnegativity of divergence. Taking both suprema proves the claim.
+\end{proof}
+
+\secpage{A finite separation on three tasks}\label{table}
+Take $S=\{\varnothing,\{1\},\{2\},\{3\},[3]\}$. For a symmetric weight vector write its mass at the empty set, at \emph{each} singleton and at the full set in that order. Use the same law as the test of a common thinning probability in~\cite[pp.~15--18]{blocks},
+\[
+  404989\,\mu=(128800,76500,46689),\qquad 100\,B=(46,17,3).
+\]
+Here is a short check of the unrestricted optimum. Given test $x$ draw both training rows independently from $B$ and condition on their covering $x$. The normalizers $H(x)$ are $1,0.36,0.0591$. For either training row the transition matrix from the test, grouping the singletons together, is
+\[
+       \begin{pmatrix}
+          46/100&51/100&3/100\\
+          23/90&119/180&1/12\\
+          46/197&51/197&100/197
+       \end{pmatrix}.
+\]
+It preserves $(128800,229500,46689)/404989$, hence gives both marginals correctly by symmetry. For any feasible law with the same marginals the difference in cost from this one equals its divergence to this one. Indeed on every allowed triple the log likelihood ratio of this law to $\mu^{\otimes3}$ is the sum of three single-row functions. Thus
+\[
+       C_3(\mu)=-\E_\mu\log H-2D_\mu(B)\in(0.70995,0.70996).
+\]
+Also $0.759<3c<0.760$. The entropy of $\mu$ is at least $-\log\max_x\mu_x>1$, settling the case of test $Y$.
+
+\head{The two other choices.}
+Each deterministic rule compresses to a table $f(x,y)$ in one of the intervals on page~\pageref{messages}. If a pair has probability zero, fill that cell by any allowed value. Use (2) to bound every such table at once.
+
+\secpage{A certificate for all deterministic summaries}\label{enum}
+Use the following two pairs of weights in Theorem~\ref{dual}, in the convention of page~\pageref{table}.
+\[
+\begin{array}{c|cc|r}
+      &1000\,\eta&1000\,u&\text{upper bound on }A\\ \hline
+ \text{residual}&(473,164,35)&(241,195,174)&0.40630\\
+ \text{union}&(419,183,32)&(262,194,156)&0.41253
+\end{array}
+\]
+The right column is a finite calculation with integer upper bounds. In the residual case, the numbers of possible rows of the table are $1,4,4,4,64$, giving $4096$ tables. In the union case the numbers are $64,16,16,16,1$, giving $262144$ tables.
+
+For clarity, the following algorithm specifies all operations needed for the right column. For each fixed $x$, loop over the Cartesian product over $y\in S$ of the intervals on page~\pageref{messages}. At each resulting row $f(x,\cdot)$ store the eight integers
+\[
+ \begin{split}
+ t_{xw}&=\sum_{y:f(x,y)=w}1000\,\eta_y,\\
+ v_{xw}&=1000\,u_x\left(\left\lfloor\sqrt{10^{16}t_{xw}}\right\rfloor
+                                    +{\bf1}_{t_{xw}>0}\right)
+              \qquad(w\subseteq[3]).
+ \end{split}
+\]
+Select one stored vector for each $x$. Maximize $10^{-25}\sum_w(\sum_x v_{xw})^2$ over these choices. It bounds $A$ from above and is less than the corresponding entry in the right column.
+
+Substituting these bounds in (2) gives
+\[
+             J>0.7639\quad\text{and}\quad J>0.7840
+\]
+in the residual and union cases respectively. This proves the first assertion of Theorem~\ref{top}. Page~\pageref{checks} specifies a replay including the logarithms. We next prove a separate obstruction that also survives grouping many copies into one large message.
+
+\secpage{Allowing any intermediate subset}\label{stable}
+Work on the whole $l$-coordinate cube with positive weights. In each of the two cases let $f$ be the endpoint map
+\[
+                  f(x,y)=x\setminus y
+                \quad\text{or}\quad f(x,y)=x\cup y,
+\]
+respectively. Let $R,h,A$ be as on page~\pageref{aff} for this particular map. Define
+\[
+         z_w(x)=\frac{u_x\sqrt{R_x(w)}}{h(w)}.
+\]
+Every $h(w)$ is positive. Each $z_w$ is a probability law, positive wherever $w$ is a possible intermediate subset for $x$. Indeed all subsets of $x$ occur as residuals and all supersets of $x$ occur as unions.
+
+\begin{lemma}\label{mono}
+Suppose for every $x,y$ and every allowed $w$ on page~\pageref{messages} we have
+\[
+                         z_w(x)\ge z_{f(x,y)}(x).              \tag{3}
+\]
+Then \emph{any} choice of a possibly randomized $W$ in those intervals, with any joint law of $X,Y$ of marginals $\mu$, satisfies
+\[
+    \Info(X;Y)+\Info(X;W)\ge -\log A-2D_\mu(u)-D_\mu(\eta).
+                                                               \tag{4}
+\]
+\end{lemma}
+
+\begin{proof}\renewcommand{\qedsymbol}{}
+Compare the posterior law of $X$ given $W$ to $z_W$. By nonnegativity of the divergence and (3),
+\[
+ \Info(X;W)\ge \E\log\frac{z_W(X)}{\mu_X}
+             \ge \E\log\frac{z_{f(X,Y)}(X)}{\mu_X}.
+\]
+Add $\Info(X;Y)=\E D_{\gamma_X}(\eta)-D_\mu(\eta)$. Apply the log sum inequality to the sum over $y$ conditional on $x$. This gives a lower bound of
+\[
+            -D_\mu(\eta)-\E\log(\mu_X L_X),
+          \qquad L_x=\sum_y\eta_y/z_{f(x,y)}(x).
+\]
+\end{proof}
+
+\secpage{Independent copies with a shared message}\label{copies}
+\begin{proof}[Proof of Lemma~\ref{mono}, continued]
+Grouping $y$ by $f(x,y)$ gives $u_x L_x=\sum_w\sqrt{R_x(w)}h(w)$. In particular $\sum_xu_x^2 L_x=A$. Thus
+\[
+     \E\log(\mu_X L_X)
+       =2D_\mu(u)+\E\log\frac{u_X^2 L_X}{\mu_X}
+       \le 2D_\mu(u)+\log A ,
+\]
+which proves (4).
+\end{proof}
+
+Now let the required row law be $\mu^{\otimes k}$ on $k$ disjoint copies of a block of length $l$. The first two rows may use any joint law and the message may depend on all their coordinates. Compress it to $W$ as on page~\pageref{messages}. Write $X_i,Y_i,W_i$ for the restrictions to block $i$. Independence of the $X_i$ and subadditivity of conditional entropy give
+\[
+   \Info(X;Y)\ge\sum_i\Info(X_i;Y_i),
+   \qquad
+   \Info(X;M)\ge\Info(X;W)\ge\sum_i\Info(X_i;W_i).
+\]
+Although $W_i$ need not be a function of $X_i,Y_i$, it is in the appropriate interval there. Apply Lemma~\ref{mono} to each block. By (1),
+\[
+ \boxed{\quad J+\Info(Z;M\mid X,Y)
+               \ge k\big[-\log A-2D_\mu(u)-D_\mu(\eta)\big].\quad}  \tag{5}
+\]
+In particular a fixed positive gap at one block under (3) implies a linear gap for every deterministic summary of the entire pair.
+
+For comparison, the unrestricted cost is additive on independent blocks. Product couplings give the upper bound. The divergence of any coupling to the independent reference is the sum of its block divergences plus the divergence to the product of its block marginals, proving the reverse bound. The analogous additivity for a fixed deterministic map applied block by block follows from the same information inequalities above.
+
+\secpage{The reference law on one coordinate}\label{scalar}
+Set $\theta=D/\Lambda$ and $\pi=\Ber(\theta)$. To generate a triple with this marginal, draw the test $T\sim\pi$. Given $T$, draw two independent $\Ber(p)$ training bits $U,V$ conditioned to cover $T$. Denote this joint law by $Q_0$. Either training bit has mean
+\[
+             (1-\theta)p+\theta p/D=\theta
+\]
+since $p(1+q)=D$. With
+\[
+           \rho=\frac{q^2}{1+q},\qquad d=\frac{\theta}{1-\theta},
+           \qquad \tau=-d\rho,
+\]
+we have $\theta=p/(1-\rho)$ and
+\[
+             \operatorname{corr}(T,U)=\operatorname{corr}(T,V)=\rho,
+             \qquad \operatorname{corr}(U,V)=\tau .
+\]
+Indeed $\E TU=\theta p/D$ and $\E UV=p\theta$.
+
+\head{Cost relative to the reference.}
+Let $\nu=\pi^{\otimes l}$. For a feasible $Q$ with all three marginals equal to a law $\mu$, the cost satisfies
+\[
+ \KL(Q\Vert\mu^{\otimes3})
+      =lc+\KL(Q\Vert Q_0^{\otimes l})-3\KL(\mu\Vert\nu).            \tag{6}
+\]
+On a covered column, the likelihood ratio of $Q_0$ to $\pi^{\otimes3}$ equals $\Lambda^2D^{-T+(U+V)/2}$. Its expected log under every such $Q$ is $2\log\Lambda$ because the three bit means are equal. Changing the marginal references gives (6).
+
+In particular the independent columns yield $C_l(\nu)=lc$. The two choices of test considered below also realize this coupling exactly by a deterministic summary, as we now verify.
+\secpage{Weights giving equality at the reference}\label{weights}
+Take $\eta^0=(q,p)$ and $u^0=(q,\sqrt p)$, ordered by bit value. For each endpoint map $f$, the matrix with entries $\sqrt{R_x(w)}$ and the vector $h$ of page~\pageref{aff} are
+\[
+\begin{array}{c|c|c}
+ &(\sqrt{R_x(w)})_{x,w}&(h(0),h(1))\\ \hline
+ \text{residual}
+      &\begin{pmatrix}1&0\\ \sqrt p&\sqrt q\end{pmatrix}
+                                  &(1,\sqrt{pq})\\[3pt]
+ \text{union}
+      &\begin{pmatrix}\sqrt q&\sqrt p\\0&1\end{pmatrix}
+                                  &(q\sqrt q,(1+q)\sqrt p)
+\end{array}
+\]
+In each case $A=\Lambda$ and $((u^0)^2\eta^0)^{1/3}=\Lambda\pi$ entrywise. Condition (3) holds strictly whenever $w\ne f(x,y)$. In the residual case, at $x=1$ the posterior mass increases from $p$ to $1$ as $w$ increases from zero to one. In the union case, at $x=0$ it increases from $q/(1+q)$ to $1$ as $w$ decreases from one to zero.
+
+Under $Q_0$ label the rows $(X,Y,Z)=(T,U,V)$ for the residual case and $(U,V,T)$ for the union case. With $W=f(X,Y)$ the following description holds in both cases.
+\begin{enumerate}
+\item $W$ has law $h(w)^2/\Lambda$.
+\item Given $W=w$, the variables $X,Z$ are independent with law $z_w$.
+\item Given $X=x,W=w$, draw $Y$ independently of $Z$ from $\eta^0$ conditioned on $f(x,Y)=w$.
+\end{enumerate}
+Indeed the resulting mass on a permitted triple is $u^0_x u^0_z\eta^0_y \sqrt{R_z(w)/R_x(w)}/\Lambda$, by multiplication. Substituting either two-by-two matrix gives $Q_0$. All these identities and the strict inequalities in (3) multiply over independent columns.
+\secpage{Changing only the highest-order interaction}\label{pert}
+For $l$ coordinates write
+\[
+  \psi(v)=\frac{v-\theta}{\sqrt{\theta(1-\theta)}},
+  \qquad F(x)=\prod_{j=1}^l\psi(x_j),
+  \qquad b_t(x)=1+tF(x).
+\]
+Under $\nu$ the function $F$ has mean zero and variance one. For sufficiently small $|t|$ the law
+\[
+                         \mu_t(x)=\nu(x)b_t(x)
+\]
+is strictly positive. Every proper marginal agrees with $\nu$, since summing out any bit kills the perturbation.
+
+Use the same multiplier in both trial weights
+\[
+              u_t=(u^0)^{\otimes l}b_t,\qquad
+              \eta_t=(\eta^0)^{\otimes l}b_t .
+\]
+They satisfy $u_t^2\eta_t=\Lambda^{3l}\mu_t^3$ pointwise. For each fixed $l$ condition (3) persists for sufficiently small $|t|$, by the strict inequalities on page~\pageref{weights} and finiteness. Write $A_f(t)$ for the sum of squares in (2). The bound per block on the right of (5) reduces to
+\[
+        3l\log\Lambda-\log A_f(t)
+                         =lc-\log\big(A_f(t)/\Lambda^l\big).     \tag{7}
+\]
+
+\head{A convenient expansion.}
+Use the $l$-column reference $Q_0^{\otimes l}$ with the appropriate row labeling on page~\pageref{weights}. Put $a(X,W)=\E[F(Y)\mid X,W]$. In each $R_x(w)$ the perturbation of $\eta$ introduces exactly the factor $1+t a(x,w)$ on the positive entries by the conditional law of $Y$. By the conditional law of $X$ and then the law of $W$,
+\[
+ \frac{A_f(t)}{\Lambda^l}=
+   \E\left[\left(\E\left[(1+tF(X))\sqrt{1+t a(X,W)}
+                               \ \middle|\ W\right]\right)^2\right].
+\]
+
+\secpage{Signs of the two second-order terms}\label{signs}
+The last display equals $1+t^2 B_f+O(t^3)$ as $t\to0$, where
+\[
+ B_f=\E[F(X)F(Y)]-\tfrac14\E a^2+
+                \E\left[\left(\E[F(X)+F(Y)/2\mid W]\right)^2\right].
+\]
+The linear term vanishes by centering. The first term uses $\E[F(X)a]=\E[F(X)F(Y)]$. All expansions are on finite spaces at strictly positive square-root arguments.
+
+For one column let $s(W)=\E[\psi(X)\mid W]$. Its variance is $\rho$ in either labeling, since $X,Z$ are independent given $W$ with the same conditional law. The centered conditional mean of $\psi(Y)$ is a multiple of $s(W)$, since $W$ is a bit. The multiplier is $\operatorname{corr}(Y,Z)/\rho$, namely $-d$ in the residual case and $1$ in the union case.
+
+In the residual case $X,W$ determine $Y$ if $X=1$, while if $X=0$ its conditional success probability is $p$. In the union case the bit $Y$ is determined when $X=0$, with success probability $p$ when $X=1$. Subtracting the conditional variance from one gives the respective second moments of $\E[\psi(Y)\mid X,W]$,
+\[
+              \kappa=1-pq/\theta,\qquad j=1-pq/(1-\theta).
+\]
+Independence of columns therefore gives
+\[
+\begin{split}
+ B_{\rm res}&=\rho^l\left[1+(1+(-d)^l/2)^2\right]-\kappa^l/4,\\
+ B_{\rm union}&=\tau^l+\tfrac94\rho^l-j^l/4 .
+\end{split}
+\]
+We have $0<\rho<\kappa<j<1$ and $0<d<1$. Both coefficients are negative for all sufficiently large $l$. Already at $l=10$ the first is below $-0.0000339$ and the second below $-0.0332$ by page~\pageref{checks}. Thus (7) exceeds $lc$ strictly in both cases for all small nonzero $t$.
+
+\secpage{A less expensive unrestricted coupling}\label{cheap}
+For completeness we construct a coupling of cost \emph{below} $lc$ at the same laws $\mu_t$ with $l=10$. This is a special case of the local result in~\cite{ent}. Under $Q_0^{\otimes l}$ let $G$ have entries $F(T),F(U),F(V)$ for the three whole rows. Set $a=\rho^l$, $b=\tau^l$. The covariance matrix and a coefficient vector are
+\[
+        K=\begin{pmatrix}1&a&a\\a&1&b\\a&b&1\end{pmatrix},
+        \qquad v=K^{-1}{\bf1}.
+\]
+It is positive definite, for $0<b<a<1/2$ and strict diagonal dominance. For sufficiently small $|t|$ let
+\[
+                     Q_t=Q_0^{\otimes l}(1+t v^\top G).
+\]
+This law remains feasible. Indeed the conditional expectation of entry $i$ of $G$ given whole row $j$ is $K_{ij}$ times entry $j$. For one column this follows by centering on a binary space and for $l$ columns by multiplication. Therefore each marginal has exactly the required factor $1+t F$. Coverage holds on the original support.
+
+By (6) and expansion of $(1+s)\log(1+s)$,
+\[
+  \KL(Q_t\Vert\mu_t^{\otimes3})
+      =lc+\tfrac12t^2\big({\bf1}^\top K^{-1}{\bf1}-3\big)+O(t^3).
+\]
+Eliminating the first coordinate in the linear system gives
+\[
+       3-{\bf1}^\top K^{-1}{\bf1}
+                    =\frac{2(2a+b-3a^2)}{1+b-2a^2}>0 .
+\]
+Thus both choices of sign of the perturbation admit a saving of order $t^2$ per block, precisely where the two deterministic posterior constructions incur an extra cost of order at least $t^2$.
+
+\secpage{The cost of randomizing the message}\label{random}
+\begin{proof}[Conclusion of Theorem~\ref{top}]
+Take $l=10$. By pages~\pageref{pert}--\pageref{cheap}, there exist constants $\delta,t_0>0$ such that when $0<|t|<t_0$ the two bounds in (7) are at least $lc+\delta t^2$, and the unrestricted construction costs at most $lc-\delta t^2$. Decrease the constants if necessary to ensure $\Ent(\mu_t)\ge lc+\delta t^2$. This follows by continuity from $\Ent(\pi)>c$. For example, $1/4<\theta<1/3$ and the entropy at $1/4$ exceeds $0.56$.
+
+The case of test $Y$ now follows from page~\pageref{messages}. Using (5) in the other two cases yields, for every $k\ge1$ and any fixed labeling of the rows,
+\[
+       \boxed{\quad J\ge klc+k\delta t^2-\Info(Z;M\mid X,Y).\quad}
+\]
+A deterministic summary has zero correction. The unrestricted construction repeated independently gives a cost at most $klc-k\delta t^2$. This proves all assertions.
+\end{proof}
+
+\begin{corollary}
+For a fixed $0<|t|<t_0$, every posterior construction attaining cost at most $klc+o(k)$ on the law $\mu_t^{\otimes k}$ must satisfy
+\[
+        \Ent(M\mid X,Y)\ \ge\ \Info(Z;M\mid X,Y)
+                                     \ \ge\ k\delta t^2-o(k).
+\]
+\end{corollary}
+This permits arbitrary randomization when choosing the initial pair. The entropy in the conclusion concerns additional uncertainty in the summary after that pair is given.
+
+\head{Scope.}
+The minimum cost on this ten-coordinate example with arbitrary randomized messages is left open. The companion draft \emph{Why randomized summaries can still cost too much} gives a different example on $900$ coordinates where every randomized posterior rule fails. It uses a linear inequality on the three rows. The unrestricted rate problem on page~\pageref{problem} remains open.
+\secpage{Exact checks and references}\label{checks}
+Run the following command at the project root using the Python standard library.
+\begin{verbatim}
+python3 -B search/coverage_messages.py
+\end{verbatim}
+The program also uses the rational arithmetic and marginal checks in \texttt{coverage\_blocks.py}. It enumerates the two families of tables on page~\pageref{enum}. For logarithms reduce the argument by powers of two to $1\le x\le2$. Put $z=(x-1)/(x+1)$, sum $2\sum_{i=0}^{17} z^{2i+1}/(2i+1)$ and enclose the remainder between zero and $2z^{37}/(37(1-z^2))$. Enclose $\log 2$ in the same manner.
+
+For the comparison on page~\pageref{signs}, substituting the endpoints in $q^3+2q^2-2$ gives the rational bounds
+\[
+       0.83928675521416<q<0.83928675521417 .
+\]
+Compute intervals for $p,\rho,\theta,d,\kappa,j$ in this order using their displayed formulas. The bounds for $l=10$ are
+\[
+   -33943<10^9 B_{\rm res}<-33942,\qquad
+   -33220398<10^9 B_{\rm union}<-33220397.
+\]
+Only the signs enter the proof. The code checks the displayed intervals with fractions. The proof uses a sufficiently small perturbation of either sign and requires no numerical choice of $t$.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, Question 3.
+\bibitem{powers} \emph{Agnostic learning curves under powers}. Companion draft, pp.~14--17.
+\bibitem{sat} \emph{Agnostic excess risk near one}. Companion draft, pp.~3, 18--20.
+\bibitem{ent} \emph{An entropy bound for the coverage exponent}. Companion draft, pp.~3--11 and 16--20.
+\bibitem{blocks} \emph{Two-coordinate blocks and the coverage exponent}. Companion draft, pp.~2--10 and 15--18.
+\end{thebibliography}
+\endgroup
+\end{document}
+

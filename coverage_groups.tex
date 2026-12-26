@@ -1,0 +1,481 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Dependence across groups of tasks},
+pdfsubject={From bounded blocks to the agnostic coverage exponent}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Dependence across groups of tasks}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 25 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Dependence across groups of tasks\par}
+\vspace{2mm}
+{\large\color{navy}From bounded blocks to the agnostic coverage exponent\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mathL}{\mathcal L}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\Info}{\mathsf I}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+Consider the partial-assignment product in Question 3 of Hanneke, Moran and Waknine~\cite{colt,powers}. An input is a subset of the tasks. Its label assigns a name to each requested task. A single error loses the whole prediction. In the agnostic problem the learner competes against the best fixed word.
+
+Does allowing dependence within pairs of tasks change the worst exponential rate when there are few training examples? Write $X$ for the membership bits of the input, $r$ for the number of tasks and $E_r$ for the minimax expected excess risk. For a partition $\cP$ of the coordinates define
+\[
+           T_{\cP}(X)=\sum_{J\in\cP}\Ent(X_J)-\Ent(X)
+\]
+using entropy in nats. This measures dependence across the parts. Within each part the bits can have any joint distribution.
+
+\begin{theorem}\label{top}
+Fix $n\ge2$ examples and $2\le m\le\infty$ names, countably many at infinity. For every input law allowed at size $r$ suppose some partition into pairs and singletons satisfies $T_{\cP}(X)\le u_r$ with $u_r=o(r)$ uniformly. Use arbitrary label laws given the input. Then
+\[
+ \boxed{\quad\liminf_r(1-E_r)^{1/r}\ge\beta,\qquad
+  \beta=\left(\max_{0<q<1}\left[q+
+           \frac{1-q}{(1-(1-1/m)q^n)^{1/n}}\right]\right)^{-n}.\quad}
+\]
+This holds with ordered deterministic learners or private randomness. The bound is attained as a limit when uniform laws on individual sizes are allowed.
+\end{theorem}
+
+The partition can be unknown. It can even depend on a hidden variable that conveys sublinear information about the input. We give the exact variational rate for every fixed upper bound on the size of a part.
+
+\secpage{The learning experiment}\label{model}
+A record is $(X,y)$ with $X\subseteq[r]$ and $y\in I^X$ for an alphabet of $m$ names. Identify subsets with membership vectors. Draw $n$ ordered training records and one test record independently with common law $P$. The learner sees the training records and the test subset. Its predictions need not be consistent with a word. For an input family $\cA_r$ the criterion is
+\[
+ E_r=\inf_A\sup_{P:\,P_X\in\cA_r}
+        \left(\sup_{v\in I^r}P\{y=v|_X\}
+                           -\Prb\{A\text{ is correct on the test}\}\right).
+\]
+Fix $n,m$ as on the first page throughout. Let $a=1/m$ and $b=1-a$, with $a=0$ at infinity. Put $d=n+1$ and
+\[
+   K(x,y_1,\ldots,y_n)=a^{|x\setminus\bigcup_i y_i|},
+     \qquad 0^0=1,\qquad g(\mu)=\E_{\mu^{\otimes d}}K .
+\]
+In this expression all arguments are sets, with the test listed first.
+
+\head{Why the exponential rate?}
+The countable deterministic problem has examples with identical one-task agnostic curves and two different product rates. The harder product in that classification reduces to this experiment~\cite{powers}. At a fixed training size its excess tends to one for unrestricted laws. The exponential rate of the distance from one is then informative.
+
+In the realizable experiment all labels are restrictions of a word. The randomized minimax success is $\inf_{\mu\in\cA_r}g(\mu)$. Copy all seen names and use independent uniform guesses on unseen coordinates for a lower bound. For the upper bound use a uniform hidden word independent of the inputs. At infinity use arbitrary guesses in the lower bound and finite priors of increasing size in the upper bound. These realizable laws give
+\[
+                       1-E_r\le\inf_{\mu\in\cA_r}g(\mu)
+\]
+for both conventions on randomization. To obtain the other direction in exponential rate we will need to handle arbitrary errors in the labels.
+
+\secpage{What a bounded block determines}\label{rate}
+For a law $\sigma$ on subsets of an $h$-element block, let
+\[
+ \mathL_h(\sigma)=\max_Q\{\E_Q\log K-\KL(Q\Vert\sigma^{\otimes d})\},
+       \qquad \gamma_s=\min_{1\le h\le s,\,\sigma}
+                        \exp(\mathL_h(\sigma)/h).
+\]
+All $d$ row marginals of $Q$ must be $\sigma$. Its support must satisfy $K>0$. These requirements include the hard coverage constraint at $m=\infty$. Jensen's inequality gives $\log g(\sigma)\ge\mathL_h(\sigma)$, and the diagonal coupling gives $\mathL_h(\sigma)\ge-n\Ent(\sigma)$. From the scalar calculation and the two-coordinate theorem of~\cite{blocks},
+\[
+                      \gamma_1=\gamma_2=\beta.
+\]
+
+\begin{theorem}\label{general}
+Let $s$ be fixed. For every allowed input law suppose there exists a variable $V$ and a partition $\cP_v$ into parts of size at most $s$ at each $V=v$, with
+\[
+      \Info(X;V)+\E_V T_{\cP_V}(X\mid V=v)\le u_r=o(r)
+\]
+uniformly, where the second term averages the dependence of the conditional laws. Then
+\[
+                      1-E_r\ge\gamma_s^r e^{-o(r)} .
+\]
+The same bound holds for the optimal worst-case realizable success. For each $s$ there are families satisfying the condition with $u_r=O(\log(r+1))$ for which the $r$th roots of both quantities converge to $\gamma_s$.
+\end{theorem}
+
+The variables and partitions describe the adversary's laws. They are never supplied to a learner. The theorem permits arbitrary dependence across parts if the displayed information cost remains sublinear. For example, each part may use a conditional law chosen according to a shared hidden regime. Arbitrary dependence within a part requires no such qualification.
+
+The key is an approximate additivity property of $\mathL$. The upper bound follows directly from entropy subadditivity. The lower bound needs a construction preserving all the marginal laws exactly, even when some tuples of rows are forbidden.
+
+\secpage{Approximate additivity}\label{additive}
+For a partition $\cP$ write $\sigma_J$ for the marginal law of $X_J$ under $\mu$. Thus $T_{\cP}(X)=\KL(\mu\Vert\bigotimes_J\sigma_J)$.
+
+\begin{theorem}\label{add}
+If all parts have size at most a fixed $s$ and $T_{\cP}(X)=o(r)$, then
+\[
+       \boxed{\quad\mathL_r(\mu)=\sum_{J\in\cP}\mathL_{|J|}(\sigma_J)+o(r).\quad}
+\]
+The estimate is uniform over laws and partitions subject to a common sublinear bound on $T_{\cP}$.
+\end{theorem}
+
+\head{The upper bound.}
+For a feasible coupling $Q$, let $Q_J$ be the joint law of all $d$ rows on part $J$. Then $\E_Q\log K=\sum_J\E_{Q_J}\log K_J$ by factorization, and $\Ent(Q)\le\sum_J\Ent(Q_J)$. Use
+\[
+           \KL(Q\Vert\mu^{\otimes d})=d\Ent(\mu)-\Ent(Q)
+\]
+to get the upper bound with error $dT_{\cP}(X)$.
+
+\head{Plan of the lower bound.}
+Take independent optimal couplings on the parts as a reference. If we could change the marginal law of each whole row from $\bigotimes_J\sigma_J$ to $\mu$ with joint relative entropy $o(r)$ to this reference, the result would follow by continuity estimates. The first $n$ rows, comprising the test and $n-1$ training rows, can be handled because their reference has full support on the possible individual row values.
+
+For the last training row we must respect the uncovered part of the test. The test itself is always a feasible last row. Its conditional law given the uncovered part may differ from the desired reference conditional law for the last row. Pages~\pageref{comparison}--\pageref{transport} give a comparison between two conditional laws which allows changing that last row at low entropy cost.
+
+\secpage{Two conditional probability kernels}\label{comparison}
+Here is the comparison used for the last row. All spaces in the next four pages are finite. Suppose $A(x\mid w)$ and $B(x\mid w)$ have a common input distribution $\nu$ of $w$ and the same output law $\pi$ of $x$. Restrict to the positive supports of $\nu,\pi$. Assume
+\[
+ \begin{split}
+   & A(x\mid w)>0\quad\Longrightarrow\quad B(x\mid w)>0,\\
+   & \text{there is a }w_0\text{ with } A(x\mid w_0)>0\text{ for every }x .
+ \end{split}
+\]
+Write $Af(w)=\sum_x A(x\mid w) f(x)$ and similarly for $B$.
+
+\begin{lemma}\label{compare}
+For all sufficiently small $t>0$, all $f\ge0$ and all $g>0$,
+\[
+          \boxed{\quad \E_\nu\frac{(Af)^2}{(Bg)^{2t}}
+                              \le \E_\pi\frac{f^2}{g^{2t}}.\quad}       \tag{1}
+\]
+A common $t$ works with bounded alphabet sizes and a common positive lower bound on all nonzero probabilities of $\nu,\pi,A,B$. The inequality with the same $t$ holds for arbitrary products of such pairs of kernels.
+\end{lemma}
+
+\head{Reduction to a contraction.}
+Put $f=h g^t$ and normalize $\E_\pi h^2=1$. Let $u=\log g$, $R=\osc u=\max u-\min u$, and set
+\[
+          z_{wx}=u(x)-\log B(e^u)(w),\qquad
+       T_t h(w)=\sum_x A(x\mid w)e^{t z_{wx}} h(x).
+\]
+We need $\|T_t h\|_{L^2(\nu)}^2\le1$. At $t=0$ the squared norm equals $\|Ah\|_2^2$. If $v=\Var_\pi h$, then
+\[
+                 \|Ah\|_2^2\le1-c v
+\]
+for a constant $c>0$. Indeed the variance lost on averaging is $\E_\nu\Var_{A(\cdot\mid w)} h$. Its term at $w_0$ alone gives this bound by comparison of the two measures there, using the minimum mean squared deviation from a constant.
+
+\secpage{Functions with large variation}\label{large}
+Throughout the proof positive constants may depend on the probability and alphabet bounds in Lemma~\ref{compare}. Choose $L>0$ so that every positive $B(x\mid w)$ is at least $e^{-L}$. On the support of $A$ we have $z_{wx}\le L$. Moreover at $w_0$ and any $x_-$ minimizing $u$, the term of $B(e^u)$ at a maximizer of $u$ gives $z_{w_0 x_-}\le L-R$.
+
+Expand the square of $T_t h$ using two independent indices $x,x'$ given $w$. Since $h\ge0$, all terms are nonnegative. Bound every exponential by $e^{2tL}$ except the one at $w_0,x_-,x_-$. This gives
+\[
+ \|T_t h\|_2^2 \le e^{2tL}\left(
+     1-c v-c_1h(x_-)^2(1-e^{-2tR})\right)               \tag{2}
+\]
+with $c_1>0$ a lower bound for $\nu(w_0)A(x_-\mid w_0)^2$.
+
+Since $\E_\pi h=\sqrt{1-v}$, we have
+$\E_\pi(h-1)^2=2(1-\sqrt{1-v})\le2v$.
+Choose a fixed $v_0>0$ sufficiently small that $v<v_0$ implies $h(x)\ge1/2$ at every $x$ using the lower bound on $\pi(x)$. If $v\ge v_0$, the first loss $c v$ in (2) is enough for all sufficiently small $t$.
+
+Otherwise choose $R_0$ so large that $c_1 R_0/4>2L$. Whenever $R\ge R_0$ and $t$ is sufficiently small,
+\[
+           1-e^{-2tR}\ge1-e^{-2tR_0}\ge tR_0.
+\]
+The second loss in (2) is then at least $2tL\ge1-e^{-2tL}$. This proves (1) for the entire range $R\ge R_0$ with one choice of the upper bound on $t$.
+
+The support assumption is used twice here. It controls the largest positive exponent uniformly and ensures that the term at the minimum of $u$ can be compared with the maximum through the single input $w_0$.
+
+\secpage{Bounded variation and taking products}\label{small}
+Assume $0\le R\le R_0$. Then $|z_{wx}|\le R$. Taylor's formula in the same expansion of the square gives, uniformly for $0<t\le1$,
+\[
+ \|T_t h\|_2^2
+  \le 1-cv+2t\big(\E_\pi u-\E_\nu\log B(e^u)\big)
+                   +C t R\sqrt v+C t^2 R^2 .            \tag{3}
+\]
+In the linear coefficient the displayed difference is the value for $h=1$, using $\nu A=\pi$. Replacing $h(x)h(x')$ by one costs $O(R\sqrt v)$ before multiplication by $t$. Indeed write the difference as $(h(x)-1)h(x')+(h(x')-1)$ and use Cauchy--Schwarz and $\E_\pi(h-1)^2\le2v$. The exponential remainder is bounded by a constant times $t^2R^2$ since $R_0$ is fixed.
+
+The displayed difference in (3) is at most $-c_2 R^2$ for some $c_2>0$. All Jensen gaps for $\log B(e^u)-Bu$ are nonnegative and $\nu B=\pi$. At $w_0$, subtract $\min u$ to put $u$ in $[0,R_0]$. The gap is at least a constant times the variance under $B(\cdot\mid w_0)$, since $e^x$ has second derivative at least one and the derivative of $\log$ on $[1,e^{R_0}]$ is at least $e^{-R_0}$. The variance is bounded below by the product of the masses of a minimizer and maximizer times $R^2$.
+
+Absorb $C t R\sqrt v$ by $cv/2+C' t^2R^2$ and take $t$ sufficiently small. This proves (1).
+
+\head{Products.}
+For two factors apply (1) in the first factor at each fixed $w_2$, with functions $A_2 f$ and $B_2 g$ of $x_1$. Average over $w_2$ and apply (1) in the second factor at each fixed $x_1$. The result is (1) for the product. Iterate to prove Lemma~\ref{compare} without changing $t$.
+
+\secpage{Changing a joint law at fixed marginals}\label{transport}
+Let $A,B,\nu,\pi$ now be any of the products on page~\pageref{small}. Denote by $\nu A$ in a joint divergence the law $\nu(w)A(x\mid w)$, and likewise for $B$.
+
+\begin{lemma}\label{trans}
+Suppose $P$ is a joint law of $(W,X)$ with marginals $\gamma,\sigma$ and finite $D=\KL(P\Vert\nu A)$. There is a joint law $P'$ with the same two marginals and
+\[
+                        \KL(P'\Vert\nu B)\le (1+1/t)D .
+\]
+\end{lemma}
+\begin{proof}
+For any real function $u$ on the output alphabet use (1) with $g=e^u$, $f=e^{tu}$. We obtain
+$\E_\nu\exp(2\log A(e^{tu})-2t\log B(e^u))\le1$.
+Apply the variational bound for divergence at $\gamma$ and, conditionally, at $P(X\mid W)$ against $A$. This gives
+\[
+ \begin{split}
+ 2\E_\gamma\log A(e^{tu})-2t\E_\gamma\log B(e^u)&\le\KL(\gamma\Vert\nu),\\
+ t\E_\sigma u-\E_\gamma\log A(e^{tu})&\le D-\KL(\gamma\Vert\nu).
+ \end{split}
+\]
+Thus $\E_\sigma u-\E_\gamma\log B(e^u)\le D/t$.
+
+The supremum of the last difference over $u$ is the minimum mean conditional divergence to $B$ with marginals $\gamma,\sigma$. For completeness, as a function of the prescribed second marginal this minimum is convex and lower semicontinuous by compactness, with value $+\infty$ when infeasible. Its convex conjugate at $u$ equals $\E_\gamma\log B(e^u)$ by optimizing each row law separately with probabilities proportional to $B(x\mid w)e^{u(x)}$. Separation of a point below the closed convex epigraph gives equality with the biconjugate at every feasible marginal. Here $P$ itself is feasible by the support assumption.
+
+Add $\KL(\gamma\Vert\nu)\le D$ by the chain rule to conclude.
+\end{proof}
+
+\secpage{Preparing the reference law on each part}\label{positive}
+For each part $J$ take a reference marginal $\tau_J$ on a nonempty support $S_J$ of subsets of $J$. For now assume that every positive marginal probability is at least a fixed $\delta>0$. Let $R_J$ maximize the expression for $\mathL_{|J|}(\tau_J)$. By finite duality~\cite[pp.~3--4]{blocks} its test has law $\tau_J$ and the training law conditional on the test is
+\[
+     \frac{K_J(x,y_1,\ldots,y_n)}{H_{B_J}(x)}
+                       \prod_{i=1}^n B_J(y_i),
+    \qquad
+    H_{B_J}(x)=\E_{B_J^{\otimes n}} K_J(x,Y_1,\ldots,Y_n)
+\]
+for a law $B_J$ of support $S_J$ chosen to make all row marginals $\tau_J$. In particular the joint support is precisely the set of tuples in $S_J^d$ with $K_J>0$.
+
+\head{Uniform bounds on the positive entries.}
+To recall the argument, parameterize $B_J$ by probabilities proportional to $e^{z_y}$ on $S_J$ and minimize
+\[
+     \sum_x\tau_J(x)\log\sum_{(y_i)\in S_J^n}
+                   K_J(x,y_1,\ldots,y_n)e^{\sum_i z_{y_i}}
+                         -n\sum_x\tau_J(x) z_x.
+\]
+At $\max z=0$, a term in the inner sum taking one row equal to the test and every other row at a maximizing score gives the lower bound $(n-1)\delta|\min z|$ on this objective. Its value at zero is at most $ns\log2$. A minimum is therefore attained with all scores uniformly bounded, and the gradient equations prescribe the training marginals. Conditional relative entropy to this law proves its optimality.
+
+Every positive $R_J$-probability now has a lower bound depending only on $n,m,s,\delta$. The positive values of $K_J$ are themselves bounded below for these fixed parameters. All positive probabilities in marginals or conditional distributions formed by finite projections of this joint table have the same kind of bound.
+
+\secpage{Coupling the first rows}\label{early}
+Let $R=\bigotimes_J R_J$ and $\tau=\bigotimes_J\tau_J$. Fix a target whole-row distribution $\mu$ with $D=\KL(\mu\Vert\tau)<\infty$. The laws $\tau_J$ need not be the actual marginals of $\mu$.
+
+Consider first the test and training rows $1,\ldots,n-1$, a total of $n$ rows. Their joint reference $R^-$ is a product over parts. On each part its law $P$ has full support on $S_J^n$ since the last row can always equal the test.
+
+\head{A local adjustment.}
+For any proposed row marginals $p_1,\ldots,p_n$ on $S_J$ there is a joint law $P'$ with these marginals and
+\[
+           \KL(P'\Vert P)\le C\sum_{i=1}^n\KL(p_i\Vert\tau_J).
+\]
+Indeed when all differences are small add to $P$ the signed table
+\[
+             \sum_{i=1}^n(p_i(x_i)-\tau_J(x_i))
+                      \prod_{k\ne i}\tau_J(x_k).
+\]
+Its marginal changes are exactly the specified differences. Uniform positivity of $P$ ensures that small changes give a probability table. The divergence is at most $\sum(P'-P)^2/P$, using $\log x\le x-1$. This gives the bound since $\|p_i-\tau_J\|_1^2\le2\KL(p_i\Vert\tau_J)$. This last inequality follows by merging the positive and negative differences into two cells and using the second derivative of binary divergence, at least four. For larger differences the right side before multiplication by $C$ is bounded below. Use the independent coupling and uniform positivity of $P$.
+
+\head{One part at a time.}
+Order the parts. Conditional on the histories of the first $n$ rows, prescribe the next marginal of each row by the conditional distribution under $\mu$ given its own history. Apply the local adjustment. This gives each whole row law $\mu$. By summing the conditional divergences to the product reference, the resulting joint law $Q^-$ satisfies
+\[
+                     \KL(Q^-\Vert R^-)\le CnD .
+\]
+
+\secpage{Adding the last row without breaking coverage}\label{last}
+With the first rows denoted by $X,Y_1,\ldots,Y_{n-1}$, let
+\[
+                      W=X\setminus\bigcup_{i=1}^{n-1} Y_i .
+\]
+Under $R$ the conditional law of $Y_n$ given the first rows depends only on $W$. Indeed its conditional mass on each part is proportional to
+\[
+                       B_J(y)\,a^{|W_J\setminus y|}.
+\]
+This covers both finite alphabets and the hard constraint at infinity.
+
+Let $\nu$ be the reference law of $W$, and write $A$ for the reference conditional law of $X$ given $W$, $B$ for that of $Y_n$ given $W$. These distributions and kernels are products over the parts. The two output marginals coincide, since both $X$ and $Y_n$ have marginal $\tau$.
+
+\head{Checking the supports.}
+If a test $x$ is possible at $W_J=w$, then $w\subseteq x$, so the last row can be $x$. This gives the support inclusion for $A,B$ in Lemma~\ref{compare}. For $w_0=\varnothing$, every test $x$ of positive mass is possible since the first training row can equal $x$. This uses $n\ge2$. All positive masses are bounded as on page~\pageref{positive}. Thus one constant in Lemma~\ref{trans} works across all parts.
+
+Under $Q^-$ the pair $(W,X)$ has divergence at most $CnD$ to its reference by data processing. Use Lemma~\ref{trans} to get a new pair $(W,Y_n)$ having the same two marginals as this pair and divergence $O(D)$ to the reference $(W,Y_n)$. Complete $Q^-$ by drawing the last row from this new conditional law given $W$. All $d$ row marginals are now $\mu$. Because the reference last row also uses just $W$, the resulting law $Q$ satisfies
+\[
+       \KL(Q\Vert R)
+         =\KL(Q^-\Vert R^-)+\E_{Q_W}\KL(Q_{Y_n\mid W}\Vert B)
+         \le C' D .
+\]
+In particular no forbidden tuple can occur under $Q$. This exact support guarantee is needed at $m=\infty$.
+
+\secpage{The cost with a positive lower bound}\label{estimate}
+For $Q,R$ as on page~\pageref{last} the log of the reference probability is a sum of bounded terms on the permitted support, one per part. On this support $\log K$ is also a sum of uniformly bounded terms. The sum of the divergences of the separate part laws to $R_J$ is at most $\KL(Q\Vert R)$ by entropy subadditivity. Therefore
+\[
+ \sum_J\|Q_J-R_J\|_1\le\sqrt{2r\KL(Q\Vert R)}\le C\sqrt{rD}.
+\]
+Similarly $\sum_J\|\mu_J-\tau_J\|_1\le\sqrt{2rD}$. Use
+\[
+   \Ent(Q)=-\E_Q\log R-\KL(Q\Vert R),\qquad
+   \Ent(\mu)=-\E_\mu\log\tau-D .
+\]
+Comparing the expectation of each bounded term to the corresponding reference expectation yields
+\[
+       \mathL_r(\mu)\ge
+       \sum_{J\in\cP}\mathL_{|J|}(\tau_J)
+                             -C_\delta(\sqrt{rD}+D).          \tag{4}
+\]
+Indeed the objective at $Q$ is $\E_Q\log K+\Ent(Q)-d\Ent(\mu)$, and the value of the analogous expression at $R$ with marginal $\tau$ is exactly the displayed sum. The constant may also depend on $n,m,s$.
+
+\head{Why the reference marginals are separate.}
+If every positive mass of each actual marginal were at least $\delta$, we could take $\tau_J=\sigma_J$ and $D=T_{\cP}(X)$. In the general case we will disclose the locations and values of the rare block outcomes. Conditioning changes the distributions on the other parts too. We can nevertheless apply (4) using the conditional product reference in place of their unknown new marginals. Its average divergence from the changed row law is controlled by a chain rule.
+
+Before taking this step we record how the objective behaves on mixing distributions of rows. This will give a continuity estimate also valid when the support changes.
+
+\secpage{Mixtures and continuity at the boundary}\label{mix}
+For a mixture of row laws $\mu_v$ with $\mu=\E_V\mu_V$, mix their optimal couplings with the same weights. Denote the joint tuple of rows by $U$ and its first row by $X$. Since the expectation of $\log K$ averages exactly, the objective at the mixture equals
+\[
+            \E_V\mathL_r(\mu_V)+\Info(U;V)-d\Info(X;V).
+\]
+Using $\Info(U;V)\ge\Info(X;V)$ gives
+\[
+                 \mathL_r(\mu)\ge
+                     \E_V\mathL_r(\mu_V)-n\Info(X;V).          \tag{5}
+\]
+
+\head{Continuity at fixed dimension.}
+The maximum over the feasible couplings is upper semicontinuous in $\mu$. Indeed, passing to a limit of maximizing couplings preserves the required marginals and the exclusion of forbidden cells. On this fixed support both the linear term in $\log K$ and the entropy expression are continuous.
+
+If $\mu_i\to\mu$, write $\mu_i=(1-\delta_i)\mu+\delta_i\nu_i$ with $\delta_i\to0$. This is possible by comparing probabilities on the finite positive support of $\mu$. The lower bound (5) with $\Info(X;V)\le h(\delta_i)$, where $h$ is binary entropy, and $\mathL_r(\nu_i)\ge-nr\log 2$ give lower semicontinuity. Thus for block lengths at most $s$ the functions are uniformly continuous, with a common modulus $\omega$ in the $\ell^1$ distance.
+
+The mixture argument initially needs only finite $V$. It extends to general $V$ by applying it to finite quantizations of the vector $\mu_V$ and then using continuity of $\mathL_r$ and entropy at this fixed $r$. Equivalently one can work with conditional probability vectors throughout. If a partition is also needed, include its finite-valued index in the quantization.
+
+Equation (5) counts only information conveyed about a row. A mixture with many possible components can still have low information cost.
+
+\secpage{Removing the mass restriction}\label{rare}
+\begin{proof}[Conclusion of Theorem~\ref{add}]
+Fix $0<\delta<2^{-s-1}$. On part $J$ call a symbol rare if its marginal probability under $\sigma_J$ is below $\delta$. Let $V_J$ be the value of the symbol if rare and a common marker otherwise. Put $V=(V_J)_J$ and $\rho=2^s\delta<1/2$. Each rare event has probability at most $\rho$. Hence
+\[
+                   \Ent(V)\le r(h(\rho)+\rho s\log 2).
+\]
+For a given disclosure $v$ let $\mu_v$ be the conditional row law. Let $\tau^v$ be the product $\bigotimes_J\sigma_J$ conditioned on that same disclosure. It is still a product. Its factors are point masses on disclosed rare symbols and normalized restrictions to nonrare symbols elsewhere. Every positive mass is at least $\delta$.
+
+By the chain rule, since $V$ is a function of the input,
+\[
+                 \E_V\KL(\mu_V\Vert\tau^V)\le T_{\cP}(X).
+\]
+Use (4) conditionally and average. The mean of the error there is at most $C_\delta(\sqrt{rT_{\cP}}+T_{\cP})$ by Cauchy--Schwarz. On a nonrare outcome the reference factor differs from the original marginal by at most $2\rho$ in $\ell^1$. A rare outcome contributes a point mass with block value zero, which can only increase the original nonpositive value. Thus (5) gives
+\[
+ \begin{split}
+ \mathL_r(\mu)\ge\sum_J\mathL_{|J|}(\sigma_J)
+      &-r\omega(2\rho)-nr(h(\rho)+\rho s\log2)\\
+      &-C_\delta(\sqrt{rT_{\cP}}+T_{\cP}).
+ \end{split}
+\]
+First take $r\to\infty$ at fixed $\delta$, then let $\delta$ decrease to zero. Together with the upper bound on page~\pageref{additive} this proves the theorem.
+\end{proof}
+The same proof with a prior conditioning variable uses the averaged $T_{\cP}$ in the last line, adding $n$ times the prior mutual information. No uniform conditional bound at every value of that variable is necessary.
+
+\secpage{The lower bound for agnostic learners}\label{agn}
+Under the assumptions of Theorem~\ref{general}, the averaged estimate on page~\pageref{rare} and (5) imply
+\[
+                       \log g(\mu)\ge\mathL_r(\mu)
+                                  \ge r\log\gamma_s-o(r) .
+\]
+This covers arbitrary allowed input laws. To transfer the bound to agnostic prediction we need it also after a small fraction of records is removed. Write $B=\gamma_s^r$ and $\eta=B^{1/32}$. Here $0<\gamma_s\le\beta<1$.
+
+\head{A simultaneous deterministic estimate.}
+For all large $r$ one ordered deterministic completion table works for every word $v$ and every realizable input law $\sigma$ with $\max_x\sigma(x)\le B^{7/8}$. Always copying observed names, it has success at least
+\[
+                        (1-\eta)g(\sigma)-4\eta B.             \tag{6}
+\]
+This is the table argument of~\cite[pp.~14--15]{ent}, valid for any fixed exponential base in $(0,1)$ at $n\ge2$.
+
+For clarity, take independent uniform completions at each consistent ordered labeled sample and test input. At infinity any completion works. For finite $m$ and a fixed word, different input tuples access independent entries. For empirical laws on $N=\lceil d^2/(\eta B)\rceil$ sets with maximum atom at most $2B^{7/8}$ the weighted lower tail at distance $\eta(g+B)$ is at most
+\[
+                      \exp(-c\eta^2 B/(2B^{7/8})^d).
+\]
+This follows from the exponential moment bound for independent indicators with weights bounded by $(2B^{7/8})^d$. The exponent magnitude dominates $\log(m^r 2^{rN})$ since $d\ge3$. Thus a single table works on these laws.
+
+Draw $N$ sets from any $\sigma$ in (6). The probability that the empirical maximum atom exceeds $2B^{7/8}$ is at most $2^r e^{-c NB^{7/8}}\le\eta B$ by the binomial tail. Sampling $d$ empirical indices with replacement has collision probability at most $\binom d2/N\le\eta B$. Averaging both the table score and the benchmark over these draws gives (6).
+
+\secpage{Conditioning on correct examples}\label{contamination}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{general}]
+Fix a comparator word with error $\eps<B$. Larger errors already give excess at most $1-B$. Condition a record on being correct for this word, giving subset law $\sigma$. If $\sum_x\sigma(x)^2\ge B$ then the first training input matching the test on the event that all $d$ records are correct contributes at least $(1-\eps)^dB$ to success.
+
+Otherwise the atoms of $\sigma$ greater than $B^{7/8}/2$ have total mass at most $2B^{1/8}$. Remove them and normalize to get $\sigma'$ satisfying the maximum atom bound in (6). This is the original law conditioned on retaining a record with probability $1-\delta$, where $\delta\le\eps+2B^{1/8}$. Include the auxiliary variable $V$ in the original experiment using its conditional law at each input. Retain the same partition at each value $v$ after conditioning.
+
+The information hypothesis remains true with a change of $o(1)$ in the bound. Indeed each conditional entropy of a variable on $M$ values changes by at most $h(\delta)+\delta\log M$ on restricting to the retained event, by adjoining its indicator in the entropy chain rule. This includes variables defined by the partition at $V=v$. Order the parts by their least elements and pad with empty parts up to $r$. Given $V$, each restricted string can be encoded in $s$ bits. Sum the bound over those variables and the full row. The total change is $O_s(rh(\delta)+r\delta)=o(1)$.
+
+Consequently $g(\sigma')\ge B e^{-o(r)}$. On the event all $d$ draws are retained the labels come from the comparator and the inputs have law $(\sigma')^{\otimes d}$. By (6), success on the original experiment is at least
+\[
+           (1-\delta)^d[(1-\eta)g(\sigma')-4\eta B]
+                     \ \ge\ B e^{-o(r)} .
+\]
+All errors in the exponent are uniform under the original bound $u_r$. The completion rule is independent of the comparator, law and partition. Taking the best comparator proves the agnostic claim. The same learner on realizable laws proves the success bound there as well.
+\end{proof}
+
+\secpage{Sharpness by prescribing block counts}\label{attain}
+\begin{proof}[Conclusion of Theorem~\ref{general}]
+Choose $h\le s$ and a law $\sigma$ attaining $\mathL_h(\sigma)=h\log\gamma_s$, using compactness and page~\pageref{mix}. Take $k=\lfloor r/h\rfloor$ parts of size $h$ and leave the remaining coordinates inactive. Choose frequencies $\sigma_k$ tending to $\sigma$ with integer counts $k\sigma_k(x)$. A row is a uniformly random sequence of the $k$ block symbols with these counts. Its entropy is the log of the multinomial count, equal to $k\Ent(\sigma_k)+O(\log(k+1))$ by the factorial formula. Each individual block has marginal $\sigma_k$. Thus $T_{\cP}=O(\log(r+1))$.
+
+For $d$ independent rows classify the resulting tables by their joint frequencies $Q$ of the $d$ symbols occurring together in a part. Each row marginal of $Q$ is $\sigma_k$. The probability of a given joint type has logarithm
+\[
+             k(\Ent(Q)-d\Ent(\sigma_k))+O(\log(k+1)).
+\]
+This follows by dividing the joint multinomial count by the product of the row counts. The guessing factor for this type is $\exp(k\E_Q\log K)$, or zero when it includes a forbidden tuple. There are at most $(k+1)^{2^{hd}}$ types. Consequently the input law $\mu_k$ of these rows satisfies
+\[
+      \log g(\mu_k)\le k\mathL_h(\sigma_k)+O(\log(k+1))
+                         =r\log\gamma_s+o(r).
+\]
+The bound on page~\pageref{model} proves sharpness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{top}]
+Take $s=2$ and $V$ constant. Theorem~\ref{general} applies with $\gamma_2=\beta$ by~\cite{blocks}. This value is already attained for $h=1$. The row construction at that length is just a uniform subset of prescribed size, giving the reverse bound when such laws are allowed.
+\end{proof}
+
+\secpage{Stability for pairs and examples}\label{stable}
+Let $\theta_*$ be the bit mean of the unique one-coordinate minimizer of $\mathL_1$, equivalently the mean after changing the trial probabilities to masses proportional to $B(x)H_B(x)^{-1/n}$ at $B=\Ber(1-q_*)$. Write $\pi_*=\Ber(\theta_*)$.
+
+\begin{corollary}\label{near}
+Under the information assumption on page~\pageref{rate} with $s=2$, if the input laws have $\log g(\mu)=r\log\beta+o(r)$, then
+\[
+  \frac1r\ \E_V\sum_{J\in\cP_V}
+       \big\|\Prb(X_J\in\cdot\mid V)-\pi_*^{\otimes |J|}\big\|_1\longrightarrow0,
+       \qquad
+       \frac1r\KL(\mu\Vert\pi_*^{\otimes r})\longrightarrow0.
+\]
+\end{corollary}
+\begin{proof}
+The averaged lower bound on page~\pageref{rare} implies that the expected sum of gaps $\mathL_{|J|}(\sigma_J^v)-|J|\log\beta$ is $o(r)$, with $\sigma_J^v$ the conditional part law. For either size, uniqueness from~\cite{blocks} and continuity give a strictly positive gap outside any neighborhood of the product minimizer. This proves the first assertion. Relative entropy to this fixed positive law is also bounded and continuous at either size. Its expected sum is $o(r)$. Add the conditional total correlation across the parts and use convexity of divergence in its first argument to obtain the second assertion.
+\end{proof}
+
+\head{A sampling example.}
+Use a matching of the tasks and keep any fixed counts of the four possible patterns across the matched pairs. Permute the pairs uniformly as units. The resulting law has $O(\log(r+1))$ total correlation across pairs, even if the two bits in every pair are identical. Its total correlation across all individual tasks can be linear. Theorem~\ref{top} treats every choice of such counts, and the corollary restricts those that can approach the worst exponent.
+
+A randomized choice among $e^{o(r)}$ matchings is also allowed with $V$ the choice of matching. Mixtures with more possible choices are covered when their information about the input is sublinear.
+
+\secpage{Scope and sources}\label{sources}
+The exponent for rows with sublinear dependence across pairs is the single-coordinate exponent. For any fixed upper bound $s$ on the part size, the worst exponential rate under this dependence hypothesis is determined entirely by finite problems at lengths up to $s$. In these statements the number of examples and the alphabet are fixed as the number of tasks increases.
+
+\head{Remaining possibilities.}
+In the unrestricted optimization, the formula of~\cite{sat} and the finite duality of~\cite{blocks} give
+\[
+          \alpha=\inf_{s\ge1}\gamma_s,\qquad
+          \gamma_1=\gamma_2=\beta .
+\]
+Theorem~\ref{general} gives the operational meaning of each finite truncation $\gamma_s$. Deciding whether $\alpha=\beta$ still requires control over longer blocks. A change in the rate could not be witnessed by correlations organized into pairs with sublinear residual dependence, even if the pairing is allowed to vary with a hidden variable of sublinear information.
+
+\head{Checks and proof status.}
+The proof of approximate additivity uses elementary conditional probability, finite convex duality and the comparison of the two kernels. It requires no numerical thresholds. The separate script \texttt{search/coverage\_blocks.py} checks finite ingredients and a three-task example in the two-coordinate paper. The log moment estimates used here are inequalities in the proof. Neither the general comparison nor the asymptotic transfer has been formalized in a proof assistant.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, Question 3.
+\bibitem{powers} \emph{Agnostic learning curves under powers}. Companion draft, pp.~14--17.
+\bibitem{sat} \emph{Agnostic excess risk near one}. Companion draft, pp.~18--20.
+\bibitem{ent} \emph{An entropy bound for the coverage exponent}. Companion draft, pp.~3--4, 11 and 14--15.
+\bibitem{blocks} \emph{Two-coordinate blocks and the coverage exponent}. Companion draft, pp.~3--10.
+\end{thebibliography}
+\endgroup
+\end{document}
+

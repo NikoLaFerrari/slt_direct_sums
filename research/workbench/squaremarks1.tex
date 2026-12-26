@@ -1,0 +1,87 @@
+{\color{navy}\LARGE\bfseries Squares forced by a spanning family\par}
+\vspace{2mm}
+In a finite table a row has a \emph{move} at input $i$ if another row differs there alone. A finite nonempty set with all moves at every row is a \emph{pseudocube}. The ordinary Daniely--Shalev-Shwartz dimension $\DS$ is the largest size of a projection containing a pseudocube.
+
+A \emph{square} consists of the four rows obtained by varying two inputs independently between two labels each and fixing all other inputs. We require squares in the table itself.
+
+\begin{theorem}\label{group}
+Let $H$ have dimension at most three and at least five moves at every row. Suppose a group acts on $H$ by permutations of the labels at each input, leaving the inputs fixed. In every orbit of largest size suppose a row can make a move within the orbit. Then among the rows of these orbits the following hold.
+\begin{enumerate}
+\item Each row has exactly one input allowing a move within its orbit. Mark that input at the row. The other four moves are on two-row lines.
+\item Let $s$ count the unordered pairs differing at one input whose marks are different. Then $s>0$. There are at least $s/2$ squares using only unmarked moves.
+\end{enumerate}
+\end{theorem}
+
+In dimension at most two with at least three moves per row, the orbit hypothesis is impossible. At dimension three the proof also bounds the cycles that can remain inside regions with a constant mark.
+
+\head{Why this matters.}
+For two factors of dimension three an eight-input product witness would require at least five moves at every row of each participating marginal. Theorem~\ref{group} gives a test for symmetric proposals of any size. The proof uses a condition on a spanning family that can be applied without a group. It is not known here that every marginal in the open problem meets that condition.
+
+Pages~\pageref{span}--\pageref{eq} derive the linear algebra, pages~\pageref{two}--\pageref{mix} count the cycles and page~\pageref{use} gives applications. We use only finite tables and arithmetic over $\F$.
+
+\secpage{A spanning condition without symmetry}\label{span}
+
+Take a nonempty finite table $H$ on an input set $I$. Write $N=|H|$. An indicator on $T\subseteq I$ takes value one at all rows with a particular tuple of labels on $T$ and zero elsewhere. The set $T$ is part of the specification.
+
+\head{Spanning condition at order $a$.}
+Use a collection of indicators with $|T|\le a$ spanning all functions on $H$ over $\F$. Require that at each row $v$ there is some input common to the sets $T$ of all the indicators taking value one at $v$. The common input may depend on $v$.
+
+If marks $h(v)$ are proposed, simply take all indicators of order at most $a$ for which $h(v)\in T$ whenever the indicator takes value one. Their matrix must have rank $N$. Allowing arbitrary functions of $T$ gives the same test by expanding in indicators.
+
+\begin{theorem}\label{abstract}
+Let $a\ge2$. Assume the spanning condition at order $a$ and at least $2a-1$ moves at every row. Then the common input is unique at each row. Mark it and call all the other moves \emph{external}. Each row has a marked move and exactly $2a-2$ external moves on two-row lines.
+
+Write $s$ for the number of external edges joining different marks. Then $s>0$, and the number $q_4$ of squares of external edges satisfies
+\[
+           2q_4\ \ge\ (a-1)(a-3)N+s .
+\]
+For $a=2$ the hypotheses are impossible.
+\end{theorem}
+
+\head{The extra assumption.}
+The dimension bound alone yields a spanning family. Indeed in a projection to more than $a$ inputs, repeatedly delete a tuple lacking a move. Its indicator on the original table is the indicator on the deletion of that input minus previously deleted terms with that same restriction. Induct on the projection size. This argument alone gives no common input at a row. Page~\pageref{symmetry} proves the extra property for Theorem~\ref{group}.
+
+\secpage{Obtaining the common input from orbits}\label{symmetry}
+Let $H_0$ have dimension at most $a$ with the group action in Theorem~\ref{group}. Take $H$ to be the union of its largest orbits, each of size $M$. A tuple in a projection of $H$ is called \emph{full} if its orbit has size $M$. Projecting a full tuple further may lower its orbit size. Every extension in $H_0$ of a full tuple is full on its input set, since orbit size cannot decrease under extension and is at most $M$.
+
+\begin{lemma}
+On $H$, the indicators of full tuples on at most $a$ inputs span all functions. Each move of a row in $H$ that cannot be made within its orbit can still be made in $H$.
+\end{lemma}
+\begin{proof}
+Consider a projection on $S$ with $|S|>a$. Start with its full tuples. At each step the remaining tuples are a union of orbits. If any remain, one of them, say $y$, lacks a move at some $i\in S$. Remove its whole orbit. All those tuples lack this move by symmetry.
+
+The restriction $z$ of $y$ off $i$ is still full. Otherwise two members of the orbit of $y$ would agree off $i$, and transitivity would give $y$ an $i$-move. Every extension of $z$ to $S$ is full. Thus among all those extensions, every one except $y$ has been removed in an earlier round. Subtract their indicators from that of $z$ to obtain the indicator of $y$. This reduces all full indicators on $S$ to indicators of full tuples on fewer inputs. On $I$ we started with all point indicators of $H$.
+
+For the last assertion, if no move at $i$ stays in the orbit, the deletion off $i$ is full. Any neighbor therefore belongs to $H$.
+\end{proof}
+
+If a row has a move at $i$ within its orbit, no full tuple at that row can omit $i$. Thus the indicators just obtained meet the spanning condition when every largest orbit has such a move. This proof works directly on individual rows. The companion note \code{orbit\_determinant.pdf} gives a signed determinant using one row per orbit.
+
+\secpage{Equality in the count of inputs}\label{eq}
+Return to the hypotheses of Theorem~\ref{abstract}. Choose a basis from the indicators. For $i\in I$ let $E_i\subseteq\F^H$ be the orthogonal complement of the span of basis columns avoiding $i$. It is a coordinate space in the dual basis, on the indices whose sets contain $i$. In particular
+\[
+                \sum_{i\in I}\dim E_i = \sum_{\text{basis}} |T|\le aN.
+\]
+
+Use $e_v$ for a unit vector. On a line in direction $i$ (fixing all other inputs), $E_i$ contains every difference $e_v+e_w$ on that line. If $i$ is common at $v$, it also contains $e_v$. Then $i$ is common at every row of the line, since an indicator avoiding $i$ is constant there.
+
+A line with $t$ rows contributes at least $t-1$ dimensions, or $t$ if $i$ is common there. Supports on different lines are disjoint. Share this lower bound equally among the rows of the line. Each common input contributes one, and any other active input contributes at least one half. At each row the total is at least
+\[
+                        1+\tfrac12(2a-2)=a .
+\]
+If a common input were inactive, or two inputs common, the total at that row would exceed $a$. Equality is forced at every step. This argument also applies to an input common for the chosen basis alone.
+
+Consequently each row has a unique mark $h(v)$ and exactly $m=2a-2$ external moves. Each external line has two rows with neither marked in that direction. Draw one edge of that color between them. The resulting graph $G$ is simple and $m$-regular. We have the exact description
+\[
+ E_i=\left\langle e_v:h(v)=i\right\rangle
+           \ \oplus\ 
+     \left\langle e_v+e_w:vw\text{ is an edge of color }i\right\rangle .
+\]
+All basis sets have size exactly $a$. Intersecting coordinate spaces in the dual basis now gives
+\[
+              \sum_{i<j}\dim(E_i\cap E_j)=\binom a2 N,
+       \qquad
+              \bigcap_{i\in J} E_i=0\quad (|J|>a).
+\]
+Here and below use any one ordering of the inputs.
+

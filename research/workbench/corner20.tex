@@ -1,0 +1,36 @@
+\clearpage
+For fixed $\tau>0$ the normalized measure of the set
+\[
+ \big\{\theta:\ |Q(\theta)|\le u,\quad |Q(\theta+\pi/2)|\ge\tau\big\}
+\]
+tends to zero as $u\downarrow0$, uniformly over the polynomials with bound $B$. Otherwise take a convergent subsequence. If the limit is identically zero the second inequality eventually fails everywhere. Otherwise its zeros on the circle have measure zero, and uniform convergence makes the first set have vanishing measure.
+
+By stationarity, the probability for $Q_j$ at angle zero equals the expectation of the normalized measure of this set. Use~\eqref{strip} and Markov's inequality to discard an event of probability at most $1/B$, then let $B$ tend to infinity. Thus
+\[
+             \lim_{u\downarrow0}\sup_j
+             \Pr\big(|Q_j(0)|\le u,\ |Q_j(\pi/2)|\ge\tau\big)=0 .
+\]
+Conditional independence now gives
+\begin{align*}
+  \E[m_j\ind_{\{|Q_j(0)|\le u\}}]
+     &= \E[Q_j(\pi/2)\ind_{\{|Q_j(0)|\le u\}}]\\
+     &\le \tau+\Pr\big(|Q_j(0)|\le u,\ |Q_j(\pi/2)|\ge\tau\big)^{1/2}.
+\end{align*}
+The upper bound uses Cauchy--Schwarz. The left side tends to zero uniformly in $j$, by taking $u$ small and then letting $\tau$ decrease.
+
+\head{Returning to signs.}
+Fix $v>0$ and use a smooth function between zero and one supported on $[-u,u]$ and equal to one at zero. Equation~\eqref{inv} gives
+\begin{align*}
+   \limsup_j\Pr(g_j=0)
+       &\le \limsup_j\Pr(|Q_j(0)|\le u)\\
+       &\le \limsup_j\Pr(m_j<v)
+                    +v^{-1}\sup_j\E[m_j\ind_{\{|Q_j(0)|\le u\}}].
+\end{align*}
+Here we used $m_j\ge0$. Since $m_j\to g$ in probability, the first term on the last line is at most $\Pr(g\le 2v)$. Letting $u$ and then $v$ go to zero proves the lemma.
+\end{proof}
+
+All hypotheses apply in Section~\ref{limit}. For every $t\in T$ we have
+\[
+                         \Pr(T_t f=0)\ge\delta/2.
+                         \tag{4}\label{limitzeros}
+\]

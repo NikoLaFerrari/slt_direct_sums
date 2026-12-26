@@ -1,0 +1,58 @@
+Colored cells 827463 marginal rows 13239408
+Joint rows 43820481047616
+Edge pairs by number of colors {2: 34359, 3: 233454, 4: 3822, 5: 2613, 6: 4563, 7: 195, 8: 117, 9: 39}
+Grid 279162 pairs, 141 rounds
+Graph 1 with color 10374 pairs, 83 rounds
+Graph 2 with color 10374 pairs, 83 rounds
+All checks passed
+Colored cells 827463   marginal rows 13239408
+Joint witness rows 43820481047616
+34359 edge pairs have 2 colors
+233454 edge pairs have 3 colors
+3822 edge pairs have 4 colors
+2613 edge pairs have 5 colors
+4563 edge pairs have 6 colors
+195 edge pairs have 7 colors
+117 edge pairs have 8 colors
+39 edge pairs have 9 colors
+Nonzero endpoint tests in graph 1 passed in 817401 fibers
+Nonzero endpoint tests in graph 2 passed in 817401 fibers
+e x f y   projected 1116648   rounds 271   left 0
+e x z   projected 20748   rounds 164   left 0
+f y z   projected 20748   rounds 164   left 0
+0123   projected 2233296   rounds 1   left 0
+0124   projected 833508   rounds 1   left 0
+0125   projected 833508   rounds 1   left 0
+0126   projected 41496   rounds 1   left 0
+0134   projected 2512458   rounds 272   left 0
+0135   projected 2512458   rounds 272   left 0
+0136   projected 4964778   rounds 165   left 0
+0145   projected 1244763   rounds 2   left 0
+0146   projected 2483325   rounds 165   left 0
+0156   projected 2483325   rounds 165   left 0
+0234   projected 2512458   rounds 272   left 0
+0235   projected 2512458   rounds 272   left 0
+0236   projected 4964778   rounds 165   left 0
+0245   projected 1244763   rounds 2   left 0
+0246   projected 2483325   rounds 165   left 0
+0256   projected 2483325   rounds 165   left 0
+0345   projected 2233296   rounds 1   left 0
+0346   projected 4964778   rounds 165   left 0
+0356   projected 4964778   rounds 165   left 0
+0456   projected 3289260   rounds 2   left 0
+1234   projected 1250145   rounds 2   left 0
+1235   projected 1250145   rounds 2   left 0
+1236   projected 3289260   rounds 2   left 0
+1245   projected 152881   rounds 2   left 0
+1246   projected 1641276   rounds 2   left 0
+1256   projected 1641276   rounds 2   left 0
+1345   projected 837096   rounds 1   left 0
+1346   projected 2483325   rounds 165   left 0
+1356   projected 2483325   rounds 165   left 0
+1456   projected 1641276   rounds 2   left 0
+2345   projected 837096   rounds 1   left 0
+2346   projected 2483325   rounds 165   left 0
+2356   projected 2483325   rounds 165   left 0
+2456   projected 1641276   rounds 2   left 0
+3456   projected 41496   rounds 1   left 0
+All tests passed

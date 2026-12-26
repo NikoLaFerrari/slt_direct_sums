@@ -1,0 +1,30 @@
+{\color{navy}\LARGE\bfseries Powers of a single DS class\par}
+\vspace{4mm}
+Let $F$ be a nonempty class of total functions on a nonempty domain $X$. Write $d$ for its ordinary Daniely--Shalev-Shwartz dimension and assume $1\le d<\infty$. Its $r$th power consists of the functions
+\[
+  (x_1,\ldots,x_r)\longmapsto(f_1(x_1),\ldots,f_r(x_r)),\qquad f_j\in F .
+\]
+Set $P_r=\DS(F^{\otimes r})$. In a companion paper~\cite{many} we show that the maximum over dimension-$d$ classes is
+\[
+                      M_d(r)=(2d-1)r-(d-1).
+\]
+One countable class attains this for every $r$. For each fixed $r$ there is a finite maximizer. What happens when we have to keep the same finite class?
+
+\begin{theorem}\label{finite}
+For $d\ge2$ put $a=d-1$ and $H_n=\sum_{i=1}^n1/i$. If $P_r=M_d(r)$, then
+\[
+                  \min\{|X|,\ |F|-1\}\ \ge\ d+aH_{r-1}.
+\]
+In particular a fixed finite class cannot attain the maximum for arbitrarily large powers. More strongly, if $|X|\le n$ or $|F|\le n+1$, then
+\[
+       \boxed{\quad P_r\le \big(2d-1-a\exp(-(n-d)/a)\big)r.\quad}
+\]
+\end{theorem}
+
+Only finite cardinalities in these expressions impose restrictions. The proof counts how many factors can change each position. The bounds also hold with an average over different factors of dimension at most $d$.
+
+\head{Other results.}
+A first strict gain over $2r$ in dimension two can occur arbitrarily late. The limit of $P_r/r$ exists. It can be nonintegral. A class of 51 functions on six inputs has $P_r=2r+\lfloor r/3\rfloor$ at every power. More generally, Theorem~\ref{seven} gives a family of finite classes with limiting rates $3-2/(t+1)$. A fixed finite alphabet permits the full limiting rate $2d-1$. In dimension two, one seven-label class of rate three has square dimension four and third-power dimension seven. At dimension two it is either one or at least two. In fact $P_r$ is either $r$, $r+1$, or at least $2r$. A cycle of binary prefixes and suffixes realizes $r+1$ for every $r$. The cycle construction also completes the list of possible dimensions of a square of identical factors in every dimension.
+
+\head{Context.}
+The starting point is the product question in Hanneke, Moran and Waknine~\cite[Question 6]{colt}. We use Wang's row argument and the idea of fixing a label~\cite[Section 6 and Appendix D]{wang}. The counting argument below gives a quantitative obstruction even when the marginal alphabets are unrestricted.

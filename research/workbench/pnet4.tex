@@ -1,0 +1,33 @@
+\secpage{A limit of the graph criterion and checks}\label{end}
+For $K_{3,3}$ the cycle rank is four and (5) cannot hold for every $J$. Indeed, take the six Hamiltonian cycles as $J$. They are the complements of the six perfect matchings. Each edge occurs in four of the cycles and no vertex is missing. Summing (5) would give
+\[
+                        2\sum_e\lambda_e\le6.
+\]
+But each spanning tree omits four edges, so the left side is eight. This shows why (5) alone cannot increase the uniform lower bound on cycle rank. It gives no existence claim at rank four. It uses all subgraphs of minimum degree two, which may include many that never occur as $D_x$.
+
+\head{Checking the inequalities.}
+From the project directory run the following using Python 3.10 or later, with assertions enabled.
+\begin{verbatim}
+python search/private_cycles.py
+python search/private_cycles.py --test
+\end{verbatim}
+The first command checks the tree distributions and vertex weights using exact rational arithmetic. It treats each of the 16 assignments of the four vertices to the two label sets. For parallel edges with endpoints on different sides it checks coverage for each edge, which is sufficient for all choices of the path lengths. The checks include disconnected subgraphs.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Reduced graph & Subgraphs per assignment & Tests of (5)\\
+\midrule
+$K_4$ &14&224\\
+Two double pairs &14&224\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+It also verifies the calculation on $K_{3,3}$ for all 81 spanning trees.
+
+\head{Testing the linear map.}
+The optional check verifies Lemma~\ref{inject} on 96 binary examples and the 20 ways of selecting a pair of inputs in one of the two tables of \texttt{private\_input.pdf} at group order two. It checks dimension by deletion and tests the combined vertex and edge equations by binary elimination. The summed dimension of the cycle spaces is 5,690.
+
+These checks concern the linear map and the explicit graph inequalities. The general product problem remains open between seven and eight.
+\end{document}

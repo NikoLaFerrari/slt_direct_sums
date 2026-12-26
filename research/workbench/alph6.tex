@@ -1,0 +1,34 @@
+\secpage{A table with just one deficient line}\label{table}
+We turn to the construction. A repeated label used to refer to several different inputs can produce extra rows on projection. Our solution uses three labels together to distinguish exactly the cases that need separation.
+
+Here is the finite table that will control the moves. Denote it by $H\subseteq\{0,1,2\}^3$, with coordinates $(t,x,z)$. In each matrix the rows are indexed by $t$, the columns by $x$, and the entries equal to one specify membership. Indices start at zero.
+\[
+ \begin{array}{ccc}
+ z=0 & z=1 & z=2\\[2pt]
+ \begin{pmatrix}{\color{copper}1}&0&0\\1&1&1\\0&1&1\end{pmatrix}&
+ \begin{pmatrix}1&1&1\\0&1&1\\1&0&1\end{pmatrix}&
+ \begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}
+ \end{array}
+\]
+
+\begin{lemma}\label{patch}
+The table has 19 rows. Every nonempty line has at least two members except the $x$-line at $t=z=0$, which contains just $000$. The table contains no pseudocube on all three positions.
+\end{lemma}
+\begin{proof}
+The first two assertions follow by reading the matrices and summing them entrywise for the $z$-lines. For the last, delete rows on singleton lines simultaneously. The complete sequence follows, with $txz$ written as a string.
+\begin{center}
+\begin{tabular}{@{}cl@{\qquad}cl@{}}
+\toprule
+Round & Rows removed & Round & Rows removed\\\midrule
+1 & $000$ & 5 & $022,\ 212,\ 220$\\
+2 & $001,\ 100$ & 6 & $012,\ 021,\ 120,\ 210$\\
+3 & $102,\ 201$ & 7 & $011,\ 110,\ 121$\\
+4 & $122,\ 202,\ 221$ & 8 & $111$\\
+\bottomrule
+\end{tabular}
+\end{center}
+No row of a pseudocube can be lost at any step.
+\end{proof}
+
+The missing move will let a participant give up an occupied slot. At that moment its tag and its color both have a simple form. This allows exactly the same tag and color to be used in filling any slot. The indices on the other labels will prevent the additional projections from completing a three-input pseudocube.
+

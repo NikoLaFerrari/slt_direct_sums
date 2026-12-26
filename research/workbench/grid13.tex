@@ -1,0 +1,19 @@
+\secpage{From overlaps to a probability of failure}\label{finish}
+Among ordered tuple pairs the fraction with specified $h,v$ is at most $3^g n^{-h-v}$, by choosing the types of pools and matching factors. We use $L/g=\log n+O(\log\log r)$, $\log n\sim\log r$ and $g\log\log r=o(\log r)$.
+
+Combining pages~\pageref{overlap}--\pageref{middle} and~\eqref{event}, the contribution to $\Delta/\mu^2$ from each $h,v$ is bounded above by
+\[
+  2^{\,O(g\log\log r)-v\log n+O(vL/g^2)
+             -0.005\min(h,g-h)L/g}.
+\]
+Indeed the leading term $hL/g$ cancels $h\log n$ up to the displayed error. The low and high regime bounds give an even larger saving when $h>0$. Either $v\ge1$ or $\min(h,g-h)\ge1$. Since $L/g^2=o(\log n)$, summing over at most $(g+1)^2$ possibilities proves~\eqref{sumdep}.
+
+\head{An elementary avoidance bound.}
+For a finite family of events $A_i$ on independent variables join indices whose variable sets intersect. Write $p_i=\Pr(A_i)$. Suppose for each index the sum of probabilities over its neighbors, including itself, is at most $1/8$. Then
+\[
+ \Pr(\text{none})\le
+ \exp\left(-\sum_i p_i+2\sum_{i}\sum_{j\sim i,\ j\ne i}\Pr(A_i\cap A_j)\right).
+\]
+Here is a proof. For any set of other events, conditioning on their absence raises the probability of $A_i$ to at most $2p_i$. Induct on the size of this set. First condition on the nonneighbors, which has no effect. If neighbors remain, conditional on the nonneighbors the probability that any such neighbor occurs is at most $1/4$ by induction. This proves the claim and keeps the conditioning probabilities positive.
+
+For a lower bound first condition again on the absent nonneighbors. Subtract the intersections with the remaining neighbors. Each such intersection with $A_j$ has conditional probability at most twice its original probability. Indeed remove from the conditioning set the neighbors of $j$, using independence of the rest and the previous bound to pay a factor at most $1/(1-1/4)$. Dividing by the probability of the remaining absences can only increase the nonnegative remainder. Multiplying the resulting bounds for successive absences and using $1-x\le e^{-x}$ proves the inequality.

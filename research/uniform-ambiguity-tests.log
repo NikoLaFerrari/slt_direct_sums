@@ -1,0 +1,10 @@
+Two-observation witnesses 11/27 230727/500000
+cells 2 bound 2/5 leaves 13 max depth 5
+cells 4 bound 23/50 leaves 50 max depth 9
+Sidak tangent grid 926 constant < 4282852 cell term < 2080308 in 1e-7 units
+('111', '100', '010', '001') 3 96 lower >= 661820 in 1e-6 units
+('111', '000', '100', '011', '010', '101') 3 128 lower >= 641878 in 1e-6 units
+('1100', '1010', '0100', '0010', '0001') 3 128 lower >= 643597 in 1e-6 units
+('1000', '0100', '0010', '0001', '1100', '0011') 4 80 lower >= 646768 in 1e-6 units
+Two-partition projections tested 308643
+All checks passed.

@@ -1,0 +1,89 @@
+\secpage{One shift on three inputs}\label{triple}
+We now use just \emph{one} cyclic shift, acting on exactly three inputs. All the remaining inputs are stationary. Instead of the two-block forest, we count spaces of arrays whose low-order sums vanish.
+
+\head{A more general setting.}
+Write $Y$ for the three inputs, $X$ for all other inputs. A perfect matching on $Y$ is a set of triples in which each label of each of the three alphabets occurs exactly once. Use disjoint perfect matchings of size at least two, $D_1,\ldots,D_p$, each using the same alphabets. Take nonempty sets $S_r$ of words on $X$ and form
+\[
+                        H=\bigcup_{r=1}^p S_r\times D_r .
+\]
+This covers a simultaneous cyclic shift on three inputs. The translates of each occurring triple form one matching. In the general version no group action is needed.
+
+\begin{theorem}\label{three}
+Suppose $\DS(H)\le a$, $a\ge2$, and each row has at least $2a-1$ moves. Every line of length at least two in the projection to $Y$ contains at least two triples that have all three moves in that projection. The projection contains a pseudocube on $Y$.
+\end{theorem}
+
+\begin{corollary}\label{thick}
+At dimension at most two this rules out minimum activity three, with no restriction on the lengths of lines. At dimension at most three it rules out minimum activity five under the additional condition that each line of $H$ along any of the three inputs in $Y$ has length at most two.
+\end{corollary}
+
+For the second assertion the length condition is in the full table, with all other labels fixed. Lines may grow in the projection to $Y$. The proof on page~\pageref{thin} actually forces a family of failures of a parity test if the length condition is dropped.
+
+For an invariant table, all the cyclic translates of a subtable with a minimum activity bound still have that bound. Their union does too. Therefore either exclusion applies also to subtables of a shift-invariant table satisfying the respective hypotheses.
+
+\secpage{A direct sum of spaces of arrays}\label{spaces}
+Write $S=\bigcup_r S_r$. The projection onto $X$ and any one member of $Y$ is a Cartesian product with a free input, so $\DS(S)\le a-1$ since each matching has size at least two.
+
+For $T\subseteq S$ let $L(T)$ be the space of functions spanned on $T$ by functions of at most $a-2$ inputs. Write $\ell(T)=\dim L(T)$ and $Z(T)=L(T)^\perp$ over $\F$. We view $Z(T)$ inside $Z(S)$ by extending arrays by zero.
+
+\begin{lemma}\label{direct}
+The spaces $Z(S_r)$ are in direct sum in $Z(S)$. In particular, if $I$ is any collection of indices and $m_x$ counts the sets $S_r$, $r\in I$, containing $x$, then
+\[
+     \sum_{x:m_x>0}(m_x-1)
+           \ \le\ \sum_{r\in I}\ell(S_r)
+                       -\ell\left(\bigcup_{r\in I} S_r\right).
+\]
+\end{lemma}
+\begin{proof}
+Suppose $z_r\in Z(S_r)$ and $\sum_r z_r=0$. On $S_r\times D_r$ give $(x,y)$ weight $z_r(x)$. A function of at most $a$ inputs using at least two in $Y$ has zero weighted sum at each fixed $y$. For a function using at most one in $Y$, summing over a matching gives the same function of $x$ for every matching. Hence its weighted sum is zero as well. Lemma~\ref{span} gives $z_r=0$ for every $r$. Comparing dimensions in the union of any subfamily gives the inequality.
+\end{proof}
+
+For $T\subseteq S$ we also have
+\[
+   e(T)\le (a-1)|T|-\ell(T),\qquad
+   e(T)\le 2|T|-\ell(T)-1\quad (a=3,\ T\ne\varnothing).
+\]
+Start a basis with $\ell(T)$ functions of at most $a-2$ inputs including the constant. Complete it using at most $a-1$ inputs by Lemma~\ref{span}. In the case $a=3$ the constant saves an extra occurrence. Apply the same deletion count as on page~\pageref{line}.
+
+\secpage{Which triples can be on the boundary?}\label{boundary}
+Call a triple of the projection to $Y$ a boundary triple if it lacks a move in that projection. It can lack at most one. Otherwise, over that triple every $x$ would need at least $2a-2$ moves within its table $S_r$, contradicting the line bound on page~\pageref{spaces}.
+
+\begin{proof}[Proof of Theorem~\ref{three}]
+Let $y\in D_r$ be a boundary triple. Each $x\in S_r$ has at least $2a-3$ moves in $S_r$. At least $2\ell(S_r)$ such words have exactly $2a-3$ moves. Indeed, if their number is $b$, total activity in $S_r$ is at least $(2a-2)|S_r|-b$ and at most
+\[
+                         2(a-1)|S_r|-2\ell(S_r).
+\]
+Each of these $b$ words needs both available $Y$ moves at the row $(x,y)$.
+
+Take any nonsingleton line in the projection to $Y$. Its sites belong to distinct matchings. On this line, for each boundary site in $D_r$, at least $2\ell(S_r)$ words of $S_r$ therefore occur in another set on the line. Suppose there is at most one nonboundary site.
+
+Join sites when their sets share a word. Work in a connected component containing a boundary site. There is such a component, and it has at least two sites. Each repeated word with multiplicity $m$ there contributes $m-1\ge m/2$ to the left side in Lemma~\ref{direct}. Thus this side is at least the sum of $\ell(S_r)$ over the boundary sites in that component.
+
+If all its sites are boundary sites, the subtracted term in Lemma~\ref{direct} gives a contradiction since it is positive. If there is one other site, it contributes at least one repeated word incidence by connectivity. The lower bound is then strictly larger than the sum over the boundary sites. The subtracted term is at least the $\ell$ of this other site, again a contradiction.
+
+Thus every nonsingleton line retains at least two sites when all boundary sites are removed. A nonsingleton line exists, and every remaining site had all three moves. This proves the theorem.
+\end{proof}
+
+\secpage{A second count for dimension three}\label{thin}
+Take $a=3$. For $x\in S_r$, write $d_r(x)$ for its activity in $S_r$. Define
+\[
+         h_x=\sum_{r:x\in S_r}\bigl(3-\min_{y\in D_r}
+                      \#\{\text{available $Y$ moves at }(x,y)\}\bigr).
+\]
+The summand is at most $d_r(x)-2$. Using the stronger line bound from page~\pageref{spaces} and Lemma~\ref{direct} gives
+\[
+        \frac12\sum_x h_x
+       \le \sum_r\bigl(|S_r|-\ell(S_r)-1\bigr)
+       \le |S|-\ell(S)-p.                                      \tag{1}
+\]
+
+Let $B$ be the matrix over $\F$ mapping coefficients on matchings to line sums on $Y$. Give every triple in $D_r$ the coefficient at $r$, and sum on each line. Let $\nu_x$ be the nullity when only columns $r$ with $x\in S_r$ are allowed. The corresponding kernel spaces are in direct sum in $\ker B$. In fact, a relation would give a row array by putting the kernel vector for $x$ on its incident matchings. Functions of at most three inputs using at most two in $Y$ vanish against it by the line sums for each $x$. Those using all three vanish by the relation. Lemma~\ref{span} proves the assertion. Consequently
+\[
+   \sum_x (2-h_x-2\nu_x)\ \ge\ 2\ell(S)+2\operatorname{rank} B . \tag{2}
+\]
+Only words with $\nu_x=0$ and $h_x\le1$ contribute positively.
+
+Suppose now that all $Y$ lines in $H$ have size at most two. If $h_x=0$, the all-ones vector on its incident matchings shows $\nu_x\ge1$. If $h_x=1$, all singleton lines at this $x$ lie in one direction and their unique triples belong to a single matching. Fix one of the two other labels at a value occurring in such a triple. There is exactly one singleton line in the first direction in this slice. Its size in rows is odd. Counting instead in the remaining direction gives even size. This is impossible.
+
+Thus the left side of (2) is nonpositive under the length condition. The right side is positive, proving Corollary~\ref{thick}.
+\end{document}
+

@@ -1,0 +1,5 @@
+642832 threshold checks, 171654 forced omissions, 3370 acyclic lists after all cuts separating the two defaults
+65535 binary families, all 64 unrestricted pair graphs, 1944 families with all pair projections of size at most three
+980 ternary downsets, 70560 special-support bounds
+Capped linear profiles, convergent example and random graph exponents passed
+All finite checks passed.

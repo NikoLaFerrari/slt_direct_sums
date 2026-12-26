@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Rectangular lists in product compression},
+pdfsubject={Query dependence and VC dimension in product decoders}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Rectangular lists in product compression}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 23 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries When must a product decoder\\[2pt]couple its queries?\par}
+\vspace{3mm}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\VC}{\operatorname{VC}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\A}{\mathcal A}
+\newcommand{\set}[1]{\left\{#1\right\}}
+
+In list compression a decoder gets a bounded number of labeled training records and a finite state. Write $B(H)$ for its least possible list width. A product decoder sees several query inputs at once. How much does it gain by using them together?
+
+Call a scheme \emph{rectangular} if its list has the form
+\[
+        A_1(x_1)\times A_2(x_2)\times\cdots\times A_r(x_r).
+\]
+The entire message is shared. Only dependence on the query is restricted. Write $R$ for the least width of such a scheme, relative to the displayed factors.
+
+\begin{theorem}\label{intro}
+On an independent power of any class $H$,
+\[
+                 \boxed{\quad R(H^{\otimes r})=B(H)^r.\quad}
+\]
+The same lower bound holds if one permits arbitrary lists but requires the relations between the query coordinates to have uniformly bounded VC dimension, in the precise sense on page~\pageref{vc}.
+\end{theorem}
+
+For example, there is a binary partial class with $B(H^{\otimes r})=2$ for every $r\ge1$~\cite{axis}. Even the first saving from four to three in a square forces arbitrarily complicated Boolean matrices inside the decoder. Both bits of the excluded label pair must exhibit this behavior, on the same training grid.
+
+\head{Results.}
+We give a conversion to rectangular lists using a finite minimax argument and two small samples. It works for different classes as well. We then classify all joint profiles of $B$ and $R$ on products, also allowing prescriptions of the PAC, sample-size-dependent and local cover widths. For two binary factors the possible pairs $(B,R)$ at marginal widths two are
+\[
+                       (2,2),\quad (2,4),\quad (3,4),\quad (4,4).
+\]
+The definitions concern independent tasks as in~\cite{colt,list,wang}. Our conversion does not assume finite alphabets or total concepts.
+
+\secpage{Compression and the VC condition}\label{vc}
+
+Let $H_i$ consist of partial functions from $X_i$ to $Y_i$. Assume each class has at least one valid record. Independently choose one concept per factor. At a tuple of inputs the product gives the tuple of their labels whenever all those labels are defined. A realizable sample is any finite set of records agreeing with one such choice.
+
+The encoder sends a state from a fixed finite set and at most $d$ actual labeled sample records, in order with repetitions allowed. The decoder sees only this message $m$ and the query $x$. Its list $L_m(x)$ has at most $w$ labels at every query. Every realizable sample must have a message covering each of its labels at the corresponding input. Minimize $w\ge1$ over all fixed budgets and decoders to obtain $B$. The same minimum under the restriction on page 1 is $R$. Give an empty product width one.
+
+For $R$ one may specify positive integers $t_i$ in the state with $|A_i|\le t_i$ and $\prod_i t_i\le w$. Indeed for a message used on a nonempty sample, take the maximum size of each list over all inputs in that coordinate. The maxima are bounded and can be attained together.
+
+\head{Full grids.}
+A grid consists of all combinations of one record per nonempty marginal sample $S_i$. It suffices to compress full grids. Complete an arbitrary nonempty sample to the grid of its projections. To send a grid record, retain at most $r$ actual sample records whose indicated coordinates form it. The state gives the layout. No new label information is assumed available.
+
+\head{Matrices for a working message.}
+Choose an order of the $r$ factors. For each cut after $i$, $1\le i<r$, form a zero-one matrix.
+\begin{itemize}
+\item Rows are prefix inputs $x$ from the training grid with \emph{arbitrary} prefix label tuples $u$.
+\item Columns are the actual suffix records $(z,v)$ of the grid.
+\item The entry is $1$ exactly when $(u,v)\in L_m(x,z)$.
+\end{itemize}
+The VC dimension of a matrix is the largest number of columns on which the rows display every binary pattern. At each grid we ask only for \emph{one} covering message with all these dimensions at most a fixed $D$. Even the order may be chosen separately for that grid. The bound is uniform over the grids.
+
+\secpage{Finite sampling facts}\label{sampling}
+We record the details to make clear what the record bounds can depend on. A set of $s$ columns in a matrix of VC dimension $D$ gives at most $\sum_{j=0}^D\binom{s}{j}\le(s+1)^D$ distinct rows on them. Indeed, deleting the last column leaves projected rows of dimension at most $D$, and the rows with both extensions have dimension at most $D-1$. This gives the binomial recursion. The same count applies with repeated columns.
+
+In particular any fixed Boolean combination of at most $k$ rows, allowing even the Boolean rule to vary, gives at most
+\[
+                         2^{2^k}(s+1)^{kD}
+\]
+patterns on $s$ columns. This bounds the new VC dimension in terms of $k,D$. Transposition also preserves boundedness. If the transpose shatters $2^{D+1}$ rows, index them by bit strings of length $D+1$. The columns giving the individual bits shatter $D+1$ columns in the original matrix.
+
+\begin{lemma}\label{approx}
+For a probability distribution on finitely many columns and any $\epsilon>0$, there is a nonempty multiset of columns of size bounded in terms of $D,\epsilon$ whose row averages are within $\epsilon$ of their expectations, simultaneously on all rows.
+\end{lemma}
+\begin{proof}
+Draw $N$ independent samples and an independent second batch of $N$. If the first is bad, fix an offending row. Given that first batch the second estimate on this row is within $\epsilon/2$ of the mean with probability at least $1/2$ for $N\ge2/\epsilon^2$, by the variance bound $1/(4N)$. Failure therefore has probability at most twice the probability that the batches differ by more than $\epsilon/2$ on some row.
+
+Independently swap the two elements of each corresponding pair with probability $1/2$. This preserves the distribution. Conditional on the original draws, for any row the difference is an average of independent signed numbers of magnitude at most one. Its tail is at most $2\exp(-N\epsilon^2/8)$ by the exponential moment bound $\cosh t\le\exp(t^2/2)$. There are at most $(2N+1)^D$ patterns on these draws. Thus the failure probability is at most
+\[
+                        4(2N+1)^D\exp(-N\epsilon^2/8),
+\]
+which is less than one for sufficiently large $N$.
+\end{proof}
+Only finitely many distinct row patterns need be considered, even for an infinite label space.
+
+\secpage{Splitting off one query input}\label{split}
+Fix a successful message on a grid and write $L(x,z)$ for its lists, $f(x)$ for the true first label and $g(z)$ for the true suffix tuple. For $1\le t\le w+1$ take candidates $(x,T)$ with
+\[
+ |T|=t,\qquad f(x)\in T,\qquad
+                   T\times\{g(z_0)\}\subseteq L(x,z_0)
+                    \quad\text{for some training }z_0.
+\]
+There are only finitely many. A candidate covers a column $z$ if $T\times\{g(z)\}\subseteq L(x,z)$. Its row is an intersection of $t$ rows of the first cut. Hence this family and its transpose have bounded VC dimension.
+
+Put $\delta=1/(4(w+1))$. Call $t$ successful if there is a distribution on its candidates covering each column with probability at least $1-\delta$. Size one is successful. Size $w+1$ has no candidates. Take the largest successful $t$.
+
+\head{Failure at $t+1$ gives the first list.}
+If candidates exist there, finite minimax gives a distribution on columns for which each such candidate misses mass greater than $\delta$. Indeed the convex hull of coverage vectors is disjoint from the orthant with all coordinates at least $1-\delta$. Strict separation gives a nonnegative separating normal, which we normalize to a probability vector.
+
+By Lemma~\ref{approx} with tolerance $\delta/2$, a bounded multiset $Z$ of columns includes a miss for every candidate of size $t+1$. If there are none take any one column. Return
+\[
+                  A(x)=\bigcap_{z\in Z}\{u:(u,g(z))\in L(x,z)\}.
+\]
+It contains $f(x)$ on the first training sample. If it had size at least $t+1$ there, choose $t+1$ labels inside it including $f(x)$. This would be a candidate covering all probes, a contradiction. Clip to size $t$ off the sample by replacing any larger list by the empty set.
+
+\head{Cost.}
+The probes are actual suffix records. A candidate is described by the records at $x,z_0$ and the indices of $T$ in a list of size at most $w$, using a fixed numbering of each decoder output. This also handles arbitrary label sets.
+
+\secpage{Voting on suffix labels}\label{vote}
+Success at $t$ and Lemma~\ref{approx} for the transposed candidate matrix give a bounded nonempty multiset of candidates $(x_j,T_j)$ with a miss fraction at most $2\delta$ at every true suffix record. At any suffix input $z$ use
+\[
+ L'(z)=\left\{v:\ 
+ \frac{\#\{j:T_j\times\{v\}\not\subseteq L(x_j,z)\}}{\#\{j\}}
+                              \le 2\delta\right\}.
+\]
+Every true suffix label survives. Any at most $w+1$ labels of $L'(z)$ have a common supporting candidate since $2\delta(w+1)<1$. In particular there cannot be $w+1$ labels. Taking all of them shows
+\[
+        |L'(z)|\le \lfloor w/t\rfloor,\qquad
+        T_j\times L'(z)\subseteq L(x_j,z)\quad\text{for some }j.
+\]
+The bound holds at every query. It used the sampling approximation only on the \emph{true} columns.
+
+\begin{theorem}\label{main}
+A product admits a decoder of width $w$ with the VC condition of page~\pageref{vc} exactly when $R\le w$. In the conversion the side bounds of the new message are the sizes of a Cartesian box in a single training cell of the original decoder. That box contains the true tuple at its cell.
+\end{theorem}
+\begin{proof}
+A rectangular scheme gives matrices with only the all-zero and all-one rows on a covered grid. Conversely apply the split and vote successively. Every cut matrix of $L'$ uses a bounded Boolean combination of rows from the corresponding later cut of $L$. The first inputs $x_j$ are training inputs and arbitrary prefix labels were permitted there. Thus the hypothesis persists by page~\pageref{sampling}. At the last occurrence retain the largest list size on its training inputs as its side bound and clip as before.
+
+Lift the last list in its training cell through the candidate guaranteed above, then repeat in reverse. Each chosen $T_j$ includes its own true first label. This gives the asserted box and bounds the product of the side sizes by $w$. The number of records and states is bounded in terms of the original budgets, $r,w,D$. Send the order and side bounds as well. Grid simulation on page~\pageref{vc} finishes the conversion. Empty samples or malformed messages can have empty answers.
+\end{proof}
+
+\secpage{The cost of saving one label}\label{square}
+
+\begin{proof}[Proof of Theorem~\ref{intro}]
+The marginal upper bound follows by taking products. For the lower bound assume $a=B(H)<\infty$ and a rectangular scheme of width below $a^r$. Use the same nonempty training sample $S$ in all $r$ positions. Some side bound is less than $a$. Retain its index and the entire grid message, using at most $r$ records in $S$ per grid record. This predicts on $S$ at width $a-1$, a contradiction. The equivalence on page~\pageref{vote} proves the last assertion. For $B(H)=\infty$ use projection.
+\end{proof}
+
+\head{A smaller matrix suffices for the obstruction.}
+Suppose $H$ has alphabet $[a]$, $B(H)=a\ge2$ and a square decoder has width $w<a^2$. Given a successful message on $S\times S$, consider
+\[
+              C(x,z)={\bf1}\{[a]\times\{f(z)\}\subseteq L(x,z)\}.
+\]
+Define $\widetilde C$ by reversing the two roles. For every $D$ there is a sample $S$ such that \emph{every} successful message has both $\VC(C)>D$ and $\VC(\widetilde C)>D$.
+
+Indeed if always one of the two matrices had bounded VC for some successful message, send the orientation and run just the size-$a$ test of pages~\pageref{split}--\pageref{vote}. Its nonzero rows are exactly those candidates. In the failure case the probes give a first list of size at most $a-1$. In the success case the vote gives a second list of size at most $\lfloor w/a\rfloor\le a-1$. Both act on $S$. This contradicts $B(H)=a$.
+
+\head{Three labels.}
+In particular a total three-label class with $B=3$ and square width six would require this complexity on both sides. The seven-label lower bound in~\cite{erase} is for the independent erasure construction. The present argument does not decide the unrestricted total case.
+
+\head{Arbitrary alphabets.}
+One may run a marginal width-$a$ scheme on $S$ and test its whole predicted set at $x$ when of size $a$, using a zero row otherwise. Intersect the first lists with these predictions in the failure case. The same proof applies to the augmented messages.
+
+\secpage{Arbitrary Boolean matrices inside the answers}\label{communication}
+Take two binary partial classes $F,G$ with marginal widths two and joint width three. Pad any width-three decoder to three distinct pairs at every input. Write $(e_1(x,z),e_2(x,z))$ for the excluded pair, suppressing the message. For every $D$ there is a grid such that every successful message has
+\[
+           \VC\big((e_2(x,z))_{x,z}\big)>D,\qquad
+           \VC\big((e_1(x,z))_{z,x}\big)>D.
+\]
+Indeed the full-column test of page~\pageref{square} is the excluded second bit xor the true second label. Flipping fixed columns preserves shattering. If one direction always had bounded dimension, the size-two test in that direction would supply a singleton menu on one side and we could use both labels on the other. The width would be two. Here the two samples need not coincide.
+
+\head{Monochromatic restrictions.}
+In either this result or page~\pageref{square} on finite alphabets, the matrices can contain any prescribed finite zero-one matrix on rows and columns each of a single true label, with the two labels possibly different. Take a sufficiently large shattered set and restrict it to a largest label class of columns. If each row label class had bounded dimension on those columns, the sum of their polynomial pattern bounds from page~\pageref{sampling} could not cover all patterns. A large shattered subset within one row class suffices. Extra shattered columns allow distinct rows even for repeated desired patterns.
+
+\head{Communication.}
+Even with the message and a chosen restriction public, evaluating the indicated bit given $x$ to one party and $z$ to another needs unbounded randomized communication at worst-case error $1/3$. For example take the sign matrix $J_{x,z}=(-1)^{x\cdot z}$ on binary strings of length $l$, with $N=2^l$. Its rows are orthogonal. Thus the absolute sum on $A\times B$ is at most $\sqrt{N|A||B|}$.
+
+For fixed coins a $c$-bit protocol with its output at the leaves partitions the matrix into at most $2^c$ rectangles, since each step tests one party's input. Cauchy--Schwarz bounds the correlation under uniform inputs by $\sqrt{2^c/N}$. Averaging over coins preserves the bound. Correlation at least $1/3$ forces $c\ge l-\log_2 9$. This concerns evaluating the decoder table, independently of the size of its training message.
+
+\secpage{The profile of rectangular widths}\label{profile}
+Take $s$ types of classes with finite marginal widths $a_i$. For $n\in\N^s$ let $I_n$ index $n_i$ occurrences of type $i$, and write $\tau(j)$ for the type of occurrence $j$. For $S\subseteq I_n$ write $n(S)$ for its type counts. Put $u^n=\prod_i u_i^{n_i}$, $b(n)=B(H^n)$, $R(n)=R(H^n)$, where $H^n$ denotes the independent product with these multiplicities.
+
+\begin{theorem}\label{rates}
+For any given classes, put
+\[
+        \A_R=\set{u\in\prod_i[a_i]:\ u^m\le R(m)
+                                      \text{ for every }m\in\N^s}.
+\]
+Then $R(n)=\max_{u\in\A_R}u^n$ at every $n$. Moreover there is a set of $b(n)$ words $D_n$ using alphabets of size at most $u_i$ in type $i$ for \emph{one} $u\in\A_R$, such that $|\pr_S D_n|\le b(n(S))$ for every $S\subseteq I_n$.
+\end{theorem}
+\begin{proof}
+For each of the finitely many vectors outside $\A_R$ in the indicated ranges choose one violating $m$. On the sample for $n$ run the marginal schemes. Run also an optimal rectangular scheme for each chosen $m$ under \emph{every} type-preserving assignment of its occurrences to those of $n$, allowing repetition. At absent types use fixed valid records. A synthetic sample is made by reading each original record under the assignment. Its retained records can be sent by retaining preimages. Only finitely many schemes are used for fixed $n$.
+
+Intersect the resulting menus for each occurrence. For a nonempty sample and the chosen messages all training labels survive. Let $u_i$ be the largest side bound among occurrences of type $i$, using the minimum of the assigned bounds at each occurrence and one for an absent type. For each tested $m$, map every occurrence to one of maximum bound in its type, with the indicated fillers. Multiplying the individual inequalities gives $u^m\le R(m)$. Thus $u\in\A_R$. This is a rectangular scheme of width at most $\max_{u\in\A_R}u^n$, proving equality.
+
+\clearpage
+Run, in addition, optimal unrestricted schemes on every subproduct. Keep only the words satisfying the intersected menus and all subproduct tests. At some message and query at least $b(n)$ words must remain, since otherwise the procedure would improve $b(n)$. Retain that many and number the letters within their individual menus.
+
+More precisely, one uses the encoder's chosen messages for nonempty samples and clips all messages failing the global side tests. In the case $b(n)=1$ any retained training label suffices. The resulting word set satisfies all the assertions of Theorem~\ref{rates}.\end{proof}
+
+\head{A lower floor.}\label{lowerfloor}
+Let $\beta(H)$ be the minimum width when the decoder and finite state budget may depend on an upper bound on the number of records in the sample. The number of retained records must remain uniformly bounded. Put $h_i=\beta(H_i)$. Then
+\[
+                       R(n+t)\ge R(n)h^t .
+\]
+It suffices to add one occurrence $G=H_i$, with $h_i>1$. Suppose a smaller scheme uses $d$ records and $c$ states. Projection handles $R(n)=1$. Choose a sample cap $q$ at which width $h_i-1$ on $G$ is impossible with $d$ records and any finite number of states.
+
+Take a finite universe $E$ of $H^n$ records on which a rectangular scheme of width $R(n)-1$ with $d$ records and $cq^d$ states is impossible. Such a universe exists by propositional compactness as in~\cite[page 2]{caps}. Use membership bits for each side menu and a finite choice of side bounds per message. Every sample and every list size prohibition yields a finite condition.
+
+Build a candidate decoder for $G$ by giving in its state the original state and the complementary sequence of records in $E$. Use its side menu when the bound is below $h_i$, otherwise use an empty answer. Some nonempty sample $T$ of size at most $q$ defeats it. On any nonempty grid $S\times T$ with $S$ in $E$, a successful message must therefore allocate at least $h_i$ to $G$. Its other side bounds have product below $R(n)$. Transmit the first records with the corresponding indices in the fixed $T$ and the state. This contradicts the choice of $E$.
+
+Consequently $u\in\A_R$ implies $u\vee h\in\A_R$. Split the multiplicities between coordinates being raised and all others in the displayed inequality. We may thus take only vectors $u\ge h$ in Theorem~\ref{rates}.
+\secpage{All joint profiles}\label{joint}
+For classes on finite alphabets we can simultaneously prescribe two further quantities. Let $K$ denote the minimum list width for realizable PAC learning. Let $P$ denote the minimum width such that, on any $t$ inputs, a polynomial number of list predictors cover the class. Each concept must be covered by one predictor wherever defined on those inputs. The polynomial is uniform in the inputs.
+
+\begin{theorem}\label{complete}
+Write $a_i=b(e_i)$ with $e_i$ the unit vectors. For $s$ finite-alphabet partial classes, the following simultaneous profiles of positive integers
+\[
+           K(n)=k^n,\qquad \beta(n)=h^n,\qquad
+           P(n)=p(n),\qquad B(n)=b(n),\qquad R(n)=r(n)
+\]
+are possible exactly under these conditions.
+\begin{enumerate}
+\item $k\le h$ and $p(n)=\max_{u\in\U}u^n$, $r(n)=\max_{v\in\mathcal V}v^n$ for finite nonempty sets of positive integer vectors $u\ge k$, $v\ge h$.
+\item $p(n)\le b(n)\le r(n)$, $r(e_i)=a_i$ and $b(n+t)\ge b(n)h^t$ for all multiplicities.
+\item For every $n\ne0$ there is some $v\ge h$ with $v^m\le r(m)$ for all $m$ and a set
+\[
+             D_n\subseteq \prod_{j\in I_n}[v_{\tau(j)}],\qquad
+             |D_n|=b(n),\qquad |\pr_S D_n|\le b(n(S))
+                         \quad(S\subseteq I_n).
+\]
+\end{enumerate}
+The examples may be countable with $a_i$ labels per type.
+\end{theorem}
+
+\begin{proof}[Necessity]
+The joint profile theorem of~\cite[Theorem 1]{joint} gives the assertions about $K,\beta,P,B$. The product facts used there follow from~\cite{wang,caps}. Theorem~\ref{rates} and the lower floor on page~\pageref{lowerfloor} give the additional assertions. On a single occurrence the two notions of compression coincide.
+\end{proof}
+The vector in condition 3 need not be one of the vectors used to write the maximum in condition 1. It must lie below that envelope at \emph{every} multiplicity.
+\secpage{Which diagrams force large rectangular lists?}\label{diagrams}
+We prove sufficiency using the finite stages of the construction in~\cite[pages 4--6]{joint}, with the simpler diagram stages of~\cite[pages 6--13]{axis}. We specify the properties used here.
+
+A diagram $D$ is a finite nonempty set of words with one track per position. Each track gets a separate input domain. On a stage for $D$ there are finite partial classes using the projected alphabets. For a prescribed record and state budget one can force, on a grid with one occurrence per track, a single decoded list containing \emph{all} of $D$. This holds for any successful decoder of those budgets. The forcing proof compares queries with the same mark in the different tracks. Repeating tracks with identical samples and queries forces the set of words read under the repetitions, by simulating that decoder.
+
+For arbitrary independent choices on the tracks, the construction also gives small lists by tables transmitted in the sample records. For a set $S$ of represented tracks, with repetitions allowed, the width is at most $|\pr_S D|$. Each occurrence can instead simply use its entire track alphabet in a rectangular scheme. Both assertions allow projections of the diagram.
+
+\head{Additional diagrams for $r$.}
+For each $v\in\mathcal V$ in Theorem~\ref{complete}, include the diagram on one track per type
+\[
+          D(v)=\{(\min(l,v_i))_{i=1}^s:1\le l\le\max_i v_i\}.
+\]
+On a nonempty subset of tracks $S$ the number of projected words is exactly $\max_{i\in S}v_i$, since a largest coordinate distinguishes all changes. This is at most $\max_{i\in S} a_i\le b(n(S))$. So these extra stages do not raise any prescribed unrestricted width.
+
+In a rectangular scheme, at a query whose answer contains the whole diagram every side menu has to contain its entire alphabet. By taking the projection to the desired types and repeating their tracks, a rectangular decoder for $n$ must permit at least $v^n$ words. Visits with unbounded budgets therefore force $R(n)\ge r(n)$.
+
+\head{Diagrams for $b$.}
+Use all the $D_n$ from condition 3 as well. They force $B(n)\ge b(n)$. Their alphabets are bounded by one vector as in that condition, which will suffice for the rectangular upper bounds.
+
+\secpage{Assembling the classes}\label{assembly}
+Visit every chosen diagram and every nonempty projection at arbitrarily late finite stages, with stage $j$ defeating $j$ records and $2^j$ states. Use disjoint tracks on disjoint domains, supporting each concept on one track. As in~\cite{joint}, interleave stages for the bases $u$ of $p$. Their full alphabets have sizes $u_i$ for the types present. The finite stages admit exact prediction by bounded messages on samples up to a cutoff $T_j$ greater than $j$ and the total size of earlier stages. On larger samples each occurrence has either such an exact message or the ability to transmit an arbitrary index of a prescribed finite range by a bounded message. This range suffices for earlier concepts and the current diagram tables.
+
+Include the two disjoint auxiliary pieces of~\cite{joint} per type, the free $k_i$-label class of eventually constant sequences with fixed final value and the class $J_{h_i}$ with $K=P=1$ and $\beta=B=h_i$ from~\cite{caps}. Both use at most $h_i$ labels. They give the prescribed $K,\beta$. The finite stages have $\beta=1$ together, by encoding early stages in the state for a given sample cap. The diagram stages have linear single-label covers on finite restrictions. The staggered stages for $p$ and the argument in~\cite[page 5]{joint} thus give exactly $P(n)=p(n)$.
+
+Fix a nonempty product sample. A single record identifies the tuple of tracks and pieces. Use exact prediction on finite stages wherever available. At the latest remaining stage, send the indices of all earlier unsolved concepts and the current tables, if needed. The number of indices is bounded for a fixed product. If the remaining occurrences at that stage have multiplicities $t$, their joint width is at most $b(t)$, by the projection bounds or by $p(t)\le b(t)$. The other occurrences cost at most $h^{n-t}$, giving the required $b(n)$ bound.
+
+For $R$ use the same choice of stages with full alphabets at the selected stage. A diagram there costs at most $v^t$ for an admissible $v\ge h$, so the whole product costs at most $v^n\le r(n)$. A stage for $p$ gives $u^t h^{n-t}\le b(t)h^{n-t}\le b(n)$. If no stage remains, $h^n$ suffices for both schemes. This proves Theorem~\ref{complete}.\hfill$\square$
+
+\secpage{A finite test for incomplete data}\label{finite}
+Fix $k\le h\le a$. Prescribe $p_l$ on a finite set $L$, $b_m$ on $C$ and $r_j$ on $J$. Include the unit vectors in $C,J$ with common values $a_i$. Take positive integer values with the convention that any prescribed empty product has value one. Put
+\begin{align*}
+ \mathcal V_* &=\{v:h\le v\le a,\ v^j\le r_j\ (j\in J)\},\\
+ \U_* &=\{u:k\le u\le a,\ u\vee h\in\mathcal V_*,
+                            \ (u\vee h)^m\le b_m\ (m\in C)\}.
+\end{align*}
+In $\U_*$ retain only vectors with $u^l\le p_l$ on $L$. Reject empty sets. Let $p_*(n),r_*(n)$ be the two resulting maxima of monomials. For each $n$ maximize $|D|$ over nonempty word sets on the alphabets of a single $v\in\mathcal V_*$ subject to
+\[
+           |\pr_S D|\,h^{m-n(S)}\le b_m\qquad
+                  (m\in C,\ S\subseteq I_n,\ n(S)\le m).
+\]
+Call the maximum $b_*(n)$. A singleton is feasible since $\U_*$ is nonempty.
+
+\begin{corollary}\label{test}
+The data are feasible exactly when $p_*,b_*,r_*$ agree with all the prescribed values in their respective sets. When feasible these profiles give the greatest simultaneous extension.
+\end{corollary}
+\begin{proof}
+Every possible base for $r$ must lie in $\mathcal V_*$ if at least $h$. For a base $u$ for $p$, split the exponents where $u_i<h_i$ to see that $(u\vee h)^m\le b(m)$. This proves necessity for both sets of bases. The word bound follows from Theorem~\ref{complete} and the same lower floor for $b$.
+
+Conversely, projections of admissible diagrams are admissible. Appending a box on $h_i$ letters for each added occurrence preserves admissibility since each new projected side cancels a factor of the displayed power. Each $u\in\U_*$ supplies full boxes in its allowed alphabets. Thus $b_*\ge p_*$, $b_*(n+t)\ge b_*(n)h^t$ and $b_*\le r_*$. Apply Theorem~\ref{complete}.
+\end{proof}
+
+\secpage{Two tasks and the largest possible gap}\label{pairs}
+Consider two separately chosen classes of widths $a,b$ and sample-size-dependent widths $h,l$, with $1\le h\le a$, $1\le l\le b$.
+
+\begin{corollary}\label{pair}
+The possible pairs of unrestricted and rectangular widths $(w,v)$ on the product are exactly
+\[
+ \boxed{\quad\max\{al,hb\}\le w\le v,\qquad
+      v=xy\quad (h\le x\le a,\ l\le y\le b),\quad}
+\]
+where the factors $x,y$ are integers. One may require finite-alphabet partial classes with PAC widths one.
+\end{corollary}
+\begin{proof}
+Necessity follows from the lower floors and Theorem~\ref{rates}. For sufficiency choose $k=(1,1)$, $p$ identically one. For the rectangular envelope use $(a,l),(h,b),(x,y)$. In the finite test prescribe both margins and the two product values. A set of any $w$ distinct cells of the $x$ by $y$ rectangle satisfies the projection bounds. A full singleton alphabet in each type also passes because $w\ge\max\{al,hb\}$. This verifies every prescribed value.
+\end{proof}
+
+\head{Largest gap.}
+For positive marginal widths $a_i$ on any nonempty product, the ratio $R(n)/b(n)$ cannot exceed
+\[
+                   \frac{a^n}{\max_{i:n_i>0} a_i}.
+\]
+It attains this bound at all multiplicities at once. Use just the diagram $D(a)$ on page~\pageref{diagrams} and its projections in~\cite{axis}. The unrestricted width is the largest present alphabet by projection and the nested form of the diagram. Rectangular width is the product by the forced common list.
+
+\head{Total concepts on countable alphabets.}
+One may complete the countable partial examples using an exclusive label per concept on all its undefined inputs, as in~\cite[Lemma C.1]{wang}. A training record containing this label identifies the concept. Use a singleton on that occurrence and compress the remaining subproduct. This preserves $B$ and $R$ by projection and restriction to ordinary samples. It does not assert attainability by total concepts on the original finite alphabets.
+
+\secpage{Scope, checks and sources}
+The conversion in Theorem~\ref{main} is independent of the existence constructions. The necessity of the rectangular profile in Theorem~\ref{rates} also holds without them. The examples and the simultaneous prescription in Theorem~\ref{complete} use the earlier constructions. This is a written proof. The Lean files for compression in this project verify parts of that earlier work.
+
+\head{Finite checks.}
+The companion program \texttt{search/rectangular\_compression.py} checks the probe and vote operations, the binary matrix identity, the constraints under repetition, and the two-task formula by direct finite enumeration. These tests concern the combinatorial steps. They do not generate the large ordered Ramsey structures.
+
+\head{Which question?}
+Hanneke, Moran and Waknine~\cite[Appendix C]{list} ask about list compression under products. Open Question 5 of~\cite{colt} specifies the compression widths and asks for the PAC width of the product. Wang~\cite[Theorem 5.1]{wang} answers that question. The rectangular restriction here concerns compression of the product itself.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT, 2024.
+\bibitem{list} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24b.html}{List Sample Compression and Uniform Convergence}. COLT, 2024.
+\bibitem{wang} M.~Wang. \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. Preprint, December 2026.
+\bibitem{axis} \emph{All product widths for list compression}. Companion draft, \texttt{compression\_by\_diagonals.pdf}.
+\bibitem{caps} \emph{Product bounds for list compression with arbitrary labels}. Companion draft, \texttt{compression\_products.pdf}.
+\bibitem{joint} \emph{Joint widths and gaps in list compression}. Companion draft, \texttt{joint\_widths.pdf}.
+\bibitem{erase} \emph{Product widths for total classes on finite alphabets}. Companion draft, \texttt{finite\_label\_compression.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

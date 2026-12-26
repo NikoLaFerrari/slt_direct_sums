@@ -1,0 +1,45 @@
+\secpage{Combining witnesses from pairs of copies}\label{pairs}
+The test at level 2 assumes displacements and a rule for reading the occupied slots. We can remove both assumptions for the second example. The key is to analyze \emph{two} copies together and let a single move link different pairs.
+
+Let $T$ be a table on $k$ inputs. In each of finitely many copies, replace the labels at each input by an arbitrary injective map specific to that copy and input. Write $c(v)$ for the image of $v$ in copy $c$. Assume there is at least one copy.
+
+Choose a word $v_*$ and input $i_*$. In every copy require that $c(v_*)$ can move at $i_*$ to $c'(v_*)$ in some copy $c'$. Independently, choose a family of pairs of copies covering all copies. For each pair $c,d$, mark a symbol $(j,a)$ when its two images differ. Call the set of marks $M_{cd}$.
+
+\begin{lemma}\label{anchor}
+For each chosen pair, run deletion on $T$, allowing two additional kinds of moves.
+\begin{enumerate}
+\item At a word $v$ with exactly one marked symbol for $M_{cd}$, count a move at that symbol's input.
+\item At $v_*$ count a move at $i_*$.
+\end{enumerate}
+If every run has a nonempty result, the union of the copies contains a pseudocube on all $k$ inputs.
+\end{lemma}
+\begin{proof}
+For each pair keep the images in both copies of all words surviving its run. Ordinary moves stay in a copy. A move of the first kind goes between the copies at the very same word. If some run leaves out $v_*$, this pair alone therefore supplies a pseudocube. Otherwise every copy still has the image of $v_*$, since the pairs cover all copies. Thus the second kind of move is available in the union of all the kept images as well.
+\end{proof}
+
+All prescribed moves differ at the indicated input even if there are additional coincidences among images of distinct words. This argument needs neither a common group action on the copies nor a uniform set of marks across the pairs.
+
+\secpage{Just two missing moves suffice}\label{two}
+\begin{theorem}\label{stronger}
+In the placement model on page~\pageref{slots} for $H_{164}$, assume just that the $A$ move is available in $K$ at every record above each of
+\[
+                            01112,\qquad 03102 .
+\]
+Then $\DS(K)\ge4$. Each move may keep or change the assignment and may depend on the complete record.
+\end{theorem}
+\begin{proof}
+Both listed words are defects at $A$, with zero $X$ and positive $Y$. Fix a physical slot $P$ used by $Y$ and project to $P,A,B,Z$. Use the 80 words of $T=\proj_{Y,A,B,Z}F_{164}$. Each $(t,u)$ with $p_Y(t)=P$ and $u\in U_t$ gives an entire injectively relabeled copy of $T$, by Lemma~\ref{survival}.
+
+A move at either defect keeps $Y$ at $P$ and keeps $X$ zero. The local word in $H_{164}$ is unchanged because there was no local $A$ move. Thus the destination gives another copy in our family. In particular only the image at $A$ changes on the observed word.
+
+Use the moves from $01112$ to pair each copy with one such destination. The images of $Y=1,B=1,Z=2$ agree in the pair, as do the zeros at $Y$. The images of $A=1$ differ. Independently the move at $03102$ transfers to $v_*=0102$ in $T$, since replacing $Y=3$ by the common zero preserves agreement. This supplies $i_*=A$.
+
+The remaining symbols with unspecified agreement in a pair are
+\[
+       (Y,2),(Y,3),(A,0),(A,2),(B,0),(B,2),(Z,0),(Z,3).
+\]
+Run Lemma~\ref{anchor} for every subset of these eight symbols, including $(A,1)$ as a mark in all runs. All 256 results contain $0102$, with sizes between 24 and 77. These numbers follow by the deletion rule on page~\pageref{dim} with exactly the two additions in Lemma~\ref{anchor} in place of (1). The lemma proves the theorem.
+\end{proof}
+
+Without the move at $0102$, 28 of these runs empty out. The extra move links different pairs even if no single assignment of marks is common to all of them. The calculation puts no bound on the number of copies or their label alphabets.
+

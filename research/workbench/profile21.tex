@@ -1,0 +1,22 @@
+\clearpage
+For $s\le N^{c/2}$ use $t=\lceil D s\rceil$ with $D$ larger than $8/c$. The second base is at most $(\mathrm e/D)N^{-c/2}$, so the sum of the failure bounds tends to zero. For all $s$ use
+\[
+                 t=\lceil D s\log N\max(1,ps)\rceil .
+\]
+The second base is at most $\mathrm e/(D\log N)$ and again summation gives $o(1)$. Fix a graph on which all the conclusions hold.
+
+For a set of size $s\le N^{c/2}$ every induced subset has a vertex of degree at most $2D$ by the first estimate. Repeated deletion gives an ordering with at most $2D$ later neighbors per vertex. A nonempty clique is specified by its first vertex and a subset of its later neighbors. This gives at most $1+s2^{2D}$ cliques.
+
+At any size $s$, the second estimate similarly gives an ordering with at most $D'\max(1,ps)$ later neighbors, $D'=2D\log N$. For $1\le j\le K$ the number of $j$-cliques in any $s$-set is at most
+\[
+               (D')^{\binom j2}\max_{1\le h\le j}s^h p^{\binom h2}.
+\]
+Indeed this holds for $j=1$. For the induction, choose the first vertex in at most $s$ ways and count $(j-1)$-cliques among its later neighbors. If $ps\le1$, the bound on their count is at most $(D')^{\binom{j-1}2+j-1}$ by induction. If $ps>1$, for each earlier exponent $h\le j-1$ we use
+\[
+                  s(D'ps)^h p^{\binom h2}=
+                      (D')^h s^{h+1}p^{\binom{h+1}2}.
+\]
+This proves the stated bound in both cases.
+
+Finally $p=N^{-c}\le s^{-c}$, so each monomial is at most $s^\beta$. For $s>N^{c/2}$ we have $\log N<(2/c)\log s$. Summing over the fixed range of $j$ and including the empty clique gives the claimed estimates after increasing $C$.
+\end{proof}

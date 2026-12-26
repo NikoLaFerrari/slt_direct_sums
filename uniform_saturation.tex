@@ -1,0 +1,516 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Uniform convergence at its maximum},
+pdfsubject={Question 2. An exact law for the initial segment of the curve}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Uniform convergence at its maximum}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries When is the uniform convergence\\[2pt]curve equal to one?\par}
+\vspace{4mm}
+\newcommand{\GD}{\operatorname{Gdim}}
+\newcommand{\VC}{\operatorname{VC}}
+\newcommand{\UC}{U}
+\newcommand{\ssn}{\mathfrak s}
+\newcommand{\Nn}{\mathcal N}
+\newcommand{\W}{\mathcal W}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+
+Question 2 of Hanneke, Moran and Waknine~\cite{colt} asks how the worst expected uniform deviation of a class $C$ changes under the $r$th power. Let $\UC_n(C)$ denote this deviation at sample size $n$. We study the exact part of the curve at its largest possible value. Write
+\[
+      \Nn(C)=\sup\big(\{0\}\cup\{n\ge1:\UC_n(C)=1\}\big).
+\]
+The curve equals one at all positive sample sizes through $\Nn(C)$.
+
+\begin{theorem}\label{top}
+Let $C$ have finite graph dimension. There are five nonnegative integers $p,q,\rho,a,c$ specified by one-task correctness patterns on pages~\pageref{isolation} and~\pageref{profile}. For every $r\ge2$,
+\[
+ \boxed{\quad \Nn(C^{\otimes r})=\max\{rq,\ p,\ (r-1)\rho+c-1,\
+                         (r-2)\rho+2a-1\}.\quad}
+\]
+In particular $\Nn(C)=\max(p,q)$. For binary classes and $k=\Nn(C)$,
+\[
+                  rk\le\Nn(C^{\otimes r})\le r(k+1)-1.
+\]
+For each $k\ge1$ there are only four possible sequences over all powers. All four occur, including both endpoints. The square and cube values together with $k$ identify the sequence.
+\end{theorem}
+
+For every label space and $r\ge2$, $\UC_1(C^{\otimes r})=1$ exactly when $C$ has infinitely many distinct functions. For binary classes with $k=0$ the product value of $\Nn$ is zero for a finite class and one for an infinite class.
+
+Even two binary classes on two inputs can have identical curves at \emph{all} sample sizes and different power curves. At sample size one their product deviations approach one with different exponential rates. This separates exact recovery from the estimates up to constants given by graph dimension~\cite{wang}.
+\secpage{The experiment and finite input laws}\label{model}
+
+Let $C$ be a nonempty class of total functions from $X$ to $Y$, both nonempty. For $z=(x,y)\in Z=X\times Y$ define $S_h(z)={\bf1}\{h(x)=y\}$. With a law $P$ on $Z$ and the empirical law $P_n$ of $n$ independent observations, put
+\[
+              U_n(C)=\sup_P\EE \sup_{h\in C}|P_n S_h-P S_h|.
+\]
+This is the loss formulation of~\cite{colt} since replacing $S_h$ by $1-S_h$ changes the sign of the difference. Distributions are unrestricted, including on the product space. An observation there has one input and label for each factor. It is correct when every factor is correct. The choices of hypotheses are independent parameters in the product class.
+
+\head{Conventions.}
+One may take the supremum over finitely supported laws throughout. The conclusions also hold for the ordinary measurable model whenever the displayed expectations and product integrals below are defined, the suprema are measurable and point masses are allowed. A countable discrete model suffices for all our examples.
+
+\begin{lemma}\label{laws}
+Under these conventions the supremum is unchanged by restriction to finitely supported laws.
+\end{lemma}
+\begin{proof}
+Draw $M\ge n$ independent observations from $P$, and let $Q$ give them equal weights, counting repetitions. Form a training sample by drawing $n$ independent uniform indices with replacement. Conditional on $Q$ this has law $Q^n$. Its expected supremum, comparing the resampled empirical law to $Q$, is at most the finite-law supremum.
+
+With probability $(M)_n/M^n$ the indices are distinct, where $(M)_n=M(M-1)\cdots(M-n+1)$. By exchangeability the selected observations then have the law of the first $n$ draws. Holding those draws fixed and integrating over the remaining $M-n$ draws, for each fixed $h$ the difference has mean
+\[
+                    (1-n/M)(P_n S_h-P S_h).
+\]
+The integral of the supremum of absolute differences is at least the supremum of the absolute means. Thus the finite-law supremum is at least $(M)_n M^{-n}(1-n/M)$ times the original expected deviation at $P$. Let $M$ tend to infinity.
+\end{proof}
+
+\secpage{When deviation one is possible}\label{isolation}
+
+On a list of labeled observations, identify a hypothesis with its binary word of successes. Say that $C$ can \emph{isolate $k$ successes} if on arbitrarily long lists every $k$-subset of positions is exactly the success set of some hypothesis. Define isolation of $k$ errors the same way, using errors. Let $p=p(C)$ and $q=q(C)$ be the largest positive integers isolatable in these two senses. Use zero if none and infinity for unbounded sets of integers.
+
+Each property at $k$ implies the same property at every smaller positive integer, by filling out the desired set with discarded positions. Also $p,q\le\GD(C)$, since on a list of size at least $2k$ one can shatter the first $k$ positions by filling out each subset elsewhere.
+
+\begin{proposition}\label{iso}
+For every $n\ge1$,
+\[
+                    U_n(C)=1\quad\Longleftrightarrow\quad
+                    n\le\max\{p,q\}.
+\]
+\end{proposition}
+\begin{proof}
+For isolation at $n$ use a uniform draw of positions on a list of length $M$. With probability tending to one the $n$ indices are distinct. Some hypothesis has deviation $1-n/M$ on this event. This proves sufficiency.
+
+Conversely fix a large $M>n$. For any $0<\delta<1/n$ choose a finitely supported law with expected supremum above $1-\delta^2$. Draw $M$ independent observations. On a given $n$-subset of indices, except with probability at most $\delta$, some deviation exceeds $1-\delta$. This requires either all successes with success probability below $\delta$, or all errors with error probability below $\delta$. Choose such a witness using only the indexed observations. Finite support permits arbitrary tie breaking. The chance of its rare outcome occurring elsewhere is at most $(M-n)\delta$.
+
+Choose $\delta$ so that $\binom Mn(1+M-n)\delta<1$. Some list allows every $n$-subset to be isolated, either by successes or by errors. Color the subsets by this choice. The finite Ramsey theorem yields arbitrarily long sublists with the same color throughout, by taking $M$ large enough. One color works for unbounded lengths.
+\end{proof}
+
+If $\GD(C)=\infty$ then $p=q=\infty$ and all powers have deviation one at every sample size. Henceforth the graph dimension is finite.
+
+\secpage{Isolating errors in a product}\label{err}
+
+The only general combinatorial fact about long lists used in the proof is finite Ramsey homogeneity. We state it here for clarity. For fixed $k$, a fixed finite set of colors and any desired length $m$, every coloring of the $k$-subsets of a sufficiently long ordered list has a constant-color sublist of length $m$.
+
+For $k=1$ this is pigeonholing. For $k>1$ take a sequence of selected elements, always keeping a reservoir of later elements. After selecting each element, successively thin the reservoir so that extending any $(k-1)$-subset of the selected elements by any one reservoir element gives a color depending only on the subset. Each thinning keeps at least a fixed fraction and any prescribed finite number of steps is possible given a large enough initial list. Leave one extra element. The induced coloring of $(k-1)$-subsets now has a homogeneous sublist by induction. Each $k$-subset of that sublist takes the color of its first $k-1$ elements.
+
+\begin{theorem}\label{neg}
+For arbitrary factors $C_1,\ldots,C_r$,
+\[
+                     q\Big(\bigotimes_i C_i\Big)=\sum_i q(C_i).
+\]
+\end{theorem}
+\begin{proof}
+To isolate a set of $\sum_i q(C_i)$ errors, split it into disjoint parts of the indicated sizes. In each factor isolate its own part. A factor assigned no errors can use a repeated observation correct for a fixed function. Combine the lists position by position.
+
+Conversely suppose the product isolates $k$ errors. For every $k$-subset choose a witnessing tuple. Color the subset by the $r$ masks of error ranks within it. These are subsets of $[k]$ whose union is $[k]$. Homogeneity gives arbitrarily long sublists with the same masks, passing to an unbounded sequence of lengths with fixed masks.
+
+Suppose factor $i$ has $t>0$ marked ranks. In a long homogeneous list retain widely spaced positions, with at least $k$ omitted positions between consecutive retained positions and at each end. Any $t$ retained positions can be put in exactly the marked ranks of a $k$-subset by using omitted positions to fill the other ranks. The $i$th component errs on precisely these $t$ retained positions. Thus $t\le q(C_i)$. Sum over the masks.
+\end{proof}
+
+\secpage{Successes require information about gaps}\label{templates}
+
+Let $w=w_0\cdots w_k$ be a nonempty binary word. Write $w\in\W(C)$ if the following condition holds on arbitrarily long ordered lists of labeled observations.
+
+\begin{quote}
+For every choice of $k$ distinguished positions there exists a hypothesis correct at all of them. At each other position its success bit must be $w_j$, where $j$ is the number of distinguished positions strictly before that position.
+\end{quote}
+
+Thus there are $k+1$ gaps including the initial and final gaps. A gap may be empty. For example $101$ requires correctness everywhere except strictly between the two distinguished positions, where every prediction is wrong. A word of $k+1$ zeros is precisely isolation of $k$ successes for $k\ge1$.
+
+\head{Closure rules.}
+Lists may include repeated observations. The family $\W(C)$ contains every nonempty all-ones word, by repeating a correctly labeled observation. It is closed under the following operations.
+\begin{enumerate}
+\item \emph{Reverse the word.} Reverse the order of the list.
+\item \emph{Duplicate a one.} The newly distinguished position lies in a gap where correctness was already required. Ignore that position in the old choice.
+\item \emph{Take a nonempty subsequence.} It suffices to delete one gap bit. Retain every other position of a much longer list, with a spare at both ends. To delete the first or last bit, put an extra distinguished position just outside the retained list. To delete an internal gap, place the extra distinguished position immediately after the retained distinguished position that precedes the gap. This puts no retained points in the gap being removed, and leaves each other retained point in its required gap.
+\end{enumerate}
+
+\head{The distinction from arbitrary shattering.}
+The hypothesis can depend on the chosen distinguished positions. The gap bits must work for all such choices on the same list. This order requirement is what allows us to reduce products to one-task patterns. The indicators depend on the reference labels on the list, which can vary from one position to the next.
+
+\secpage{The success criterion for products}\label{and}
+
+\begin{lemma}\label{cover}
+The product $\bigotimes_{i=1}^r C_i$ isolates $k\ge1$ successes if and only if there are words $w^i\in\W(C_i)$ of length $k+1$ with
+\[
+                       \min_{1\le i\le r} w^i_j=0
+                                    \qquad(0\le j\le k).
+\]
+\end{lemma}
+\begin{proof}
+Given the words, choose marginal lists of the same length and combine them. For any $k$ distinguished positions every component can be correct at them. At every other position at least one of the gap bits is zero. Thus precisely the desired positions are correct.
+
+For the converse, choose one witnessing tuple for each $k$-subset on a list giving isolation in the product. Color each $(k+1)$-subset as follows. In turn omit each of its $k+1$ members. Record the $r$ success bits at the omitted member for the tuple previously chosen on the remaining $k$ members. This gives an array of $r(k+1)$ bits. In each column there is at least one zero, since the omitted member was outside the isolated set.
+
+Take arbitrarily long homogeneous sublists for this coloring. The same array works for unbounded lengths, by finiteness of the set of colors. For each $k$-subset in one such list, the original witnessing tuple is correct at the chosen members. At any extra position in gap $j$, the tuple has the recorded column $j$, by applying homogeneity to the subset with this extra position added. The rows therefore give words in the marginal families $\W(C_i)$, as required.
+\end{proof}
+
+\head{Example.}
+Suppose $\W(C)$ contains $01$. Reversal gives $10$. With two factors, one can be correct starting at a selected position and the other through that position. The intersection of their correctness sets is exactly the selected singleton. A class of thresholds on a line realizes this example. In the next step we count how many gaps the marginal words can cover in all possible cases.
+
+\secpage{Three numbers for gaps}\label{profile}
+
+Write $0^t$ for a run of $t$ zeros, empty at $t=0$. Define three integers from the one-task class by
+\[
+  \rho=\max\{t:1\,0^t\,1\in\W(C)\},\qquad
+  a=\max\{t:0^t\,1\in\W(C)\},
+\]
+\[
+                c=\max\{\ell+u:0^\ell\,1\,0^u\in\W(C)\}.
+\]
+Thus $\rho$ concerns interior gaps, $a$ concerns one end, and $c$ allows both ends. We have
+\[
+                    0\le \rho\le a\le c\le p+1 .
+\]
+Deleting the initial one proves the first comparison between maxima. Deleting all ones from a word with at least two zeros proves the last comparison by success isolation. In particular these maxima exist for every finite graph dimension.
+
+\head{Retaining more information temporarily.}
+For clarity define the finite set of triples
+\[
+                 \mathcal P(C)=
+   \{(\ell,m,u): 0^\ell\,1\,0^m\,1\,0^u\in\W(C)\}.
+\]
+In any word with a one, count its zeros before the first one, between the first and last ones, and after the last one. This triple belongs to $\mathcal P(C)$. Delete intermediate ones, or duplicate the only one if necessary.
+
+Conversely, from a triple we may shorten any zero runs and change the length of either separating run of ones to any nonnegative integer. Indeed duplicate that one or delete it. We require only that the resulting word be nonempty.
+
+It follows that, with maxima over $\mathcal P(C)$,
+\[
+ \rho=\max m,\qquad
+ a=\max(\ell+m)=\max(m+u),\qquad
+ c=\max(\ell+m+u).
+\]
+For example deleting the first separating one joins the first two zero runs, and reversal permits using either end. Every maximizing word in the original definition of $c$ gives a triple with $m=0$ by duplicating its one.
+
+\secpage{Counting the covered gaps}\label{count}
+
+\begin{lemma}\label{max}
+For $r$ classes with finite graph dimension set
+\[
+ B=\max_{(\ell_i,m_i,u_i)\in\mathcal P(C_i)}
+              \Big(\max_i\ell_i+\max_i u_i+\sum_i m_i\Big).
+\]
+Then
+\[
+                  p\Big(\bigotimes_i C_i\Big)
+                        =\max\big\{\max_i p(C_i), B-1\big\}.
+\]
+\end{lemma}
+\begin{proof}
+Suppose $k\ge1$ successes can be isolated. Apply Lemma~\ref{cover}. If any word consists entirely of zeros then $k\le p(C_i)$ for that factor. Otherwise each word has a triple as on page~\pageref{profile}. The initial runs of zeros are nested, as are the final runs. The remaining zero counts add to at most $\sum_i m_i$. Covering $k+1$ gaps therefore requires $k+1\le B$.
+
+For the converse, a single class can isolate its own number of successes by keeping all other factors correct on repeated observations. Take maximizing triples, and suppose $B\ge2$. Arrange a line of $B$ gap positions. Assign the initial $\max_i\ell_i$ positions to a maximizing first run. Assign the last $\max_i u_i$ positions to a maximizing last run, possibly of the same factor. Partition the intermediate positions into consecutive runs of the $m_i$ respective lengths and give each factor its run.
+
+For each factor put zeros on its assigned positions and ones elsewhere. This word is available from its triple. Discard its unassigned end runs and give each separating run of ones the necessary length, possibly zero. If $m_i=0$ the two separating runs may be combined. If every position goes to one factor it may delete both ones. The words so obtained cover the $B$ gaps. Use Lemma~\ref{cover} to isolate $B-1$ successes.
+\end{proof}
+
+This proves a product formula even for different classes. It makes no assertion about determining the five one-task integers from the single numerical value $\Nn(C)$.
+
+\secpage{Taking powers}\label{powers}
+
+\begin{proof}[Proof of the formula in Theorem~\ref{top}]
+For $r$ copies, the largest initial and final zero runs in Lemma~\ref{max} can be credited either to one factor or to two distinct factors. In the first case that factor contributes at most $c$ in total, and each other factor at most $\rho$. In the second case the two contribute at most $a$ each, counting their respective middle zeros, and each remaining factor at most $\rho$. Both corresponding lower bounds hold by choosing triples maximizing the indicated expressions on page~\pageref{profile}. Thus for $r\ge2$,
+\[
+            B=\max\{c+(r-1)\rho,\ 2a+(r-2)\rho\}.
+\]
+By Theorem~\ref{neg} and Lemma~\ref{max} the length of the initial segment of the curve at one is exactly
+\begin{align*}
+ \Nn(C^{\otimes r})
+  &=\max\big\{q(C^{\otimes r}),p(C^{\otimes r})\big\}\\
+  &=\max\{rq,\ p,\ (r-1)\rho+c-1,\ (r-2)\rho+2a-1\}.
+\end{align*}
+The upper bound $r(\Nn(C)+1)-1$ follows from $a,c,\rho\le p+1$. For binary labels, swapping the label at each observation interchanges correctness and error. Thus $p=q=k$, giving the lower bound $rk$. The next page shows sharpness.
+\end{proof}
+
+\head{Linear or constant.}
+The formula also gives
+\[
+              \lim_{r\to\infty}\frac{\Nn(C^{\otimes r})}{r}
+                               =\max(q,\rho).
+\]
+If $q=0$, then $\rho=0$. Indeed a positive $\rho$ gives the word $101$ by deletion. On a widely spaced sublist any one retained point can be placed alone inside the gap between the two distinguished points, both chosen from omitted positions. This gives isolation of one error. Hence at $q=0$ the initial segment has constant length for all $r\ge2$.
+
+\head{Star number.}
+A class has infinite star number if and only if $q\ge1$. A star allows all singleton errors. Conversely on a list realizing all singleton errors one extra position supplies a reference correct on the retained positions.
+
+\secpage{Both binary bounds are attained}\label{sharp}
+
+Fix $k\ge1$. Take the ordered domain $\mathbb N$ and binary labels. In verifying necessary conditions for isolation at any fixed size, we may pass to arbitrarily long sublists with the same label everywhere, by pigeonholing. The inputs there must be distinct since one position can be separated from another. We may sort them for testing isolation, since that property is invariant under reordering.
+
+\head{The lower endpoint.}
+Take all indicators of subsets of size at most $k$. With label one, all $k$-subsets can be isolated as successes. With label zero, a successful prediction is the default outside at most $k$ points. Thus $p=q=k$. No word in $\W(C)$ can have both zeros and ones. Indeed restrict to a long same-label sublist. The template rule survives restriction since the distinguished points can be chosen from the sublist. A mixed word allows arbitrarily many successes and failures for one choice, by making all gaps long.
+
+To justify distinctness here even for templates, if a mixed word has a transition $0$ to $1$ or $1$ to $0$, any two widely spaced interior positions can be separated by placing the corresponding distinguished point between them. The other distinguished points can be placed at the ends. Thus one may first retain an arbitrarily long sublist of distinct labeled observations. This proves $\rho=a=c=0$, so $\Nn(C^{\otimes r})=rk$.
+
+\head{The upper endpoint.}
+Take functions equal to one outside an interval and equal to zero inside it except at up to $k$ freely chosen points. Finite intervals suffice. At label one, put the entire finite list inside the interval to isolate any $k$ successes. To isolate $k+1$ interior successes with zeros at both ends would require $k+1$ exceptions. At label zero, to isolate $k+1$ successes choose a set including two positions separated by more than $k$ unselected points. Those unselected points must all be exceptions in the interval spanning the two successes. Thus $p=q=k$.
+
+The word $1\,0^{k+1}\,1$ is available with label one. Use the open interval between the first and last distinguished inputs, placing the $k$ intermediate distinguished inputs among the exceptions. Hence $\rho=k+1$ and the formula gives $\Nn(C^{\otimes r})=r(k+1)-1$.
+
+\secpage{Only four binary sequences are possible}\label{four}
+
+\begin{theorem}\label{sequence}
+Fix $k\ge1$. As $C$ ranges over binary classes with $\Nn(C)=k$, the entire function $r\mapsto\Nn(C^{\otimes r})$ on the integers $r\ge2$ has exactly four possibilities.
+\[
+ \begin{array}{c|l|rrrr}
+   &\text{Formula}& r=2&r=3&r=4&r=5\\\hline
+  1 & rk                    & 2k &3k&4k&5k\\
+  2 & rk+{\bf1}\{r=2\}      & 2k+1&3k&4k&5k\\
+  3 & rk+1                  & 2k+1&3k+1&4k+1&5k+1\\
+  4 & rk+r-1                & 2k+1&3k+2&4k+3&5k+4
+ \end{array}
+\]
+Thus the single-task value, the square and the cube determine the entire sequence. At each fixed $r\ge3$ only three different values are possible.
+\end{theorem}
+\begin{proof}[Necessity]
+Since $p=q=k$, the baseline in Theorem~\ref{top} is $rk$. If $\rho=k+1$, both $a$ and $c$ equal $k+1$, giving line 4. Suppose $\rho\le k$. Then
+\[
+                        (r-1)\rho+c-1\le rk.
+\]
+If $a\le k$, the remaining term cannot exceed $rk$ either. This gives line 1. If $a=k+1$, subtracting the baseline from the last term gives
+\[
+                     1-(r-2)(k-\rho).
+\]
+Its positive part is one at $r=2$. For all $r\ge3$ it is either always one or always zero, according as $\rho=k$ or $\rho<k$. This gives lines 3 and 2.
+\end{proof}
+
+The examples on page~\pageref{sharp} realize lines 1 and 4. The next page constructs the other two sequences. For instance at $k=1$ the linear possibilities include $r$, $r+1$ and $2r-1$. There is also a class with values $3,3,4,5,\ldots$ starting at the square.
+
+\secpage{Separating the two intermediate possibilities}\label{two}
+
+Let $P_k$ consist of functions on the positive integers that are one after a cut and zero up to the cut except at at most $k$ freely chosen positions. Let $I_{k-1}$ consist of functions equal to one outside a finite interval, with at most $k-1$ ones inside that interval.
+
+\begin{proof}[Completion of Theorem~\ref{sequence}]
+Use $P_k$ for line 2 and $P_k\cup I_{k-1}$ for line 3. Both have marginal value $k$. The prefixes permit any $k$ isolated successes on a finite list with label one, by taking a sufficiently late cut. Both classes are contained in the interval example with $k$ exceptions on page~\pageref{sharp}. They have finite graph dimension since the number of alternations along any increasing list is bounded in terms of $k$.
+
+Both classes give $a=k+1$. On an increasing list labeled one, realize $0^{k+1}1$ by placing the cut immediately before the last of the $k+1$ distinguished inputs, using the preceding $k$ distinguished inputs as exceptions.
+
+For the interior parameter we can test $1\,0^t\,1$, $t\ge1$, on increasing inputs of constant label. Indeed a mixed word first permits thinning to distinct observations, as on page~\pageref{sharp}. Thin to a constant label and then to a monotone sublist by finite Ramsey homogeneity on pairs. Reversal preserves the word under consideration.
+
+Choose the distinguished positions with long gaps, including the two outer ones. The pure prefix class cannot give correctness in both outer gaps and failure in a long inner gap. At label one an early long run of ones forces the cut before the inner gap. At label zero a late long run of zeros forces the cut after that gap, where at most $k$ exceptions can occur. Thus $\rho(P_k)=0$.
+
+The interval class supplies $1\,0^k\,1$ by the construction on page~\pageref{sharp}, with $k-1$ interior exceptions. It cannot supply $1\,0^{k+1}\,1$. At label one the zeros in the inner gaps enclose $k$ required ones in the interval. At label zero the two outer runs require zeros on both sides, so the interval contains a long inner run of required ones. Both are impossible. Hence $\rho(P_k\cup I_{k-1})=k$ and the formulas follow.
+\end{proof}
+\secpage{One observation detects an infinite class}\label{infinite}
+
+\begin{theorem}\label{inf}
+For any nonempty class $C$ and every $r\ge2$,
+\[
+                 U_1(C^{\otimes r})=1
+           \quad\Longleftrightarrow\quad C\text{ is infinite}.
+\]
+Here cardinality counts distinct functions.
+\end{theorem}
+\begin{proof}
+A finite class can realize only finitely many distinct patterns, so cannot isolate either outcome on lists of unbounded length. Conversely suppose $C$ is infinite. We show that its square isolates one success on arbitrarily long lists. Extra factors can be kept correct at a fixed observation.
+
+If some input admits infinitely many labels, take any desired number of different labels at that input. Each can be matched separately by a hypothesis, which suffices already on one factor. Otherwise construct a sequence $x_j,f_j$ with $f_j(x_j)=b_j$ and
+\[
+                       f_i(x_j)=a_j\ne b_j
+                               \qquad(i>j).
+\]
+At step $j$ choose an input distinguishing two remaining hypotheses. Infinitely many remaining hypotheses have a common label there by finiteness of the set of labels at that input. Retain such an infinite part and take $f_j$ from a different part.
+
+On a long finite segment color each pair $i<j$ by whether $f_i(x_j)=b_j$. Pass to arbitrarily long homogeneous subsequences and renumber. If the answer is always no, the observations $(x_j,b_j)$ are individually isolated as successes. If always yes, use labeled product observations
+\[
+                      ((x_j,x_j),(b_j,a_j)).
+\]
+For each $i$ except the last, the pair $(f_i,f_{i+1})$ is correct at $i$. It fails the first entry at all earlier observations and the second entry at all later ones. Discard the last observation. This proves the assertion by Proposition~\ref{iso}.
+\end{proof}
+
+For binary classes with $\Nn(C)=0$, page~\pageref{powers} gives $\rho=0$ and $a,c\le1$. Thus the length at one for every power $r\ge2$ is at most one. The theorem determines which possibility occurs. Multiclass examples may have $q=0$ and $p>0$.
+
+\secpage{Equal curves on two inputs}\label{same}
+
+Take the input domain and labels both equal to $\{0,1\}$. Write a function as its two values at 0 and 1. Consider
+\[
+                        F=\{00,01\},\qquad H=\{00,01,10,11\}.
+\]
+Each additional function in $H$ is the bitwise complement of one in $F$. Its success indicator is also a complement, so the supremum of the absolute deviations is identical on every labeled sample under every law. In particular
+\[
+                             U_n(F)=U_n(H)\qquad(n\ge1).
+\]
+
+\begin{theorem}\label{sep}
+For every $r\ge2$,
+\[
+   U_1(F^{\otimes r})=1-2^{-r},\qquad
+   3^{-r}\le 1-U_1(H^{\otimes r})\le (2r+1)3^{-r}.
+\]
+In fact $U_1(H^{\otimes 2})\ge7/8$, compared with $3/4$ for $F^{\otimes 2}$. The powers differ at sample size one for every $r\ge2$.
+\end{theorem}
+
+\head{A formula for the deficit.}
+For a finite law $P$ let $m_P(z)$ be the minimum mass of a success or error set containing $z$, among all hypotheses. A one-observation deviation for $h$ is one minus the mass of the side of its partition containing that observation. Thus
+\[
+                   1-U_1(C)=\inf_P\EE_P m_P(Z).
+\]
+If $C$ has $N\ge4$ functions this deficit is at least $1/N$. Assign each observation to a minimizing side. Let $t$ be the mass assigned to sides of probability at least $1/2$. There are at most $N$ remaining sides, so the contribution from those is at least the sum of squares of their assigned masses, at least $(1-t)^2/N$. Adding $t/2$ gives at least $1/N$.
+
+For $F^{\otimes r}$ equality holds. Always query input 1 in every factor with a uniform label vector in $\{0,1\}^r$. Each label has a predictor correct there alone, and $N=2^r$.
+
+\secpage{Eight observations for the square}\label{eight}
+
+For $H^{\otimes 2}$ use the uniform distribution on the eight observations
+\[
+                  ((i,j),(u,v)),\qquad
+                  i,j,u,v\in\{0,1\},\qquad u\oplus v=ij,
+\]
+where $\oplus$ is addition modulo two. For every input pair the two possible output pairs have the indicated parity.
+\[
+\begin{array}{c|cc}
+     & j=0 & j=1\\\hline
+ i=0& 00,\ 11&00,\ 11\\
+ i=1& 00,\ 11&01,\ 10
+\end{array}
+\]
+
+\head{An isolated success for each observation.}
+Choose an observation. Prescribe the parity $f(i)\oplus g(j)$ on all four input pairs to agree with the table at the chosen cell and to disagree at the other three. This parity matrix has XOR zero over the four cells. Every such matrix has the form $f(i)\oplus g(j)$, since its first row and first column determine the fourth entry. Flipping both functions preserves parity and allows the correct choice of the two bits in the chosen cell.
+
+The resulting predictor is correct at precisely the chosen observation. Thus $U_1(H^{\otimes2})\ge1-1/8$.
+
+\head{Strict separation at every power.}
+For $r>2$ use these eight observations in the first two factors and both possible labels at a fixed input in each remaining factor. Take the uniform law on the Cartesian product. Every one of the $8\cdot2^{r-2}$ observations can be isolated as a success by choosing the corresponding marginal functions. Hence
+\[
+                        U_1(H^{\otimes r})\ge1-2^{-(r+1)}
+                                     > 1-2^{-r}.
+\]
+This proves the strict separation in Theorem~\ref{sep}. The next page identifies the exponential rate of the smaller deficit.
+
+Both classes have graph dimension of their powers equal to $r$ for $r\ge2$. The lower bound follows from the common correct input in $F$. On any shattered list of more than two positions, each factor in $H$ can supply a singleton error only at an input queried once. At most one of its two inputs can occur just once. Every position needs such a factor, proving the upper bound.
+
+\secpage{The exact exponential rates}\label{rate}
+
+\begin{proof}[Completion of Theorem~\ref{sep}]
+Within $H$ take the three rows $00,01,11$. On observations $(0,0)$, $(1,1)$ and $(0,1)$ their success matrix is
+\[
+               \begin{pmatrix}
+                 1&0&0\\1&1&0\\0&1&1
+               \end{pmatrix}.
+\]
+Index its rows and columns by $0,1,2$. On $r$ factors use the rows and columns indexed by the same level of $\{0,1,2\}^r$, namely all tuples with a fixed sum. A one in the product matrix requires the row index to dominate the column index coordinatewise. At equal sums this requires equality, so this submatrix is the identity. Some level has at least $3^r/(2r+1)$ indices. The uniform law on that level proves the upper bound for the deficit.
+
+For the other direction the single-task success functions belong to the span of the constant and the two functions
+\[
+                (x,y)\longmapsto {\bf1}\{x=i\}(-1)^y,\qquad i=0,1.
+\]
+The product success functions therefore belong to a space of dimension at most $3^r$ containing the constant. So do their complements.
+
+For any finitely supported law of masses $p_1,\ldots,p_N$ take an $N\times N$ matrix $R$ whose $i$th row indicates a minimizing side for observation $i$, as on page~\pageref{same}. It has diagonal one. Put $D=\operatorname{diag}(\sqrt{p_1},\ldots,\sqrt{p_N})$ and $Q=DRD$. Then
+\[
+         \operatorname{tr} Q=1,\qquad
+         \|Q\|_{\mathrm F}^2=\sum_{i,j}p_i p_j R_{ij}
+                               =\EE m_P(Z),\qquad
+         \operatorname{rank} Q\le3^r.
+\]
+Taking the Frobenius inner product with the orthogonal projection onto the column space of $Q$ gives the trace. Cauchy--Schwarz yields
+$1\le\operatorname{rank}(Q)\|Q\|_{\mathrm F}^2$.
+This proves the required lower bound.
+\end{proof}
+
+Consequently the $r$th roots of the two deficits tend to $1/2$ and $1/3$. The classwise comparison concerns the distance to one, even though the usual constant-factor rates of the deviations themselves are the same in this example.
+\secpage{A general estimate from individual observations}\label{individual}
+
+Let $w(C)$ be the maximum size of a list on which every position can be isolated as a success. Let $\kappa(C)$ allow a different choice between success and error for each isolated position. These sizes count how many individual observations can be isolated, whereas $p,q$ ask how \emph{large a subset} can be isolated on arbitrarily long lists. Let $\ssn(C)$ be the star number, the largest number of singleton errors available on one list with the all-correct pattern also present. All three counts may be infinite.
+
+\begin{proposition}\label{kappa}
+With $1/\infty=0$,
+\[
+ \frac1{2\kappa(C)}\le1-U_1(C)\le\frac1{\kappa(C)},\qquad
+       w(C)\le\kappa(C)\le w(C)+\ssn(C)+1.
+\]
+\end{proposition}
+\begin{proof}
+A uniform distribution on a list of individually isolated observations proves the upper deficit bound. In a mixed list the positions isolated by success number at most $w(C)$. Of those isolated by error, discard one and use its witness as reference correct on all remaining error positions. This proves the bounds on $\kappa$.
+
+For the lower deficit bound assume $\kappa=\kappa(C)$ finite. Under a finite law fix a minimizing side at every observation. Draw $M$ independent observations. Join two indices if either observation lies in the side chosen by the other. The expected number of edges is at most $M(M-1)\EE m_P(Z)$. An independent set has size at most $\kappa$, since each selected side isolates its own observation there.
+
+If a graph on $M$ vertices has $e$ edges, a uniformly random ordering gives an independent set by retaining vertices that precede all their neighbors. Its expected size is $\sum_i(1+\deg i)^{-1}\ge M^2/(M+2e)$. Thus $e\ge(M^2/\kappa-M)/2$. Compare with the expectation upper bound and send $M$ to infinity.
+\end{proof}
+
+For binary labels $w(C)\le\ssn(C)+1$ by swapping the labels to convert success isolation into error isolation. Hence for this label space
+\[
+                  \ssn(C)\le(1-U_1(C))^{-1}\le4(\ssn(C)+1).
+\]
+
+\secpage{The deficit for every finite class}\label{general}
+
+Suppose $C$ is finite and write $w_r=w(C^{\otimes r})$. This is equivalently the largest order of an identity submatrix of the success matrix of the power, with hypotheses indexing rows and labeled observations indexing columns.
+
+\begin{corollary}\label{exponent}
+For every finite nonempty class,
+\[
+      \boxed{\quad \lim_{r\to\infty}
+           (1-U_1(C^{\otimes r}))^{-1/r}
+                           =\sup_{j\ge1} w_j^{1/j}.\quad}
+\]
+\end{corollary}
+\begin{proof}
+Products of the witnessing lists and their predictors give $w_{r+s}\ge w_r w_s$. Since $1\le w_r\le |C|^r$, grouping into blocks of any fixed size $j$ shows $\lim_r w_r^{1/r}=\sup_j w_j^{1/j}$.
+
+In a star for $C^{\otimes r}$, assign each singleton error to a component making that error. On the positions assigned to a component its marginal class has a star, witnessed by the corresponding singleton errors and the reference. Thus
+\[
+                        \ssn(C^{\otimes r})\le r\ssn(C).
+\]
+By Proposition~\ref{kappa} the reciprocal deficit lies between $w_r$ and $2(w_r+r\ssn(C)+1)$. These quantities have the same limiting $r$th root.
+\end{proof}
+
+\head{Interpretation.}
+For a finite class the single-observation deficit is positive at each finite power. Its exponential rate can depend on sparse patterns of simultaneous correctness that are invisible in the marginal curve. For infinite classes the single-observation deficit is already zero at the second power. At larger sample sizes the formula on page~\pageref{powers} determines exactly when the deficit remains zero.
+
+\head{What this leaves open.}
+The formulas determine the whole initial segment at one. They do not give all values of $U_n(C^{\otimes r})$ beyond that segment. The equal-curve example rules out exact prediction from the marginal curve alone. Predicting the deviation up to constant factors at larger $n$ calls for different estimates.
+
+\secpage{Verification and references}\label{end}
+
+\head{Finite checks.}
+The results above have written proofs. The following independent tests use Python with assertions enabled.
+\begin{verbatim}
+python3 -B search/uniform_saturation.py
+\end{verbatim}
+
+\begin{itemize}
+\item From short words with at most three zeros the script generates 63 families closed under taking subsequences, reversal and duplication of ones, specified by finite generators. It checks the success formula on 2,142 products by directly combining the possible gap patterns. These tests are on the combinatorial counting step, without assuming that each abstract family comes from a concept class.
+\item With $1\le k\le40$ the program checks 148,990 choices of $(k,\rho,a,c)$ satisfying the integer inequalities. The four curves on page~\pageref{four} are the precise possibilities through the thirtieth power in this calculation.
+\item The interval construction passes 2,339 tests with at most four exceptions. The program also checks all eight isolated observations for the two-input example and 177,351 entries of the constant-sum matrices through power seven.
+\end{itemize}
+
+\head{Relation to the rate question.}
+The portion of the uniform convergence curve at one and the deficit from one contain information that a constant-factor bound alone cannot provide. The paper deals with these two aspects of Question 2. In particular its two classes with identical marginal curves have the same order of deviation on products, despite having different exact product values. The graph dimension of powers and its effect on the small-deviation regime are separate parts of the question.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, PMLR 247. Question 2.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint, Theorem 4.1.
+\bibitem{hy} S.~Hanneke and L.~Yang.
+\href{https://www.jmlr.org/papers/v16/hanneke15a.html}{Minimax Analysis of Active Learning}. JMLR 16 (2015), 3487--3602. Star number.
+\end{thebibliography}
+\endgroup
+\end{document}
+

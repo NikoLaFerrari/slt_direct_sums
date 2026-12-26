@@ -1,0 +1,18 @@
+\secpage{Every exponent at least one}
+For $1<\gamma<2$, take bipartite graphs on two parts of size $N$ each, choosing each possible edge independently with probability $N^{\gamma-2}$. With high probability the edge count is at least $N^\gamma/2$ by the variance bound. We claim one can also require
+\[
+                        e(S)\le C |S|^\gamma
+\]
+for every vertex subset $S$, with $C$ depending only on $\gamma$.
+
+Indeed for $s=|S|\le N$ the union bound on selecting at least $\lceil C s^\gamma\rceil$ edges among at most $s^2$ candidates gives a failure probability at most
+\[
+              \left(\frac{2\mathrm e N}{s}\right)^s
+              \left[\frac{\mathrm e}{C}
+                    \left(\frac{s}{N}\right)^{2-\gamma}\right]^{C s^\gamma}
+\]
+over all subsets of size $s$. Take $C$ large enough that $C(2-\gamma)\ge2$ and $2\mathrm e(\mathrm e/C)^C\le1/2$. This is bounded by $2^{-s}(s/N)^s$, whose sum tends to zero. For $s>N$ use the total edge count, at most $2N^\gamma$ with high probability. Fix a suitable graph for every sufficiently large $N$.
+
+There are only empty, singleton and two-vertex cliques in these graphs. Their profile therefore has $A(r)=\Theta(r^\gamma)$, taking $N=\lfloor r/2\rfloor$ for the lower bound. For an integer exponent $h\ge1$ use joins of $h$ independent sets. For $\alpha=h+\gamma$, $h\ge0$ an integer, $1<\gamma<2$, join $h$ independent sets with one of the bipartite graphs. To see the lower bound assign each part a fixed positive fraction of $r$ vertices, and for the upper bound allow each part up to $r$. The clique number is bounded by $h+2$ throughout.
+
+This proves the assertion $u_r=\Theta(r^\alpha)$ for every $\alpha\ge1$. As a concrete case a binary partial class can have compression width of order $r^{3/2}$ on its $r$th power although it has only linear local single-label covers on finite restrictions.

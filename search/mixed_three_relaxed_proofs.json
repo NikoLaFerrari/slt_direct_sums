@@ -1,0 +1,182 @@
+[
+  {
+    "kinds": "TAA",
+    "mask": 16718619,
+    "budget": 21,
+    "variables": 3774,
+    "clauses": 18620,
+    "proof": "TAA-16718619-21.drat",
+    "cnf_sha256": "cf733e3a384877e7bfcbc5f4db7034a19e7160a299170805046a4c68d64978bd",
+    "drat_sha256": "9f25eb4d7e551747dc2c5de8637bb84acd99f02935f14e38453e1a14fe388cdc"
+  },
+  {
+    "kinds": "TAA",
+    "mask": 4144923,
+    "budget": 20,
+    "variables": 3771,
+    "clauses": 18558,
+    "proof": "TAA-4144923-20.drat",
+    "cnf_sha256": "9b770493d6f99b239f53a56fa85fada6c2f8bd0c7a62be660b3c90fdeae4a786",
+    "drat_sha256": "42d740fc6a38c98f01b911cbb2262186117d05273905f5abe085cfff01efadd5"
+  },
+  {
+    "kinds": "TAA",
+    "mask": 8355611,
+    "budget": 21,
+    "variables": 3774,
+    "clauses": 18620,
+    "proof": "TAA-8355611-21.drat",
+    "cnf_sha256": "70d6211c6338e46f49f6baf7a2b734e78dfd04edac0ca3a419735c1f5bf99bc2",
+    "drat_sha256": "f49189fc77ffaeb91702da210de242e74536ba14f451add7539fa861323b5e94"
+  },
+  {
+    "kinds": "TAA",
+    "mask": 4144925,
+    "budget": 20,
+    "variables": 3771,
+    "clauses": 18558,
+    "proof": "TAA-4144925-20.drat",
+    "cnf_sha256": "e3f3fe1d53439190eb7604d9eed26d4232f2a98c1298650b10828e0332b4fa47",
+    "drat_sha256": "6b3e7458e599fa57fce15dcc1f9992cac96c79a4e72f3f0ca9c08e0d3820321e"
+  },
+  {
+    "kinds": "TAA",
+    "mask": 8355627,
+    "budget": 21,
+    "variables": 3774,
+    "clauses": 18620,
+    "proof": "TAA-8355627-21.drat",
+    "cnf_sha256": "d5c6db8db62d8be1091c848098de877cac789c43317d20fa5a7552e75e59a109",
+    "drat_sha256": "8992632105eb39d46049e078908368d42b8e9d66a31d162a0d6fbd6a210425e0"
+  },
+  {
+    "kinds": "TAA",
+    "mask": 8355630,
+    "budget": 21,
+    "variables": 3774,
+    "clauses": 18620,
+    "proof": "TAA-8355630-21.drat",
+    "cnf_sha256": "d236aa33f84a350ab8e2a2f4a2c1e50f3111fad21ba862ed16eddec691616f60",
+    "drat_sha256": "97bc08def135d851f53eee52b63514714453bec76937c343cf0631425f4784c1"
+  },
+  {
+    "kinds": "TAA",
+    "mask": 8345407,
+    "budget": 21,
+    "variables": 3774,
+    "clauses": 18620,
+    "proof": "TAA-8345407-21.drat",
+    "cnf_sha256": "49bb726d988dda64f3553979c900a2a1ca62a221788e8a2f408f24653cdda200",
+    "drat_sha256": "ac8d88f49e9ba5f81e2ecf324dc2bea881746b6f6ce110a602a8ff2ae1c7033f"
+  },
+  {
+    "kinds": "TAA",
+    "mask": 8346943,
+    "budget": 21,
+    "variables": 3774,
+    "clauses": 18620,
+    "proof": "TAA-8346943-21.drat",
+    "cnf_sha256": "79f989876e5dd1a66ec7a88e4c52b3ecbc9fe3d4f3e29ad8e34fd707bc1be602",
+    "drat_sha256": "62f10a15c8dbba01f43221b4aaef92198d06887b81c30825d885f96bc4dabcd9"
+  },
+  {
+    "kinds": "TAA",
+    "mask": 8347455,
+    "budget": 19,
+    "variables": 3767,
+    "clauses": 18494,
+    "proof": "TAA-8347455-19.drat",
+    "cnf_sha256": "7d3b5e652df87105ba57f117320462019c3c3e275bf62bff67de8cc733a7e9f6",
+    "drat_sha256": "44bac7fdc8821713d83e1e6c428250905b903d5ddc864681e72786bf675e85bb"
+  },
+  {
+    "kinds": "TAA",
+    "mask": 4161367,
+    "budget": 21,
+    "variables": 3774,
+    "clauses": 18620,
+    "proof": "TAA-4161367-21.drat",
+    "cnf_sha256": "b4617db15f56dc03dd283af96ec54522cffb67d576002b5c8e1d15ea9ed52ecc",
+    "drat_sha256": "228b3af94b4845e21a7993c6e219cdc023953be2a8c08cd4ff0b85a105dd868e"
+  },
+  {
+    "kinds": "TAA",
+    "mask": 4161372,
+    "budget": 23,
+    "variables": 3780,
+    "clauses": 18741,
+    "proof": "TAA-4161372-23.drat",
+    "cnf_sha256": "785fde32342943df38096acfaa040120e81898606a1837671a2ddfdb56d5fdc8",
+    "drat_sha256": "1ddff1841bf4e54bbf743d0b782105610aa4020eec81f0df684b9a8b02f734cb"
+  },
+  {
+    "kinds": "TAA",
+    "mask": 4161373,
+    "budget": 21,
+    "variables": 3774,
+    "clauses": 18620,
+    "proof": "TAA-4161373-21.drat",
+    "cnf_sha256": "3c641e29ee4dffbc7190df874a091407a9162bd9b18237dcbafcab68308b089d",
+    "drat_sha256": "bd9c4cde4d0ecfb4b22718a02fae58a304d62c6464dfe90f8a6ad8e7640681b8"
+  },
+  {
+    "kinds": "TAA",
+    "mask": 4159327,
+    "budget": 21,
+    "variables": 3774,
+    "clauses": 18620,
+    "proof": "TAA-4159327-21.drat",
+    "cnf_sha256": "c49847255b22f0c0f667b97de9440b04b8dd088383c7f2463dba4be74536a016",
+    "drat_sha256": "01b18535d9c429d3c2cfac0192b1802567dd92c2281819eebc4fb19bcda7b1d4"
+  },
+  {
+    "kinds": "TAA",
+    "mask": 4161375,
+    "budget": 19,
+    "variables": 3767,
+    "clauses": 18494,
+    "proof": "TAA-4161375-19.drat",
+    "cnf_sha256": "11e8c253e822c0b1b6f5aaa6228d8cbea687985249a8a2e84a5c5ac476777dce",
+    "drat_sha256": "f694006caaf99b2affbf231744a1adbc6d27fd3d57312b4f47f5ccf1a5f727f9"
+  },
+  {
+    "kinds": "TAA",
+    "mask": 2064247,
+    "budget": 21,
+    "variables": 3774,
+    "clauses": 18620,
+    "proof": "TAA-2064247-21.drat",
+    "cnf_sha256": "f61ed33f8d746699b6c04e126d7fc925a9ac241b0524fd5dec3703e04d10cc9e",
+    "drat_sha256": "e553dcb4cb8000331e51dd10891f56038a57eeea0892421908d06f5237caaf78"
+  },
+  {
+    "kinds": "TAA",
+    "mask": 1802111,
+    "budget": 21,
+    "variables": 3774,
+    "clauses": 18620,
+    "proof": "TAA-1802111-21.drat",
+    "cnf_sha256": "3dca120029453ff579f367266be4b5f2ed94f350a04bb55f1b9819058185ddb4",
+    "drat_sha256": "3e36b80021ca8ba69a34516e0cf6982c20f22859c0cae4551190b78ef6ba3daa"
+  },
+  {
+    "kinds": "TAA",
+    "mask": 2080699,
+    "budget": 21,
+    "variables": 3774,
+    "clauses": 18620,
+    "proof": "TAA-2080699-21.drat",
+    "cnf_sha256": "5fbd505fb7a343b15b742f22ac7a0fe695a4cbccb1a87a6a15869963b027fdc9",
+    "drat_sha256": "0f03e82527e6b197a54d44be5638c2e38bd198f60b79b889f43ed94a382b4e05"
+  },
+  {
+    "kinds": "TAA",
+    "mask": 1826783,
+    "budget": 21,
+    "variables": 3774,
+    "clauses": 18620,
+    "proof": "TAA-1826783-21.drat",
+    "cnf_sha256": "e2743f9fe41f9a6f6bef57f57a2e9b1f56ae4d95030d2cb9daab18cacc409b47",
+    "drat_sha256": "212b3c1c92471ef94db7da1c0adef79310fc230986d05ef620524fcf30e3fa7d"
+  }
+]

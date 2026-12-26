@@ -1,0 +1,14 @@
+\clearpage
+The cyclic permutation action on this target is free because $\ell$ is prime. The scalar action on the domain sphere is free and the sphere is $(2d-2)$-connected, so Dold's theorem~\cite{dold} rules out the map. One can triangulate either sphere equivariantly by radially projecting the barycentric subdivision of the boundary of an invariant full-dimensional polytope containing zero in its interior. A color of positive common weight supplies the desired tuple in $U$.
+
+Take a finite $q$-uniform hypergraph on $V$ of incidence girth greater than $2d$ such that any $q$ subsets of $V$ each of size at least $|V|/p$ admit distinct representatives forming an edge. Use every ordering of each edge as a prescribed tuple.
+
+To see existence, on $N$ vertices take each $q$-set independently with probability $L N^{1-q}$ for a sufficiently large constant $L$. For $q$ given sets of size at least $N/(2p)$ there are at least $(N/(3p))^q/q!$ candidate edges for large $N$. The chance of missing them is at most $\exp(-LN/((3p)^q q!))$. Sum over at most $2^{Nq}$ choices. For $2\le l\le d$ the expected number of incidence cycles of length $2l$ is bounded independently of $N$. Choose $l$ vertices and at most $q-2$ more per edge and multiply by $(LN^{1-q})^l$. Delete one vertex per short cycle, losing $o(N)$ vertices in a suitable realization. At least $N/2$ remain, giving the desired threshold.
+
+In any $p$-coloring of $U\times V$, color each $u$ by its most frequent color on $V$. A monochromatic tuple in $U$ and representatives from the corresponding sets in $V$ give property 2.
+
+For property 1 take norm-one complex linear forms $\lambda_v$ on $\CC^d$, every $d$ independent. There is $\gamma>0$ such that at every unit $u$ fewer than $d$ indices satisfy $|\lambda_v(u)|<\gamma$, by compactness. For each $u$ give these exceptional indices $q$ colors so co-members of any edge are distinct. Their incidence graph with the edges meeting at least two of them is a forest by the girth condition. Root each tree at a vertex and give child vertices of each edge different colors avoiding its parent's color.
+
+Elsewhere use $4\ell$ separate colors for equal half-open arcs containing the phase of $\lambda_v(u)$. Take $r<\gamma\sin(\pi/(4\ell))$ sufficiently small. In column $v$ a nonexceptional phase differs by less than $\pi/(4\ell)$ from the phase of $\zeta^h\lambda_v(x)$ by the disk bound. The ideal phases are separated by at least $2\pi/\ell$. Ordinary colors thus occur at most once per column and exceptional ones at most once per row.
+\end{proof}
+

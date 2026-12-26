@@ -1,0 +1,11 @@
+upper bounds 2 2 13 12 12 exclusion steps 0 1 1
+upper bounds 2 20 68 66 64 exclusion steps 0 2 4
+upper bounds 2 100 266 263 256 exclusion steps 0 2 9
+upper bounds 2 200 496 491 482 exclusion steps 0 3 9
+upper bounds 3 100 285 282 273 exclusion steps 0 2 10
+fiber inequalities 1642602
+hereditary trace restrictions 41178
+growth transitions 98824
+fiber and direct counts agree 1156120 including overlaps 620161
+fixed-set inequalities 16793532
+OK

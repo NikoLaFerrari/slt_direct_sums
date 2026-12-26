@@ -1,0 +1,17 @@
+\secpage{The partial classes before erasure}\label{pieces}
+For sufficiency in Theorem~\ref{mixed}, construct ordinary partial classes $H_i$ on $a_i-1$ labels. Set $F_i=\starred H_i$. We give the ingredients from~\cite{axis,caps,wang} explicitly to indicate which parameters may be chosen at each step. Each piece or finite track has its own domain and each ordinary concept is defined in just one of them.
+
+\head{Two auxiliary pieces per type.}
+On one domain take all maps from the natural numbers to $[k_i-1]$ which equal one except on a finite set. On another take $J_{h_i-1}$ of~\cite[pages 9--10]{caps}, with a constant if $h_i=2$. This latter piece has $K=P=1$ and $\beta=B=h_i-1$ on $h_i-1$ labels. Its single-label covers are linear. Neither piece enters the finite-stage size bounds.
+
+\head{Finite stages.}
+Interleave the following stages, visiting each requested choice infinitely often. At step $j$ choose a strictly increasing cutoff $T_j$ greater than $j$ and the total number of earlier finite-stage concepts. Let $M_j$ suffice to index each earlier finite-stage concept and its track. We use two alternatives on a nonempty ordinary track sample.
+\begin{enumerate}
+\item A bounded message predicts the ordinary labels exactly. This is always possible for samples of size at most $T_j$.
+\item A bounded number of records and states can transmit any index from $[M_j]$.
+\end{enumerate}
+These bounds on the message lengths are independent of $j$.
+
+\head{Diagram stages.}
+Use the singleton diagrams of size $a_i-1$ and the diagrams of page~\pageref{stage} for the prescribed pairs and squares, including all their nonempty projections. Use the construction of~\cite[pages 6--13]{axis} with budget $j$ and $2^j$ states. Its girth can exceed $T_j$, and its index capacity can be increased before choosing the blocks. The two alternatives follow from the sink and cycle argument. Its sparse version gives single-label covers on $t$ ordinary inputs of size at most $1+(a_i+1)t$ on each track. Its lower bound still forces the whole diagram into one list.
+

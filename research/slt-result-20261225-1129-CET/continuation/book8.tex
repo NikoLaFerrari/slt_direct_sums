@@ -1,0 +1,21 @@
+\pg{peel}{Ordinary DS dimension}{Keeping the marginal at three}
+\lead{The root is the asymmetry that makes the construction work. A joint tag can switch roles at zero. A marginal trying to sustain its own four-input pseudocube must find another edge even there.}
+
+\hd{A short certificate}
+For each colored cell and all its endpoints, project to the three tables
+\[
+                    (e,x,f,y),\qquad (e,x,z),\qquad (f,y,z).
+\]
+If all three peel to the empty set, the marginal dimension is at most three. Indeed, the constant cannot participate. Two slots of the same tag cannot both occur, since the two-slot graph is contained in the union of two stars joined at their centers. It has no cycle.
+
+Four surviving inputs must therefore contain both tag--slot pairs, or one such pair and the color. In every retained pair the tag must point to the retained slot for that slot to move. Removing this forced bit gives a pseudocube in one of the three tables. This is excluded by peeling.
+
+Conversely, fix an edge pair with two colors and set $i=j=0$. The two endpoints of each edge and the two colors vary independently on $(X_0,Y_0,Z)$. This gives the lower bound of three.
+
+\hd{Why the certificate is small}
+For $(e,x,f,y)$, a surviving edge pair must retain all four endpoint combinations. Thus a test on edge pairs suffices. At each endpoint of $e$ there must be a different edge with $f$ fixed, and vice versa. For $(e,x,z)$ test the two endpoint moves at fixed color and the color move at fixed edge. The other graph is symmetric.
+
+\band{\small\textbf{Cross-check.} The explicit design also passes an exhaustive check on the full marginal. Of the $\binom{7}{4}=35$ nonconstant four-input projections, eight empty in one round, eleven in two, twelve in 165 and four in 272. Every projection containing the constant is immediate.}
+These checks certify this particular design. Existence for all dimensions uses the next construction.
+\seealso{\paper{explicit_eight}{Explicit instance, pp.\ 3 and 6--7}\enspace /\enspace\paper{switch_graphs}{Switching the active slot}}
+

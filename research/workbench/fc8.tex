@@ -1,0 +1,28 @@
+\clearpage
+By symmetry and continuity put $s=\tanh x$, $0\le x<\infty$. The last inequality becomes
+\[
+                        \cosh(qx)^{2/q}\le 1+q\sinh^2 x .
+\]
+There is equality at zero. The logarithmic derivative on the left is at most that on the right, since after clearing denominators the required comparison is
+\[
+                      (2-q)\sinh(qx)\le q\sinh((2-q)x).
+\]
+This follows from monotonicity of $\sinh(z)/z$ for $z>0$, proving the one-coordinate bound.
+
+Apply this bound on the last coordinate for each fixed pair of strings on the preceding coordinates. It leaves the product of the two functions obtained by taking their respective $q$-power means on the last coordinate. Induct on the preceding coordinates, using the first inequality for arbitrary nonnegative functions. The second follows from $a^q\ge a$ and $b^q\ge b$ for functions with values in $[0,1]$.
+\end{proof}
+
+\head{Applying both lemmas.}
+Abbreviate $F_t=\E_{C_t} f_0$ and $B_t=\E_{C_t} h_t$. Lemma~\ref{shrink} and Section~\ref{leading} give
+\[
+              \E[h_t T_{M_t\cap J_t}f_0]\le\sqrt{\E[h_t m_t]}\le\sqrt v.
+\]
+Given the signs on $C_t$, Lemma~\ref{reverse} applies on $J_t$. Jensen's inequality then yields
+\[
+           \sqrt v\ge \E[(F_t B_t)^{1/q}]
+                    \ge (\E[F_t B_t])^{1/q}.
+\]
+Thus $\E[F_t B_t]\le v^{q/2}=\eta$. This is where the independence on \emph{every} subset containing no edge matters. The orientation of the edges used to select the resampling set is unrelated to the orientation used to obtain a cover of a forest.
+
+In particular $\E[F_t(1-B_t)]\ge\alpha-\eta$ and
+$\E[(1-B_t)^2]\le1-\beta_t+\eta$. The estimates hold simultaneously for all $t$.

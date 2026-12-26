@@ -1,0 +1,120 @@
+\secpage{A covering problem for binary cubes}\label{cover}
+In case 3 all partner choices at the seven fixed labels of $t$ are binary or constant. Use the same binary coding in all $B_s$, padding constants if necessary. At an exceptional $t$, each critical $B_s$ consists of a full three-face with free triple $J_s$. Indeed it is a union of such faces. Two distinct ones would differ on a fixed position, giving a fourth direction in $G$. No two critical indices have the same free triple, by projection onto that triple and $i$.
+
+There is at most one noncritical index. If present, its set $P$ of second words is a union of parallel two-faces with free pair $L$. If absent take $P=\varnothing$ and choose any $L$. Put $U=\bigcup_{s\in S(t)}B_s$. In the binary cube a set shatters a list of positions if all binary patterns occur there. This is equivalent to having a pseudocube in the projection.
+
+\begin{lemma}\label{cube}
+Suppose $U\subseteq\{0,1\}^n$ is the union of $k\ge1$ three-faces with distinct free triples, and a set $P$ of the above form. Assume
+\begin{enumerate}
+\item each vertex in $U$ is covered at least twice, counting $P$ once,
+\item $U$ shatters no four positions,
+\item $P$ shatters none of the chosen free triples.
+\end{enumerate}
+For $n\le6$ this is impossible. For $n=7$ one must have $k\ge7$.
+\end{lemma}
+
+The hypotheses hold here. The first is the joint move at $i$, the second follows by projecting $G$, and the third uses the two distinct partner labels at $i$. Sections~\ref{six}--\ref{seven} prove the lemma.
+
+It follows that each exceptional $t$ belongs to at least seven private slices. Also every label of $t$ must be shared, since a private one would give a constant partner coordinate that could be deleted. In particular $p\le6$ is impossible. The next page treats arbitrary $p$ under the remaining hypothesis of case 3.
+
+\secpage{Counting exceptions on the first side}\label{conclusion}
+Assume that at each of the other seven positions there are at most two shared first labels. Then all exceptional $t$ lie in a binary trace on seven positions. Because $F$ has dimension at most three, the number of such rows is at most
+\[
+                        1+7+\binom72+\binom73=64 .
+\]
+This follows from spanning by functions of at most three positions. On binary inputs, the squarefree monomials of degree at most three already span those functions. Section~\ref{exception} requires at least $7p$ exceptional rows, a contradiction if $p\ge10$.
+
+For $7\le p\le9$ use the intersections $A_s\cap A_{s'}$ for distinct private labels $s,s'$. Each has dimension at most two, because any witness in the intersection extends across the two labels. The binary part therefore has at most $1+7+\binom72=29$ rows. Each exceptional $t$ lies in at least $\binom72$ such intersections. Thus the number of exceptions is at most
+\[
+                  29\,\binom p2\Big/\binom72 < 7p .
+\]
+This finishes the proof of Theorem~\ref{main} subject to Lemma~\ref{cube}.
+
+\head{A local consequence for five symbols.}
+If every other position has at most two partners per first label, consider a five-symbol position with four different first labels. Its multiplicities are $2,1,1,1$. The three private labels cannot all have different partners. In particular a five-symbol position with four labels on each side must have its two doubled classes disjoint under this hypothesis. If they intersect, the two edges in the doubled second class include only one private first label, so no two private first labels share a partner.
+
+More generally, Section~\ref{graph} and the count in Section~\ref{exception} show that a violation with three private labels would need at least 21 distinct residual first words, each occurring over all three private labels and each having at least two coordinates with three or more partner choices.
+
+\secpage{Checking up to six binary positions}\label{six}
+Pad by constants to six positions. Normalize $L$ to the first two. Choose a three-face minimizing the size $d$ of its free triple's intersection with $L$. By translations put the origin in this face. Permute positions within $L$ and outside it to fix the triple. Start with this face selected and disallow smaller overlaps.
+
+The choices are the $\binom63 2^3=160$ three-faces and the $2^4=16$ two-faces with free pair $L$. At every step remove from the possible choices
+\begin{itemize}
+\item selected faces and further three-faces with an already used free triple,
+\item a face that would complete all 16 patterns on some four positions,
+\item a three-face whose free triple is already shattered by $P$, and a two-face that would make $P$ shatter a selected free triple.
+\end{itemize}
+All removals persist on enlarging the cover. Choose a vertex currently covered once, using one with as few remaining options as possible. If none is covered once, a cover has been found. If the chosen vertex has no available face, abandon the branch. Otherwise try each possible first additional face covering this vertex in a fixed order, excluding earlier alternatives in each branch. Any solution has a first such additional face, so the search is exhaustive.
+
+The procedure finds no cover. The numbers of recursive calls are
+\[
+\begin{array}{c|rrr}
+ d & 2&1&0\\ \hline
+ \text{calls}&65&248{,}415&3{,}246{,}616 .
+\end{array}
+\]
+
+In seven positions, suppose some position outside $L$ is not in any free triple. Fix that position to a value occurring in a chosen three-face. Every face is either removed or kept intact, and every remaining vertex still has two coverings. The six-position result is a contradiction. Thus every position outside $L$ occurs in at least one free triple.
+
+\secpage{A lower bound on the number of vertices}\label{shadow}
+For seven positions, suppose $k\le6$. Write $\mathcal J$ for the free triples. We may assume $P\ne\varnothing$. If it is empty, choose a pair $L$ inside one free triple and add one such two-face inside the three-face. No vertex is added and the extra two-face cannot shatter a triple.
+
+Write $P=\{0,1\}^{L}\times S$. The set $S$ on the five outside positions shatters no pair. The constant and one-position functions span all functions on $S$, so a basis consists of the constant and $m=|S|-1$ coordinate bits. Let $M$ be the set of their positions. We have $0\le m\le5$. No $L\cup\{v\}$ for $v\in M$ belongs to $\mathcal J$, since $P$ shatters it.
+
+Let $E$ contain every pair inside a member of $\mathcal J$, the pair $L$, and all pairs joining $L$ to $M$. Write $e=|E|$. We claim
+\[
+                           |U|\ \ge\ 8+e+k+m .                \tag{2}
+\]
+To see this, select independent squarefree monomials on $U$ greedily over $\F$ by increasing degree. Break ties in degree one by considering the outside positions of $M$ before the other outside positions. In higher degrees use the same order among single-coordinate extensions of any fixed set, as with lexicographic order on increasing lists.
+
+Every monomial on a subset of a chosen free triple is selected. Restrict to that cube and vary precisely the subset. No earlier monomial can give its full product. Also every monomial on a subset of $L$, with or without one extra bit from $M$, is selected by restriction to $P$. Indeed for the term on $T\subseteq L$ times $x_v$ with $v\in M$, sum over the bits of $T$, fixing the remaining bits of $L$. Terms omitting a bit of $T$ vanish. The others of earlier order give only constants and earlier outside bits, which cannot span $x_v$ on $S$.
+
+This counts the constant, all seven singletons, the $e$ pairs and $k+m$ different triples. Section~\ref{six} ensures every outside singleton appears.
+
+\secpage{The odd vertices}\label{seven}
+Let $O$ consist of vertices covered an odd number of times. Every such vertex uses at least one incidence beyond double coverage. By (2),
+\[
+               |O|\le 8k+4(m+1)-2|U|\le 6k-12-2(e-m).        \tag{3}
+\]
+The following finite bounds on $e-m$ suffice. The columns count chosen triples.
+\[
+\begin{array}{c|rrrrrr}
+ m\backslash k&1&2&3&4&5&6\\ \hline
+0&7&7&8&9&9&10\\
+1&7&7&8&8&10&11\\
+2&7&7&7&9&10&10\\
+3&8&8&8&9&9&10\\
+4&9&9&9&9&9&10\\
+5&9&9&9&9&9&9
+\end{array}
+\]
+Enumerate all graphs on the five outside positions. For each vertex $v$ allow $h_v=0,1,2$ neighbors in $L$, requiring two for $v\in M$. Then $e$ is one plus the edge count plus $\sum_v h_v$. Count possible triples by allowing every outside triangle, at most $\min(h_v,h_w)$ triples on each outside edge $vw$ with a vertex in $L$, and one triple using both vertices of $L$ for each $v\notin M$ with $h_v=2$. Require capacity at least $k$ and that every outside position can occur.
+
+Over $\F$ the indicator of $O$ is the sum of all the face indicators. A three-face annihilates all monomials of degree below three, and among degree-three monomials pairs to one only with its free triple. If $m$ is odd, $P$ consists of an even number of parallel two-faces and annihilates all degrees below three. At any chosen triple its degree-three sum is zero too. Indeed a triple containing $L$ has its remaining bit constant on $S$ by nonshattering. Hence $O$ is nonempty and has dimension at least three by spanning, so $|O|\ge8$. The table and (3) give at most six.
+
+If $m$ is even, $O$ annihilates degrees below two and has nonzero degree-two sum precisely on $L$. Thus $|O|\ge4$. For $k<6$ the bound (3) is already below four. The next page rules out equality at four.
+
+\secpage{The last four vertices}\label{last}
+Suppose $m$ is even and $k=6$. The table gives $e-m\ge10$, hence $|O|\le4$. We have equality.
+
+The four points of $O$ have all four patterns on $L$. Indeed the number of occurrences of $11$ is odd by the nonzero sum of the product of those two bits. Both single-bit sums and the constant sum are zero. This forces each of the four counts to be odd.
+
+Index these points by the four patterns on $L$. Each outside coordinate $v$ has zero sum and so do its products with either bit of $L$. It is a function on four patterns orthogonal to the constant and both bits. This one-dimensional orthogonal space is the span of the constant. Thus every outside coordinate is constant on $O$.
+
+In particular $O$ is an ordinary two-face with free pair $L$. A triple missing a member of $L$ has zero sum on both $O$ and $P$. But there are only five triples containing $L$, so one of the six chosen triples misses a member of $L$. Its monomial has sum one across the three-faces, a contradiction to the identity of indicators defining $O$. This proves Lemma~\ref{cube}. \hfill$\square$
+
+\head{Reproduction.}
+Run the following command from the project directory.
+\begin{verbatim}
+python search/private_partners.py
+\end{verbatim}
+The checker uses Python 3.10 or later and the standard library. It prints the table of pair counts first and then checks every branch of Section~\ref{six}.
+
+The lemma leaves open whether the seven-dimensional cover is possible with seven or more three-faces. Theorem~\ref{main} uses a count on the first marginal to handle that range under a bound on the number of shared labels. Neither the lemma nor the theorem resolves the unrestricted product dimension question~\cite{hmw,wang}.
+
+\begin{thebibliography}{3}\small
+\bibitem{hmw} S. Hanneke, S. Moran and T. Waknine. \href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open problem: Direct sums in learning theory}. COLT, 2024. Question 6.
+\bibitem{wang} M. Wang. \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When learning tasks meet: Direct sums for risk, list width, and dimension}. Appendix D.3.
+\bibitem{four} Companion note \code{four\_label\_bound.pdf}, Lemma 2.
+\end{thebibliography}
+\end{document}

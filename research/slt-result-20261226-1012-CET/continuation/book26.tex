@@ -1,0 +1,23 @@
+\pg{torus}{Graph dimension}{An application to the torus}
+Consider the circle $\mathbb T=\mathbb R/\mathbb Z$. A periodic box in $\mathbb T^r$ is a product of arcs. Cubes use a common length, which can either vary with the cube or be prescribed as $a\in(0,1)$.
+
+\hd{A union in disguise}
+A point misses a box precisely when some coordinate lies in the complementary gap of its arc. The missed points on a finite sample are a union of gap patterns. A gap of prescribed length can take a prefix of a group of neighboring points. With two free endpoints a gap can control two prefixes. The proof uses the same overlap estimates as in the graph-dimension argument, with an encoding bound on how many new misses each gap can introduce.
+
+\band{\textbf{VC dimension as $r$ increases}
+\begin{align*}
+ \text{Periodic cubes}\quad &r(\log r+\log\log r+O(1)),\\
+ \text{Periodic boxes}\quad &r(\log r+2\log\log r+O(1)).
+\end{align*}
+At prescribed side length $a$ the cube bound is uniform. Set $z=\min\{r,(1-a)^{-1}\}$. Then
+\[
+        \operatorname{VC}(\mathcal Q_r(a))=
+        r\big(\log(2+z)+\log\log(2+z)+O(1)\big).
+\]}
+
+\hd{Two limits}
+At a fixed side length such as $a=1/2$, the growth is linear in $r$. If $a=1-1/r$ the leading terms are those for cubes of unrestricted length. The expression between these regimes addresses the fixed-length question raised by Gillibert, Lachmann and M\"ullner.
+
+In the learning problem one can instead observe the entire tuple of binary arc labels. Reversing reference labels then exchanges $a$ and $1-a$. For the graph dimension of that power, the corresponding $z$ is $\min\{r,1/\min(a,1-a)\}$.
+\seealso{\paper{graph_powers}{Periodic geometry, pp.\ 15--19}\enspace /\enspace\href{https://doi.org/10.1016/j.jco.2021.101600}{Gillibert, Lachmann and M\"ullner}}
+

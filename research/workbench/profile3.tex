@@ -1,0 +1,21 @@
+\secpage{Shifting and a stopping rule}\label{shift}
+Order each alphabet as an initial segment of the positive integers. A \emph{downset} contains every word obtained from one of its members by decreasing some entries. Shifting a coordinate replaces the available letters in each fiber over all other coordinates by the initial segment of the same size.
+
+\begin{lemma}\label{shifting}
+Shift every coordinate once, in any order. The result is a downset of the same size. Each projection of the result is contained in the result of shifting the original projection in the inherited order.
+\end{lemma}
+\begin{proof}
+A shift preserves the property of being downward closed in another coordinate. The fibers being shifted are nested as that other coordinate decreases and their initial segments remain nested. A shift outside a projection leaves the projection unchanged. Inside it, the projected shifted fiber is the union of initial segments, of length the largest original fiber size among the extensions. This is at most the size of the original union. Shifts preserve inclusion, giving the assertion by iteration.
+\end{proof}
+
+Thus $W$ in Lemma~\ref{projection} may be assumed to be a downset if only the numerical bounds are needed.
+
+\begin{proposition}[Stopping rule]\label{plateau}
+For any class $H$, put $b_r=B(H^{\otimes r})$. If $b_m\le m$ for some $m\ge1$ then $b_r=b_m$ for every $r\ge m$.
+\end{proposition}
+\begin{proof}
+Any $t$ distinct words can be distinguished by at most $t-1$ positions. Starting with none, add a position separating two still indistinguishable words. Each step increases the number of different projections. If a family for $r\ge m$ contained $b_m+1$ words, they would have distinct projections on at most $b_m\le m$ positions, contrary to Lemma~\ref{projection}. The reverse inequality is monotonicity.
+\end{proof}
+
+\head{The binary necessity in Theorem~\ref{binary}.}
+With two letters and pair widths at most three, a shifted word can have at most one entry equal to two. Otherwise its two positions would project to four pairs. Hence $b_r\le r+1$. If there is a first $m$ with $b_m< m+1$, then $m\ge2$ and $b_{m-1}=m$, so $b_m=m$ by monotonicity. Proposition~\ref{plateau} gives the claimed formula with $M=m-1$. In the absence of such an $m$ use $M=\infty$.

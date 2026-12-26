@@ -1,0 +1,12 @@
+\secpage{Two ordinary pairs meeting at one position}\label{ordinary}
+There remain three ordinary positions $\{u,w,v\}$ with $X$ using $\{u,w\}$ and $Y$ using $\{w,v\}$. Each of $X,Y$ has a choice of one of its two vertex colors, called its \emph{forbidden color}, in which it cannot be the unique blank, even when the other two actors change pairs.
+
+Indeed suppose $X$ is the unique blank. Each of its $k$ pairs from $H$ to its available low color must match an isolated triple by Lemma~\ref{bank}. An isolated ordinary pair is either one of the $k$ frozen ones or contained in $\{u,w,v\}$, since it must avoid every color and every other support. Within the three positions the only possible match in $X$ is $\{u,w\}$ itself. This cannot be isolated. Actor $Y$ cannot own that pair, since $w$ is already assigned to its original pair. If $J$ owns it, $Y$ must cover $v$ and hence use its original pair, also covering $w$.
+
+Thus only the $k$ frozen pairs can match. If the original pair of $X$ joins $H$ to a low, that low is forbidden. If it joins the two lows, at most one low can use all $k$ frozen pairs. Choose the other. The argument for $Y$ is identical.
+
+\head{With both forbidden colors fixed.}
+If $X,Y$ have their forbidden colors, $J$ cannot be occupied. In a minimum row this follows at once. Otherwise some ordinary position is uncovered. Moving there would produce a minimum row still with $J$ occupied. Also $X,Y$ cannot both be blank. A move on any of the three ordinary positions would have to activate at least one of them. A single activation covering only one of the positions is impossible, since at both remaining positions the other actor alone would have to activate and cover both, requiring two tags of the same pair. Thus each position must allow an activation on a pair inside the three positions. The two actors offer only their two original tags. Here a simultaneous activation also requires the original pairs, since it uses a common tag and must cover all three positions.
+
+In particular, at both forbidden colors, an actor with its original slot private cannot release from $\mathcal R$. Its slot would have no move after a lone release, and simultaneous release is impossible.
+

@@ -1,0 +1,37 @@
+{\color{navy}\LARGE\bfseries Powers of a compression class\\[2pt]and the information in pair widths\par}
+\vspace{4mm}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Zp}{\mathbb Z_{\ge0}}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fn}{\mathcal F}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\graphset}{\mathcal G}
+\newcommand{\Proj}{\operatorname{pr}}
+\newcommand{\first}{\operatorname{first}}
+\newcommand{\Supp}{\operatorname{supp}}
+
+Suppose one task requires lists of size two for compression by a bounded number of training records. If its square admits lists of size three, what can happen on all later powers?
+
+\begin{theorem}\label{binary}
+Let $B$ be the minimum width of constant-record list compression with a fixed finite set of states. If $B(H)=2$ and $B(H^{\otimes 2})\le3$, then for some $M\in\{1,2,\ldots,\infty\}$,
+\[
+                 \boxed{\quad B(H^{\otimes r})=1+\min(r,M)
+                                    \qquad(r\ge1).\quad}
+\]
+Every such sequence occurs, even for binary partial classes of VC dimension one with linear single-label covers on finite restrictions.
+\end{theorem}
+
+For general finite $q=B(H)$ the exponential rate $a$ of $b_r=B(H^{\otimes r})$ is an integer~\cite{sparse}. The residual factor $u_r=b_r/a^r$ has a gap in its possible growth.
+
+\begin{theorem}\label{powers}
+Either $u_r$ converges to a finite limit, or $u_r\ge1+r/a$ at every positive integer $r$. For $1\le a<q$ the possible pairs
+\[
+           \left(\liminf_{r\to\infty}\frac{\log u_r}{\log r},
+                 \limsup_{r\to\infty}\frac{\log u_r}{\log r}\right)
+\]
+are $(0,0)$ and all $(\alpha,\beta)$ with $1\le\alpha\le\beta<\infty$. Every $\alpha\ge1$ also occurs with $u_r=\Theta(r^\alpha)$. For $a=q$ one always has $u_r=1$.
+\end{theorem}
+
+We determine sharp bounds for every mixed power when all marginal and pair widths are prescribed, and classify the profiles when the pair lists can be taken to be forests. The constructions use the two coloring theorems and ordered templates of the companion paper~\cite{corners}. The bounds apply to arbitrary label sets. The examples can be taken partial on exactly the prescribed marginal numbers of labels, or total if arbitrary label sets are allowed.

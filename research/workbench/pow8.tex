@@ -1,0 +1,17 @@
+\secpage{Exactly which squares are attainable?}\label{squares}
+\begin{corollary}
+For every $d\ge2$ the dimensions of squares of single classes of ordinary DS dimension $d$ are exactly the integers
+\[
+                               2d-2,\ldots,3d-1 .
+\]
+Every such value has a finite example. For $d=1$ the possibilities are one and two.
+\end{corollary}
+\begin{proof}
+The bounds follow from $P_2\ge2A_1$ and $P_2\le M_d(2)$. For the minimum take the full binary class on $d$ inputs. On any list of more than $d$ positions, an input repeats on each side so at most $d-1$ positions per side have a unique input there. A position needs a unique input on at least one side to allow a move. This gives the upper bound $2d-2$. For $2d-1$ take Theorem~\ref{token} with $k=d-1$ and $R=2$.
+
+For $0\le t\le d-1$ take an anchored square maximizer of dimension $t+1$ from~\cite{many}. It has square dimension $3t+2$. Adjoin $d-1-t$ independent binary inputs on each copy. Each increases its marginal dimension by one and the square dimension by one per copy. Indeed a new position is available against the opposite constant. Conversely in a product witness discard the unique occurrence of a new input if there is just one. Replace repeated occurrences by the old constant, since they could never change. The remaining positions still have all their moves. The square dimension is therefore $3t+2+2(d-1-t)=2d+t$.
+\end{proof}
+
+\head{Finite checks.}
+The standalone script \texttt{search/power\_tests.py} checks the counting identity of Proposition~\ref{harmonic} by direct subset counts for all 3,240 pairs $1\le t\le r\le80$. On six inputs it verifies the dimensions and every fixed-label slice in Theorem~\ref{token} for $k=1,2,3$ by deletion of singleton lines. For $(k,r)=(1,5)$ it tests every one of the 138,240 moves in the 23,040-row cycle witness. These checks are independent of the proofs.
+

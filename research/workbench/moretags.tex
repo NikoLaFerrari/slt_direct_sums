@@ -1,0 +1,17 @@
+\newpage
+\section*{Two tag restrictions for arbitrary alphabets}\label{pg:unrestrictedtag}
+Use the layers $P_{ab}$ on the three ordinary inputs $X,Y,Z$ from page~\pageref{pg:tag}. Each is a pseudocube, and each positive triple occurs on a tag graph of minimum nonisolated degree at least two. The next two arguments need no upper bound on the number of labels.
+
+\textbf{Every positive value leaves dimension three.}
+Fix a nonreference $X$ value $x$ occurring in a layer. In the slice at $x$, let $E$ be the set of occupied tag edges and $S$ the set of positive $YZ$ pairs. For each $e\in E$ the corresponding $YZ$ layer has a cycle, and for each $s\in S$ its graph of tag edges has a cycle. Suppose the slice had dimension at most two. Apply saturated packing on page~\pageref{pg:budget} first to $YZ$, then to the two tags. In the first application, restriction to the positive pairs determines an even array, by the zero sums on each row and column. In the second, even arrays on a nonempty tag graph span a space of dimension strictly below its number of edges. Hence
+\[
+                 |E|\ \le\ |S|\ \le\ \dim Z(E)\ <\ |E|,
+\]
+where $Z(E)$ denotes the cycle space. This contradiction proves the assertion. Consequently no other $X$ value can extend all the same rows, as this would give dimension four. In particular every ordinary input of a realized triple needs at least three labels. The argument works just as well after permuting $X,Y,Z$.
+
+\textbf{A tag cycle cannot have identical positive sets on all its edges.}
+In fact, for any family of three-input pseudocubes with the same nonempty set $D$ of positive triples, there is an ordinary pair whose projected graphs have a cycle in common. Write $R_{XY}=\pi_{XY}D$ and similarly for the other pairs. These are precisely the positive parts of the projected graphs, since a reference value at the third input can always be changed. Each positive leaf of $R_{XY}$ forces an edge to the opposite reference in every projection.
+
+Assume all three intersections are forests. Each $R$ must be a single path whose leaves are on opposite sides. Indeed, two leaves on the same side of one tree would make a cycle through the opposite reference. Each tree therefore gives a path between the references after adjoining forced edges, so there is only one tree. A path of one edge forces the whole square, since each nonisolated vertex has degree at least two in each projection. The path thus has length at least three. In particular a common edge to a reference is possible only at the corresponding leaf.
+
+If a positive pair $(y,z)$ has a unique positive completion $x$, changing $X$ forces $(0,y)$ and $(0,z)$, where $0$ denotes the respective reference. Thus $y,z$ are leaves in their paths with $X$. If $y$ is a leaf with $X$, every neighbor $z$ with $Y$ has this unique-completion property. There is only one such leaf $z$ with $X$, so $y$ is a leaf with $Z$ as well. Hence leaf status is independent of the other input. Now take the neighbor $x$ of a leaf $y$ in $R_{XY}$. The pair $(x,y)$ has a unique completion $z$ because $y$ is a leaf with $Z$. This makes $x$ a leaf too, impossible on a path of length at least three. The common cycle times a tag cycle would give dimension four. \hfill$\square$

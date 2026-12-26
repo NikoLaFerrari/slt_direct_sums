@@ -1,0 +1,263 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={A two-tag construction for DS products},
+pdfsubject={A local three-dimensional template and four seven-position witnesses}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}DS dimension of a product}
+\fancyhead[R]{\small\color{navy}A two-tag construction}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.37em}
+\setlength{\parindent}{0pt}
+\linespread{1.055}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH NOTE\hfill 21 December 2026}\par\vspace{2mm}
+{\color{navy}\LARGE\bfseries A two-tag construction for DS products\par}
+\vspace{2mm}
+Can two classes of ordinary Daniely--Shalev-Shwartz dimension three give a product of dimension eight? Wang's bounds leave seven and eight as the two possibilities. We construct a local object needed by the approach with two tags and six ordinary inputs. One class built from this object works for four choices of seven product inputs.
+
+\head{Definitions.}A row can \emph{move} at an input if another row differs there and nowhere else. A nonempty finite set of rows with every move at every row is a \emph{pseudocube}. A class shatters a list of inputs if its projection contains a pseudocube. The largest such size is its DS dimension. On paired inputs $(i,j)$, a member of $F\otimes G$ returns $(f(i),g(j))$ for some $f\in F$ and $g\in G$.
+
+\begin{theorem}\label{main}
+There is a class $V$ of 186 rows on two tags $A,B$ and three ordinary inputs $X,Y,Z$, with respective alphabet sizes $3,3,4,4,4$, such that
+\begin{enumerate}
+\item $\DS(V)=3$,
+\item every row can move at each of $X,Y,Z$, and
+\item whenever $X,Y,Z$ are all nonzero, the row can also move at each of $A,B$ separately.
+\end{enumerate}
+There is a class $H$ of 3,720 rows on two tags and six ordinary inputs with $\DS(H)=3$ and $\DS(H\otimes H)=7$. Its square shatters the six aligned ordinary inputs together with \emph{any} one of $(A,A),(A,B),(B,A),(B,B)$.
+\end{theorem}
+
+The construction uses symmetric differences of binary boxes. A single table of thirteen tag graphs determines all 186 rows. In the seven-input witnesses both factors vary at every input. Each ordinary input uses seven joint labels. The eighth move fails for a structural reason explained on page~\pageref{sec:failure}.
+
+\head{Context.}The question concerns ordinary DS dimension in
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Hanneke et al., COLT 2024, Question 6}.
+The cycle-and-tag example and the general bounds are in
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{Wang, Theorems 6.1 and 6.2}.
+The lower bound seven already follows from those results.
+
+\secpage{Thirteen tag graphs}\label{sec:graphs}
+Use $0,1,2$ on the tags and $0,1,2,3$ on each ordinary input. Call a triple \emph{positive} if it avoids zero. To each listed positive triple $u=xyz$ attach a graph $T_u\subseteq\{0,1,2\}^2$. Read each group of three bits as one row of its adjacency matrix, in order $a=0,1,2$ and $b=0,1,2$. The integer is $\sum_{(a,b)\in T_u}2^{3a+b}$.
+
+\begin{center}
+\begin{tabular}{@{}ccc@{\qquad}ccc@{}}
+\toprule
+$u$ & $T_u$ & integer & $u$ & $T_u$ & integer\\
+\midrule
+111 & \texttt{110 110 110} &219 & 223&\texttt{111 101 011}&431\\
+112 & \texttt{110 000 110} &195 & 232&\texttt{000 110 110}&216\\
+131 & \texttt{111 110 101} &351 & 322&\texttt{111 110 011}&415\\
+132 & \texttt{111 101 110} &239 & 323&\texttt{111 110 101}&351\\
+211 & \texttt{011 000 011} &390 & 332&\texttt{111 111 000}&63\\
+212 & \texttt{110 011 111} &499 & 333&\texttt{011 110 101}&350\\
+222 & \texttt{110 101 011} &427 & & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $u=xyz$ write $C(u)=\{0,x\}\times\{0,y\}\times\{0,z\}$. Define nine layers by symmetric difference and stack them with their two tags,
+\[
+ P_{ab}=\mathop{\triangle}_{u\,:\,(a,b)\in T_u} C(u),
+ \qquad
+ V=\{(a,b,r):r\in P_{ab}\}.
+\]
+Thus a row is kept when an odd number of the selected boxes contain it. For example $111$ at $(0,0)$ is kept because its own box is the sole box containing that positive row. The row $110$ at $(0,0)$ cancels because both $111$ and $112$ contribute it.
+
+Every ordinary line meets each box in zero or two rows. Its intersection with $P_{ab}$ is even, giving all three ordinary moves. A positive row belongs only to its own box, so the tag graph above $u$ is exactly $T_u$. No nonempty row or column of any displayed matrix has just one bit set. This gives both tag moves at positive rows. The layer sizes, which sum to 186, are
+\[
+ (|P_{ab}|)_{a,b}=
+ \begin{pmatrix}20&18&22\\24&18&20\\18&24&22\end{pmatrix}.
+\]
+
+\secpage{The local dimension and the role of zeros}
+A nonempty layer gives $\DS(V)\ge3$. To prove the reverse inequality we use a small finite certificate. For a table $R$ write $d_i(w)$ for the number of its rows which agree with $w$ off $i$, including $w$ itself. Replace $R$ by
+\[
+                  \{w\in R:\min_i d_i(w)\ge2\}.
+\]
+Repeat until the table stops changing. Each deletion preserves every pseudocube contained in the table. The final set, if nonempty, is a pseudocube. We call it the core.
+
+Here are the successive sizes for every four-input projection, starting with distinct projected rows and deleting simultaneously. The same computation is specified below in pseudocode.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+Omitted & Sizes through the empty core\\
+\midrule
+$A$&102, 96, 92, 87, 82, 75, 68, 56, 39, 22, 8, 0\\
+$B$&101, 94, 90, 84, 78, 74, 68, 57, 44, 30, 18, 8, 2, 0\\
+$X$&90, 79, 68, 58, 48, 36, 23, 10, 2, 0\\
+$Y$&92, 83, 76, 71, 60, 47, 39, 29, 20, 13, 6, 1, 0\\
+$Z$&91, 81, 69, 59, 47, 32, 18, 6, 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{verbatim}
+for a,b in {0,1,2} x {0,1,2}:
+    P = empty set
+    for u with bit 3*a+b set:
+        toggle each of the eight rows of C(u) in P
+    add (a,b,r) for all r in P to V
+for each omitted position:
+    R = set of all rows of V without that position
+    while R is nonempty:
+        count each deletion key in R separately for each axis
+        delete all rows having a key of count one
+        check that at least one row was deleted
+\end{verbatim}
+
+Every larger pseudocube projects to one on four inputs, so these checks prove the dimension claim. Among the 186 rows, 140 have all five moves, 35 have four moves and 11 have only the three ordinary moves. The remaining tag failures occur entirely at rows with at least one zero.
+
+\secpage{Moving an unused ordinary position}\label{sec:exchange}
+Let $U_A$ retain $A,X,Y,Z$ and $U_B$ retain $B,X,Y,Z$. Write $m_T(r)$ for the number of tag values above $r$ in $U_T$. A row with $m_T(r)=1$ is called private to that tag value. The following three short lists are obtained by taking the two unions of the nine layers.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Condition& Ordinary triples\\
+\midrule
+$m_A=1$ & $001,\ 032,\ 110,\ 202,\ 220,\ 303,\ 320$\\
+$m_B=1$ & $001,\ 030,\ 032,\ 202,\ 220,\ 303$\\
+$m_A=m_B=0$ with a zero & $013,\ 021,\ 103,\ 120,\ 301,\ 310$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two supports $\{r:m_T(r)>0\}$ agree because both come from $V$. All triples with at least two zeros appear. In triples with exactly one zero, dropping that zero gives two disjoint sets of ordered pairs,
+\[
+ \begin{array}{ll}
+ \text{private for at least one tag} & 11,\ 22,\ 32,\ 33,\\
+ \text{absent} &12,\ 13,\ 21,\ 31.
+ \end{array}
+\]
+
+\begin{lemma}\label{exchange}
+Suppose an ordered set of three ordinary positions carries a private triple for $T\in\{A,B\}$. Replace a position carrying zero by any new position, give that position zero and read the triple again in increasing order. The new triple occurs in $U_T$.
+\end{lemma}
+\begin{proof}
+With at most one nonzero entry the conclusion follows from complete coverage. With two such entries, their order is unchanged. The pair lies in the first displayed set and therefore cannot be in the second.
+\end{proof}
+For instance $032$ may become $302$ or $320$. Both occur, even though changing the zero position may require a new tag value.
+
+The ordering in the thirteen graphs matters here. Permuting positive names independently in the three ordinary columns preserves the local dimension and the tag moves. It can change which entries survive the exchange. The table on page~\pageref{sec:graphs} already uses names that work for both tags.
+
+\secpage{One class and four choices of seven inputs}
+Give $H$ the two tags and ordinary inputs $1,\ldots,6$. For each $J=\{j_1<j_2<j_3\}\subset[6]$ and $(a,b,x,y,z)\in V$, make one row with
+\[
+    A=(J,a),\qquad B=(J,b),\qquad
+    (h(j_1),h(j_2),h(j_3))=(x,y,z),
+\]
+and zeros off $J$ at the ordinary inputs. There are $20\cdot186$ distinct rows.
+
+\head{Dimension.}The ordinary inputs give dimension at least three. On four ordinary inputs, a row of maximum nonzero support in a proposed pseudocube has a zero where no move is possible. On one tag and three ordinary inputs, a row with a fixed tag value must be able to move on each of those three ordinary inputs. Hence its $J$ consists of exactly those three. With two tags and two ordinary inputs, any move retains at least one tag and so preserves $J$. Restricting to one $J$ in either case gives a forbidden four-input pseudocube in $V$, or a constant ordinary input. Thus $\DS(H)=3$.
+
+\head{Seven inputs.}Choose the tag $T$ on the left and $T'$ on the right independently. Retain the paired rows with complementary triples $J$ and $J^c$. In each such part take the full product of $U_T$ and $U_{T'}$, placing ordinary entries at the corresponding ordered positions. Ordinary moves come from the owning layer. For the tag move, if either ordinary triple has a second tag value, change only that value. Otherwise both triples are private. They each have a zero. Exchange the positions of two such zeros, one from each triple. Lemma~\ref{exchange} preserves both ordinary words, and changing the triples changes the paired tag. This proves the pseudocube property.
+
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Tag choices & Rows & Joint alphabet sizes\\
+\midrule
+$A,A$ & $20\cdot101^2=204{,}020$ & $180,7,7,7,7,7,7$\\
+$A,B$ or $B,A$ & $20\cdot101\cdot102=206{,}040$ & $180,7,7,7,7,7,7$\\
+$B,B$ & $20\cdot102^2=208{,}080$ & $180,7,7,7,7,7,7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the full cores. If the two triples fail to be complementary, an ordinary position outside their union cannot move with the paired tag held fixed.
+
+\secpage{What prevents an eighth move}\label{sec:failure}
+\begin{lemma}\label{slice}
+Let a product witness have eight inputs, with both marginal dimensions at most three. In either marginal, fixing any one input at any occurring value leaves at least five nonconstant inputs.
+\end{lemma}
+\begin{proof}
+Every first marginal row has at least five moves. Otherwise the joint rows with this entire marginal fixed would give a pseudocube in the second factor on the four or more directions in which the first cannot move. Fixing one first-factor value therefore leaves at least four moves at every row. If at most four other inputs are nonconstant, all four must move at every row, giving dimension four. The proof for the other factor is identical.
+\end{proof}
+
+If either tag value fixes the three ordinary inputs where variation is possible, its slice has at most those three inputs and the other tag available. Lemma~\ref{slice} excludes that design. In $H$ each of the tags records $J$ separately. For the aligned eight inputs a direct check on all $3{,}720^2$ pairs gives successive sizes $13{,}838{,}400,\ 298{,}320,\ 0$ when the directions are processed one by one in each pass.
+
+The upper bound seven for $H\otimes H$ also covers arbitrary lists of paired inputs. If a first-factor tag occurs, fix its value. An input repeated in the first list cannot move independently in that marginal, and at most the other tag and three distinct ordinary inputs can move. This contradicts the proof of Lemma~\ref{slice}. If no tag occurs, a marginal row of maximum support on the distinct ordinary inputs has at most three moves. This proves Theorem~\ref{main}. \hfill$\square$
+
+\head{Reproduction.}Run the following commands from the project directory with Python 3.10 or later. The second uses the accompanying \code{construct.py} to compute all five product cores directly.
+\begin{verbatim}
+python search/two_tag_construction.py
+python search/two_tag_construction.py --full
+\end{verbatim}
+The program also verifies the example on page~\pageref{four} and a 178-row variant. After omitting either tag, one can add all triples with at most one nonzero entry at every remaining tag value in that projection and its four-input core is still empty. This tests one form of overlap between copies. Whether a different way of joining copies permits both tag moves in an eight-input witness remains open.
+\secpage{A local construction with four moves everywhere}\label{four}
+The 186-row construction has eleven rows with only three moves. Can one satisfy the same local conditions and give every row at least one of the two tag moves? The answer is yes. This matters because a marginal with five moves per row retains at least four moves in every slice at a fixed new input.
+
+\begin{theorem}\label{lift}
+There is a five-input class $P$ of dimension three satisfying all three local conditions of Theorem~\ref{main}. It has 172 rows, of which 47 have four moves and 125 have five. No nonempty class of dimension at most three on these five inputs and one more can have five moves at every row and project into $P$.
+\end{theorem}
+
+Use the same box rule as on page~\pageref{sec:graphs}, with these fifteen graphs. The integers again specify bits $3a+b$.
+\[
+\begin{array}{c|rrrrr}
+u&111&113&122&123&131\\\hline
+T_u&45&45&245&445&63\\[2pt]
+u&132&212&231&232&311\\\hline
+T_u&245&195&325&455&365\\[2pt]
+u&312&313&322&323&331\\\hline
+T_u&216&438&245&438&360
+\end{array}
+\]
+As before, even lines give the three ordinary moves. In each tag graph all nonisolated vertices have degree at least two. Counting the two tag moves at each row gives the claimed split. The successive sizes of the four-input projections verify the dimension.
+\begin{center}
+\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+Omitted & Sizes through the empty core\\
+\midrule
+$A$&92, 86, 73, 60, 47, 34, 24, 15, 6, 1, 0\\
+$B$&96, 91, 80, 65, 49, 32, 18, 6, 1, 0\\
+$X$&86, 78, 68, 57, 44, 31, 23, 17, 11, 5, 1, 0\\
+$Y$&86, 76, 64, 54, 38, 22, 10, 2, 0\\
+$Z$&85, 77, 65, 55, 40, 25, 14, 5, 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One might try to supply the missing moves by stacking different subsets of $P$ at many values of a sixth input. The obstruction comes from eight rows that have to occur at \emph{every} value used. This example does not require the exchange property of Lemma~\ref{exchange}.
+
+\secpage{Rows forced in every layer}\label{forced}
+For a finite table $P$, let $C_r(P)$ be the result of repeatedly deleting rows with fewer than $r$ moves. Every subtable of minimum activity at least $r$ survives, so this gives the largest such subtable. Provided $C_r(P)$ is nonempty, define
+\[
+ K_r(P)=\{w\in P:C_r(P\setminus\{w\})=\varnothing\}.
+\]
+These are exactly the rows common to all nonempty subtables with at least $r$ moves at every row.
+
+\begin{lemma}
+Suppose $H$ has at least $r+h$ moves per row. Split the inputs into visible positions with projection contained in $P$ and $h$ hidden positions with projection $D$. If $K_r(P)$ is nonempty, then
+\[
+                 \DS(H)\ \ge\ \DS(K_r(P))+\DS(D).
+\]
+\end{lemma}
+\begin{proof}
+Fixing any tuple in $D$ leaves at least $r$ moves at every row in the corresponding layer. Each layer therefore contains $K_r(P)$. Thus $H$ contains the Cartesian product $K_r(P)\times D$. Taking the Cartesian product of the two projected pseudocubes proves the inequality.
+\end{proof}
+
+\head{Eight forced rows.}
+For the table on page~\pageref{four}, computing $C_4(P\setminus\{w\})$ gives the empty set at 75 of the 172 choices of $w$. In particular, take
+\[
+     (x,y,z)\in\{0,1\}\times\{0,3\}\times\{0,1\}
+\]
+and use $(a,b)=(0,1)$ at seven corners and $(1,2)$ at $030$. All eight resulting rows are forced. To check just this certificate, delete each of those eight rows in turn from a fresh copy of $P$. At each step count a direction once if the line has at least two members, drop every row with count below four and repeat to exhaustion.
+
+These eight rows already give dimension three on $X,Y,Z$. A nonconstant sixth input would give dimension at least four by the lemma. A constant sixth input would require a pseudocube on all five visible inputs. This proves Theorem~\ref{lift}. \hfill$\square$
+
+The test allows arbitrary alphabets on the hidden inputs. It also permits rows of $P$ to be omitted from all layers. The program on page~\pageref{sec:failure} checks both the table and the eight deletions.
+
+\end{document}

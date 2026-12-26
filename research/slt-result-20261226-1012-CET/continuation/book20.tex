@@ -1,0 +1,41 @@
+\pg{spares}{Powers of a fixed class}{A graph of spare colors}
+Assign two ordinary inputs, a tag and a slot, to each edge of a loopless multigraph $G$. Add a color input and a constant. A blank row chooses a vertex color. An occupied row selects one edge $i=vw$. Its pair and color use the table below, with a special color $R_i$ for each edge. All unused pairs are zero.
+
+\begin{center}
+\begin{minipage}{.43\linewidth}\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Tag & Slot & Color\\\midrule
+$a$ & $0,1$ & $R_i,v$\\
+$b$ & $0,2$ & $R_i,w$\\
+$c$ & $1,3$ & $R_i,w$\\
+$d$ & $2,3$ & $R_i,v$\\
+$e$ & $1,2$ & $v,w$\\
+$f$ & $1,3$ & $v,w$\\\bottomrule
+\end{tabular}
+\end{minipage}%
+\begin{minipage}{.54\linewidth}\small
+\textbf{Example with five colors}\par\vspace{2mm}
+\begin{tikzpicture}[x=1.45cm,y=1cm,thick,font=\small]
+\coordinate (hub) at (1.5,1.8);
+\draw[sea] (0,0)--(3,0);
+\foreach \i in {0,1,2,3}{
+ \draw[copper] (\i,0)--(hub);
+ \node[fill=sea,text=white,circle,inner sep=2.2pt] at (\i,0) {$v_{\the\numexpr\i+1\relax}$};}
+\draw[copper] (0,0) to[bend left=12] (hub);
+\draw[copper] (3,0) to[bend right=12] (hub);
+\node[fill=ink,text=white,circle,inner sep=2.2pt] at (hub) {$H$};
+\end{tikzpicture}\par\vspace{1mm}
+Nine edges, four spare factors. The pairs use 18 inputs. Color and constant bring the total to 20.
+\end{minipage}
+\end{center}
+
+\hd{Why the transfer works}
+For a subgraph on $q$ vertices with $M$ edges use $r=M+q-1$ factors. Give each edge a different owner. The $q-1$ spare factors are blank with distinct vertex colors. Align the pairs across all copies and give each factor a private color position. Allow all such assignments.
+
+Every slot and color can move. A tag can move locally except at a zero slot with an endpoint color. In that case transfer the pair to a spare at the same vertex, or at the other endpoint if the first vertex is missing. The owner becomes blank. The spare colors remain distinct and all other entries are preserved. The witness has $2M+r=3r-2(q-1)$ positions.
+
+The same class $H(G)$ has marginal dimension two and square dimension four for every nonempty graph of this form. It can take many factors to see a gain.
+\seealso{\paper{four_color_pairs}{Class and square proof}\enspace /\enspace \paper{spare_colors}{Graph covering method}}
+

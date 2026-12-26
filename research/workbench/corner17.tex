@@ -1,0 +1,25 @@
+\secpage{Resampling and its limit}\label{limit}
+Use independent fair marks $0,1$ on the vertices of $L_{j,t}$. Put $v$ in $I$ exactly when it is marked one and all its neighbors are marked zero. For any independent finite set $J$,
+\[
+                     \Pr(J\subseteq I)\ge 2^{-(1+\Delta)|J|}.
+\]
+For a set $U$ one can greedily choose at least $|U|/(1+\Delta^2)$ of its vertices with disjoint closed neighborhoods. Each is selected with probability at least $2^{-(1+\Delta)}$. Consequently for a fixed $0<\rho<1$,
+\[
+              \lambda_{j,t}(U)=\Pr(I\cap U=\varnothing)\le \rho^{|U|}.
+\]
+The characters $\chi_U(x)=\prod_{i\in U}x_i$ form an orthonormal basis under the uniform measure. Resampling gives
+\[
+             \widehat g_{j,t}(U)=\lambda_{j,t}(U)\widehat f_j(U),
+             \qquad
+             \sum_U \rho^{-2|U|}\widehat g_{j,t}(U)^2\le 1 .
+\]
+
+Order the vertices by decreasing values of
+\[
+          d_i(j)=\sum_{U\ni i}\rho^{2|U|}\widehat f_j(U)^2 .
+\]
+Their sum is at most $C_\rho=\sup_{l\ge1}l\rho^{2l}$, so for every $t$ the Fourier influence $\sum_{U\ni i}\widehat g_{j,t}(U)^2$ is at most $C_\rho/i$. This order is common to all $t$.
+
+Take a diagonal subsequence along which all finite Fourier coefficients of $f_j$, all adjacencies on finite initial segments, and all finite-dimensional laws of $I$ converge for every $t$. Identify the ordered coordinates with initial segments of $\N$. The limit graph $H$ is a forest by the girth condition. The limiting subgraphs $L_t$ retain each edge for at most an $\epsilon$ fraction of $t$. The consistent limiting laws give random independent sets $I_t$ of $L_t$ and still give positive probability to containing each finite independent set.
+
+On the countable fair sign cube the limiting coefficients define $0\le f\le1$ with $\alpha=\E f\ge\delta$. Indeed the finite conditional means are limits of the corresponding finite means and form a bounded martingale, converging in $L^2$. The limiting coefficients of $g_{j,t}$ are those of $g_t=T_t f$, resampling on $I_t$. We next justify passing~\eqref{zero} to these functions.

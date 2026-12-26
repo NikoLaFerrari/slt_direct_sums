@@ -1,0 +1,5 @@
+1473 tables, 91332 patterns and as many deletion tests
+15690 path comparisons with exhaustive weakly increasing paths
+510 stationary differences plus moments and perturbation identities
+49 prefix distributions and expectation bounds
+All checks passed.

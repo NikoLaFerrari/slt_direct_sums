@@ -1,0 +1,19 @@
+\clearpage
+Take a position with at least $t$ such factors. Choose a marginal row of one of them with a move at that position, possible by Lemma~\ref{alldelay}. Fix that row and discard its three movable positions. Each of the other indicated factors is now missing a required input, and that input stays missing under further deletions. The lemma gives a row with at most two moves in each of these factors as we remove $t-1$ of them in succession. Removing $t$ factors has therefore cost at most $2t+1$ positions. Induction gives
+\[
+              m\le2t+1+2(r-t)+\lfloor(r-t)/t\rfloor
+                     =2r+\lfloor r/t\rfloor .
+\]
+
+\head{Lower bound at $r=2t-1$.}\label{delaymoves}
+Use the $r$ private colors and align the $t$ ordinary pairs, giving $r+2t=2r+1$ positions. Use every assignment of the pairs to $t$ distinct factors and all their legal values. Leave the other $t-1$ factors blank with \emph{distinct} colors in $\{z_1,\ldots,z_t\}$. This is a finite nonempty family.
+
+\begin{itemize}
+\item An occupied factor can change its color by changing to the other color of its edge. Each blank factor can change to the unique missing blank color.
+\item A slot moves by switching the endpoint. At a nonroot endpoint the owner can change the edge. In red at the root the owner can switch between $a$ and $b$.
+\item At a blue or green root of pair $i$, the owner's color is one of $z_i,z_{i+1}$. If a blank factor has that color, transfer the pair to it, keeping the root endpoint. If that color is missing among the blanks, transfer to the blank factor with the other of these two colors, using the root edge in that color. In either case the old owner becomes blank and keeps its color. The blank colors stay distinct and only the joint tag changes.
+\end{itemize}
+This proves the claim at power $2t-1$. Group arbitrary powers into such sets and use two private positions for each leftover factor, with all other factors queried at constants. This proves Theorem~\ref{delaythm}.
+
+\head{Consequences.}
+For each $L$ one can take $t=L+1$. The first $L$ power dimensions agree with those of all binary functions on two inputs with an extra constant, but a later power is strictly larger. Also $\rho(D_{2t})<\rho(D_t)$ by the two bounds, giving infinitely many distinct rates.

@@ -1,0 +1,7 @@
+2 factors cover all 8 patterns on 3 points
+3 factors cover all 32 patterns on 5 points
+3 factors cover all 64 patterns on 6 points
+Pairs on four positions checked independently 15625
+Triples on seven positions excluded 12 first shapes, 91656 pairs with all 7638 third choices. Used targets of size >= 5
+Numerical overlap checks 89400 and 25 balanced-vector counts
+Fixed-length circle checks 850256

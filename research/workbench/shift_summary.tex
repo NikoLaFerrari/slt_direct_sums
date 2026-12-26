@@ -1,0 +1,19 @@
+\newpage
+\section*{Two independent shifts give a sharp bound}\label{pg:shifts}
+
+\begin{theorem}
+Assume a finite trace has dimension at most three. On two disjoint sets of inputs of size at least two each, use labels in $\mathbb Z_m$ and $\mathbb Z_n$, where $m,n\ge2$. Suppose the trace is invariant under shifting all labels in the first set by one and, independently, doing so in the second set. Other inputs can use arbitrary labels and stay fixed. Every nonempty subtable has average activity strictly less than four.
+\end{theorem}
+
+Thus this construction cannot contain a marginal trace of a seven- or eight-input product witness at dimensions three and three. Each row of that marginal needs at least four moves, even at seven.
+
+\textbf{Proof.}
+Assign stationary inputs to either block. Choose a reference in each shifted set. Normalize by subtracting each reference on its shifted set, and omit the references. Regard the resulting table $R$ as a bipartite graph on normalized block words $x,y$.
+
+Each original block has dimension at most two, by the free opposite reference. Each cross pair in $R$ is a forest. A cycle together with both references would supply a four-input pseudocube. A reference can change at fixed displayed labels by using the alternative normalized value on the cycle and compensating for the shift. A stationary input needs no compensation. Thus $\DS(R)\le2$. A cycle on whole words would sum to zero modulo two at each word. Its projection by summation to a cross pair must vanish since it is even on a forest. It annihilates all functions of at most two inputs, contradicting spanning. Hence the graph on whole words is a forest as well.
+
+For a table $L$ of dimension at most two with widths $r,s$ at two inputs, $e(L)\le2|L|-r-s$. In a connected component, functions of the two single inputs intersect only in the constants, since their common value is unchanged by any move. Start a spanning basis with their sum, including the constant. The degree count gives the inequality. Sum over components.
+
+For a subtable $K$, let $w_{xy}$ count rows on each normalized pair. At a fixed actual second block row, the first block's reference and one other shifted input both distinguish all completions belonging to any given $x$. Applying the last inequality and summing bounds the first block contribution by $2|K|-2\sum_y\max_x w_{xy}$. Add the reversed bound. The two sums of maxima together exceed $|K|$, by rooting each positive tree at an edge endpoint and charging each other vertex its parent edge. Thus $e(K)<2|K|$, as claimed. \hfill$\square$
+
+\texttt{independent\_shifts.pdf} extends the theorem to Latin squares. Examples on eight inputs have minimum activity three and average approaching four.

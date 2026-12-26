@@ -1,0 +1,27 @@
+\secpage{How many words do pair bounds allow?}\label{words}
+We now use $h$ for a single integer. The next result is a statement about finite sets, independent of learning theory. It is also a problem about counting cliques with one vertex of each color in a multipartite graph. In three positions the more general problem of prescribed numbers of vertices and edges of each color was treated by Frohmader~\cite{froh}.
+
+\begin{theorem}\label{pair}
+Let $h\ge1$ and $0\le v\le h$ be integers. If $W\subseteq[h+1]^r$ has at most $h(h+1)+v$ different pairs on every two positions, then
+\[
+        \boxed{\quad |W|\le L_r(h,v):=h^r+\sum_{j=0}^{r-1}h^{r-1-j}v^j .\quad}
+\]
+The bound is sharp for every $r\ge1$. Use $0^0=1$.
+\end{theorem}
+
+\head{Equality example.}
+Take all words of $[h]^r$. In addition, for each $i$ allow the top letter $h+1$ at $i$, with earlier letters in $[v]$ and later letters in $[h]$. This is a downset. Its projection on $s$ positions is contained in the analogous example for $s$. For $v=0$ only the first position can use the top letter, so a projection omitting it is just the smaller box. The two-position example has $h^2+h+v$ words.
+
+\head{Proof of the bound.}
+It is enough to consider nonempty downsets by shifting as on page~\pageref{criteria}. Assume $r\ge2$. Call a pair allowed if it occurs in the corresponding projection. No word contains two top letters since their pair would force a full square. Call the words in $[h]^r$ base words.
+
+For $i\ne j$ let $d_{ij}$ count the allowed letters at $j$ opposite the top at $i$. They form $[d_{ij}]$. Let $M_{ij}$ count the missing pairs within the base square $[h]^2$. Then
+\[
+           h^2-M_{ij}+d_{ij}+d_{ji}\le h^2+h+v .
+\]
+In particular with $p_{ij}=d_{ij}/h$ and $z=v/h$,
+\begin{equation}\label{st}
+             \delta_{ij}:=(p_{ij}+p_{ji}-1-z)_+\le M_{ij}/h .
+\end{equation}
+The point of the proof is to account for the missing base words without counting one missing word more than once.
+

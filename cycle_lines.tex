@@ -1,0 +1,287 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,xcolor}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Independent cycles on a line},
+pdfsubject={A local rank criterion for DS products}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}DS dimension of a product}
+\fancyhead[R]{\small\color{navy}Independent cycles on a line}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.37em}
+\setlength{\parindent}{0pt}
+\linespread{1.055}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH NOTE\hfill 22 December 2026}\par\vspace{2mm}
+{\color{navy}\LARGE\bfseries Independent cycles on a line\par}
+\vspace{2mm}
+In a six-input marginal of an eight-input product, suppose two inputs are private and four are shared. A candidate construction can assign a cycle of private label pairs to each word on the shared inputs. We show that certain small sets of cycles on individual lines are necessary, regardless of the total number of labels.
+
+\head{Definitions.}
+A word of a finite table has a \emph{move} at an input if another word differs only there. A nonempty table with all moves everywhere is a \emph{pseudocube}. The ordinary Daniely--Shalev-Shwartz dimension $\DS$ is the largest size of a projection containing a pseudocube. A line fixes all but one input.
+
+\begin{theorem}\label{simple}
+Let $a\ge3$ and let $H$ have dimension at most $a$ on inputs $p,q$ and a list $X$. Require at least $2a-1$ moves at every row. At each word $x$ on $X$ in the projection $S$ of $H$, let the graph of private label pairs at $p,q$ be a simple cycle $C_x$. Suppose $\DS(S)\le a-1$.
+
+If the cycles have lengths four or six, their edge indicators span a space of dimension at least five over $\F$.
+\end{theorem}
+
+In particular one cannot always use a six-cycle on the same two triples of private labels. The six Hamiltonian cycles of $K_{3,3}$ span a space of dimension four. They all use each private label, so the bound on $\DS(S)$ is automatic by fixing two choices of one private label in the projection omitting the other.
+
+\head{General test.}
+Theorem~\ref{local} on page~\pageref{test} applies to cycles of arbitrary lengths, including families obtained by subdividing edges. It uses only one-dimensional lines on $X$, a weight on each cycle and the rank of the cycle indicators. The obstruction for six-cycles goes beyond the graph test in \texttt{private\_cycles.pdf}.
+
+\secpage{A local obstruction with weights}\label{test}
+First assume the hypotheses of Theorem~\ref{simple} except the restriction on cycle lengths. Write $c_x$ for the binary edge indicator of $C_x$, using the common list of all label pairs. Let $r=\dim\langle c_x:x\in S\rangle$. Give each $C_x$ arbitrary nonnegative real weights summing to one on its edges. For a line $L$ in $S$ define
+\[
+  f(L)=\sum_{x\in L}
+           \ \sum_{e\in C_x\setminus\bigcup_{y\in L\setminus\{x\}}C_y}
+                                      w_x(e) .
+\]
+Thus $f(L)$ is the total weight of edges appearing at just one word on the line. An edge at $x$ counted in this sum has no move along the line in $H$.
+
+\begin{theorem}\label{local}
+We must have $r\ge3$. For every choice of weights there is a line of $t$ words in $S$ with
+\[
+       2\le t<r,\qquad
+       \{c_x:x\in L\}\ \text{linearly independent as a list},\qquad
+       f(L)<\frac{r-t}{r-1}.                                      \tag{1}
+\]
+\end{theorem}
+
+The same proof allows, over any field, any nonzero vectors $c_x$ supported on the private pairs at $x$, summing to zero at each private vertex. In this extension the supports may be proper subsets of the pairs at $x$. To count missing moves in $f(L)$ always use the full sets of pairs at each word, including for the weights.
+
+\head{Plan of proof.}
+Counting inputs in a function basis on $S$ limits how many moves can be lost when we insist on keeping a particular private pair. A second basis count uses vectors $c_x$ as coefficients. Without a line as in (1), too many linear dependencies occur on the lines for the two counts to agree.
+
+\head{Conventions.}
+Only nonempty tables are considered. For a table on a list of inputs, a function of $j$ inputs may ignore any of them. We count each nonempty line in its specified direction.
+
+\secpage{Two counts for functions on the ordinary words}\label{count}
+Write $N=|S|$, $b=a-2$, and let $R_j$ be the dimension on $S$ of the span of functions each depending on at most $j$ inputs. Work over the field of the vectors $c_x$.
+
+\head{Spanning from the dimension.}
+On any table of dimension at most $d$, functions of at most $d$ inputs span. Indeed, if the table has more than $d$ inputs, any array annihilating the functions omitting any one input sums to zero on every line. Its nonzero support would be a pseudocube. The functions therefore span and induction on deletion projections gives the assertion.
+
+On $S$ choose a basis using tuple indicators in order of increasing number of inputs, stopping at $b+1$. The basis elements avoiding an input are independent on its deletion projection. At least $N$ minus the size of that projection must use the input. Summing and counting the sizes of the basis terms gives
+\[
+           \sum_L(|L|-1)\le (b+1)N-\sum_{j=0}^b R_j
+                                  \le (b+1)N-R_b-1.             \tag{2}
+\]
+
+\head{Adding the cycle coefficients.}
+Functions of the form
+\[
+                         x\longmapsto c_x(e)\,g(x)
+\]
+span all functions on $S$ as $e$ ranges over private pairs and $g$ ranges over functions of at most $b$ inputs. Suppose an array $u(x)$ annihilates all of them. Give row $(e,x)$ weight $u(x)c_x(e)$. The vertex sums show that this array annihilates every function omitting either $p$ or $q$. The assumption on $u$ takes care of functions on both and at most $b$ other inputs. These include all cases through order $a$. The spanning assertion on $H$ and $c_x\ne0$ give $u=0$.
+
+Taking linear combinations of the coordinate functions $x\mapsto c_x(e)$ requires just $r$ generators. In particular
+\[
+                              N\le rR_b .                       \tag{3}
+\]
+
+\secpage{Dependence along the lines}\label{upper}
+Write $r_L=\dim\langle c_x:x\in L\rangle$. Build a basis from the functions with cycle coefficients, beginning with $r$ independent ones for which $g$ is constant. Count only the inputs used by the factors $g$. If $g$ avoids $i$, the restriction of the product to each line in direction $i$ belongs to a space of dimension $r_L$. Hence at least $N-\sum_{L\parallel i}r_L$ of the $g$ factors must use $i$. Summing gives
+\[
+              \sum_L (|L|-r_L)\le b(N-r)<bN.                    \tag{4}
+\]
+
+\head{Excess moves and longer lines.}
+Write $m(x)$ for the number of moves at $x$ in $S$. At any fixed private pair at $x$, at least $2a-3=2b+1$ of these moves must still work. Thus the following numbers and summands are nonnegative:
+\[
+ A=\sum_{x\in S}\big(m(x)-(2b+1)\big),\qquad
+ s=\sum_L(|L|-2)_+ .
+\]
+An edge counted at $x$ in $f(L)$ loses a move that was present in $S$ if $|L|\ge2$. Averaging these losses with the weights gives
+\[
+                         \sum_{L:\ |L|\ge2} f(L)\le A .           \tag{5}
+\]
+The sum of the lengths of the nonsingleton lines is $(2b+1)N+A$. Twice the left side of (2) is therefore $(2b+1)N+A+s$. By (2) and (3),
+\[
+                     A+s\le N-2R_b-2\le(1-2/r)N-2.             \tag{6}
+\]
+This already gives $r\ge3$. At rank four the right side is $N/2-2$. We will use the simultaneous bound on both terms.
+
+\secpage{Why an independent line is necessary}\label{proof}
+\begin{proof}[Proof of Theorem~\ref{local}]
+Suppose there is a weighting for which no line as in (1) exists. For every line with $t=|L|\ge2$,
+\[
+       (r-2)(t-r_L)+(r-1)f(L)\ \ge\ r-t .
+\]
+For $t\ge r$ this follows from nonnegativity. For a dependent list the first term suffices since $t\ge2$. In the remaining case use the assumed failure of (1). Equivalently,
+\[
+       t-r_L\ \ge\ \frac{t}{2}-
+                   \frac{r}{2(r-2)}(t-2)-\frac{r-1}{r-2}f(L).
+\]
+Singleton lines contribute zero to (4). Summing over the other lines and using (5) gives
+\begin{align*}
+ \sum_L (|L|-r_L)
+    &\ge \frac{(2b+1)N+A}{2}-\frac{r}{2(r-2)}s-\frac{r-1}{r-2}A\\
+    &=\left(b+\tfrac12\right)N-\frac{r}{2(r-2)}(s+A)\\
+    &\ge bN+\frac{r}{r-2},
+\end{align*}
+by (6). This contradicts (4).
+\end{proof}
+
+\head{A quantitative test.}
+For each nonsingleton line put
+\[
+    d(L)=\max\{0,\ r-|L|-(r-2)(|L|-r_L)-(r-1)f(L)\}.
+\]
+It vanishes except at lines satisfying (1). Redoing the count with $d(L)$ added to the left side of the first display, and using the first bound of (4), gives
+\[
+                \sum_{L:\ |L|\ge2}d(L)\ \ge\ r+b r(r-2).
+\]
+All ranks are fixed by the table. Minimizing this sum over choices of weights is a linear program, by taking a variable above each of the two arguments of the maximum.
+
+\secpage{Simple cycles of lengths four and six}\label{short}
+\begin{proof}[Proof of Theorem~\ref{simple}]
+Use uniform weights on each cycle and suppose $r\le4$. On the line in (1) there are two or three distinct cycles.
+
+For two cycles of the same length $h$, their symmetric difference is a nonempty even subgraph of a simple bipartite graph, with at least four edges. This gives $f(L)\ge4/h\ge2/3$. For different lengths they share at most three edges since neither simple cycle can properly contain another. This gives $f(L)\ge 1/4+3/6=3/4$. Both estimates contradict (1) for $t=2$.
+
+For three independent cycles there must be at least two edges used just once. Otherwise select the cycle containing the only such edge, or any of the three if there is none. The sum of the three cycle vectors is supported on that cycle since only common edges and singly used edges can remain. This sum is even at every vertex, so it is zero or the whole selected cycle. The first outcome contradicts independence and the second would make the other two identical. Hence $f(L)\ge2/6=1/3$, contradicting (1) for $t=3,r=4$.
+\end{proof}
+
+\head{Subdividing edges.}
+One may replace edges of the common graph by nonempty paths with new internal vertices, disjoint except for the original endpoints, provided the resulting graph remains bipartite. Use the same path for each occurrence of an edge. On every cycle divide the weight of an original edge among all edges on its path. Every line retains its $f(L)$, and repeating coordinates injectively preserves all ranks of cycle lists. Thus any contradiction to (1) survives. The hypothesis on $S$ is unchanged if the ordinary words are kept.
+
+\head{The role of the dimension of $S$.}
+All of (1) used this hypothesis in (2). It is automatic if two fixed labels of one private input occur over every $x$. Indeed a witness on $a$ inputs of $S$ would occur at both labels in a projection, giving dimension $a+1$. The argument allows arbitrary labels at the other private input.
+
+\secpage{An extension to larger families of squares}\label{squares}
+\begin{corollary}
+Under the hypotheses of Theorem~\ref{simple}, if all private cycles have length four, then $r\ge8$.
+\end{corollary}
+\begin{proof}
+Suppose $r\le7$. Take uniform weights. On an independent line of length $t$ with $2\le t\le6$, let $m$ be the number of edges in the union. Its cycle rank is at least $t$. If it is connected with $v$ vertices, then
+\[
+                        v\le m-t+1,\qquad m\le v^2/4.
+\]
+We may assume connectedness for these bounds by gluing a single vertex of each component to a common vertex, respecting the bipartition. This preserves $m$, simplicity and cycle rank.
+
+Writing $u$ for the number of edges used just once, counting incidences gives $u\ge2m-4t$. For $t=6$, $m=12$, equality $u=0$ would mean each edge occurs twice, contradicting independence. This gives the bounds below.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$t$ & $m$ at least & $u$ at least & $f(L)$ at least & $(7-t)/6$\\
+\midrule
+2 & 6 &4 &1 & $5/6$\\
+3 & 8 &4 &1 & $2/3$\\
+4 & 9 &2 & $1/2$ & $1/2$\\
+5 &11 &2 & $1/2$ & $1/3$\\
+6 &12 &1 & $1/4$ & $1/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $t<r\le7$ the last column bounds $(r-t)/(r-1)$ from above, contradicting (1).
+\end{proof}
+
+\head{A case without any rank restriction.}
+If every square uses the same two labels at $p$, its cycle vector repeats the incidence vector of a pair of labels at $q$. On an independent line the pairs form a forest, since a cycle would give a dependence. The two leaves of a nonempty tree give at least four singly used private edges. Thus $f(L)\ge1$ and (1) is impossible at any rank.
+
+\secpage{Testing only the words at one label}\label{star}
+The line test has a useful restriction. Select a nonempty set $B$ of occurring private edges. Put $S(B)=\{x:C_x\cap B\ne\varnothing\}$. In Theorem~\ref{local} one can use just these ordinary words provided $\DS(S(B))\le a-1$ and the weights for each word are concentrated on its edges in $B$. Use the \emph{full} cycle vectors at these words, recomputing $r$ on them.
+
+Indeed the spanning argument still uses full cycles, extending any annihilator by zero on unselected words. The count of moves uses only edges with positive weight. Moves keeping such an edge still lead to a word of $S(B)$.
+
+\begin{corollary}\label{single}
+If $\DS(S)\le a-1$, each private edge belongs to at least three distinct cycles used in the table. The total number of ordinary words carrying that edge exceeds twice the number carrying any one of these cycles.
+\end{corollary}
+\begin{proof}
+Use $B$ consisting of this edge. All ordinary words with a given cycle form a table of dimension at most $a-2$, since the cycle adds two inputs to any witness there. Thus functions of at most $b=a-2$ inputs span on this part, so its size is at most $R_b(S(B))$. Apply (6) on $S(B)$.
+\end{proof}
+
+\head{A test at one vertex.}
+Take for $B$ all edges incident to a private vertex $v$. The required dimension bound holds, for example, if every word occurring at $v$ also occurs at one fixed other label on the same side. At each word of $S(B)$ give weight $1/2$ to each of the two edges at $v$. On a line in (1), join the two neighbors of $v$ from each cycle by an edge. This multigraph has at most one vertex of degree one, since each such vertex contributes $1/2$ to $f(L)$.
+
+Consequently it contains a cycle, possibly two parallel edges. The corresponding original cycle vectors have nonzero sum by independence, but this sum vanishes at every edge through $v$. This gives a necessary local dependence after restriction to the edges at $v$.
+
+\secpage{A change of field on six-cycles}\label{field}
+Label each part of $K_{3,3}$ by $\{0,1,2\}$. Write $C_\sigma$ for the complement of the matching $(i,\sigma(i))$ of a permutation $\sigma$. These are exactly the six Hamiltonian cycles.
+
+\head{Over the binary field.}
+The cycle space has dimension four. Take the four permutations in the following list, written as words of length three:
+\[
+                         012,\quad 021,\quad 102,\quad 120.
+\]
+Restrict their cycle indicators to the four edges in $\{1,2\}^2$ in lexicographic order. The resulting matrix is
+\[
+        \begin{pmatrix}
+          0&1&1&0\\
+          1&0&0&1\\
+          1&1&1&0\\
+          1&1&0&1
+        \end{pmatrix}
+\]
+and has rank four over $\F$.
+
+\head{Over the field of three elements.}
+Use the signed cycle vector with entries
+\[
+                            c_\sigma(i,j)=j-\sigma(i)
+                                     \quad\text{in }\mathbb F_3 .
+\]
+This is supported exactly on the cycle and sums to zero at every vertex. All six permutations are affine maps $i\mapsto u i+v$ with $u\ne0$, so these six vectors span the functions generated by $1,i,j$. The four displayed permutations already give rank three. Thus one may also exclude this family by the two-word line test at $r=3$.
+
+\head{Which ranks to use.}
+Theorem~\ref{local} applies separately with either coefficient system. For example, taking a union with other cycle types may increase the binary rank to five. In that case a line carrying the four displayed cycles could satisfy the required strict inequality at binary rank five. Over $\mathbb F_3$ these four cycles are dependent, so that same line cannot supply (1).
+
+\secpage{A minimal three-input example}\label{twenty}
+Use one input $t$ indexing the four displayed permutations on the preceding page. At each $t$ take all six private pairs in its cycle. The result is a three-input pseudocube with 24 words. It is minimal, and the space of line relations has dimension zero over $\F$ and one over $\mathbb F_3$. A line relation is an array summing to zero on every line.
+
+\begin{proof}
+The permutations in the list comprise two of each parity. Distinct permutations of the same parity agree nowhere, and those of opposite parity agree at exactly one argument. Thus every private edge occurs in at least two of the four cycles. This gives moves at $t$, and the cycles supply the two other moves.
+
+Any nonempty layer in a pseudocube must keep its entire simple cycle. Among any three of the displayed permutations choose one of each parity. Their common matching edge is absent from both cycles, and present in the third since that permutation has the same parity as one of the chosen two. It has no move at $t$. Two distinct cycles also have an edge occurring just once, and a single cycle gives no $t$ move.
+
+For a line relation, the private line sums at fixed $t$ force a scalar multiple of the corresponding cycle vector, alternating signs around the cycle. The remaining sums give a dependence among the four vectors. The ranks on page~\pageref{field} prove the assertion.
+\end{proof}
+
+A fifth simple cycle on fresh labels would be independent of these four over the binary field. The line formed by the original four has $f(L)=0$ for every weighting, and is then short enough to meet (1) at $r=5$. This illustrates the local test only. Corollary~\ref{single} rules out using this fifth cycle alone on its new edges.
+
+\head{Context and scope.}
+For two factors of dimension three, an eight-input product witness forces at least five moves at every participating marginal row. Fixing a row with four inactive inputs would leave a pseudocube on those inputs in the opposite factor. This supplies the hypothesis at $a=3$. The full problem remains open between seven and eight.
+
+\secpage{Verification and sources}\label{end}
+Run the following in the project directory using Python 3.10 or later with assertions enabled.
+\begin{verbatim}
+python search/cycle_lines.py
+python search/cycle_lines.py --test
+\end{verbatim}
+
+\head{Finite field comparisons.}
+The first command verifies the ranks on page~\pageref{field} and checks the 24-row table by deleting each word in turn and repeatedly removing words missing a move. It computes the ranks of the full line-sum matrices directly over both fields. It tests (1) on the list obtained by adding a fifth cycle on four fresh vertices to the four cycles of page~\pageref{field}. With uniform weights the numbers of qualifying sublists are as follows.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Field size & Rank & Length two & Length three & Length four\\
+\midrule
+2 &5&4&4&1\\
+3 &4&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script also tests all possible lengths in (1) on the 18 squares of $K_{3,4}$, whose indicators have rank six. There is no qualifying sublist.
+
+\head{Optional checks.}
+The second command subdivides every edge of $K_{3,3}$ into three edges. It also checks the two spanning arguments and the rank counts (2)--(4) on 327 small tables passing the dimension tests. These examples test the linear algebra without requiring the minimum number of moves. The script uses \texttt{construct.py} and the binary rank routine in \texttt{line\_sums.py}.
+
+\head{Sources.}
+See \href{https://proceedings.mlr.press/v247/hanneke24c.html}{Hanneke et al., COLT 2024, Question 6} and \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{Wang, Theorems 6.1 and 6.2 and Appendix D} for the product problem and the finite trace count. The companion note \texttt{private\_cycles.pdf} gives a cycle map without the assumption on $S$, and an obstruction in terms of the cycle rank of the private graph.
+\end{document}

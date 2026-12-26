@@ -1,0 +1,23 @@
+\secpage{Finite sampling facts}\label{sampling}
+We record the details to make clear what the record bounds can depend on. A set of $s$ columns in a matrix of VC dimension $D$ gives at most $\sum_{j=0}^D\binom{s}{j}\le(s+1)^D$ distinct rows on them. Indeed, deleting the last column leaves projected rows of dimension at most $D$, and the rows with both extensions have dimension at most $D-1$. This gives the binomial recursion. The same count applies with repeated columns.
+
+In particular any fixed Boolean combination of at most $k$ rows, allowing even the Boolean rule to vary, gives at most
+\[
+                         2^{2^k}(s+1)^{kD}
+\]
+patterns on $s$ columns. This bounds the new VC dimension in terms of $k,D$. Transposition also preserves boundedness. If the transpose shatters $2^{D+1}$ rows, index them by bit strings of length $D+1$. The columns giving the individual bits shatter $D+1$ columns in the original matrix.
+
+\begin{lemma}\label{approx}
+For a probability distribution on finitely many columns and any $\epsilon>0$, there is a nonempty multiset of columns of size bounded in terms of $D,\epsilon$ whose row averages are within $\epsilon$ of their expectations, simultaneously on all rows.
+\end{lemma}
+\begin{proof}
+Draw $N$ independent samples and an independent second batch of $N$. If the first is bad, fix an offending row. Given that first batch the second estimate on this row is within $\epsilon/2$ of the mean with probability at least $1/2$ for $N\ge2/\epsilon^2$, by the variance bound $1/(4N)$. Failure therefore has probability at most twice the probability that the batches differ by more than $\epsilon/2$ on some row.
+
+Independently swap the two elements of each corresponding pair with probability $1/2$. This preserves the distribution. Conditional on the original draws, for any row the difference is an average of independent signed numbers of magnitude at most one. Its tail is at most $2\exp(-N\epsilon^2/8)$ by the exponential moment bound $\cosh t\le\exp(t^2/2)$. There are at most $(2N+1)^D$ patterns on these draws. Thus the failure probability is at most
+\[
+                        4(2N+1)^D\exp(-N\epsilon^2/8),
+\]
+which is less than one for sufficiently large $N$.
+\end{proof}
+Only finitely many distinct row patterns need be considered, even for an infinite label space.
+

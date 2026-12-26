@@ -1,0 +1,26 @@
+\secpage{The four-coloring}
+\begin{proof}[Proof of Theorem~\ref{four} from Theorem~\ref{agreement}]
+We can assume $0<\delta<1/4$. Set $\epsilon=\delta^2/4$ and $\eta=\delta^3/20$. First use Lemma~\ref{hseq} to obtain a degree bound $\Delta$. Now choose $K$ by Theorem~\ref{agreement}, and take one of the resulting graphs $H$ with girth greater than $K$. Write $V=V(H)$.
+
+The rows are pairs $(s,x)$, $s\in[m_0]$ and $x\in\cube^V$. The columns are vertices $v\in V$. Color a cell by
+\[
+                               (P_s(v),x_v).
+\]
+Make two rows adjacent in $A$ if no edge of $H$ gives four identical colors on them. This precludes monochromatic rectangles by definition. It gives no loops since each row must give a monochromatic edge of $H$. Indeed any proper four-coloring of $H$ would have a color class contradicting its independence ratio.
+
+Suppose $A$ has an independent set of density $\beta\ge\delta$. Write $E_t$ for its section at $t\in[m_0]$. Choose $s$ with $F=E_s$ of density $\alpha\ge\beta$. Let $\hc_t$ have exactly the edges $uv$ of $H$ with
+\[
+                         P_s(u)=P_s(v)=P_t(u)=P_t(v).
+\]
+Each $x\in F$ and $y\in E_t$ agree at both endpoints of some such edge, since the two rows fail adjacency. The argument includes identical rows. No edge belongs to more than $\epsilon m_0$ subgraphs by the choice of the assignments. The forest observation in Section~\ref{statement} verifies the second hypothesis of Theorem~\ref{agreement}.
+
+That theorem would give
+\[
+ \Big(1-\frac\eta\alpha\Big)^2
+ \le \Big(1+\frac{\epsilon(1-\alpha)}{\alpha}\Big)(1-\beta+\eta)
+ \le (1+\delta/4)(1-\delta+\delta^3/20).
+\]
+The left side is at least $1-\delta^2/10$ and the right side is at most $1-3\delta/4$ since $\delta<1/4$. This is impossible.
+\end{proof}
+
+All that remains is to prove the agreement bound. We start with the choice of a resampling set.

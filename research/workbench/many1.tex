@@ -1,0 +1,32 @@
+{\color{navy}\LARGE\bfseries Sharp bounds for the DS dimension\\[2pt]of finite products\par}
+\vspace{4mm}
+
+We determine all possible ordinary Daniely--Shalev-Shwartz dimensions of a product of finitely many classes with prescribed marginal dimensions. Already for a class of dimension two, the $r$th power can have dimension $3r-1$. We give an example with this property simultaneously for all $r$.
+
+\head{The product.}
+For $r\ge1$ let $F_j\subseteq Y_j^{X_j}$ be nonempty classes of total functions on nonempty domains. Their product $\bigotimes_{j=1}^r F_j$ consists of
+\[
+           (x_1,\ldots,x_r)\longmapsto(f_1(x_1),\ldots,f_r(x_r)),
+                     \qquad f_j\in F_j.
+\]
+Write $F^{\otimes r}$ for a product of identical classes.
+
+\begin{theorem}\label{main}
+Prescribe positive finite dimensions $d_j=\DS(F_j)$ and put $k_j=d_j-1$, $S=\sum_j k_j$ and $K=\max_j k_j$. The attainable product dimensions are exactly the integers in the interval
+\[
+             \boxed{\quad\max\{K+1,S\}\ \le\ m\ \le\ r+2S-K.\quad}
+\]
+Every such value has finite examples. When all $d_j=d$, the maximum
+\[
+                            (2d-1)r-(d-1)
+\]
+is attainable by a power. One countable class $U_d$ per positive dimension maximizes all products simultaneously, for every $r$ and even for unequal dimensions. For any finite range of powers, one finite class suffices.
+\end{theorem}
+
+The interval also holds for partial classes using fully defined traces. For two factors the maximum becomes $d_1+d_2+\min(d_1,d_2)-1$. In particular two dimension-three classes can attain eight, and using the same class twice suffices.
+
+\head{Background and contribution.}
+Hanneke, Moran and Waknine~\cite[Question 6]{colt} asked how dimensions behave under products. Wang~\cite[Theorem 6.2 and Proposition D.3]{wang} proved the two-factor upper bound, gave a dimension-two square of dimension five and established the general lower endpoint. Iterating his upper-bound argument gives the upper endpoint above. The main step here is to attain it by moving a tag between factors. A second construction, using paths through copies of graphs, supplies the needed labels.
+
+\head{Formal verification.}
+The Lean theorems \texttt{ds.many} and \texttt{ds.all\_products} check the full interval, the universal construction on page~\pageref{universal}, the shorter powers result and the extension to partial classes. See \texttt{lean/README.md} for definitions and replay instructions.

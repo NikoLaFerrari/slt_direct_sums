@@ -1,0 +1,97 @@
+\secpage{A class on two slots and three further inputs}\label{side}
+Use $m\ge2$. The slots are $X_0,X_1$. Write $Y=(A,B,C)$ and use the local names of the words on page~\pageref{block} within each block. Let
+\[
+                          Q=D_m\cup\bigcup_{j=3}^m P_j .
+\]
+Define $H_m$ on the five inputs by the following rule. Include one more constant input for pairing.
+\[
+\begin{array}{lll}
+\toprule
+\text{State}&\text{Slots}&\text{Allowed words on }Y\\
+\midrule
+ * & X_0=X_1=0 & T_*=Q\cup P_2\\
+ (i,a) & X_i=a+1,\ X_{1-i}=0 & T_{i,a}=Q\cup\{p_1^i,p_2^a\}\\
+\bottomrule
+\end{array}
+\]
+Here $i,a\in\{0,1\}$. Call $*$ the root and the four other states leaves. Each state has $28m$ words, giving $140m$ rows.
+
+\head{Moves.}
+Each leaf has all three $Y$ moves by Theorem~\ref{choices}. It can change its occupied slot, flipping $a$ at $p_1^i$ and returning to the root elsewhere. It cannot change the other slot. Each root row can activate either slot, choosing $a$ to fit its word in case this is $p_2^a$. Both $B,C$ move at the root. Only $200$ of the first block lacks an $A$ move there, by the list of lines. This gives $112m+1$ rows with four moves and $28m-1$ with five.
+
+\head{Dimension.}
+The graph on slot labels is a forest, so a pseudocube cannot use both slots. Indeed its projection to the two slots would be a nonempty graph of minimum degree two. In a pseudocube on $X_i,Y$ each fixed value of $X_i$ must give a pseudocube on $Y$. At zero such a set must use $p_1^{1-i}$, since $p_1^i$ is absent. This word cannot move at $X_i$. With zero excluded, a positive value $a+1$ must use $p_2^a$, absent at the other positive value. Hence $\DS(H_m)=3$.
+
+\head{Upper bound against any partner.}
+In any finite joint witness there is a first marginal row with at most four moves. A repeated first input cannot move, so with five moves everywhere all five nonconstant first inputs must appear once each. A leaf then has only four moves, while roots alone have at most three. Fix a marginal row with at most four moves. All remaining directions require moves in the other factor throughout this slice. Projecting onto them gives a pseudocube there, so the joint dimension is at most $b+4$ against a factor of dimension $b$.
+
+\secpage{The exact seven-input witness}\label{seven}
+Pair two copies using the following list, where $-$ denotes a constant input.
+\[
+\begin{array}{c|ccccccc}
+       &1&2&3&4&5&6&7\\
+\hline
+ \text{First}&X_0&X_1&A&B&C&-&-\\
+ \text{Second}&X_0&X_1&A&-&-&B&C
+\end{array}
+\]
+Keep all pairs whose occupied slots are disjoint and whose union of occupied slots is nonempty. This gives eight pairs of leaves on distinct slots and eight pairs of a leaf with a root, counting both orders. The number of joint rows is $16(28m)^2$.
+
+\begin{lemma}
+This is the largest pseudocube on the seven inputs.
+\end{lemma}
+\begin{proof}
+Both private inputs $B,C$ move on either side. At least one leaf is present and supplies an $A$ move.
+
+With two leaves, either occupied slot moves by the rule on page~\pageref{side}. The other leaf keeps the union nonempty. With just one leaf $(i,a)$, the opposite root can activate the empty slot. At the occupied slot flip $a$ if the leaf word is $p_1^i$. Otherwise return the leaf to the root and simultaneously activate slot $i$ on the opposite side. Both words on $Y$ stay fixed. These are all the required moves.
+
+Two leaves in the same slot cannot change the empty slot. It remains to rule out pairs of roots. Since $T_*$ misses $P_1$, it contains no pseudocube on $Y$. Repeatedly delete a word missing some move among the words still present, numbering the words in deletion order. Each word has an input at which every neighbor has smaller number.
+
+Suppose a joint pseudocube contains pairs of roots. Among these pairs minimize the sum of the two numbers. The input just described for either word cannot be $B$ or $C$, since a private move lowers the sum and keeps both roots. Thus both words have $A$ as such an input. An $A$ move changes one or both words and again lowers the sum, a contradiction.
+\end{proof}
+
+Together with the upper bound this gives the first two assertions of Theorem~\ref{main}. For $m=3$ there are 420 rows per side and 112,896 joint rows in the largest pseudocube.
+
+\secpage{Partners of every dimension at least two}\label{other}
+For a partner of dimension two use the construction from \texttt{switch\_graphs.pdf}. In order $a,x,z$ take the following sixteen words.
+\[
+\begin{array}{llllll}
+000&002&011&012&020&021\\
+101&102&110&112&120&121\\
+210&211&220&221&&
+\end{array}
+\]
+Every row can change $x,z$. Only $000,101$ lack a move at $a$. Repeated passes deleting current singletons at $a,x,z$ in order give sizes $16,14,12,8,6,0$. Make a table $K$ with 32 rows by allowing either assignment $i=0,1$ for each word, displaying
+\[
+             X_i=x,\quad X_{1-i}=0,\quad A=(i,a),\quad Z=z .
+\]
+Again allow a constant. The slots form a forest. In a pseudocube on $X_i,A,Z$ every row must have assignment $i$ to move at $X_i$ with $A$ fixed. The resulting table of sixteen words peels. The pair $X_i,Z$ with assignment $i$ has a pseudocube, so $\DS(K)=2$.
+
+\head{The six inputs.}
+Pair $X_0,X_1,A$ with themselves. Pair $B,C$ from $H_m$ and $Z$ from $K$ against opposite constants. Keep precisely the pairs in which $H_m$ has zero in the slot $i$ assigned by $K$. There are $32\cdot84m$ such pairs.
+
+The small table supplies $X_i,Z$. The large table supplies $B,C$ and can change $X_{1-i}$, at a root by activating it and at a leaf by the usual move. For $A$ use the small table if $x$ is positive, or the large table if it has a leaf. In the remaining case $x=0$ and the large table has a root. Flip $i$ in the small table. Both ordinary slots stay zero and the pair is still allowed.
+
+Any excluded pair has a leaf in the assigned slot and cannot move in the other slot. Thus these pairs again give exactly the largest pseudocube.
+
+\head{Larger partners.}
+Append $b-2$ independent binary inputs to $K$ and pair them against the constant of $H_m$. This raises its dimension by $b-2$. The product of witnesses gives the lower bound and projection to each factor of this Cartesian extension gives the upper bound. The six-input witness extends to $b+4$ inputs, proving Theorem~\ref{main}.
+
+\secpage{An obstruction with two occupied slots}\label{limit}
+An eight-input witness at dimensions three and three requires at least five moves at every row of each marginal, by the fixing argument on page~\pageref{side}. Consider such a marginal with three inputs $Y$ and any number of ordinary slots. Allow arbitrary finite labels and designate a zero in each slot. Assume each row occupies at most two slots, meaning its other slots are zero.
+
+Fix two slots $i,j$ occurring together. Draw the bipartite graph $E$ on their positive labels whose edges are the occurring positive pairs. Ignore isolated vertices. Let $T_e$ be the set of words on $Y$ at edge $e$.
+
+\begin{theorem}\label{forest}
+Every $T_e$ is a pseudocube. The graph $E$ has minimum degree at least two. For any two of the three inputs in $Y$ and any cycle $D$ on their labels, the edges $e$ for which the corresponding projection of $T_e$ contains $D$ form a forest.
+\end{theorem}
+\begin{proof}
+At a positive pair the only possible moves are in its two slots and in $Y$. All five must work, giving the first assertion. Suppose some positive value at $j$ has a unique positive neighbor at $i$, on edge $e$. Every move at $i$ above $e$ must go to zero there. This copies all of $T_e$ over zero. On $i,Y$ we obtain the product of two values with $T_e$, contradicting dimension three. Exchange $i,j$ for the other degree bound.
+
+If edges carrying $D$ contain a cycle, its product with $D$ occurs on the two slots and the selected two inputs. This is a pseudocube on four inputs.
+\end{proof}
+
+In particular the $T_e$ cannot all be pseudocubes in the same $T_m$. Every such pseudocube contains $D_m$, which displays a binary square on any pair, whereas $E$ has a cycle. This rules out repeating the construction with freely chosen alternatives on all positive edges.
+
+Some pair of slots must occur together. Otherwise any row with one occupied slot has at most four moves, and with no occupied slots anywhere there are at most three moves. Hence the restriction above applies to every proposed marginal of this form.
+

@@ -1,0 +1,23 @@
+\secpage{Sharp bounds from word sets}\label{attainment}
+\begin{proof}[Proof of Theorem~\ref{necessary}]
+Run optimal ordinary schemes on all subproducts and the transferred schemes for any finite list of choices $m,\phi$. Send all their records and states. At a query keep only ordinary words passing all the constraints. The truth survives, so some message and query must allow at least $b(n)$ words. Keep $b(n)$ of them and number the letters of each position by its singleton list. This preserves all projection sizes and erasure costs.
+
+There are only finitely many sets of words in these numbered alphabets. Since every finite collection of required inequalities is feasible, one set satisfies all of them.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{shift} for $B,\beta$]
+For $B$, taking a single position gives the lower bound. Conversely compress the nonzero records, ignoring copy indices, and include zero at every query. For $\beta$ the same upper bound works. In the transfer, samples of size at most $t$ require the erased scheme only up to size $Nt$. Compactness is applied separately for each $t$. The new record bound stays uniform, proving the lower bound.
+\end{proof}
+
+\begin{theorem}\label{exact}
+Let $\calD$ be a nonempty countable family of finite nonempty word sets on tracks of prescribed types. Assume every type is represented and letter counts are bounded. There are countable partial classes on the corresponding alphabets with simultaneous profiles
+\begin{align*}
+            b(n)&=\max_{D\in\calD,\ \phi} |\pr_{\phi(I_n)}D|,\\
+            e(n)&=\max_{D\in\calD,\ \phi} \Er_\phi(D).
+\end{align*}
+In these maxima $\phi$ is defined on any subset of $I_n$ with values in the tracks of $D$, preserves types and may repeat tracks.
+\end{theorem}
+
+\head{Consequence.}
+Given a feasible ordinary profile $b$ and \emph{upper} bounds $e(m)\le c_m$ at any multiplicities, simultaneous attainment is possible exactly when one can choose the witnesses in Theorem~\ref{necessary} with $\Er_\phi(D_n)\le c_m$. Use all the chosen $D_n$ in Theorem~\ref{exact}. For an empty domain of $\phi$ the cost $2^{|I_m|}$ is automatic.
+

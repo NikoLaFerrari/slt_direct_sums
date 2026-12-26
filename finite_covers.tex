@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Uniform list covers at a common index},
+pdfsubject={Sharp bounds for products and powers of finite problems}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Uniform list covers at a common index}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Uniform list covers of finite classes\\[2pt]at a common index\par}
+\vspace{2mm}
+How much can a product of two tasks save if the decoder has a bounded state but receives no training records? Consider a sequence of finite problems. Both encoder and decoder know the index $n$. At index $n$ a state specifies one predictor that must cover the whole target function. The state budget is independent of $n$. All functions are total and each task has a fixed finite alphabet.
+
+Write $W(F)$ for the least uniform list width of a sequence $F=(F_n)$. A product at $n$ takes one independently chosen concept in each factor at that same index. We prove sharp bounds even when the factors must be identical.
+\begin{theorem}\label{top}
+Let $W(F)=a\ge2$. For every $r\ge1$,
+\[
+           \boxed{\quad 1+(2^r-1)(a-1)
+                         \ \le\ W(F^{\otimes r})\ \le\ a^r.\quad}
+\]
+One sequence attains all lower bounds simultaneously. Another attains all upper bounds simultaneously. The possible square widths are exactly
+\[
+                            3a-2,\ 3a-1,\ldots,a^2 .
+\]
+\end{theorem}
+
+For example, the smallest square at width three is seven, and the smallest third power is fifteen. The lower bound needs no closure assumption on the functions. The examples can use just $a$ labels.
+
+We also determine the sharp mixed lower bound when the individual difficulties grow together, and give exact tests for any finite list of marginal and pair widths, including all squares.
+
+\head{Relation to ordinary compression.}
+The integer $3a-2$ appears in the independent erasure construction for total classes~\cite{erase}. Here we prove it for every sequence in the stated model. Ordinary sample compression may also send records from the sample. Their identities can depend on the target and the sample. Our theorem does not settle whether a single total finite-alphabet class of compression width three can have square width six.
+
+\secpage{A finite formulation}\label{defs}
+Let $H\subseteq Y^X$ be a nonempty finite class on a finite nonempty set. All label sets below are finite. A list predictor of width $k$ assigns a set of at most $k$ labels to each input. A family of predictors covers $H$ if each $f\in H$ has one predictor including $f(x)$ at every $x$. Let $N_k(H)$ be the smallest number of predictors needed.
+
+For $A\subseteq X$ write $f(A)=\{f(x):x\in A\}$. Define $\chi_k(H)$ to be the least number of colors in a coloring of $X$ for which
+\[
+                |f(A)|\le k
+      \qquad\text{for every color class } A
+                    \text{ and every } f\in H .
+\]
+Take $N_0(H)=\chi_0(H)=\infty$.
+\begin{lemma}\label{equiv}
+For $k\ge1$, each of $N_k(H),\chi_k(H)$ is at most $2^{|Y|}$ raised to the power of the other.
+\end{lemma}
+\begin{proof}
+Given the predictors, color each point by its vector of lists. On any one color a predictor has one list. Conversely, for a coloring take all assignments of lists of size at most $k$ to its colors. For each concept its sets of labels on the colors give a successful assignment.
+\end{proof}
+
+For a sequence define
+\[
+      W(F)=\min\{ k:\sup_n N_k(F_n)<\infty\}
+           =\min\{ k:\sup_n\chi_k(F_n)<\infty\}.
+\]
+In a product of sequences, at each $n$ use the full Cartesian domain and independent functions. Width is nondecreasing on adding factors, by fixing a query and a function at each added factor. It is submultiplicative by taking products of predictors.
+
+\head{A condition on the indices.}
+Say that widths $a_i=W(F_i)$ are simultaneous along a subsequence if $\chi_{a_i-1}(F_{i,n})\to\infty$ on it for every $i$. For a single sequence such a subsequence always exists, so it works for any number of identical factors. For two different sequences their large values could occur at alternate indices.
+
+\secpage{The extra labels supplied by totality}\label{step}
+\begin{lemma}\label{increase}
+Let $A\ge1$, $b\ge2$, and $p\ge1$. Suppose $F$ and $G$ are finite total classes with
+\[
+              \chi_{A-1}(F)>p^{p+1},\qquad
+              \chi_{b-1}(G)>p\,2^p .
+\]
+Every $p$-coloring of their product domain has a color on which some $(f,g)$ gives at least $2A+b-2$ distinct label pairs.
+\end{lemma}
+\begin{proof}
+Write the coloring as $c(x,y)$ on $X\times Y$. Group the columns $y$ by their palette $\{c(x,y):x\in X\}$. There are at most $2^p$ groups. Some group $V$ requires more than $p$ colors in the definition of $\chi_{b-1}$, or disjoint palettes on these groups would contradict the assumption.
+
+Consider the concepts $g$ with $|g(V)|\ge b$. Identify two points of $V$ if every one of these concepts agrees on the two points. There must be more than $p$ equivalence classes. Otherwise coloring by the classes works on $V$. Each of the selected concepts is constant on a class, and all others have at most $b-1$ values on $V$.
+
+Choose $p+1$ inequivalent columns. Color each $x$ by its vector of colors on these columns. There are at most $p^{p+1}$ vectors. Some vector class $U$ has $|f(U)|\ge A$ for a concept $f$. Two entries of this vector are equal to the same color $c_0$. Write $y,y'$ for their columns and choose $g$ separating them with $|g(V)|\ge b$.
+
+On $U\times\{y,y'\}$ we have at least $2A$ different label pairs of color $c_0$. For each of $b-2$ other values of $g$ on $V$, choose a column giving that value. It contains $c_0$ somewhere because the column palette is fixed on $V$. At that cell $f$ has a value, so each column contributes a new pair. This proves the claim.
+\end{proof}
+
+The last sentence uses totality. In a partial class the first function might have no value at the additional cells. It is also important that the two columns are chosen before the separating concept is chosen.
+
+\secpage{Lower bounds on all products}\label{mixed}
+Sort the widths of a given product so that $a_1\ge\cdots\ge a_r\ge2$. Equal widths and repeated factors are allowed. Write
+\[
+ \Lambda(a_1,\ldots,a_r)=
+    1+\sum_{j=1}^r 2^{r-j}(a_j-1)
+    =1+\sum_{\varnothing\ne S\subseteq[r]}\max_{j\in S}(a_j-1).
+\]
+The two formulas agree by grouping subsets by their smallest element.
+
+\begin{theorem}\label{lower}
+For simultaneous widths as on page~\pageref{defs},
+\[
+               W\left(\bigotimes_{j=1}^r F_j\right)
+                    \ \ge\ \Lambda(a_1,\ldots,a_r).
+\]
+For any finite list of marginal widths, one construction attains equality simultaneously for every finite product, including all repetitions.
+\end{theorem}
+\begin{proof}[Proof of the lower bound]
+Along the specified subsequence, induct on the number of factors. For the first $j$ factors we show that $\chi_{\Lambda(a_1,\ldots,a_j)-1}$ tends to infinity. The first step is the hypothesis. For the next step put $A=\Lambda(a_1,\ldots,a_j)$ and $b=a_{j+1}$. For any fixed $p$ the two thresholds of Lemma~\ref{increase} hold eventually. The next width is therefore at least
+\[
+                  2A+b-2=\Lambda(a_1,\ldots,a_{j+1}).
+\]
+More precisely its coloring number at width one less than this expression exceeds $p$ eventually, as required.
+\end{proof}
+
+In particular two simultaneous widths $a,b\ge2$ require at least
+\[
+                  L(a,b)=2\max(a,b)+\min(a,b)-2.
+\]
+We also set $L(a,1)=L(1,a)=a$, by the elementary product bounds. Factors of width one can always be omitted in width computations. For equal factors the sum over subsets gives the power lower bound of Theorem~\ref{top}.
+
+The rest of the proof gives the examples and the pair classifications.
+\secpage{A finite supply of tuples}\label{palette}
+Use the diagonal coloring lemma proved in~\cite[Lemma 2, pp.\ 3--4]{axis}. We need just the following consequence.
+
+\begin{lemma}\label{stock}
+For every $q\ge1$ there is $c_q$ with this property. For every $P\ge1$ there are a finite set $X$, a family of ordered $q$-tuples of distinct points of $X$ and a coloring $\eta:X^2\to[c_q]$ such that
+\begin{enumerate}
+\item every $P$-coloring of $X$ is constant on some tuple,
+\item on the product of any two tuples, each color of $\eta$ is functional in one direction. That is, one of the two indices determines the other among the pairs of this color.
+\end{enumerate}
+The second assertion includes using the same tuple twice.
+\end{lemma}
+\begin{proof}
+The diagonal lemma gives $U,V$, tuple systems on both sides and a coloring $\chi:U\times V\to[c_q]$ that is functional on products of prescribed tuples as above. Every $P$-coloring of $U\times V$ is constant on the diagonal $(u_i,v_i)$ of two such tuples.
+
+Use $X=U\times V$ and take all those diagonal tuples. For $x=(u,v)$ and $x'=(u',v')$ set $\eta(x,x')=\chi(u,v')$. This uses the first tuple's $U$-entries and the second tuple's $V$-entries. The two conclusions follow.
+\end{proof}
+
+\head{A simultaneous version.}
+For a finite ordered list of such systems, construct system $j$ with parameter $P^{\prod_{i<j}|X_i|}$. In any coloring of $\prod_jX_j$ by $P$ colors one can select a tuple in every system so that the product of the selected tuples is monochromatic. Start at the last system, coloring its points by their vectors of answers over all earlier coordinates. Select its tuple and fix any one entry as a representative. Continue in reverse order. The same guarantee applies to any sublist since its earlier products are smaller.
+
+This argument permits different tuple lengths. It controls arbitrary query colorings while keeping each pair palette bounded independently of $P$.
+
+\secpage{Attaining all minimum powers together}\label{attain}
+Fix any finite list of task types of widths $a_i\ge2$ and let $q=\max_i(a_i-1)$. At stage $n$ use one system of Lemma~\ref{stock} with tuple length $q$ and parameter $P=n^{n+1}$. Use $n+1$ copies of each point, on a domain $X\times[n+1]$.
+
+For type $i$, a concept chooses a tuple $(x_1,\ldots,x_q)$. At one copy of each $x_j$, $1\le j\le a_i-1$, give the value $j$. Give value zero everywhere else. Copies may be chosen separately. These are total functions with exactly $a_i$ available labels.
+
+\head{Marginals.}
+Any coloring of the domain by $n$ colors gives a coloring of $X$ by the color vectors on its $n+1$ copies. The number of vectors is at most $P$. Choose a tuple with that vector constant. Some color appears twice in the common vector. Choose its first copy for every positive label and leave its second copy blank. Thus $\chi_{a_i-1}>n$ for every type.
+
+\head{Upper bound.}
+For a fixed product of $r$ occurrences, color its queries by $\eta$ on every pair of underlying points, in order of occurrence. Ignore copy indices. The number of colors is at most $c_q^{\binom r2}$. Fix the concepts and one color. Separate the output words by their set $S$ of nonzero entries.
+
+When $S\ne\varnothing$, each pair in $S$ has indices related functionally in some direction. Orient an edge from a determining index to the determined one, choosing either direction when both work. In a tournament a vertex of maximum outdegree reaches every vertex in at most two steps. Otherwise a vertex would beat it and all its out-neighbors. Thus the index at a single position determines all entries in $S$. At most $\max_{j\in S}(a_j-1)$ words occur. Add the all-zero case and use Lemma~\ref{equiv}. This proves Theorem~\ref{lower}.
+
+\head{The opposite extreme.}
+For each width $a$ take all functions from $[n]$ to $[a]$. A fixed palette on the $r$th power domain contains a monochromatic product of $r$ sets of size $a$ once $n$ is large. Indeed induct on $r$. Fix $p(a-1)+1$ points on the last side for a $p$-coloring, and apply induction on the other sides to their vectors of colors. Some color then occurs at least $a$ times on the last side. Choose each function to give all $a$ labels on its own selected set. This forces the full $a^r$ words in one color, as claimed in Theorem~\ref{top}.
+\secpage{Prescribing every pair at once}\label{pairs}
+\begin{theorem}\label{allsquares}
+Prescribe a finite list $a_i\ge1$ of widths. For simultaneous widths the possible symmetric arrays $w_{ij}=W(F_i\otimes F_j)$, including the squares, are exactly those with
+\[
+                        L(a_i,a_j)\le w_{ij}\le a_i a_j .
+\]
+Each array occurs on exactly $a_i$ labels for type $i$ and with the marginal coloring difficulties diverging along the whole sequence for $a_i>1$.
+\end{theorem}
+The bounds follow from page~\pageref{mixed}. We can ignore width-one types and use a constant class for them. The construction below includes one designated pair of tracks for each unordered pair of types, including two distinct tracks for a square. Each track has the type of the corresponding occurrence. Different designated pairs have no common track.
+
+\head{The prescribed words.}
+For a designated pair $(s,t)$ of types $(i,j)$, put $x=a_i-1$, $y=a_j-1$. Choose a set
+\[
+                   D\subseteq[x]\times[y],\qquad
+                   |D|=w_{ij}-1-x-y
+\]
+meeting every row and column. Indeed $\max(x,y)\le |D|\le xy$. Start with a map from the larger side onto the smaller, then add arbitrary cells. Call a member $\omega$ of $D$ a mark. On the first track its label is the first letter $\lambda_s(\omega)$ and on the second it is $\lambda_t(\omega)$.
+
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+$a_i=a_j$ & Width & Possible marks\\\midrule
+3 & 7 & $11,\ 22$\\
+3 & 8 & $11,\ 12,\ 22$\\
+3 & 9 & $11,\ 12,\ 21,\ 22$\\\bottomrule
+\end{tabular}
+\end{center}
+The two axes of background labels and the origin will contribute $x+y+1$ more pairs. The challenge is to retain this cost for the designated pairs while controlling every unintended pairing of tracks, including repeated uses of one track.
+
+\secpage{The domains and the decoder}\label{domains}
+For every unordered pair of tracks $P$, including a track paired with itself, allocate one tuple system of Lemma~\ref{stock}. Take all the systems in one fixed order, using the simultaneous version on page~\pageref{palette}. The parameter for that version will be specified on the next page. Use these lengths.
+\begin{itemize}
+\item If $P$ is designated, use $|D|$. Index the tuple entries by its marks.
+\item Otherwise use $\max(a_i-1,a_j-1)$ for the types of its endpoints. Index the entries by positive letters.
+\end{itemize}
+
+A point on track $s$ consists of one entry in $X_P$ for each incident pair $P$, and one copy index. Tracks have disjoint domains. The domain of type $i$ is the union of its tracks. A concept chooses \emph{one} track $s$ of that type and a prescribed tuple in each incident system. Write $D$ for its designated diagram. For each $\omega\in D$, use a point whose entry in the designated system is the tuple entry at $\omega$. Its entry in every other incident system is the tuple entry at $\lambda_s(\omega)$. Choose any copy of this point. Set the value to $\lambda_s(\omega)$ there. Points for different marks are distinct by the designated entry. Set the value to zero at all other inputs of the type.
+
+\head{One palette per product.}
+Color a query by its two tracks and by the pair color $\eta_P$ of their entries in the common system $P$. The number of colors is bounded independently of the stage. For fixed concepts and a fixed color at most $1+x+y$ words have a zero component, with $x=a_i-1$, $y=a_j-1$.
+
+If both outputs are nonzero, both tracks must be the concepts' chosen tracks. For a designated pair the two mark indices are functional in one direction, so at most $|D|$ positive pairs occur. Otherwise the two positive \emph{labels} are functional in one direction, giving at most $\max(x,y)$ positive pairs. These bounds hold whichever side is first, even for independently chosen tuples and for repeated tracks.
+
+Thus the total is at most $w_{ij}$ by construction. The remaining task is to force that many words on a single color.
+
+\secpage{Forcing all words of a pair}\label{lowerpairs}
+Fix stage $n$. Use
+\[
+                        h=n^{n+1}+n+1
+\]
+copies of each input point. Any $n$-coloring of $[h]^2$ has a monochromatic two by two rectangle. Indeed on the first $n+1$ rows there are at most $n^{n+1}$ column patterns. Two columns agree there and some color repeats in those rows.
+
+Use the simultaneous tuple construction on page~\pageref{palette} with $P=n^{h^2}$. These sizes can be chosen before receiving any coloring.
+
+\begin{proof}[Lower bound in Theorem~\ref{allsquares}]
+On the product of types $i,j$ take any $n$-coloring. Use the designated tracks $s,t$ for this pair. Give one free point in its system to each pair $P$ incident to at least one of $s,t$. These free points determine two inputs up to copy indices. In the single shared system the two entries use the same free point. Color this vector of free points by the entire $h$ by $h$ matrix of colors at all copy pairs.
+
+This is a coloring by at most $n^{h^2}$ colors on a product of distinct systems. By simultaneous selection take a tuple in every such system so that the matrix is constant on the product of the tuples. In particular it is constant when reading the entries prescribed by any common mark $\omega$ in the two tracks. The private entries can read different letters and the common entry reads $\omega$ on both sides.
+
+Find a monochromatic two by two rectangle in the common matrix. Use the first selected index on each side for the nonzero point of each mark. The second selected copies give zeros. With these two independent concepts, the color of the rectangle therefore contains
+\[
+                 D,\qquad [x]\times\{0\},\qquad
+                   \{0\}\times[y],\qquad \{(0,0)\}.
+\]
+All four parts are disjoint. Thus $\chi_{w_{ij}-1}>n$. Also applying the argument to a coloring reading just one marginal point forces all its labels in one color. This gives the marginal condition. The proof includes $i=j$ since independent copies can choose different tracks of the same type.
+\end{proof}
+Taking one type proves the square assertion of Theorem~\ref{top}.
+
+\secpage{When the hard indices do not coincide}\label{different}
+For a pair of finite positive widths $a,b$ let
+\[
+  \mathcal S(a,b)=
+    \{w\ge\max(a,b):\ \exists x\in[a],y\in[b]\quad
+                          L(x,y)\le w\le xy\},
+\]
+using integer widths.
+\begin{theorem}\label{general}
+For arbitrary sequences, prescribe $W(F_i)=a_i$. The squares can independently have any width from $3a_i-2$ to $a_i^2$. The widths of distinct pairs may simultaneously be prescribed anywhere in $\mathcal S(a_i,a_j)$. These ranges are exact.
+\end{theorem}
+\begin{proof}
+The square assertion is Theorem~\ref{top}, including the trivial width one case. For a distinct pair, take a subsequence on which the coloring numbers at one less than the product width tend to infinity. Refine so the marginal widths on this subsequence are simultaneous. To do so, take the least width $x$ with bounded coloring numbers on the subsequence for the first factor, then pass to indices tending to infinity in difficulty at $x-1$. Repeat with the second factor. The earlier property persists, and neither width increases beyond its original value.
+
+Theorem~\ref{lower} and multiplication of covers give $L(x,y)\le w\le xy$. Monotonicity on the full sequence gives $w\ge\max(a,b)$.
+
+Conversely, interleave a finite number of sequences, repeating each along its own infinite set of indices. For each type $i$ realize the chosen square for a marginal of width $a_i$ and make all other types constant. For each distinct pair use a sequence realizing its chosen $w$ with widths $x,y$ as above, all other types constant and the two squares as small as possible. These exist by Theorem~\ref{allsquares}.
+
+The width on an interleaving is the maximum of the component widths since the number of components is fixed and the index is known. The smallest squares at $x,y$ cannot exceed the prescribed squares at $a,b$. No unintended distinct pair exceeds its larger prescribed marginal width. This realizes all the data.
+\end{proof}
+
+For $a=b=3$ different types allow $3,4,6,7,8,9$. A square can give only $7,8,9$.
+\secpage{What the conclusion depends on}\label{end}
+\head{A local obstruction.}
+The proof on page~\pageref{step} needs only a bounded coloring of the query grid and two finite classes that are hard for the specified marginal palette sizes. It applies to a common finite list of candidate predictors regardless of how the successful one is selected. In particular, if a proposed construction for total three-label classes has arbitrarily difficult common finite stages and its square predictions at each stage come from a uniformly bounded family of tables, width six is impossible.
+
+\head{Why the index matters.}
+For a single total class on any domain over a finite alphabet, a finite family of predictors covering every finite sample covers each whole concept. Otherwise take a failing input for each predictor. For two such single classes the no-record widths in fact multiply exactly. To see the lower bound, take any $p$-coloring of the product. If the second width is $b$, there is a finite set of columns where $p$ colors cannot keep every concept down to $b-1$ values. This follows by compactness of the product of the finite color sets. Color the rows by their vectors on those columns. If the first width is $a$, one vector class has a concept using $a$ values. That vector gives a $p$-coloring of the fixed columns, so one color supports $b$ second values as well, forcing $ab$ pairs.
+
+In a sequence the number of columns needed for this argument can grow with the stage. Lemma~\ref{increase} uses just $p+1$ selected columns to obtain two values and then uses totality for the rest. The two uses of a no-record decoder should therefore be distinguished.
+
+\head{Ordinary compression.}
+In the model of~\cite{list} a decoder can receive actual sample records. Even a single record can index more and more tables as a finite stage grows. No argument here bounds this number, so seven for the present model cannot be used as a general lower bound for that problem.
+
+\head{Proof status.}
+Lemma~\ref{increase} is formalized as \texttt{ds.palette\_step} using Lean 3.51.1. In \texttt{lean/FiniteCovers.lean} the index types $I,J,K$ have sizes $A,b-2,p$. The checker replayed 295 declarations. The rest has written proofs. \texttt{search/finite\_covers.py} tests finite examples independently.
+
+\begingroup\footnotesize\raggedright
+\begin{thebibliography}{9}
+\bibitem{axis} \emph{All product widths for list compression}. Companion paper, \texttt{compression\_by\_diagonals.pdf}.
+\bibitem{erase} \emph{Product widths for total classes on finite alphabets}. Companion paper, \texttt{finite\_label\_compression.pdf}.
+\bibitem{list} S.~Hanneke, S.~Moran and T.~Waknine. \href{https://proceedings.mlr.press/v247/hanneke24b.html}{List Sample Compression and Uniform Convergence}. COLT, 2024. Appendix C.
+\end{thebibliography}
+\endgroup
+\end{document}

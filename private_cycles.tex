@@ -1,0 +1,251 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,xcolor}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Cycles at two private inputs},
+pdfsubject={A graph test for DS tables with high minimum activity}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}DS dimension of a product}
+\fancyhead[R]{\small\color{navy}Cycles at two private inputs}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.37em}
+\setlength{\parindent}{0pt}
+\linespread{1.055}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH NOTE\hfill 22 December 2026}\par\vspace{2mm}
+{\color{navy}\LARGE\bfseries Cycles at two private inputs\par}
+\vspace{2mm}
+In a product of two classes of ordinary DS dimension three, an eight-input witness might use two private inputs on each side and four shared inputs. We derive a restriction on the graph of private labels. The restriction holds in every dimension $a\ge3$ at minimum activity $2a-1$.
+
+\head{Definitions.}
+A row of a finite table has a \emph{move} at an input if another row differs there alone. A finite nonempty set of rows with every move at every row is a \emph{pseudocube}. The ordinary Daniely--Shalev-Shwartz dimension $\DS$ is the largest size of a projection containing a pseudocube.
+
+\begin{theorem}\label{main}
+Let $a\ge3$ and let $H$ have dimension at most $a$ on inputs $p,q$ and a finite list $X$. Require at least $2a-1$ moves at every row, including both $p,q$. Draw a bipartite graph $G$ on the labels at $p,q$, with one edge for each occurring pair. Omit isolated vertices.
+\begin{enumerate}
+\item Every component has cycle rank at least four. The cycle rank of a connected graph is its number of edges minus its number of vertices plus one.
+\item A graph consisting of any number of internally disjoint paths joining the same two endpoints is impossible as a component, regardless of length.
+\end{enumerate}
+\end{theorem}
+
+The second assertion also holds when one endpoint has additional edges to the rest of the graph. Theorem~\ref{apex} gives a more general statement for an arbitrary collection of trees attached through one label. A separate criterion on page~\pageref{test} can be applied to larger graphs.
+
+\head{Method.}
+Each word on $X$ supports a graph of private labels. Independent cycles on these graphs must remain independent after recording only the sums over words with prescribed labels on at most $a-2$ inputs. This leaves too little room for the cycles when the graph is simple enough.
+
+\secpage{Private moves in a product}\label{basis}
+At a pair of inputs $(u,v)$ a product member predicts $(f(u),g(v))$. Suppose two classes of dimension at most three give an eight-input pseudocube. Every participating marginal row has at least five moves. Indeed, otherwise fix that row. At each of four inactive inputs the joint moves change only the opposite side, giving a four-input pseudocube there by projection. A private input opposite a constant supplies its own move at every row. Thus Theorem~\ref{main} applies whenever a marginal has two such inputs. Repeated inputs in a marginal trace cannot increase dimension since copies cannot move independently.
+
+\head{Function spaces.}
+All linear spaces below use $\F$. For a finite nonempty table $S$, write $L_j(S)$ for the span of functions each depending on at most $j$ inputs, $R_j(S)$ for its dimension and $Z_j(S)=L_j(S)^\perp$ for the arrays annihilating such functions. A line fixes all inputs except one. Write $e(S)$ for the sum of $|L|-1$ over the nonempty lines $L$.
+
+\begin{lemma}\label{span}
+If $\DS(S)\le a$, then $R_a(S)=|S|$ and
+\[
+           e(S)\le a|S|-\sum_{j=0}^{a-1}R_j(S).
+\]
+\end{lemma}
+\begin{proof}
+For more than $a$ inputs, an array annihilating all functions omitting any one input sums to zero on every line. Its nonzero support would be a pseudocube. Thus those functions span, and induction on deletion projections proves the first assertion.
+
+Build a basis using indicators of prescribed tuples in order of increasing number of inputs. Those avoiding any given input are independent on the projection off that input. Thus at least $|S|$ minus the size of that projection must use the input. Summing these lower bounds gives $e(S)$. The number of input occurrences in the basis is $\sum_{j=1}^a j(R_j-R_{j-1})$, giving the bound.
+\end{proof}
+
+\secpage{The layers of the graph}\label{layers}
+For each edge $e$ let $S_e$ be the set of words $x$ on $X$ occurring with that pair of private labels. Use $S_v$ for the union of the incident layers at vertex $v$. For any such set $S$ write
+\[
+     \ell(S)=R_{a-2}(S),\qquad \tau(S)=\dim Z_{a-1}(S).
+\]
+Use subscripts for edges, as in $n_e=|S_e|$, $\ell_e=\ell(S_e)$, $\tau_e=\tau(S_e)$. Put $P_e=\ell_e-n_e/2$.
+
+\begin{lemma}\label{ranks}
+For every edge,
+\[
+           P_e\le\tau_e-1,\qquad P_e\le(\ell_e-1)/3.             \tag{1}
+\]
+Every vertex has degree at least two. At a vertex of degree two both layers are equal and both have $\tau_e=0$.
+\end{lemma}
+\begin{proof}
+Each layer has at least $2a-3$ moves per row. Since a line of size $s\ge2$ accounts for $s\le2(s-1)$ moves, $e(S_e)\ge(a-3/2)n_e$. Lemma~\ref{span} gives the first inequality by retaining $R_0=1$, $R_{a-2}=\ell_e$ and $R_{a-1}=n_e-\tau_e$ in the sum. They have distinct indices as $a\ge3$. Using $\tau_e\le n_e-\ell_e$ then gives $3P_e\le\ell_e-1$.
+
+At any vertex each word on one incident edge occurs on at least two incident edges, by a private move. This gives the degree statement. At degree two the common layer has dimension at most $a-1$, since any witness in it can be used at both labels of the other private input. Thus $\tau_e=0$ by Lemma~\ref{span}.
+\end{proof}
+
+\head{Context.}
+See \href{https://proceedings.mlr.press/v247/hanneke24c.html}{Hanneke et al., COLT 2024, Question 6} and \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{Wang, Theorems 6.1 and 6.2 and Appendix D}. The earlier \texttt{private\_paths.pdf} treats three paths by a different argument and gives a general lemma for covers by two classes.
+
+\secpage{A map on cycles}\label{map}
+Take any nonempty subgraph $B$ of $G$ with at least one edge. Write $B_x$ for the edges $e$ of $B$ with $x\in S_e$. Suppress isolated vertices in all graphs when convenient. Let $\rho$ denote cycle rank, adding over components and taking zero on the empty graph.
+
+For every $x$ take a binary vector $z_x$ on the edges of $B_x$ having even sum at each vertex. Extend it by zeros to all edges of $B$. The space of choices has dimension $\rho(B_x)$, by the fundamental cycles for a spanning forest. For every $e$ let $m_e$ be the vector of sums
+\[
+           m_e(J,b)=\sum_{x\in S_e,\ x_J=b} z_x(e),
+                     \qquad J\subseteq X,\quad |J|\le a-2.
+\]
+We use the same coordinate list for every edge. Thus $m_e$ lies in a fixed space of dimension $\ell_e$ spanned by the evaluation columns at $x\in S_e$. These vectors also sum to zero at each vertex.
+
+\begin{lemma}\label{inject}
+The map $(z_x)_x\mapsto (m_e)_e$ is injective. Consequently for any forest $F$ of $B$,
+\[
+                     \sum_x\rho(B_x)\le\sum_{e\in B\setminus F}\ell_e.
+                                                                  \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+If all $m_e$ vanish, put weight $z_x(e)$ on row $(e,x)$ and zero elsewhere in $H$. Any function omitting $p$ or $q$ is annihilated by the vertex sums. Any function on both and at most $a-2$ other inputs is annihilated by the edge sums. Lemma~\ref{span} forces all weights zero.
+
+The vectors on $B\setminus F$ determine the rest since a forest supports no nonzero vector assignment with zero vertex sums. Remove leaf edges in succession. This proves (2).
+\end{proof}
+
+The map and (2) use just the dimension bound. No private moves are needed for them. We next use the moves to compare the two sides.
+
+\secpage{Deleting a single label}\label{delete}
+\begin{theorem}\label{apex}
+Let $B$ be a subgraph with at least one edge and a vertex $r$ such that $B-r$ is a forest. Suppose all vertices of $B$ except possibly $r$ keep all their incident edges of $G$. Then at least four edges at $r$ have $\tau_e>0$. Each of their other endpoints has degree at least three.
+\end{theorem}
+\begin{proof}
+Each nonempty $B_x$ has minimum degree two away from $r$, by the private moves. It must meet $r$, since otherwise it is a nonempty forest of minimum degree two. Writing $d_r(x)$ for the degree at $r$, the degree sum gives
+\[
+                            \rho(B_x)\ge d_r(x)/2 .
+\]
+Indeed in a connected graph $\rho=1+\tfrac12\sum_v(\deg(v)-2)$, and each component must contain $r$.
+
+Use the edges incident to $r$ as the complement of the forest in (2). Let $S_*=\bigcup_{e\in B,\ e\ni r} S_e$. We can save $\ell(S_*)$ on the right, since these vectors $m_e$ must sum to zero. On the direct sum of the allowed spaces, the sum map has rank $\ell(S_*)$ because their generating columns together are exactly the columns on $S_*$. Therefore
+\[
+            \frac12\sum_{e\ni r}n_e
+               \ \le\ \sum_x \rho(B_x)
+               \ \le\ \sum_{e\ni r}\ell_e-\ell(S_*).
+\]
+Here the edge sums are restricted to $B$. This gives
+$\sum_{e\ni r}P_e\ge\ell(S_*)$.
+By (1) a positive term requires $\tau_e>0$, and each term is strictly less than $\ell(S_*)/3$. Thus at least four are positive. Lemma~\ref{ranks} gives the assertion about their endpoints.
+\end{proof}
+
+\head{Parallel paths.}
+Take $B$ consisting of paths between two endpoints, allowing extra edges only at endpoint $r$ in the full graph. The graph $B-r$ is a forest. At most one path can be a single edge since $G$ is simple. All others start at $r$ through a degree-two vertex. This contradicts Theorem~\ref{apex}.
+
+\secpage{Reducing to a graph of branching vertices}\label{reduce}
+Consider a connected component of $G$. A cycle with no branching vertex gives the same layer on every edge by Lemma~\ref{ranks}. Equivalently, removing any vertex from a cycle component gives a tree, contrary to Theorem~\ref{apex}. Thus some vertex has degree at least three.
+
+Keep these branching vertices and replace each path through vertices of degree two by one edge, allowing parallel edges. A path returning to its starting vertex is impossible by Theorem~\ref{apex} applied just to that cycle. Call the resulting loopless multigraph $D$. It has the same cycle rank, and each vertex has at least two distinct neighbors by the parallel-path conclusion on page~\pageref{delete}.
+
+Each edge $e$ of $D$ represents a path with one common layer $S_e$. If the path has length greater than one, $\tau_e=0$. Thus only edges between opposite label sets can have $\tau_e>0$. For fixed $x$, the graph $D_x$ consists of whole paths present at $x$, now represented by their edges. Each nonempty $D_x$ has minimum degree two on its used vertices.
+
+The cycle map works unchanged for $D$. Assign the coefficient on a path edge to every original edge of that path. The vertex sums still vanish, and the sums $m_e$ are repeated along the path. This proves injectivity and (2) with $D$ in place of $B$.
+
+\head{At most three independent cycles.}
+If the cycle rank is $k\le3$, then
+\[
+                         \sum_{v\in D}(\deg(v)-2)=2k-2\le4 .
+\]
+There are at least three and at most four branching vertices. With three, there are at most five edges and every pair is joined. Some pair has just one edge. Deleting the third vertex leaves a forest, also in the original component since cut paths only leave hanging segments. Theorem~\ref{apex} would require four distinct branching neighbors.
+
+With four vertices every degree is three. If there are no parallel edges we get $K_4$. If there is a double edge its endpoints have one further edge each. The two remaining vertices must also form a double edge by their degrees, and the two single edges match between the pairs. These are all the cases.
+
+\secpage{Controlling the contribution of the layers}\label{test}
+Two observations control the positive terms in (1). For a branching vertex $v$ and a distinct vertex $w$ in the same label set,
+\[
+                     \sum_{e\ni v}\tau_e\le\tau(S_v)
+                                       \le |S_v\setminus S_w|.    \tag{3}
+\]
+Indeed the spaces $Z_{a-1}(S_e)$ on incident edges are in direct sum in $Z_{a-1}(S_v)$, by extending by zero. A relation with sum zero would give row weights on the first original edges at $v$ annihilating all functions of $a$ inputs. Functions involving a private input use at most $a-1$ inputs from $X$, and those involving neither use the zero sum. Apply Lemma~\ref{span}. Also $S_v\cap S_w$ has dimension at most $a-1$ since a witness works at both labels. Thus an array in $Z_{a-1}(S_v)$ supported on that intersection must vanish. This proves (3).
+
+\head{A criterion for any reduced graph.}
+Take a distribution on spanning trees of $D$ and let $\lambda_e$ be the probability that $e$ is omitted. Averaging (2) and applying (1) gives
+\[
+           \sum_x\left(\rho(D_x)-\tfrac12\sum_{e\in D_x}\lambda_e\right)
+                              < \sum_e\lambda_e\tau_e .          \tag{4}
+\]
+Strictness uses $\sum_e\lambda_e=\rho(D)>0$.
+
+For ordered pairs $v,w$ as in (3) take nonnegative numbers $b_{vw}$. Suppose the total weight originating at the endpoints of every single-edge path $e$ is at least $\lambda_e$. Then the right side of (4) is at most
+\[
+             \sum_x\sum_{v\in D_x,\ w\notin D_x} b_{vw}
+\]
+by (3), where vertex membership means positive degree. Consequently one can rule out $D$ by checking for each nonempty subgraph $J$ of minimum degree two that
+\[
+          \tfrac12\sum_{e\in J}\lambda_e
+                     +\sum_{v\in J,\ w\notin J}b_{vw}\le\rho(J). \tag{5}
+\]
+It suffices to check connected $J$ since adding over components can only increase the left side.
+
+\secpage{Four vertices with all pairs joined}\label{complete}
+Consider $D=K_4$. Its vertices are split between the $p$ and $q$ label sets, possibly all on one side. A connected subgraph of minimum degree two is a triangle, a four-cycle, $K_4$ minus an edge or the whole graph. In each of the following tests we check (5). Unspecified weights $b_{vw}$ are zero.
+
+\head{All four on the same side.}
+Use the uniform distribution on the four stars, so $\lambda_e=1/2$ everywhere. Every path has length at least two. The edge term in (5) for a triangle or four-cycle is $3/4$ or $1$, and the graphs with five and six edges have ranks two and three.
+
+\head{Two on each side.}
+Keep the same distribution. From each vertex send weight $1/4$ to the other vertex on its side. An edge representing a path of length one gets $1/4+1/4=1/2$ from its endpoints. Only a triangle has a missing vertex, and it adds just $1/4$ in (5). Thus all four subgraphs pass.
+
+\head{Three on one side.}
+Call the single vertex on the other side $u$. Take the star at $u$ with probability $1/2$ and the three others with probability $1/6$ each. Now the omission probabilities are $1/3$ at $u$ and $2/3$ elsewhere.
+
+Send weight $1/6$ from each majority vertex to each of the two others on that side. This covers the edges at $u$. The triangle avoiding $u$ has edge term one and no vertex term. A triangle containing $u$ has edge term $2/3$ and vertex term $1/3$. A four-cycle has two edges of each kind and gives equality. The graphs on five or six edges have edge term at most $3/2$ and no vertex term. This excludes $K_4$.
+
+\secpage{Two opposite double edges}\label{double}
+Let the pairs joined by double edges be $A$ and $B$. Each vertex has one more edge, forming a matching from $A$ to $B$. Choose one edge of each double pair and one of the matching edges, independently and uniformly. These three edges form a spanning tree and $\lambda_e=1/2$ everywhere.
+
+Each vertex of $D$ has just two distinct neighbors. A used vertex in a subgraph of minimum degree two must occur with its partner in the same double pair. Thus a connected such subgraph on fewer than four vertices is a double edge. With all four vertices it has at least four edges and cycle rank $|E|-3\ge |E|/4$. We need only cover the possible paths of length one and keep the total weight sent from either pair to the other at most $1/2$, the slack for a double edge.
+
+\head{Two labels on each side.}
+Send $1/4$ from each vertex to the other vertex on its side. Every possible path of length one is covered and each pair sends at most $1/2$ outside itself.
+
+\head{Three labels on one side.}
+Call the vertex alone on its side $u$ and suppose it belongs to $A$. Send $1/2$ from its partner to one vertex of $B$. Send $1/2$ from each vertex of $B$ to the other. The only possible paths of length one are incident to $u$. The other endpoint of each sends $1/2$. Only the weight from the partner of $u$ crosses between pairs.
+
+\head{Four labels on one side.}
+No vertex weights are needed, since all the paths have length at least two.
+
+This verifies (5) and completes the proof of Theorem~\ref{main}. \hfill$\square$
+
+\head{On the scope of the graph test.}
+The proof uses no restriction on the number of degree-two vertices removed on page~\pageref{reduce}. The number of branching vertices is bounded there only because the cycle rank in that part of the proof was assumed to be at most three. Neither the criterion nor Theorem~\ref{apex} needs this assumption.
+
+\secpage{A limit of the graph criterion and checks}\label{end}
+For $K_{3,3}$ the cycle rank is four and (5) cannot hold for every $J$. Indeed, take the six Hamiltonian cycles as $J$. They are the complements of the six perfect matchings. Each edge occurs in four of the cycles and no vertex is missing. Summing (5) would give
+\[
+                        2\sum_e\lambda_e\le6.
+\]
+But each spanning tree omits four edges, so the left side is eight. This shows why (5) alone cannot increase the uniform lower bound on cycle rank. It gives no existence claim at rank four. It uses all subgraphs of minimum degree two, which may include many that never occur as $D_x$.
+
+\head{Checking the inequalities.}
+From the project directory run the following using Python 3.10 or later, with assertions enabled.
+\begin{verbatim}
+python search/private_cycles.py
+python search/private_cycles.py --test
+\end{verbatim}
+The first command checks the tree distributions and vertex weights using exact rational arithmetic. It treats each of the 16 assignments of the four vertices to the two label sets. For parallel edges with endpoints on different sides it checks coverage for each edge, which is sufficient for all choices of the path lengths. The checks include disconnected subgraphs.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Reduced graph & Subgraphs per assignment & Tests of (5)\\
+\midrule
+$K_4$ &14&224\\
+Two double pairs &14&224\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+It also verifies the calculation on $K_{3,3}$ for all 81 spanning trees.
+
+\head{Testing the linear map.}
+The optional check verifies Lemma~\ref{inject} on 96 binary examples and the 20 ways of selecting a pair of inputs in one of the two tables of \texttt{private\_input.pdf} at group order two. It checks dimension by deletion and tests the combined vertex and edge equations by binary elimination. The summed dimension of the cycle spaces is 5,690.
+
+These checks concern the linear map and the explicit graph inequalities. The general product problem remains open between seven and eight.
+\end{document}

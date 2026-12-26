@@ -1,0 +1,25 @@
+Use the periodic labels $1,\ldots,s+1$ on those points. Any message misses a consecutive gap of at least $s+1$ points. Throughout this gap the query has the same order relative to the stored records. Hence the same list of at most $s$ numbers must cover all $s+1$ numbers, a contradiction. This is the ordered gap argument in~\cite[Lemma C.2]{wang} at a fixed sample bound.
+\end{proof}
+
+\secpage{Comparing two ranks on any alphabet}\label{comparison}
+We now prove the remaining inequality $K\le\cb$ in Theorem~\ref{main}. The dimension comparison used here has a quantitative version.
+
+\begin{theorem}\label{ranks}
+Fix $s\ge1$, let $q=s+1$, and take $k\ge q$. Suppose $d=\DS_k(H)$ and $v=\Nat_s(H)$ are finite. With natural logarithms and
+$A=\max\{1,\binom{k}{q}/(2q-1)\}$,
+\[
+        \boxed{\quad\DS_s(H)\le 4qd+8qv\log(8\e q A).\quad}
+\]
+Consequently, if any DS rank has finite dimension, then at \emph{every} rank $s$ finiteness of $\DS_s$ is equivalent to finiteness of $\Nat_s$.
+\end{theorem}
+\begin{proof}[Deduction of the equivalence]
+Choose a finite-dimensional rank $k$ at least $s+1$, using monotonicity in the rank. The bound gives one implication and $\Nat_s\le\DS_s$ gives the other.
+\end{proof}
+
+If $\cb(H)$ is finite, Lemma~\ref{short} gives a finite-dimensional rank and $\Nat_{\cb(H)}(H)<\infty$. The equivalence implies $K(H)\le\cb(H)$, as required. In particular a class with infinite ordinary DS dimension and finite ordinary Natarajan dimension has infinite DS dimension at \emph{every} finite rank.
+
+\head{Proof idea for the bound.}
+Choose a uniformly random row of an $s$-pseudocube. A restriction to $4qd$ observed positions will predict most other entries using $k$ guesses. On fixing the observed labels we still have an $s$-pseudocube, so no prescribed pattern of length $t$ has probability greater than $q^{-t}$. A counting inequality will compare these two facts.
+
+\head{For ordinary DS.}
+With $s=1$, this gives $\DS_1(H)=O(\DS_k(H)+\Nat_1(H)\log(2k))$ for every $k\ge2$ with finite $\DS_k(H)$. The number of distinct labels allowed at a single input can be arbitrarily large.

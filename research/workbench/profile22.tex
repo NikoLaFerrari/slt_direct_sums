@@ -1,0 +1,22 @@
+\secpage{Two different exponents for one class}
+Fix $1\le\alpha<\beta<\infty$. Start with the graph collection realizing $\Theta(r^\alpha)$ in Section~\ref{weighted} and the following section. Adjoin a sequence of graphs from Lemma~\ref{random} at orders $N_j$ growing sufficiently rapidly. More precisely, once $N_j$ is fixed, choose $m_j>N_j$ larger than the total number of cliques in all the first $j$ added graphs. Choose $N_{j+1}$ with $N_{j+1}^{c/2}>m_j$.
+
+The combined collection has bounded clique number. Its function $A(r)$ is always at least a constant times $r^\alpha$, and at most $O(r^\beta(1+\log r)^C)$ by the uniform induced-subgraph estimate. At $r=N_j$ it is at least a constant times $r^\beta$. At $r=m_j$ the first $j$ added graphs cannot contribute more than $r$ each. In every later graph every restriction of size at most $r$ has only $O(r)$ cliques. Hence $A(m_j)=\Theta(m_j^\alpha)$. The weighted realization gives exactly the desired lower and upper logarithmic exponents. This completes Theorem~\ref{powers}.
+
+\head{Scope.}
+The profile bounds from singleton and pair widths are sharp, but there may be further constraints on intermediate profiles. For example, with $b_1=2$ and $b_2=4$ the two bounds for $b_3$ are four and eight. Graphs on at most three vertices give four, five, six and eight using the construction above. The companion \texttt{all\_widths.pdf} obtains seven by letting each input carry a letter of a hidden word. It gives the full characterization for all mixed powers.
+
+\begingroup\footnotesize\raggedright
+\begin{thebibliography}{9}
+\bibitem{digraph} Y.~Anbalagan, H.~Huang, S.~Lovett, S.~Norin, A.~Vetta and H.~Wu.
+\href{https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2015.78}{Large Supports are Required for Well-Supported Nash Equilibria}.
+APPROX/RANDOM, 2015. Theorem 11.
+\bibitem{ramsey} D.~M.~Evans, J.~Hubi\v{c}ka and J.~Ne\v{s}et\v{r}il.
+\href{https://arxiv.org/abs/1705.02379}{Ramsey properties and extending partial automorphisms for classes of finite structures}. Theorem 1.1.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. Preprint, December 2026.
+\bibitem{corners} \emph{Width three for independent factors and the full compression spectrum}. Companion draft, \texttt{width\_three.pdf}.
+\bibitem{sparse} \emph{Compression rates for products and linear local covers}. Companion draft, \texttt{sparse\_compression.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}

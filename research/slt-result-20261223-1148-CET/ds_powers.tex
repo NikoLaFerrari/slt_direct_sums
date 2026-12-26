@@ -1,0 +1,489 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Powers of a single DS class},
+pdfsubject={Fixed classes, anchored dimension and support of joint moves}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Powers of a single DS class}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 22 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Powers of a single DS class\par}
+\vspace{4mm}
+Let $F$ be a nonempty class of total functions on a nonempty domain $X$. Write $d$ for its ordinary Daniely--Shalev-Shwartz dimension and assume $1\le d<\infty$. Its $r$th power consists of the functions
+\[
+  (x_1,\ldots,x_r)\longmapsto(f_1(x_1),\ldots,f_r(x_r)),\qquad f_j\in F .
+\]
+Set $P_r=\DS(F^{\otimes r})$. In a companion paper~\cite{many} we show that the maximum over dimension-$d$ classes is
+\[
+                      M_d(r)=(2d-1)r-(d-1).
+\]
+One countable class attains this for every $r$. For each fixed $r$ there is a finite maximizer. What happens when we have to keep the same finite class?
+
+\begin{theorem}\label{finite}
+For $d\ge2$ put $a=d-1$ and $H_n=\sum_{i=1}^n1/i$. If $P_r=M_d(r)$, then
+\[
+                  \min\{|X|,\ |F|-1\}\ \ge\ d+aH_{r-1}.
+\]
+In particular a fixed finite class cannot attain the maximum for arbitrarily large powers. More strongly, if $|X|\le n$ or $|F|\le n+1$, then
+\[
+       \boxed{\quad P_r\le \big(2d-1-a\exp(-(n-d)/a)\big)r.\quad}
+\]
+\end{theorem}
+
+Only finite cardinalities in these expressions impose restrictions. The proof counts how many factors can change each position. The bounds also hold with an average over different factors of dimension at most $d$.
+
+\head{Other results.}
+A first strict gain over $2r$ in dimension two can occur arbitrarily late. The limit of $P_r/r$ exists. It can be nonintegral. A class of 51 functions on six inputs has $P_r=2r+\lfloor r/3\rfloor$ at every power. More generally, Theorem~\ref{seven} gives a family of finite classes with limiting rates $3-2/(t+1)$. A fixed finite alphabet permits the full limiting rate $2d-1$. In dimension two, one seven-label class of rate three has square dimension four and third-power dimension seven. At dimension two it is either one or at least two. In fact $P_r$ is either $r$, $r+1$, or at least $2r$. A cycle of binary prefixes and suffixes realizes $r+1$ for every $r$. The cycle construction also completes the list of possible dimensions of a square of identical factors in every dimension.
+
+\head{Context.}
+The starting point is the product question in Hanneke, Moran and Waknine~\cite[Question 6]{colt}. We use Wang's row argument and the idea of fixing a label~\cite[Section 6 and Appendix D]{wang}. The counting argument below gives a quantitative obstruction even when the marginal alphabets are unrestricted.
+\secpage{Definitions and the upper bound}\label{upper}
+A \emph{move} in a row of a finite table changes just one specified entry to obtain another row. A \emph{pseudocube} is a nonempty finite set of rows with a move at every input from every row. The ordinary dimension $\DS(H)$ is the supremum of the sizes of finite input sets on which the trace of $H$ contains a pseudocube. A pseudocube projects to one on every subset of its inputs. Also, fixing one input to any occurring value leaves one on the remaining inputs.
+
+For context and to fix the counting convention, we include the upper bound argument of Wang~\cite[Lemma D.1 and Theorem 6.2]{wang}.
+
+\begin{lemma}\label{density}
+Suppose a nonempty finite table $T$ of $N$ rows has dimension at most $a$, with $a\ge1$. Some row has moves at at most $2a-1$ inputs.
+\end{lemma}
+\begin{proof}
+All $\mathbb F_2$-valued functions on $T$ are spanned by functions of at most $a$ inputs. To see this, induct on the number of inputs. When there are more than $a$ inputs, consider a vector of row weights over $\mathbb F_2$ orthogonal to all functions on each one-input deletion. The weights sum to zero on every line, where a line fixes all entries except one. If the vector were nonzero, its support would be a pseudocube. Thus the functions on these deletions span, and induction applies to each deletion.
+
+Take a basis of such functions including the constant one, and choose a set of at most $a$ inputs for each basis element, empty for the constant. At most $|\proj_{-i}T|$ basis elements can avoid input $i$, since they factor through that deletion. Counting occurrences gives
+\[
+  \sum_i (N-|\proj_{-i}T|)=\sum_{\text{lines }L}(|L|-1)\le a(N-1).
+\]
+Each line of size $s\ge2$ accounts for $s\le2(s-1)$ moves, counting a row and an input only once. The average is strictly below $2a$.
+\end{proof}
+
+\head{Keep any subset of the factors.}
+For the next two sections allow $r$ different factors $F_j$ on $X_j$, each of dimension at most $d$. Take a joint pseudocube on $m$ positions. At position $i$ let $W_i\subseteq [r]$ consist of the factors whose component changes in at least one move at $i$, over all rows. Every $W_i$ is nonempty.
+
+Fix a subset $U$ of $w$ factors. In any order, remove the factors outside $U$ one after another. To remove factor $j$, project the current rows on the retained positions to factor $j$. Repeated inputs are allowed here. A pseudocube cannot use both occurrences of a repeated input, so this projection has dimension at most $d$. Select a row by Lemma~\ref{density} and restrict the joint rows to those giving this row on the retained positions. Discard its active positions, at most $q=2d-1$ of them.
+
+At every remaining position a joint move must keep the selected marginal row, since otherwise it would be a move in that row. Thus for each surviving row and position we still have a move from the \emph{original} pseudocube, with both ends in the surviving rows. This holds inductively even if deleting columns creates other moves. The surviving moves change only factors in $U$. At least
+\[
+                         m-(r-w)q
+\]
+positions remain. Leaving one factor gives $m\le M_d(r)$, since that factor can handle at most $d$ positions. This is the upper bound we need.
+
+\secpage{How many factors can change a position?}\label{cost}
+Write $a=d-1$, $q=2d-1$ and $\Delta=qr-m$. We have $\Delta\ge a$. For $U\subseteq[r]$ define
+\[
+       B(U)=\#\{i:|W_i\cap U|\ge2\},\qquad L=\sum_{i=1}^m|W_i|.
+\]
+A position counted by $B(U)$ can use two or more of the factors left in $U$. Each surviving position outside this count can use only one. For each fixed $j\in U$, all the surviving positions with $W_i\cap U=\{j\}$ form a marginal pseudocube upon projection to $j$. There are at most $d$ of them. Hence, with $w=|U|$,
+\begin{equation}\label{key}
+                    B(U)\ge m-(r-w)q-dw=aw-\Delta .
+\end{equation}
+
+\begin{proposition}\label{harmonic}
+With $(x)_+=\max(x,0)$, the total number of incidences satisfies
+\[
+        L\ \ge\ m+r\sum_{w=2}^r\frac{(aw-\Delta)_+}{w(w-1)} .
+\]
+In particular $m=M_d(r)$ implies $L\ge r(d+aH_{r-1})$.
+\end{proposition}
+\begin{proof}
+Let $E(U)=\sum_i(|W_i\cap U|-1)_+$. At $U=[r]$ we have $E(U)=L-m$. For $w\ge2$ remove a uniformly chosen member $j$ of $U$. Each position with $t=|W_i\cap U|\ge2$ contributes an expected decrease of $t/w$, and all other contributions vanish. Therefore
+\[
+       \frac{E(U)}{w}=
+       \mathbb E_j\frac{E(U\setminus\{j\})}{w-1}
+            +\frac{B(U)}{w(w-1)} .
+\]
+Iterate to a singleton, where $E$ vanishes, and use~\eqref{key}. At $\Delta=a$ the sum is $a(H_r-1)$, giving the second assertion.
+\end{proof}
+
+\head{Charging the incidences.}
+Each factor $j$ can occur at most $|X_j|$ times since an input repeated on that side cannot change. If $m>|X_j|$ the bound improves to $|X_j|-1$. It can also occur at most $|F_j|-1$ times. For every occurrence select one move and mark one of the two labels in factor $j$. The corresponding functions on $F_j$ indicating these marked labels at these inputs, together with the constant one, are linearly independent. Indeed the selected move changes just the associated indicator. Taking differences in a proposed dependence proves the claim. This proves the first assertion of Theorem~\ref{finite}.
+
+\secpage{A linear loss for every fixed finite class}\label{gap}
+Suppose $d\ge2$ and $L\le nr$, with $n\ge d$. We show
+\begin{equation}\label{exp}
+                  \Delta\ \ge\ ar\exp\left(-\frac{n-d}a\right).
+\end{equation}
+This proves the second assertion of Theorem~\ref{finite}. For distinct factors, one may take $n$ to be any number at least $d$ and at least the average of the incidence bounds on page~\pageref{cost}.
+
+Include each factor in $U$ independently with probability $p$. A position with $t$ possible factors contributes to $\mathbb E B(U)$ with probability
+\[
+            b_t(p)=1-(1-p)^t-tp(1-p)^{t-1}.
+\]
+It satisfies the exact identity
+\[
+                      \int_0^1\frac{b_t(p)}{p^2}\,dp=t-1.
+\]
+For $t=1$ the integrand vanishes. For $t\ge2$ we have $b_t(p)=O(p^2)$ at zero and $b_t'(p)=t(t-1)p(1-p)^{t-2}$. Integration by parts gives $-1+t$.
+
+By~\eqref{key}, $\mathbb E B(U)\ge(arp-\Delta)_+$. If $\Delta\ge ar$ then~\eqref{exp} already holds. Otherwise
+\begin{align*}
+ L-m&=\int_0^1\frac{\mathbb E B(U)}{p^2}\,dp\\
+    &\ge\int_{\Delta/(ar)}^1\frac{arp-\Delta}{p^2}\,dp
+       =ar\log\frac{ar}{\Delta}-ar+\Delta .
+\end{align*}
+Since $m=qr-\Delta$, this yields $nr\ge dr+ar\log(ar/\Delta)$, as required.
+
+\head{How close can a finite class get?}
+For any positive integer $s$ the construction of~\cite{many} has a constant input and attains $M_d(s)$ with $a(2s-1)+2$ inputs. Disjoint groups of $s$ factors can use their witnesses independently, querying the constant in other groups. Thus this class has limiting rate at least $2d-1-a/s$. The exponential lower bound on the loss and this reciprocal upper bound on the loss leave a quantitative question. The exact cost of attaining the maximum at a prescribed power is also open in this analysis.
+
+\secpage{Fixing one label and the limiting rate}\label{slices}
+For any class $G$ define its anchored dimension $A(G)$ to be the maximum dimension of a nonempty slice
+\[
+                         G_{x,y}=\{g\in G:g(x)=y\}.
+\]
+We allow an input constant on the entire class. Put $A_r=A(F^{\otimes r})$ and $b=A_1$. Pinning any one entry of a largest pseudocube gives
+\[
+                    P_r-1\le A_r\le P_r .
+\]
+An anchored witness in each of two groups of factors can be placed on disjoint positions by querying the fixed input in the other group. The resulting product witness is itself anchored at the pair of fixed inputs. Thus $A_{r+s}\ge A_r+A_s$.
+
+\begin{proposition}\label{rate}
+The limit $\rho(F)=\lim_{r\to\infty}P_r/r$ exists and is $\sup_s A_s/s$. If $b=0$ then $P_r=1$ for every $r$. If $b\ge1$ then
+\[
+  rb\le P_r\le\min\{M_d(r),\,1+M_b(r)\},\qquad b\le\rho(F)\le 2b-1 .
+\]
+\end{proposition}
+\begin{proof}
+For fixed $s$ we have $A_r\ge\lfloor r/s\rfloor A_s$, since a leftover group contributes at least zero. Dividing by $r$ and using $P_r-A_r\le1$ gives the limit formula. Every anchored slice of a product is the product of the corresponding slices of all factors. When $b\ge1$ the upper bound on page~\pageref{upper} gives $A_r\le M_b(r)$. When $b=0$, each nonempty slice of each factor contains just one function, so $A_r=0$. Since $P_r\ge d\ge1$, this gives $P_r=1$.
+\end{proof}
+
+\head{A gap already in dimension two.}
+Now $b$ is either one or two. In the first case $P_r\in\{r,r+1\}$ and $\rho(F)=1$. In the second $2r\le P_r\le 3r-1$ and $2\le\rho(F)\le3$. Thus the interval theorem for arbitrary factors need not hold when the factors must be identical. Three copies cannot give five, although three different dimension-two factors can give five.
+
+\head{At dimension one.}
+The alternatives are $P_r=1$ and $P_r=r$, realized by the two binary functions on a singleton and by adding a constant input to those functions, respectively.
+
+\secpage{A class at exactly one above the anchored sum}\label{cycle}
+On the positive integers let $C$ consist of the indicators of all initial and final segments, including the empty and full sets. For $k\ge1$ put
+\[
+           C_k=\{x\mapsto(c_1(x),\ldots,c_k(x)):c_i\in C\}.
+\]
+The $k$ bits here are evaluated on a single input. In the $r$th power there are $r$ independently selected inputs.
+
+\begin{theorem}\label{token}
+For every $k,r\ge1$ we have $\DS(C_k)=k+1$, $A(C_k)=k$ and
+\[
+                             \DS(C_k^{\otimes r})=kr+1 .
+\]
+Restricting to the first $kR+1$ integers gives the same conclusion for $1\le r\le R$.
+\end{theorem}
+\begin{proof}
+Fixing one bit on a specified input in $C$ leaves dimension at most one. For any two further inputs, one of the forbidden patterns $010$ and $101$ in sorted order has the specified bit. A binary pseudocube on the two inputs would require all four pairs. Therefore each slice of $C_k$ is a restriction to the diagonal of a product of $k$ classes of dimension at most one, so its dimension is at most $k$. Fixing one full product label shows that the power has dimension at most $kr+1$.
+
+For the converse set $m=kr+1$ and query the $m$ diagonal inputs $(i,\ldots,i)$ for $1\le i\le m$. The $2m$ binary rows of $C$ on these inputs form a cycle. Start at the all-zero row and flip bits $1$ to $m$ in order twice. Project this cycle onto a cycle of length $m$ by identifying antipodal vertices. Its edges are still labeled $1,\ldots,m$ in order. When $m=2$, use two parallel edges.
+\begin{center}
+\begin{tikzpicture}[scale=.90,font=\small]
+\foreach \x/\lab in {0/1,1/2,2/3,3/4,4/5}{
+ \coordinate (v\x) at ({90-72*\x}:1.15);
+ \coordinate (w\x) at ($(v\x)+(5,0)$);}
+\foreach \x/\y/\lab in {0/1/1,1/2/2,2/3/3,3/4/4,4/0/5}{
+ \draw[navy,thick] (v\x)--node[fill=white,inner sep=1pt]{\lab}(v\y);
+ \draw[navy,thick] (w\x)--node[fill=white,inner sep=1pt]{\lab}(w\y);}
+\foreach \p/\u in {v0/A,v1/B,v2/C,v4/D,w0/A,w1/C,w2/B,w4/D}
+  \node[circle,fill=teal,text=white,minimum size=5.5mm,inner sep=.5pt] at (\p){\u};
+\foreach \p in {v3,w3} \node[circle,draw=teal,fill=white,minimum size=5.5mm] at (\p){};
+\draw[thick,->,copper] (1.7,0)--node[above]{flip $2$}(3.3,0);
+\end{tikzpicture}
+\end{center}
+Put the $kr$ named bits at distinct vertices of the shorter cycle, with an arbitrary lift of each to the longer one. There is one vacancy. To change position $i$, move every bit at an endpoint of edge $i$ across that edge, lifting the step. At least one bit moves. Two bits exchange places if both endpoints are occupied. The new positions are distinct and only entry $i$ changes. This proves the lower bound. Taking $r=1$ and pinning one entry gives $A(C_k)=k$.
+\end{proof}
+
+\secpage{Keeping the power dimensions while raising the marginal}\label{transfer}
+Suppose $G$ has dimension $b\ge1$ and a constant input. We can raise its dimension by one while preserving all powers of order at least two.
+
+\begin{proposition}\label{promotion}
+There is a class $F$ of dimension $b+1$, with $A(F)=b$, such that
+\[
+                 \DS(F^{\otimes r})=\max\{b+1,\DS(G^{\otimes r})\}
+                     \quad\text{for all }r\ge1 .
+\]
+Finite $G$ with finite domain and alphabet gives finite $F$ with these properties.
+\end{proposition}
+\begin{proof}
+Use domain $X_G\times[b+1]$ and two types of functions with disjoint label sets. The first type is $g(x)$ for $g\in G$, ignoring the index. The second is $u_i$ for an arbitrary binary vector $u$ of length $b+1$, ignoring $x$. A slice fixes the type. The second type then has at most $b$ free bits, and the first has dimension at most $b$. Both the dimension and the anchored dimension have the stated lower bounds, so pinning one entry proves equality.
+
+Take a joint pseudocube of size $m>b+1$, where size here counts positions. In a connected component under moves the type at each factor is fixed, since a move preserves at least one other entry. Such a component is still a pseudocube. Suppose $s$ factors have the first type. Each other factor repeats an index and hence can change at no more than $b$ positions. Remove all such positions for these $r-s$ factors. The remaining moves come from the first type alone. Thus, writing $Q_s=\DS(G^{\otimes s})$ and $Q_0=0$,
+\[
+                     m\le Q_s+(r-s)b\le Q_r .
+\]
+The last step uses the constant input of $G$. The opposite inequality follows by using the first type everywhere, and a single factor can always give $b+1$.
+\end{proof}
+
+\head{Sharp limiting rates.}
+For a prescribed $d\ge2$ and $b\in\{d-1,d\}$, both endpoints $b$ and $2b-1$ of Proposition~\ref{rate} occur. For $b=d$ take all binary functions on $d$ inputs with an extra constant input, or the simultaneous maximizer from~\cite{many}. For $b=d-1$ apply Proposition~\ref{promotion} to the same examples at dimension $b$. Thus the asymptotic upper bound in terms of the dimension of a slice is sharp in both cases. If $b\ge2$ a finite class falls strictly short of $2b-1$ by applying Theorem~\ref{finite} to the $r$ slices in an anchored product.
+
+\secpage{A fixed finite alphabet at the maximum rate}\label{match}
+The obstruction for a fixed finite class depends on the number of inputs or functions. A fixed finite \emph{alphabet} is compatible with the full rate.
+
+\begin{theorem}\label{matchthm}
+For every $d\ge2$ there is a countable class on countably many inputs with a finite alphabet, a constant input and dimension $d$, for which
+\[
+           (2d-1)r-2(d-1)\ \le\ P_r\ \le\ (2d-1)r-(d-1)
+                           \qquad(r\ge 2).
+\]
+Thus $\rho=2d-1$. For $d=2$ seven labels suffice and this construction has $P_r=3r-2$ for all $r\ge2$. In particular $P_2=4$ and $P_3=7$.
+\end{theorem}
+
+\head{Finite data.}
+Use the graph system from~\cite[Proposition 3]{many} of width $k=d-1$. Recall the properties we need. Its nonempty relation consists of tuples $(e_1,\ldots,e_k,z)$ of named edges of rooted finite loopless graphs and a color $z$. Every edge tuple in the relation admits at least two colors. With all entries but $e_i$ fixed, the available edges of graph $i$ meet the root, and every nonroot vertex they use has at least two incident available edges.
+
+Project the relation onto two different entries, one or both of which are edges. Replace each edge entry by its name and one endpoint, allowing both choices. The resulting table contains no pseudocube on all its inputs. This is condition (P) in~\cite{many}. Indeed a pseudocube would force both endpoints for each edge, and at either endpoint an alternative edge. It would also require alternative colors if the color were present.
+
+\head{The new class.}
+Use a color input, a constant input and a block of disjoint ordered pairs of inputs for each graph. The two inputs of a pair are a tag and a slot. Use countably many pairs in every block. Start with one tuple in the relation. At the color input output $z$. In each block independently either leave it blank or choose one pair. At that pair output $e_i$ at the tag and either endpoint at the slot, writing a blank for the root. All unused inputs are blank.
+
+Each tag has its own slot. Neither entry needs to record a position, so the alphabet is finite even with infinitely many pairs. We may reuse labels for different purposes at different inputs.
+
+\head{Finite versions.}
+Taking only $t\ge1$ pairs per block suffices for the stated lower bound up through $r=t+1$. We will also use this restriction in the dimension-two example.
+
+\secpage{How to transfer a pair between factors}
+\head{Marginal dimension.}
+A pseudocube cannot use inputs from two distinct pairs in one block. As soon as one is nonblank the other is forced to be blank. On both inputs of a single pair, a blank tag would prevent the slot from moving. Thus a retained pair must carry a genuine edge and endpoint. More than $k+1$ inputs would require two full pairs or a full pair and the color. Both violate condition (P). To attain $k+1$, fix an occurring edge tuple with two colors. In each block independently use a fixed tag or leave it blank. This gives a binary cube on these tags and the color.
+
+\head{Joint witness.}
+Use $r$ private color positions, querying the constant in all other factors. In each block align $r-1$ pairs across the $r$ factors. Assign a different factor to each pair, leaving one factor blank \emph{in that block}. The assignments need not agree across blocks. Use all such assignments, all admissible tuples in each factor and all endpoint choices at owned pairs. This finite nonempty table has
+\[
+                        r+2k(r-1)=(2d-1)r-2(d-1)
+\]
+positions. A private color can change with the edges fixed. The owner of a slot can switch its endpoint. For a tag at a nonroot endpoint the owner can change the edge, with the other entries of its tuple fixed.
+
+If the endpoint is the root, the slot is blank. The owner releases the pair and becomes blank in this block. The previously blank factor takes this pair, using a root edge available with the other tuple entries fixed. Only the joint tag changes.
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=5mm,font=\small]
+\foreach \x/\lab in {0/T_1,1/S_1,2/T_2,3/S_2,7/T_1,8/S_1,9/T_2,10/S_2}
+    \node[navy] at (\x,0){$\lab$};
+\foreach \offset in {0,7}{
+ \fill[teal!11] (\offset+1.55,-3.45) rectangle (\offset+2.45,-.58);
+ \foreach \y/\lab in {1/A,2/B,3/C}{
+  \node[copper] at (\offset-1,-\y){\lab};
+  \foreach \x in {0,1,2,3} \node[gray] at (\offset+\x,-\y){$\cdot$};}
+ \node[fill=white,inner sep=1pt] at (\offset,-1){$e$};
+ \node[fill=white,inner sep=1pt] at (\offset+1,-1){$x$};}
+\node[teal,fill=teal!11] at (2,-2){$f$};
+\node[teal,fill=teal!11] at (9,-3){$g$};
+\draw[-{Stealth[length=2.2mm]},thick,copper] (3.85,-2)--node[above]{$T_2$}(5.35,-2);
+\end{tikzpicture}
+\end{center}
+Here $B$ gives the second pair to $C$. Both $f$ and $g$ meet the root. The upper bound of Theorem~\ref{matchthm} is the general product bound, so the limiting rate follows.
+
+\head{Seven labels.}
+In dimension two take the six-edge system of~\cite[Section 11]{many}. Use zero for a blank, $1,\ldots,6$ for edges, $1,2,3$ for nonroot vertices and $0,1,2$ for the three colors. With $t$ pairs the class has $3+24t$ functions and $2t+2$ inputs. It remains to rule out five positions in a square.
+
+\secpage{Why the square of this class has dimension four}\label{matchtwo}
+Use one block, as above. Assume a five-position product pseudocube exists. In each factor project the participating rows to its five queried inputs, allowing repetitions. Every row of this marginal table must have moves at three or more positions. Otherwise fixing that row leaves a pseudocube on at least three positions in the other factor.
+
+\head{Reduction to five distinct inputs.}
+Call a row blank when all its entries except the color are blank. A nonblank row can move only on its chosen pair and the color. Thus both pair inputs and the color occur exactly once and all three are movable. The tag is nonblank. There must also be a blank row. Otherwise the rows using any one occurring pair could move on all three positions without leaving that pair, since changing to another pair requires changing two tags. This contradicts dimension two.
+
+From a blank row, a move away from the color must put a nonblank tag at the changed position. Indeed, the new row has both inputs of its pair present. At least two different tags are therefore available. The five positions in each factor consist of exactly two complete pairs and the color. Both pairs occur in nonblank rows.
+
+\head{Alignment.}
+When a row uses one pair, fixing it forces the other factor to support a pseudocube on the two positions of the unused pair. Thus those positions cannot come from different pairs in the opposite factor. The same test applies to the two slot positions by fixing a blank row.
+
+If the colors coincide, the two pairs must align as unordered sets. Then the two slots violate the test. Otherwise label the color positions $A$ in the first factor and $B$ in the second. Number the pairs in each factor so pair one contains the other color. The two positions of pair two of the first factor avoid the second color and must form a pair there. It must be pair two since it avoids $A$. The slot test now forces $B$ to be the first factor's slot in pair one, and $A$ the second factor's slot in pair one. The remaining position $T$ of pair one is the common tag.
+
+\head{Contradiction.}
+Take any second-factor row using pair two. Its partner must be blank or use pair one, since $T$ must move. With a blank partner the move at $T$ gives a partner using pair one, leaving the second row unchanged. Thus every such second row occurs with a partner using pair one.
+
+In that joint row both moves on pair two must come entirely from the second factor. Neither can leave the second row blank, since then its slot in pair two would be immovable in both factors. They therefore stay among second rows using pair two. The color move in the marginal table also stays there. This gives a three-input pseudocube, a contradiction.
+
+\secpage{How late can a gain first occur?}
+For dimension two, fixing a light marginal row in one factor of any product witness gives $P_r\le P_{r-1}+3$ for $r\ge2$. The previous page and the lower bound on page~\pageref{match} give $P_2=4$ and hence
+\[
+                            P_r=3r-2\qquad (r\ge2)
+\]
+for the fixed-alphabet construction, completing Theorem~\ref{matchthm}. With only $t$ pairs this equality holds for $2\le r\le t+1$.
+
+\begin{corollary}\label{third}
+The possible dimensions of the third power of a class of dimension two are exactly $3,4,6,7,8$. All have finite examples. In particular two classes of dimension two with the same square dimension four can have different third-power dimensions and different limiting rates.
+\end{corollary}
+\begin{proof}
+The gap on page~\pageref{slices} rules out five. The full binary class on two inputs gives three, since each factor can change at only one position on a list of more than two. The cycle on page~\pageref{cycle} gives four. The full binary class with a constant added gives six. Each factor can then supply two private moves, and at most two of its inputs can change. Two matched pairs give seven. The finite maximizer in~\cite{many} gives eight.
+
+For the comparison of limits, the full binary class on two inputs with a constant added gives $2r$ at every power. With countably many matched pairs the class just constructed gives $3r-2$ at every power of order at least two.
+\end{proof}
+
+\head{Independent checks.}
+The Python program \texttt{search/matched\_pairs.py} tests the seven-label instance directly. With one, two and five pairs it checks all marginal triple projections. With two pairs it deletes singleton lines of the square for each of the $5!=120$ possible identifications of the five nonconstant inputs. All are empty after deletion, starting with $120\cdot51^2=312{,}120$ rows in total. The reduction on page~\pageref{matchtwo} handles arbitrary numbers of pairs, repeated inputs and constants.
+
+The program separately expands the witness with $r-1$ pairs for $r=2,3$. There are $r!$ assignments of owners, three colors at the blank factor and 24 choices of color, edge and endpoint per occupied pair. For $r=3$ this gives 10,368 rows. All 72,576 required moves are verified by counting the lines through them.
+
+\secpage{Exact powers of the finite classes}\label{fractional}
+Keep one graph and $t\ge1$ pairs in the seven-label construction. Call the class $E_t$. It has $2t+2$ inputs, including a constant, and $3+24t$ functions.
+
+\begin{theorem}\label{seven}
+Write $r=(t+1)q+s$ with $0\le s\le t$. At every positive power,
+\[
+           \boxed{\quad\DS(E_t^{\otimes r})=3r-2q-\min\{2,s\}.\quad}
+\]
+In particular $\rho(E_t)=3-2/(t+1)$. The class $E_2$ of 51 functions has dimension $2r+\lfloor r/3\rfloor$ at power $r$ and limiting rate $7/3$.
+\end{theorem}
+
+\begin{proof}
+Put $f_t(r)=2q+\min\{2,s\}$. Groups of size $t+1$ attain dimension $3(t+1)-2$ each by the transfer construction. A last group of size $s\ge2$ attains $3s-2$, and a single factor gives two. Use the constant inputs to combine these witnesses. This gives the lower bound.
+
+For the upper bound induct on $r$, with zero factors contributing zero. In an $m$-position joint pseudocube, if any marginal row has at most two moves, fix it and discard its movable positions. Apply induction to the remaining factors. This suffices since $f_t(r)-f_t(r-1)\le1$. Hence assume every participating marginal row has at least three moves in its projected table.
+
+As on page~\pageref{matchtwo}, each nonblank row requires a whole pair and the color, each occurring exactly once. It can change only there. If there are no blank rows in a given marginal, the rows using a single occurring pair would give a three-input pseudocube there with the color. Thus blank rows occur. From a blank row the only possible moves are at the color or a tag, since any new nonblank row needs its pair fully represented. At least two tags are needed. This finishes the case $t=1$ and we may assume $t\ge2$.
+
+\head{A covering by sets of size one and three.}
+Choose a joint row with the smallest possible number $b$ of blank factors. Assign to each factor $j$ the set $S_j$ consisting of its color position and, if nonblank, both positions of its chosen pair. These sets cover all positions. Outside their union, only previously blank factors could change, and each that changes would become nonblank, contradicting minimality. The total number of repeated incidences is therefore
+\[
+              e=\sum_j|S_j|-m=3r-2b-m\ge0 .
+\]
+
+\clearpage
+\head{Counting small components.}
+Join factors whose sets intersect. For a connected component $C$ containing $v$ factors, of which $u$ are nonblank, put
+\[
+              S_C=\bigcup_{j\in C}S_j,\qquad
+              e_C=\sum_{j\in C}|S_j|-|S_C|\ge v-1.
+\]
+Indeed add the factors in a connected order. Each after the first repeats at least one position. In particular $u\le 3e_C/2$ unless $u=v=1$ with $e_C=0$, or $u=v=2$ with $e_C=1$.
+
+Each exceptional component must contain, in $S_C$, a tag position movable by some outside blank factor at the selected row. Indeed, suppose otherwise. For a nonblank factor outside $C$ all moves lie in its own set, and for a blank one the color is also outside $S_C$. Hence all outside marginal rows at the chosen joint row have no move in $S_C$. Retain all joint rows agreeing with these outside rows. A move in $S_C$ from any retained row necessarily preserves them all, so the move survives and comes from inside. This gives a pseudocube on $3u-e_C=2u+1$ positions in $u$ copies. It contradicts $P_1=2$ or $P_2=4$.
+
+Different components have disjoint position sets. Each blank factor can supply at most $t$ such tag positions, so there are at most $tb$ exceptions. As each exception contributes at most one beyond $3e_C/2$, summing gives
+\[
+                         r-b\le tb+3e/2 .
+\]
+Write $e=2z+w$ with $w\in\{0,1\}$. Integrality and $t\ge2$ give
+\[
+    r \le (t+1)b+3z+w \le (t+1)(b+z)+w .
+\]
+Since $f_t$ is nondecreasing, $f_t(r)\le 2(b+z)+w=3r-m$. This is the upper bound.
+\end{proof}
+
+\begin{corollary}\label{fourth}
+The possible dimensions of the fourth power of a dimension-two class are exactly $4,5,8,9,10,11$. At the fifth power the list is $5,6,10,11,12,13,14$. All have finite examples.
+\end{corollary}
+\begin{proof}
+Use the gap on page~\pageref{slices} and the upper bound $3r-1$. The first two values and eight follow as in Corollary~\ref{third}. The class $E_2$ gives nine, $E_3$ gives ten, and the maximum is attained by~\cite{many}. At the fifth power $E_2,E_3,E_4$ give $11,12,13$ and the remaining values follow in the same way.
+\end{proof}
+\secpage{Delaying the first gain over the sum}\label{delay}
+Knowing the dimensions of any fixed number of initial powers cannot determine whether all powers are additive. We give finite examples at dimension two.
+
+\begin{theorem}\label{delaythm}
+For every $t\ge2$ there is a class $D_t$ of $25t$ functions on $2t+2$ inputs with dimension two and a constant input, such that
+\[
+  2r+\left\lfloor\frac{r}{2t-1}\right\rfloor
+    \ \le\ \DS(D_t^{\otimes r})\ \le\
+  2r+\left\lfloor\frac rt\right\rfloor .
+\]
+In particular all powers through $t-1$ have dimension $2r$, while power $2t-1$ has dimension $2r+1$. The rates of these classes are strictly above two and converge to two.
+\end{theorem}
+
+\head{Construction.}
+Change only the colors and the blank rows of $E_t$. Index the pairs by $i\in\mathbb Z/t\mathbb Z$. Use $2t$ color labels $R_i,z_i$. A row occupying pair $i$ has the following choices, with either endpoint of the chosen edge at the slot.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Color role & Label & Edges\\\midrule
+Red & $R_i$ & $a=01,\ b=02,\ c=13,\ d=23$\\
+Blue & $z_i$ & $a=01,\ d=23,\ e=12,\ f=13$\\
+Green & $z_{i+1}$ & $b=02,\ c=13,\ e=12,\ f=13$\\\bottomrule
+\end{tabular}
+\end{center}
+Here $c,f$ are distinct edges. A blank row has color $z_i$ for some $i$. Thus there are $24t+t$ functions. The two-input cube on a tag and the color uses a single occupied pair with its available edges and colors. A triple would need a whole pair and the color, with no blank tag, and is impossible by the six-edge test as before. Hence $\DS(D_t)=2$.
+
+\head{Why the cyclic identification matters.}
+A given blank color can receive a tag from only two adjacent pairs. A sufficiently large collection of blanks can still receive a tag from any requested pair. Conversely a table with three moves at every row must use all $t$ pairs, by the next lemma.
+
+\head{Finite checks.}
+The program \texttt{search/delayed\_pairs.py} checks every proper projection for $t=2,3,4$ by repeatedly deleting rows with fewer than three moves. It also checks the product witnesses on page~\pageref{delaymoves}. For $t=3$ there are 4,976,640 joint rows in 41,472 orbits under permutations of participants. The program tests all 456,192 moves required on the representatives.
+\secpage{A table that needs every input}
+\begin{lemma}\label{alldelay}
+Let $W$ be any nonempty subtable of a trace of $D_t$, possibly queried at repeated inputs. If each row of $W$ has at least three movable positions, all $2t+1$ nonconstant inputs occur exactly once and each is movable in some row of $W$.
+\end{lemma}
+
+\begin{proof}
+A nonblank projected row can move only on its pair and the color. Thus whenever a pair is used, its two inputs and the color occur exactly once and are all movable there. There must be a nonblank row, since otherwise only the color could move. For each used pair, every occurring edge must have both its endpoints available at the same color and must have both its colors available at the same endpoint. At a nonroot endpoint the tag move needs another edge meeting it in the same color.
+
+In a used pair red must occur. Otherwise the only edges available in both remaining colors are $e,f$. These alone fail at vertices 2 and 3. In red, the path from the root back to itself along $a,c,d,b$ has all three internal degrees two. The tag and slot moves propagate along the path and force all four edges. Hence $a$ occurs in blue and $b$ in green, including their root endpoints.
+
+At the root these two occurrences admit no change of edge within their color at that pair. The tag move must give a blank row of color $z_i$ and one of color $z_{i+1}$, respectively. From a blank row of color $z_j$ the only possible moves are at the color, at the blue tag of pair $j$ and at the green tag of pair $j-1$. Indeed the first nonblank entry must be a tag since a nonblank row requires both inputs of its pair. All three moves are required. This forces usage of both adjacent pairs and hence of every pair.
+\end{proof}
+
+\head{Upper bound of Theorem~\ref{delaythm}.}
+Induct on $r$ with zero factors contributing zero. In an $m$-position joint pseudocube, if any marginal row has at most two moves, fixing that row and using induction suffices. Otherwise every factor satisfies Lemma~\ref{alldelay}. In particular $m\ge2t+1$. Fixing one marginal row costs at most three positions and gives
+\[
+           m\le 2r+1+\lfloor (r-1)/t\rfloor .
+\]
+Thus $r\ge t$. If every position used a nonconstant input in at most $t-1$ factors, the total number of nonconstant input occurrences would satisfy
+\[
+          (2t+1)r\le(t-1)m\le(t-1)(2r+1+r/t)<(2t+1)r .
+\]
+
+\clearpage
+Take a position with at least $t$ such factors. Choose a marginal row of one of them with a move at that position, possible by Lemma~\ref{alldelay}. Fix that row and discard its three movable positions. Each of the other indicated factors is now missing a required input, and that input stays missing under further deletions. The lemma gives a row with at most two moves in each of these factors as we remove $t-1$ of them in succession. Removing $t$ factors has therefore cost at most $2t+1$ positions. Induction gives
+\[
+              m\le2t+1+2(r-t)+\lfloor(r-t)/t\rfloor
+                     =2r+\lfloor r/t\rfloor .
+\]
+
+\head{Lower bound at $r=2t-1$.}\label{delaymoves}
+Use the $r$ private colors and align the $t$ ordinary pairs, giving $r+2t=2r+1$ positions. Use every assignment of the pairs to $t$ distinct factors and all their legal values. Leave the other $t-1$ factors blank with \emph{distinct} colors in $\{z_1,\ldots,z_t\}$. This is a finite nonempty family.
+
+\begin{itemize}
+\item An occupied factor can change its color by changing to the other color of its edge. Each blank factor can change to the unique missing blank color.
+\item A slot moves by switching the endpoint. At a nonroot endpoint the owner can change the edge. In red at the root the owner can switch between $a$ and $b$.
+\item At a blue or green root of pair $i$, the owner's color is one of $z_i,z_{i+1}$. If a blank factor has that color, transfer the pair to it, keeping the root endpoint. If that color is missing among the blanks, transfer to the blank factor with the other of these two colors, using the root edge in that color. In either case the old owner becomes blank and keeps its color. The blank colors stay distinct and only the joint tag changes.
+\end{itemize}
+This proves the claim at power $2t-1$. Group arbitrary powers into such sets and use two private positions for each leftover factor, with all other factors queried at constants. This proves Theorem~\ref{delaythm}.
+
+\head{Consequences.}
+For each $L$ one can take $t=L+1$. The first $L$ power dimensions agree with those of all binary functions on two inputs with an extra constant, but a later power is strictly larger. Also $\rho(D_{2t})<\rho(D_t)$ by the two bounds, giving infinitely many distinct rates.
+\secpage{Exactly which squares are attainable?}\label{squares}
+\begin{corollary}
+For every $d\ge2$ the dimensions of squares of single classes of ordinary DS dimension $d$ are exactly the integers
+\[
+                               2d-2,\ldots,3d-1 .
+\]
+Every such value has a finite example. For $d=1$ the possibilities are one and two.
+\end{corollary}
+\begin{proof}
+The bounds follow from $P_2\ge2A_1$ and $P_2\le M_d(2)$. For the minimum take the full binary class on $d$ inputs. On any list of more than $d$ positions, an input repeats on each side so at most $d-1$ positions per side have a unique input there. A position needs a unique input on at least one side to allow a move. This gives the upper bound $2d-2$. For $2d-1$ take Theorem~\ref{token} with $k=d-1$ and $R=2$.
+
+For $0\le t\le d-1$ take an anchored square maximizer of dimension $t+1$ from~\cite{many}. It has square dimension $3t+2$. Adjoin $d-1-t$ independent binary inputs on each copy. Each increases its marginal dimension by one and the square dimension by one per copy. Indeed a new position is available against the opposite constant. Conversely in a product witness discard the unique occurrence of a new input if there is just one. Replace repeated occurrences by the old constant, since they could never change. The remaining positions still have all their moves. The square dimension is therefore $3t+2+2(d-1-t)=2d+t$.
+\end{proof}
+
+\head{Finite checks.}
+The standalone script \texttt{search/power\_tests.py} checks the counting identity of Proposition~\ref{harmonic} by direct subset counts for all 3,240 pairs $1\le t\le r\le80$. On six inputs it verifies the dimensions and every fixed-label slice in Theorem~\ref{token} for $k=1,2,3$ by deletion of singleton lines. For $(k,r)=(1,5)$ it tests every one of the 138,240 moves in the 23,040-row cycle witness. These checks are independent of the proofs.
+
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open problem: Direct Sums in Learning Theory}.
+\emph{Proceedings of COLT}, PMLR 247, 2024. See Question 6.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}.
+Preprint, December 2026. See Theorem 6.2, Lemma D.1 and Proposition D.3.
+\bibitem{many} \emph{Sharp bounds for the DS dimension of finite products}. Companion draft,
+\texttt{many\_ds\_products.pdf}, 22 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
+

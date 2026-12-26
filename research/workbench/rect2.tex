@@ -1,0 +1,20 @@
+\secpage{Compression and the VC condition}\label{vc}
+
+Let $H_i$ consist of partial functions from $X_i$ to $Y_i$. Assume each class has at least one valid record. Independently choose one concept per factor. At a tuple of inputs the product gives the tuple of their labels whenever all those labels are defined. A realizable sample is any finite set of records agreeing with one such choice.
+
+The encoder sends a state from a fixed finite set and at most $d$ actual labeled sample records, in order with repetitions allowed. The decoder sees only this message $m$ and the query $x$. Its list $L_m(x)$ has at most $w$ labels at every query. Every realizable sample must have a message covering each of its labels at the corresponding input. Minimize $w\ge1$ over all fixed budgets and decoders to obtain $B$. The same minimum under the restriction on page 1 is $R$. Give an empty product width one.
+
+For $R$ one may specify positive integers $t_i$ in the state with $|A_i|\le t_i$ and $\prod_i t_i\le w$. Indeed for a message used on a nonempty sample, take the maximum size of each list over all inputs in that coordinate. The maxima are bounded and can be attained together.
+
+\head{Full grids.}
+A grid consists of all combinations of one record per nonempty marginal sample $S_i$. It suffices to compress full grids. Complete an arbitrary nonempty sample to the grid of its projections. To send a grid record, retain at most $r$ actual sample records whose indicated coordinates form it. The state gives the layout. No new label information is assumed available.
+
+\head{Matrices for a working message.}
+Choose an order of the $r$ factors. For each cut after $i$, $1\le i<r$, form a zero-one matrix.
+\begin{itemize}
+\item Rows are prefix inputs $x$ from the training grid with \emph{arbitrary} prefix label tuples $u$.
+\item Columns are the actual suffix records $(z,v)$ of the grid.
+\item The entry is $1$ exactly when $(u,v)\in L_m(x,z)$.
+\end{itemize}
+The VC dimension of a matrix is the largest number of columns on which the rows display every binary pattern. At each grid we ask only for \emph{one} covering message with all these dimensions at most a fixed $D$. Even the order may be chosen separately for that grid. The bound is uniform over the grids.
+

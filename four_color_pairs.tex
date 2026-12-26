@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={A twelfth power of DS dimension 29},
+pdfsubject={Four vertex colors and the DS dimension of powers}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}A twelfth power of DS dimension 29}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 23 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries The missing value at the twelfth power\\[2pt]of a DS class\par}
+\vspace{4mm}
+Write $P_r(H)=\DS(H^{\otimes r})$ for the ordinary Daniely--Shalev-Shwartz dimension of an independent product of $r$ copies of $H$.
+
+\begin{theorem}\label{main}
+There is a class $H$ of 196 total functions on 18 inputs with twelve labels such that
+\[
+           P_1(H)=2,\qquad P_{11}(H)=27,\qquad
+                          \boxed{P_{12}(H)=29.}
+\]
+\end{theorem}
+
+\begin{corollary}\label{spec}
+For each $2\le r\le13$ the exact set of possible values of $P_r$ at marginal dimension two is
+\[
+           \boxed{\quad\{r,r+1\}\ \cup\ \{2r,2r+1,\ldots,3r-1\}.\quad}
+\]
+Each value has a finite example. One may choose the class separately for each value and power.
+\end{corollary}
+
+The earlier constructions left just 29 at $r=12$ in this range. We take the paired-input construction of~\cite{three} on the complete graph on four vertices and double the two edges of a perfect matching. The eight edges give eight pairs of inputs. Three of eleven factors can stand ready to take over any one of these pairs. The upper bound turns on what has to happen if every spare factor is used to capacity.
+
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=1cm,thick,font=\small]
+\coordinate (A) at (0,0);\coordinate (B) at (1.7,0);
+\coordinate (C) at (1.7,1.8);\coordinate (D) at (0,1.8);
+\draw[navy] (A)--(D) (B)--(C) (A)--(C) (B)--(D);
+\foreach \x/\y in {A/B,D/C}{
+ \draw[teal] (\x) to[bend left=12] (\y);
+ \draw[teal] (\x) to[bend right=12] (\y);}
+\foreach \x in {A,B,C,D}\node[fill=navy,text=white,circle,inner sep=3pt] at (\x){$\x$};
+\end{tikzpicture}\\
+\small The two double edges give each vertex a unique partner.
+\end{center}
+
+We prove a bound for general loopless multigraphs in terms of maximum degree and maximum multiplicity. For complete graphs of constant multiplicity this also gives the exact asymptotic rate. The product question is due to~\cite{colt}. See~\cite{wang} for the first five-position square.
+
+\secpage{A class from a multigraph}\label{class}
+In a product, a tuple of inputs is labeled by the tuple of answers of independently chosen functions, one per factor. On any list of queried inputs, call the distinct label rows the trace. A move at one position changes just that entry of a row. A finite nonempty table in which every row has a move at every position is a pseudocube. Dimension is the supremum of the numbers of positions on which the trace contains such a table.
+
+Take a finite loopless multigraph $G$. Give every edge $i$ a separate ordered pair of inputs, a tag and a slot. Add a color input and a constant input. The color labels include the vertices of $G$ and a separate red label $R_i$ for each edge $i$. Use the following functions.
+\begin{itemize}
+\item A blank function has zero on all tag and slot inputs and any vertex color.
+\item An occupied function uses exactly one pair $i$ with endpoints $v,w$. Use the table below for the tag, slot and color. The slot is one of the two ends of the indicated local edge. All other pairs are zero.
+\end{itemize}
+The constant is always zero. The six local edges are distinct nonzero tag labels. The end 0 is called the root. When used in pair $i$, the three colors in the table are red $R_i$, blue $v$ and green $w$.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Tag & Slot choices & Colors\\\midrule
+$a$ & $0,1$ & red, blue\\
+$b$ & $0,2$ & red, green\\
+$c$ & $1,3$ & red, green\\
+$d$ & $2,3$ & red, blue\\
+$e$ & $1,2$ & blue, green\\
+$f$ & $1,3$ & blue, green\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are $24|E(G)|+|V(G)|$ functions. The local rule is from~\cite{many}. A cycle of pairs with this rule was used in~\cite[Theorem 11]{powers}.
+
+\head{Dimension.}
+On the tag and color of a pair use $e,f$ in blue and green. A triple in a pseudocube would have to be a whole pair and the color. Entries on different pairs cannot both be nonzero, and a blank tag on a retained pair prevents a slot move. Every used tag must then have both colors and both ends, with another tag at either end within its color. This first excludes $a,b$ at the blue and green roots, then $c,d$ in red at vertices 1 and 2, then $e,f$ at 2 and 3. Thus for any graph with an edge the dimension is two.
+
+\secpage{How to use all but one of the vertex colors}\label{lower}
+Suppose $G$ has $m$ edges and $q\ge2$ vertices. Write $H(G)$ for the class on page~\pageref{class}. Use $l=m+q-1$ factors, aligning the two inputs of every edge across them. Add one position per factor using its color input and the constant in all other factors. This gives
+\[
+                  2m+l=3l-2(q-1)
+\]
+positions. Give each pair to a different factor. The remaining $q-1$ factors, called spares, are blank with distinct vertex colors. Keep all such assignments, all legal occupied rows and all distinct color choices for the spares.
+
+A spare can change its color to the missing vertex. Every occupied factor can change its color and switch the end of its local edge. At a nonroot end another tag is available, and at the red root the two tags $a,b$ are available.
+
+Consider a blue or green root with vertex color $x$. If a spare has color $x$, transfer the pair to it. Otherwise $x$ is the missing vertex and a spare has the color of the other endpoint of the pair. Transfer the pair to that spare. In either case the old owner becomes blank at its current color and the new owner uses the appropriate root tag in its own color. The resulting spares still have distinct colors. This is a move at just the joint tag.
+
+\head{Counting.}
+With fixed positions there are
+\[
+                   l!\,q\,24^m
+\]
+different rows. Choose the ordered owners of the $m$ pairs, one occupied row per pair and the distinct colors of the remaining factors. Each choice can be recovered from the joint labels.
+
+\head{The example.}
+Take the graph on page 1. There are $24\cdot8+4=196$ functions on $2\cdot8+2=18$ inputs. The color uses twelve labels and one may use the same alphabet at every input. For $l=11$ this gives 27 positions. Append one factor using a square on its own two positions, querying the constant in the other group. Thus
+\[
+                   P_{11}\ge27,\qquad P_{12}\ge29 .
+\]
+This construction only uses independence of the factors. No consistency between their colors is required of the product class itself.
+
+\secpage{How to recognize an occupied pair}\label{strip}
+Project the participating rows of a product pseudocube to a single factor on all the queried positions, keeping distinct rows. Fixing one of these marginal rows and discarding the positions where it has moves leaves a pseudocube in the other factors on the remaining positions. Indeed any joint move there keeps that marginal row. The remaining input tuples in the other factors are distinct since each can move separately.
+
+Suppose every participating marginal row has at least three moves in its projected table. A row with any nonzero ordinary entry can move only on its pair and its color. Thus both inputs of that pair and the color are queried once each and all three are movable. In particular its tag is visible. A projected row without nonzero ordinary entries will be called blank. A move at an ordinary position from a blank row must produce a visible nonzero tag of a pair having the current color as endpoint. Indeed the new row needs both inputs of that pair. There is at least one such move, so a blank row has a vertex color. This description is valid even when some original inputs are hidden by projection.
+
+\begin{lemma}\label{square}
+The square has dimension four.
+\end{lemma}
+\begin{proof}
+Two opposite constant inputs permit four positions. In a five-position cube, every participating marginal row on each side must have three or more moves by the fixing argument. Both sides include blank rows. Otherwise a single occupied pair and its color would have all three moves indefinitely, since no move directly switches between occupied pairs.
+
+A blank row needs two tag moves, so each side queries exactly two pairs and its color. Fixing a row on one pair forces the opposite side to support a pseudocube on the two positions of the unused pair. They cannot come from different pairs there. Fixing a blank row gives the same test for the two slots. If the colors coincide, the two pairs must align as unordered pairs, violating the slot test.
+
+If the colors differ, number the pair containing the opposite color as pair one on each side. The two remaining positions of pair two must match as an unordered pair. The slot test forces the first slot on each side to be the opposite color. Thus pair one has a common tag. Every second-side row on pair two occurs with a partner on pair one. Indeed a partner on pair two prevents the common tag from moving, and with a blank partner the move at the common tag gives such a partner on pair one.
+
+\clearpage
+With this partner both moves on pair two must come from the second side alone. Neither can leave that side blank, since then its slot on pair two cannot move on either side. Its marginal color move also stays on that pair. Hence the second-side rows on pair two give a three-input pseudocube, a contradiction. This is the argument of~\cite[page 11]{powers}, which works here irrespective of how the colors of the different pairs are identified.
+\end{proof}
+
+\section{Choosing the row for the upper bound}\label{choice}
+Consider an $n$-position pseudocube in $r$ copies with at least three moves at every participating marginal row. An actor will mean one factor with its current marginal row. Give each actor a support consisting of its color position, and also both positions of its pair when occupied. Count the slot even when its value is zero.
+
+Choose a joint row with the smallest number $b$ of blank actors. Among those minimize the number $b_o$ of blank actors whose color position belongs to some other support. A blank actor is private if its color position is in no other support. For a private blank, at its color position the move must be its own. Indeed an activation of another blank actor there would reduce $b$, and no occupied actor can change outside its support. The color changes preserve both minima.
+
+The supports cover all $n$ positions. Outside their union any move would have to activate a blank actor without releasing any pair, contradicting minimality. Write
+\[
+                      e=3r-2b-n\ge0
+\]
+for the number of repeated incidences, counting a position of multiplicity $m$ as $m-1$. A \emph{contact} from a blank actor is a uniquely queried tag of a pair incident to its current vertex color. It need not actually move. Each possible ordinary move of that actor is at a contact. The number of contacts from a blank is at most the degree of its color.
+
+Join two actors if their supports intersect. Let $S$ count isolated occupied actors. Let $D$ count components of just two occupied actors meeting in exactly one position. Each of these $S+D$ components must receive a contact in its support union. Otherwise freeze every other actor. None of the frozen actors has any move there at its fixed row, so all moves there persist. This gives a three-position cube in one actor or a five-position cube in two, both impossible.
+\secpage{Every isolated pair has an aligned replacement}\label{align}
+
+Call a contact of a private blank with an isolated occupied actor \emph{aligned} if the pair of the blank uses exactly the two ordinary positions of the occupied pair. The tag and slot order may be reversed. The pair is then unique for this sender and recipient.
+
+\begin{lemma}\label{switch}
+At a row attaining the two minima of page~\pageref{choice}, every isolated occupied actor has an aligned contact from a private blank.
+\end{lemma}
+\begin{proof}
+Let $i$ be isolated with tag, slot and color positions $p,q,c$. Freeze the other occupied actors and keep all entries outside these three positions fixed. The positions are disjoint from the supports of the frozen actors, which at those fixed rows cannot move there. Hence the joint moves on the three positions persist. All the original blanks have their own colors fixed since they are outside this triple.
+
+As long as $i$ is occupied, the blanks must stay blank by minimality of $b$. Thus at an occupied row on this pair both slot choices and both colors of its tag are forced by the corresponding moves. At a nonroot end another tag in the current color must be available, since a nonzero slot prevents dropping the tag.
+
+Red must occur. Otherwise only $e,f$ could be used and they fail at ends 2 and 3. In red, the path of local edges $0,1,3,2,0$ forces all four of its edges by the slot moves and the tag moves at internal vertices. In particular $a$ occurs in blue at the root.
+
+At that row a tag move must release the pair. Indeed $a$ is the only blue tag at the root and a blank cannot activate while $i$ stays occupied. At most one blank can activate when $i$ releases. If none does, take a move at $q$ immediately afterwards. This move must activate one of the original blanks since $i$ is blank and cannot activate at its own slot. Again at most one can activate.
+
+We are back at $b$ blanks, so the supports must cover the positions. Only the newly activated pair can cover $p,q$. Hence it occupies exactly those two positions. At activation its tag changed while its color stayed fixed, giving a contact at the original row. Every position has regained its old support multiplicity. The new blank $i$ is private, so minimality of $b_o$ forces the original blank that activated to be private too.
+\end{proof}
+
+\secpage{Counting by degree and edge multiplicity}\label{upper}
+Write $d$ for the maximum degree of $G$, $p$ for the maximum number of edges between two vertices, and $a=d+p+2$. Assume $a\ge6$.
+
+\begin{theorem}\label{graph}
+For $r\ge1$ put $\lambda=3r-P_r(H(G))$. Then
+\[
+        \boxed{\quad 2r\le a\lfloor\lambda/2\rfloor+
+                                      3(\lambda\bmod 2).\quad}
+\]
+In particular $\lambda\ge4r/a$.
+\end{theorem}
+\begin{proof}
+Induct on $r$ starting with zero factors. Work with a witness of size $n=P_r$. If a participating marginal row has at most two moves, page~\pageref{strip} gives $P_{r-1}\ge n-2$. Thus the loss increases by at least one, and the right side increases by at least three. In this case the inequality is strict.
+
+Otherwise take a row of the two minima. For each of the $S$ isolated occupied actors count only the aligned contacts in Lemma~\ref{switch}. For each of the $D$ double components count all contacts. No contact can count for two targets, by disjointness of the components.
+
+Consider one blank actor $j$. Let $s_j$ be the number of isolated targets for which it gives the only counted contact. For a nonprivate blank this is zero. For a private blank, change its vertex color from $x$ to some $y$ with all else fixed, as on page~\pageref{choice}. The other blanks still cannot give aligned contacts to those targets. By Lemma~\ref{switch} the same $s_j$ pairs in $j$ must supply them, since the positions of each pair are specified. The corresponding edges all join $x$ to $y$. Therefore
+\[
+                              s_j\le p.
+\]
+
+Distribute one unit from each isolated occupied actor and half a unit from each double component equally among its counted contacts. Actor $j$ receives at most
+\[
+                  s_j+\tfrac12(d-s_j)\le\tfrac12(d+p).
+\]
+Thus $S+D/2\le (d+p)b/2$.
+
+\clearpage
+Every component other than the two kinds counted, with $u$ occupied actors, uses at least $2u/3$ repeated incidences. For $u\ge3$ connectivity costs at least $u-1\ge 2u/3$, since a position of multiplicity $v$ can join at most $v$ components at cost $v-1$. For $u=1$ the component contains another actor. For $u=2$ there are at least two repeated incidences. The case $u=0$ is automatic. Hence
+\begin{align*}
+ r-b &\le S+2D+\tfrac32(e-D)\\
+     &\le \tfrac12(d+p)b+\tfrac32e,\\
+                        2r&\le ab+3e .
+\end{align*}
+Now $\lambda=2b+e$ and $a\ge6$, giving the result.
+\end{proof}
+
+\section{Why equality fails for the four-color example}\label{strict}
+Suppose $a>6$, $d>p$ and each vertex of degree $d$ has at most one neighbor joined to it by $p$ edges. Then
+\[
+                             \lambda>4r/a.
+\]
+Indeed equality would force $e=0$ and $b>0$. Every occupied actor is isolated, every blank is private and each blank must receive the full weight $(d+p)/2$. In particular its vertex color has degree $d$ and $s_j=p$.
+
+At any such row, each blank has just one alternative vertex color with the others held fixed. This is its unique neighbor joined by $p$ edges, by the proof of Theorem~\ref{graph}. The row after the move also has both minima, so the neighbor has degree $d$ too and the move back is its unique alternative. Changing other blanks cannot alter this rule. Consequently \emph{every independent combination} of the two choices at each blank is available with the same occupied actors.
+
+Fix an occupied pair. Each blank has at most one aligned pair of inputs for it. If no blank has an aligned edge incident to both its color choices, choose for each blank a color avoiding that contact. This contradicts Lemma~\ref{switch}. Thus every occupied pair needs an edge between the two choices of some blank. Each blank can supply at most $p$ of these. This gives
+\[
+                   S\le pb<\tfrac12(d+p)b=S,
+\]
+a contradiction.
+
+\secpage{The exact values and a family of rates}\label{end}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The four-color graph has $d=4$, $p=2$, $a=8$. Every vertex has exactly one neighbor of multiplicity two. Thus $3r-P_r>r/2$. This gives losses of at least six for $r=11$ and seven for $r=12$. The two witnesses on page~\pageref{lower} attain these bounds. Page~\pageref{class} proves the marginal dimension.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{spec}]
+The earlier cases are in~\cite[Corollary 2]{three}. For any class of dimension two, fixing one input to one label can leave maximum dimension either one or two. In the first case, fixing a joint position gives the upper bound $r+1$. In the second case the fixed inputs serve as anchors for $r$ disjoint squares, giving the lower bound $2r$. See~\cite[pages 5--7]{powers} for the gap argument and examples at $r,r+1,2r$. The general maximum $3r-1$ is in~\cite{many}.
+
+At $r=12$ the positive gains over $2r$ given by the earlier formulas, varying the integer parameter from 2 to 12, are
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Construction & Gains\\\midrule
+Moving windows~\cite{windows} & $1,2,3,4,6$\\
+Tags and slots~\cite{windows} & $6,8,9,10,11$\\
+Matched pairs~\cite{powers} & $4,6,7,8,9,10$\\
+Three vertex colors~\cite{three} & $4,6,7,8,9,10$\\
+Four vertex colors, Theorem~\ref{main} & $5$\\\bottomrule
+\end{tabular}
+\end{center}
+This accounts for all eleven gains.
+\end{proof}
+
+\head{Complete multigraphs.}
+Take $q\ge2$ vertices with exactly $k\ge1$ edges per unordered pair, and assume $qk\ge4$. Then $a=qk+2$. With $l=(q-1)a/2$ the construction on page~\pageref{lower} gives loss $2(q-1)=4l/a$ at $r=l$. Use independent copies of this witness and private squares on the remaining factors. Theorem~\ref{graph} gives the reverse bound at every multiple of $l$ and yields
+\[
+           \lim_{r\to\infty}\frac{P_r(H(G))}{r}=3-\frac4{qk+2}.
+\]
+
+\secpage{Checks and references}
+The proof above uses the multigraph construction from~\cite{three}. The aligned replacement argument allows any number of incoming contacts. Together with the equality argument this gives the strict upper bound at the twelfth power. The proof is written, with the following separate finite checks.
+
+\head{Marginals.}
+The Python program \texttt{search/four\_color\_pairs.py} constructs the 196 functions. It repeatedly deletes singleton lines on each of the $\binom{18}3=816$ triples of inputs and checks that every projection becomes empty. It also checks a two-input binary square.
+
+\head{The large witness.}
+The eleven-factor table has $17\,575\,417\,203\,602\,227\,200$ rows. Appending a square gives
+\[
+                     70\,301\,668\,814\,408\,908\,800
+\]
+rows on 29 positions. The program uses a local check. For each of the eight pairs, take the owner and the three blanks, in every order. Include all local rows and blank color choices. Every move of this four-factor table lifts with all seven other owners unchanged. This gives
+\[
+                        8\cdot24\cdot4\cdot4!\cdot6=110\,592
+\]
+row and position tests. The program additionally checks the independent color choices in the equality argument, and the gain arithmetic on page~\pageref{end}.
+
+\head{Scope.}
+The exact powers of this four-color example beyond the cases proved here are left open. The Lean proof of the general bound in~\cite{many} does not cover this example.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. 2024.
+\bibitem{wang} M.~Wang. \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. Preprint, December 2026.
+\bibitem{many} \emph{Sharp bounds for the DS dimension of finite products}. Companion draft, \texttt{many\_ds\_products.pdf}.
+\bibitem{powers} \emph{Powers of a single DS class}. Companion draft, \texttt{ds\_powers.pdf}.
+\bibitem{windows} \emph{Moving windows and exact delays in powers of a DS class}. Companion draft, \texttt{cycle\_windows.pdf}.
+\bibitem{three} \emph{Three colors for the spare factors in a power of a DS class}. Companion draft, \texttt{gated\_pairs.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

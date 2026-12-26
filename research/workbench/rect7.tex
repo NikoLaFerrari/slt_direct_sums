@@ -1,0 +1,16 @@
+\secpage{Arbitrary Boolean matrices inside the answers}\label{communication}
+Take two binary partial classes $F,G$ with marginal widths two and joint width three. Pad any width-three decoder to three distinct pairs at every input. Write $(e_1(x,z),e_2(x,z))$ for the excluded pair, suppressing the message. For every $D$ there is a grid such that every successful message has
+\[
+           \VC\big((e_2(x,z))_{x,z}\big)>D,\qquad
+           \VC\big((e_1(x,z))_{z,x}\big)>D.
+\]
+Indeed the full-column test of page~\pageref{square} is the excluded second bit xor the true second label. Flipping fixed columns preserves shattering. If one direction always had bounded dimension, the size-two test in that direction would supply a singleton menu on one side and we could use both labels on the other. The width would be two. Here the two samples need not coincide.
+
+\head{Monochromatic restrictions.}
+In either this result or page~\pageref{square} on finite alphabets, the matrices can contain any prescribed finite zero-one matrix on rows and columns each of a single true label, with the two labels possibly different. Take a sufficiently large shattered set and restrict it to a largest label class of columns. If each row label class had bounded dimension on those columns, the sum of their polynomial pattern bounds from page~\pageref{sampling} could not cover all patterns. A large shattered subset within one row class suffices. Extra shattered columns allow distinct rows even for repeated desired patterns.
+
+\head{Communication.}
+Even with the message and a chosen restriction public, evaluating the indicated bit given $x$ to one party and $z$ to another needs unbounded randomized communication at worst-case error $1/3$. For example take the sign matrix $J_{x,z}=(-1)^{x\cdot z}$ on binary strings of length $l$, with $N=2^l$. Its rows are orthogonal. Thus the absolute sum on $A\times B$ is at most $\sqrt{N|A||B|}$.
+
+For fixed coins a $c$-bit protocol with its output at the leaves partitions the matrix into at most $2^c$ rectangles, since each step tests one party's input. Cauchy--Schwarz bounds the correlation under uniform inputs by $\sqrt{2^c/N}$. Averaging over coins preserves the bound. Correlation at least $1/3$ forces $c\ge l-\log_2 9$. This concerns evaluating the decoder table, independently of the size of its training message.
+

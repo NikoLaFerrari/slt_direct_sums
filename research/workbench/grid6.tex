@@ -1,0 +1,29 @@
+\secpage{Three kinds of sets for the construction}\label{branches}
+A \emph{branch} occupies its own set of positions. Within a factor different branches are disjoint. The factor may make no errors, or it can use a single branch to make errors in one of the ways below. All branches in a given construction use the same rule.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Rule & $b$ & Permitted error sets on the chosen branch\\
+\midrule
+One set & 0 & A prescribed set of positions\\
+Star & 1 & A prescribed set with optionally one extra position\\
+Chain & 1 & Any one of a prescribed nested list of sets\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a star the extra position must come from a prescribed collection disjoint from the initial set. The integer $b$ will determine the second term of the dimension.
+
+\head{Realizing the rules.}
+If $w=\infty$, arbitrarily many branches with the one-set rule are available. Choose disjoint events and repeat the corresponding inputs on the desired sets. Unused positions may always use a spare event disjoint from all branches. A function in a selected event makes exactly the required errors.
+
+If $T=\infty$, then for each $N$ we can take $N$ disjoint branches each supporting a star with $N$ extra positions, or $N$ disjoint branches each supporting chains of length $N$. Indeed choose at least $2N$ disjoint events each with more than $N^2$ distinct nonempty proper subevents. In each, either $N$ form a chain or $N$ are incomparable and hence disjoint. To see this, group elements by the length of a longest chain ending there, using a finite subfamily. At least $N$ of the outer events give the same option. Take extra outer events for a spare if necessary.
+
+For stars, repeat the outer event on the initial set and use a separate child event per extra position. Keep one child unused to allow just the initial set. For chains, the differences of successive nested events are nonempty. Use the largest event on the first layer of the prescribed sets, the next on the second layer, and so on. Membership through a chosen layer gives the specified prefix. All the demands are finite, so the necessary sizes may be chosen in advance.
+
+\begin{proposition}\label{random}
+For each of the three rules, $r$ factors suffice to realize every subset of
+\[
+                  r(\log r+b\log\log r-O(1))
+\]
+positions as a union, with a fixed finite collection of branches per factor.
+\end{proposition}

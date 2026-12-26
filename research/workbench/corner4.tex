@@ -1,0 +1,51 @@
+\secpage{A pattern of any required size}\label{pattern}
+Write $[m]=\{1,\ldots,m\}$. By symmetry suppose $a\le b$ and fix an integer $b\le w\le ab$. Choose
+\[
+          m=\min\{a,\lceil\sqrt w\rceil\},\qquad
+          n=\lceil w/m\rceil,\qquad k=mn-w.
+\]
+Then $m\le a$, $n\le b$ and $0\le k<\min\{m,n\}$. Indeed $k<m$ by rounding. If $m=a<\lceil\sqrt w\rceil$ then $m\le n\le b$. Otherwise $(m-1)^2<w\le m^2$, hence $n=m$ or $n=m-1$ and $n\le m\le b$. When $n=m-1$, the strict lower bound on $w$ gives $k<m-1$.
+
+Delete an arbitrary set $\hole$ of $k$ cells from $[m]\times[n]$ and write $\ok$ for the remaining $w$ cells. For each $(u,v)\in\hole$ use the map
+\[
+                (h,l)\longmapsto
+                (\ind_{h=u},\ind_{l=v}).
+\]
+Its image on $\ok$ is contained in the three corners $00,10,01$.
+
+\begin{lemma}\label{holes}
+If a set of cells avoids having all four images under each of these maps, its size is at most $w$.
+\end{lemma}
+\begin{proof}
+The bound holds if the set is contained in $\ok$. Otherwise take a deleted cell $(u,v)$ present in the set. Its image is $11$, so the set omits a whole other part of the partition. The three sizes are $n-1$, $m-1$ and $(m-1)(n-1)$. Each is at least $k$ since now $k\ge1$.
+\end{proof}
+
+\head{Example.}
+For widths $5,5$ and target $22$, take the $5$-by-$5$ grid and delete three cells. Use three four-colorings, one per deletion. A fixed vector of three observed colors cannot contain all four images for any deletion. At most $22$ label pairs share this vector. For the lower bound we arrange that a competing decoder must give one answer on all $22$ selected cells.
+
+\begin{center}
+\begin{tikzpicture}[x=4.8mm,y=4.8mm,font=\small]
+\fill[teal!12] (0,0) rectangle (5,5);
+\foreach \x/\y in {0/4,2/2,4/1}{
+  \fill[copper!20] (\x,\y) rectangle (\x+1,\y+1);
+  \node[copper] at (\x+.5,\y+.5) {$\times$};
+}
+\foreach \i in {0,...,5}
+ \draw[navy!70] (\i,0) -- (\i,5) (0,\i) -- (5,\i);
+\draw[->,teal,thick] (6,2.5) -- (10,2.5);
+\node[navy] at (8,3.3) {test $(3,3)$};
+\fill[teal!10] (11,0) rectangle (18,5);
+\fill[copper!20] (11,3.5) rectangle (12.8,5);
+\draw[navy] (11,0) rectangle (18,5);
+\draw[navy] (11,3.5) -- (18,3.5) (12.8,0) -- (12.8,5);
+\node at (11.9,4.25) {$1$};
+\node at (15.4,4.25) {$4$};
+\node at (11.9,1.75) {$4$};
+\node at (15.4,1.75) {$16$};
+\end{tikzpicture}
+
+{\small The $22$ desired cells and the sizes of the four parts for one test.}
+\end{center}
+
+\head{No deletions.}
+The case $k=0$ uses an empty vector of colors with one possible value. We will also use this case with $(m,n)=(a,1)$ or $(1,b)$ to force the marginal widths.

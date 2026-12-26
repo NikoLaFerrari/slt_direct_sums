@@ -1,0 +1,6 @@
+Lean (version 3.51.1, commit cce7990ea86a, Release)
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+theorem ds.two_deletions : Π b : nat, (Π n : nat, Π p : ds.td.table, ds.td.serves p n b -> n <= (b + b) + bit0 (has_one.one)) /\ ((Π n : nat, Π p : ds.td.table, ds.gw.bound n (λ y : ds.gw.word, ds.td.score p y n <= b) b) /\ (ds.gw.bound ((b + b) + bit0 (has_one.one)) (λ a : ds.gw.word, ds.gw.wt a ((b + b) + bit0 (has_one.one)) <= bit0 (has_one.one)) (bit0 (has_one.one)) /\ ds.td.serves ds.td.start ((b + b) + bit0 (has_one.one)) b))
+checked 476 declarations

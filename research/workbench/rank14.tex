@@ -1,0 +1,26 @@
+\clearpage
+The projection is $k$-degenerate and both sides have at least $k$ vertices. It follows that
+\[
+                         e\le k(m+n+c-k).
+\]
+To see this, delete vertices of degree at most $k$ until one side has exactly $k$ vertices. All edges left are bounded by $k$ times the size of the other side. This argument also applies if a side first reaches $k$ by losing isolated vertices.
+
+The three inequalities give $c\ge k$ from $2e\ge2k(m+n)$ and the upper bound. But at $c=k$ the term $+c$ yields a strict contradiction.
+
+Hence every occurring first label at $X$ is exceptional, so there are at most $k$ of them. Every $X$ line thus uses more than $\ell$ second labels. It follows that every second label at $Y$ is exceptional as well, so there are at most $\ell$ of those.
+
+In the second $X,Z$ projection each $Z$ vertex has more than $\ell$ neighbors. Some $X$ vertex therefore has at most $\ell$ neighbors, by $\ell$-degeneracy. Fix this second label at $X$. Both $Y,Z$ lines now use at most $\ell$ second labels, giving a two-position rank-$k$ witness in $F$, the final contradiction.
+\end{proof}
+
+\begin{corollary}\label{twoslots}
+Suppose in each marginal there are designated sets of at most the corresponding rank many labels on each of $X,Y$. Require every row to use a designated label on at least one of these two positions. Then
+\[
+                          s\le 2k\ell-\max(k,\ell).
+\]
+This is sharp for $k,\ell\ge2$.
+\end{corollary}
+\begin{proof}
+A nondesignated label forces the opposite slot into its designated set. Apply Theorem~\ref{slots} in both orders. The construction on page~\pageref{block} attains the result with the cores as designated sets.
+\end{proof}
+
+For $k=\ell=2$, reaching seven labels on every joint line therefore requires leaving this arrangement. More precisely, for each ordered pair of positions, at least one marginal has three labels with three or more neighbors in the indicated direction, using opposite directions in the two factors. The argument does not require the two classes to coincide.

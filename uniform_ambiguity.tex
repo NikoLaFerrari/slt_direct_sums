@@ -1,0 +1,529 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={The largest ambiguity in uniform convergence under powers},
+pdfsubject={Three statistics and a sharp gap for identical curves}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}The largest ambiguity in uniform convergence under powers}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries The largest ambiguity in uniform convergence under powers\par}
+\vspace{3mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GD}{\operatorname{Gdim}}
+\newcommand{\lp}{\mathsf P}
+\newcommand{\lgp}{\mathsf G}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\SD}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bbone}{\mathbf 1}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\sd}{\sigma}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\ee}{\mathrm e}
+Knowing a whole uniform convergence curve need not determine the order of the curve for a product~\cite{ternary}. How far apart can the answers be? We obtain the sharp order for Question 2 of Hanneke, Moran and Waknine~\cite{colt} with unrestricted label alphabets.
+
+Write $U_n(C)$ for the worst expected uniform deviation of the zero-one losses at sample size $n$, and $C^r$ for the class predicting $r$ coordinates separately, with loss one if any coordinate is wrong. Define
+\[
+  \mathcal A(n,r)=
+   \sup_{\substack{U_j(C)=U_j(D)\ \text{for every } j\ge1\\ U_1(D)>0}}
+                       \frac{U_n(C^r)}{U_n(D^r)} .
+\]
+
+\begin{theorem}\label{top}
+Uniformly over positive integers $n,r$, with absolute constants,
+\[
+   \boxed{\quad\mathcal A(n,r)\asymp
+          \sqrt{\min\{\log_2(2r),\,\max(1,n/r)\}}.\quad}
+\]
+One fixed pair with three labels witnesses the lower bound. If only finite classes and finite domains are allowed in the supremum, the same order holds.
+\end{theorem}
+The lower bound uses the equal-curve construction of the companion paper~\cite{ternary}. Our main task here is the upper bound. We identify the one structural distinction that could permit a larger gap, using only two small-sample values and a large-sample coefficient of the marginal curve. The proof includes finite inequalities certified by integer arithmetic.
+\secpage{Setup and the distinction to be detected}\label{model}
+For nonempty $C\subseteq Y^X$, each labeled observation $z=(x,y)$ gives a row with entries $S_f(z)=\bbone\{f(x)=y\}$, $f\in C$. We use
+\[
+          U_n(C)=\sup_P \E \sup_{f\in C}|P_n S_f-P S_f| ,
+\]
+where $P_n$ is the empirical law of $n$ independent observations with law $P$. The complementary loss indicators give the same absolute deviations. Take the supremum over finite laws, or use ordinary measurable suprema and product integrals under the finite-law reduction in~\cite{sat}. This includes countable discrete spaces. There is no independence requirement between coordinates of a product observation.
+
+Any finite selection of concepts gives a projection of the rows. A law supported on available projected rows gives a lower bound for $U_n$ by choosing representatives. One can flip any column of such a projection, since the absolute centered deviation is unchanged. We also use the large-sample coefficient
+\[
+                        \sd(C)=\limsup_{n\to\infty}\sqrt n\, U_n(C).
+\]
+
+\head{Two alternatives.}
+Call $C$ of type $\lp$ if every two distinct functions differ everywhere. Then each row is a singleton vector $e_i$ or the zero vector, which we call a blank. The singleton rows are all available. Call $C$ of type $\lgp$ otherwise. Two functions in this case agree at some input and differ at another. On those functions the four rows $00,01,10,11$ are all available.
+
+\begin{theorem}\label{detect}
+The three numbers $U_1(C),U_2(C),\sd(C)$ determine which of the two alternatives holds.
+\end{theorem}
+
+The issue is that products of type $\lp$ stay of type $\lp$. Products of a class of type $\lgp$ can perform a separate binary choice for each copy at a private test point. An equal-curve example across the two types would give a much larger separation.
+
+\secpage{Deducing the sharp ratio}\label{rate}
+Let $d=\GD(C)$, the VC dimension of the correctness indicators. With at least two labels and $d\ge1$ the classical estimate~\cite{wang,uniform} gives, with absolute constants,
+\[
+             U_n(C)\asymp \min\{1,\sqrt{d/n}\}.
+\]
+Infinite dimension gives $U_n=1$ by a uniform law on increasingly many shattered rows. For $d=0$ the class has one function, with $U_n\asymp1/\sqrt n$ if both correct and incorrect labels are possible. A one-label space gives the identically zero curve, excluded in Theorem~\ref{top}.
+
+\head{Dimension of the product.}
+A nonsingleton of type $\lp$ has $d=1$ in every power. If $C$ has type $\lgp$, then $d\ge1$, and for finite $d$,
+\[
+                 \tfrac12 rd\le \GD(C^r)\le C_0rd\log_2(2r).
+\]
+For the lower bound use a shattered list of $d$ points, keep the first correct and place the other $d-1$ on separate positions for each factor. Fill inactive coordinates from the first point. For $d=1$ use one disagreement input per factor with the agreement input elsewhere. For the upper bound, shattering $s\ge d$ positions requires $2^s\le (es/d)^{rd}$ by the marginal VC growth bound, since the product's errors are unions of the marginal error sets. This implies the stated upper bound.
+
+\begin{proof}[Upper bound in Theorem~\ref{top}]
+By Theorem~\ref{detect} both classes have the same type. The type $\lp$ ratio is bounded by an absolute constant. In type $\lgp$, equal curves make the two dimensions comparable by the classical estimate, or both infinite. In the finite case the ratio is at most an absolute constant times
+\[
+         \frac{\min\{1,\sqrt{rd\log_2(2r)/n}\}}
+              {\min\{1,\sqrt{rd/n}\}}
+          \le\sqrt{\min\{\log_2(2r),\max(1,n/r)\}} .
+\]
+This proves the upper bound.
+\end{proof}
+
+\secpage{Sharpness and prediction from the curve}\label{lower}
+\begin{proof}[Lower bound in Theorem~\ref{top}]
+The ternary construction~\cite{ternary} gives a fixed pair with identical entire marginal curves. In the order of the numerator and denominator here, their product rates are
+\[
+  U_n(C^r)\asymp\min\{1,\sqrt{r\log_2(2r)/n}\},\qquad
+  U_n(D^r)\asymp\min\{1,\sqrt{r/n}\}.
+\]
+Their ratio attains the stated order. The finite form of the construction works simultaneously for every $n$ and $1\le r\le R$ with constants independent of $R$, using a different pair for each required range. For the finite supremum take $R\ge r$.
+\end{proof}
+
+A single finite pair cannot realize an unbounded ratio along increasing powers. The power dimension of a fixed finite class is at most $r\log_2|C|$ by counting hypotheses, and the lower bound in type $\lgp$ is linear. The matching finite supremum permits the pair to depend on $r$.
+
+\head{Optimal multiplicative estimation.}
+Suppose an estimate may only use the marginal curve, $n$ and $r$, and its error factor is the larger of estimate divided by truth and truth divided by estimate. For positive curves the smallest worst-case factor has order
+\[
+                 \big(\min\{\log_2(2r),\max(1,n/r)\}\big)^{1/4}.
+\]
+Two possibilities at ratio $A$ force an error factor at least $\sqrt A$. Conversely use Theorem~\ref{detect}. In type $\lp$ use $n^{-1/2}$ and at infinite coefficient use one. In the remaining case $\sd^2\asymp d$. Put $v=\sd\sqrt{r/n}$. Use the geometric mean of
+\[
+                         \min(1,v),\qquad
+                         \min(1,v\sqrt{\log_2(2r)}).
+\]
+The two-sided bounds on page~\pageref{rate} prove the guarantee. The assertion concerns information in the curve. It presumes exact values and places no running time bound on the estimator.
+
+\secpage{A test using three statistics}\label{test}
+Put $A_m$ equal to the maximum of
+\[
+         \E\|Z\|_\infty,\qquad
+         Z\sim N\big(0,\SD(p)-pp^{\mathsf T}\big)
+\]
+over $m$-vectors $p\ge0$ of sum at most one. These are the possible limiting deviations for $m$ singleton cells and an optional blank. The maximum exists by continuity on a compact set.
+
+\head{Decision rule.}
+The zero curve has type $\lp$. For any positive curve with $\sd>16/25$ declare $\lgp$. Otherwise declare $\lp$ precisely at the following entries.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$U_1$ & Further requirement\\\midrule
+$1/2$ & None\\
+$4/7$ & $U_2\le2/5$\\
+$2/3$ or $3/4$ & $U_2\le23/50$\\
+$1-1/m$, integer $m\ge5$ & $\sd\le A_m$\\
+$1$ & $U_2\le14/27$\\\bottomrule
+\end{tabular}
+\end{center}
+
+We prove the rule in three steps. First compute the small-sample restrictions on singleton cells. Next show that the coefficient for any number of singleton cells is below $16/25$. Four particular configurations of rows exceed this threshold. Finally reduce all other classes of type $\lgp$ to a small list, including one case in which a row supported on two columns strictly increases the optimal Gaussian value.
+
+A distinction between a blank and an additional observed cell matters in the calculations. The former can be chosen by the law but contributes no coordinate to the supremum. Adding a coordinate to record that cell only increases the deviation.
+
+\secpage{Exactly one observation}\label{first}
+\begin{lemma}\label{uone}
+For any $m$ concepts the first value is at most $1-1/m$ if $m\ge3$ is finite and at most $4/7$ if $m=2$. In type $\lp$, the value is exactly $1-1/m$ for $m\ge3$, with value one at infinity. With two concepts of type $\lp$ the value is $4/7$ in the presence of a blank and $1/2$ otherwise. Every class of type $\lgp$ has $U_1\ge4/7$.
+\end{lemma}
+\begin{proof}
+Fix a row law. Flip columns so their probabilities $p_i$ of a one are at most $1/2$. Assign each nonzero row to a one of smallest $p_i$ there, and let $w_i$ be the assigned masses. Put $x=1-\sum_i w_i$, the mass left on the zero row. Since the assigned one witnesses a largest absolute deviation, the deficit from one in expected deviation is
+\[
+           \sum_i w_i p_i+x(1-\max_i p_i), \qquad w_i\le p_i .
+\]
+This is at least $(1-x)^2/m+x/2\ge1/m$ for $m\ge4$.
+
+For $m=2,3$ let $p_j$ be maximal and $y=w_j$. The deficit is at least
+\[
+                (y-x)p_j+x+(1-x-y)^2/(m-1).
+\]
+If $y\le x$ substitute $1/2$ for $p_j$. Completing the square in $x+y$ gives $7/16$ for $m=2$ and $3/8$ for $m=3$ as lower bounds. If $y\ge x$ substitute $y$ for $p_j$. The quadratic for $m=2$ has minimum $3/7$ at $(x,y)=(2/7,3/7)$. For $m=3$ it is $1/3+x^2/2+3(y-1/3)^2/2$.
+
+Uniform mass on the singleton rows attains $1-1/m$. For infinitely many use arbitrarily many such rows. Masses $(2,2,3)/7$ on $00,10,01$ attain $4/7$ on two columns. Two singleton rows alone give just one event and its complement, hence $1/2$. The full square in type $\lgp$ proves the last assertion.
+\end{proof}
+
+\secpage{Two observations and small alphabets of cells}\label{two}
+\begin{lemma}\label{utwo}
+On at most two singleton cells and a blank the second value is at most $2/5$. On at most four singleton cells and a blank it is at most $23/50$. Two projected row configurations have the following lower bounds.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Rows & Weights before normalization & Expected deviation\\\midrule
+$00,01,10,11$ & $1,2,1,2$ & $11/27>2/5$\\
+$100,010,001,110$ & $27,27,30,16$ & $230727/500000>23/50$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+\begin{proof}
+The lower bounds are direct sums over ordered pairs. For the upper bounds with $m=2,4$ order the real cells by decreasing mass and append a blank. The simplex of laws has vertices the all-blank law and the uniform laws on the first $j$ cells, $1\le j\le m$. Indeed the barycentric weights besides the blank are $j(p_j-p_{j+1})$ with $p_{m+1}=0$ in this difference.
+
+For rows $i,j$, including the blank, set
+\[
+ L_{ij}(p)=\max_{1\le k\le m}|(\bbone_{k=i}+\bbone_{k=j})/2-p_k|,
+ \qquad T(A,B,C)=\sum_{i,j}A_i B_j L_{ij}(C).
+\]
+On a simplex with vertices $v_i$ and $p=\sum_i z_i v_i$, convexity of $L_{ij}$ gives
+\[
+     T(p,p,p)\le\sum_{i,j,k}z_i z_j z_k T(v_i,v_j,v_k).
+\]
+It suffices that every cyclic average of three vertex terms is below the desired bound, allowing equality and repeated vertices.
+
+Bisect a longest Euclidean edge whenever the test fails, replacing each endpoint in turn by the midpoint. The children cover their parent. The exact checks stop at $13$ leaves of depth at most $5$ for two cells, and $50$ leaves of depth at most $9$ for four. The arithmetic is specified on page~\pageref{certtwo}.
+\end{proof}
+
+\secpage{Two observations with arbitrarily many cells}\label{twoinf}
+\begin{lemma}\label{udust}
+In type $\lp$, $U_2\le14/27$. The bound is attained as a supremum with infinitely many names.
+\end{lemma}
+\begin{proof}
+Consider finite laws. A blank can be treated as an extra cell for the upper bound. Sort the masses $p_1\ge p_2\ge\cdots$, padding with zeros, and put $p=p_1$. With two draws from cell $i$ the score is $1-p_i$.
+
+If $p>1/2$, a draw each from cells $1,j$ gives $1/2-p_j$, and two distinct cells outside the first give $p$. Summation yields
+\[
+       2p(1-p)-(3p-1)\sum_{j>1}p_j^2-\sum_{j>1}p_j^3\le1/2 .
+\]
+If $p\le1/2$, the expected score minus $1/2$ is
+\begin{equation}\label{excess}
+ \sum_i p_i^2(1/2-p_i)
+    -2\sum_{i<j}p_ip_j\min\left(p_j,\tfrac12-\max_{k\ne i,j}p_k\right).
+\end{equation}
+We will bound this by $1/54$.
+
+First suppose $p_2+p_3>1/2$. Among the first three indices all the minima in the second sum equal $1/2$ minus the third mass. Write $S,Q,R$ for the elementary symmetric sums of degrees $1,2,3$ in the first three masses. Their internal contribution to~\eqref{excess} is
+\[
+       \tfrac12 S^2-S^3+(3S-2)Q+3R
+              \le S^2(S/9-1/6)<0 ,
+\]
+using $S>3/4$, $Q\le S^2/3$ and $R\le S^3/27$. The tail adds at most $(1-S)/16<1/54$ by $x(1/2-x)\le1/16$.
+
+Now suppose $p_2+p_3\le1/2$ and $p\ge1/4$. The cross terms with the first mass subtract $2p\sum_{j>1}p_j^2$, which covers all the positive tail terms. The remaining $p^2(1/2-p)$ is at most $1/54$.
+\end{proof}
+
+\secpage{The small cells and one additional row}\label{tail}
+\begin{proof}[Completion of Lemma~\ref{udust}]
+If $p\le1/4$ every minimum in~\eqref{excess} is $p_j$. Put $A_j=\sum_{i<j}p_i$. Our expression is
+\[
+                      \sum_j p_j^2(1/2-p_j-2A_j).
+\]
+Keep only its positive terms. They form an initial segment since $p_j+2A_j$ is nondecreasing. Their total cell mass $v$ is at most $1/3$. For a single term this follows from $p\le1/4$. Otherwise the last included cell has mass at most $\min(A_j,1/2-2A_j)$, giving $v\le1/3$.
+
+Combining the first two masses $x,y$ into one in this sum increases its value by $xy(1-3x-y)\ge0$, because $x+y\le1/3$. Repeat until one term remains. This gives at most $v^2(1/2-v)\le1/54$, as required. With one mass $1/3$ and the remaining $2/3$ split equally among arbitrarily many cells,~\eqref{excess} tends to $1/54$.
+\end{proof}
+
+\head{A strict improvement with one row supported on a pair.}
+Suppose all singleton rows and $e_1+e_2$ are available on arbitrarily long projections. Give masses $\eps=1/15$ to each of $e_1,e_2$, mass $c=4/15$ to $e_1+e_2$ and divide the rest equally among many other singleton rows. Write $p=c+\eps=1/3$. The limiting excess over $1/2$ is
+\[
+                  (2p^2-c^2)(1/2-p)-2\eps^2 p=1/45 .
+\]
+Indeed two draws both hitting one of the first two columns give $1-p$, and the two different singleton rows on those columns give $1/2-p$. A draw in a small cell yields a score tending to $1/2$, apart from repetitions in the same small cell, of vanishing probability. Thus $U_2$ exceeds $14/27$ in this configuration.
+
+\secpage{From counts to normal vectors}\label{normal}
+For a law on finitely many projected rows let $X$ be the row vector with that law and let $Z$ be centered Gaussian with covariance $\var X$. The multivariate central limit theorem gives convergence of the expected supremum on those columns, after multiplication by $\sqrt n$, to $\E\|Z\|_\infty$. The second moments are uniformly bounded. Hence any such Gaussian value is a lower bound for $\sd$.
+
+For singleton cells with a blank allowed, $\var X=\SD(p)-pp^{\mathsf T}$ with $\sum_i p_i\le1$. With $m$ fixed, the largest possible limiting value is $A_m$ as on page~\pageref{test}. The upper bound is uniform over laws. Take any sequence of nearly maximizing laws and extract a convergent subsequence of their probability vectors. The normalized sums converge to the Gaussian with the limiting covariance, for instance by expanding the characteristic function of the centered bounded summand at scale $n^{-1/2}$. The second moment bound still holds. This argument also works when some limiting probabilities vanish.
+
+\head{Unbounded numbers of cells.}
+For each $n$ use a finite law, allowing the number of cells to depend on $n$. Order the singleton cell masses in decreasing order. For the cell counts $N_i$, put $Y_i=(N_i-np_i)/\sqrt n$. The binomial fourth moment gives
+\[
+   \E\max_{i>K}|Y_i|
+        \le \left(\sum_{i>K}\E Y_i^4\right)^{1/4}
+        \le (1/n+3/K)^{1/4}.
+\]
+Indeed $\E Y_i^4\le p_i/n+3p_i^2$ and $p_{K+1}\le1/K$. Treat the tail as a blank for the maximum over the first $K$ entries. First send $n$ to infinity for fixed $K$ and then let $K$ increase.
+
+Consequently any bound for all $A_m$ is an upper bound for $\sd$ in every class of type $\lp$. The next pages establish $A_m<0.63632$ with a uniform strict margin, and find four small configurations with Gaussian value above $0.64$.
+
+\secpage{A common upper bound for singleton cells}\label{gaussup}
+Let $F(y)=\PP\{|N(0,1)|\le y\}$ and $L(y)=-\log F(y)$ for $y>0$. Put
+\[
+           V(z)=F(4z/\sqrt3)^4,\qquad
+           g(v)=1-v+v\log v,\quad g(0)=1.
+\]
+Write $s_i=\sqrt{p_i(1-p_i)}$ and ignore zero variances. By the Gaussian rectangle inequality of \v Sid\'ak~\cite{sidak},
+\[
+         \PP\{\|Z\|_\infty\le z\}\ge\prod_i F(z/s_i).
+\]
+The covariance may be singular, by a limit from positive definite covariances. At $z>0$ the tangent line to the concave function $x\mapsto1-e^{-x}$ at $-\log V(z)$ gives
+\[
+      1-\prod_i F(z/s_i)
+                \le g(V(z))+V(z)\sum_i L(z/s_i).
+\]
+Here the tangent is fixed in advance and independent of $m,p$.
+
+Set $t_i=\sqrt{p_i/(1-p_i)}$. Substituting $z=s_i y$ in the cell integrals yields
+\[
+   \E\|Z\|_\infty\le C+\sum_i p_i R(t_i),\qquad C=\int_0^\infty g(V(z))\,dz,
+\]
+\[
+    R(t)=\frac1t\int_0^\infty F(c(t)y)^4 L(y)\,dy,\qquad
+                   c(t)=\frac{4t}{\sqrt3(1+t^2)}.
+\]
+For $t>1$ we have $R(t)\le R(1/t)$. Since $\sum_i p_i\le1$, we need only one constant and one scalar supremum.
+
+\begin{lemma}\label{gausshi}
+We have $C<0.4282852$ and $\sup_{t>0}R(t)<0.2080308$. In particular $A_m\le0.636316$ for every $m$.
+\end{lemma}
+The finite bounds with explicit remainder estimates are given on pages~\pageref{tangent}--\pageref{elementary}.
+
+\secpage{Four configurations above the bound}\label{gausslow}
+\begin{lemma}\label{smallpatterns}
+If the rows on some projection contain any one of the following lists, then $\sd>16/25$. The indicated laws give the stated strict lower bounds on the Gaussian expectation.
+\end{lemma}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}clll@{}}
+\toprule
+& Rows & Relative masses & Lower bound\\\midrule
+I & $111,100,010,001$ & $1,1,1,1$ & $0.6618$\\
+II & $111,000,100,011,010,101$ & $1,1,1,1,1,1$ & $0.6418$\\
+III & $1100,1010,0100,0010,0001$ & $7,7,5,5,8$ & $0.6435$\\
+IV & $1000,0100,0010,0001,1100,0011$ & $3,3,3,3,4,4$ & $0.6467$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+For each row law compute its covariance $C_X=B B^{\mathsf T}$ with $d$ columns in $B$, taking $d$ the rank. These ranks in order are $3,3,3,4$. For a standard $d$-dimensional normal $G$, consider $\E\|B G\|_\infty$. Write $v_j(y)$ for a $d$-vector with entry $j$ equal to one and the other entries given by $y\in[-1,1]^{d-1}$ in a fixed order.
+
+Partition according to the index and sign of the largest absolute coordinate of $G$. On the positive part write $G=s v_j(y)$ with $s>0$. The negative part contributes equally. The Jacobian is $s^{d-1}$. Integrating first in $s$ gives the expectation
+\[
+     c_d\sum_{j=1}^d\int_{[-1,1]^{d-1}}
+                 \frac{\|Bv_j(y)\|_\infty}{(1+\|y\|_2^2)^{(d+1)/2}}\,dy,
+\]
+where $c_3=\sqrt2/\pi^{3/2}$ and $c_4=3c_3/4$. The grid estimate on page~\pageref{cones} gives the stated values. Apply page~\pageref{normal}.
+\end{proof}
+
+\secpage{Why one extra agreement can matter}\label{extra}
+A special case remains when all singleton rows are present but only one pair can agree. In finite dimension we need a strict comparison to the optimum with a blank.
+
+\begin{lemma}\label{strict}
+For $m\ge3$, the rows $0,e_1,\ldots,e_m,e_1+e_2$ admit a law with Gaussian value strictly greater than $A_m$.
+\end{lemma}
+\begin{proof}
+Choose an optimizer $p$ for $A_m$. At least three cells have positive mass. With at most two and total mass $s$, the identity $\max(|x|,|y|)=(|x+y|+|x-y|)/2$ bounds the expectation above by
+\[
+     \frac{\sqrt{2/\pi}}2\big(\sqrt{s(1-s)}+\sqrt s\big)
+           \le\frac{\sqrt{2/\pi}}2\frac{3\sqrt3}{4}.
+\]
+Three equal cells already give $1/\sqrt\pi$, since the three centered entries sum to zero and their largest absolute value is half the sum of their absolute values.
+
+Relabel to make the first two cells positive and discard zero coordinates. Move mass $u$ from each of $e_1,e_2$ to $0$ and $e_1+e_2$, adding $u$ at each destination. This preserves $p$ and changes the covariance to
+\[
+       \Sigma_u=\SD(p)-pp^{\mathsf T}
+                    +u(e_1 e_2^{\mathsf T}+e_2 e_1^{\mathsf T}).
+\]
+It is positive definite on the active coordinates for all sufficiently small $u>0$, since the blank and every active singleton have positive probability there.
+
+For $Z_u\sim N(0,\Sigma_u)$ let $B_u(t;x,y)$ be the density of its first two coordinates at $(x,y)$ times the conditional probability of all the remaining coordinates lying in $[-t,t]$. We will show that the derivative of $\E\|Z_u\|_\infty$ is positive near zero.
+\end{proof}
+
+\secpage{The sign of the change in Gaussian risk}\label{derivative}
+\begin{proof}[Completion of Lemma~\ref{strict}]
+For $u>0$ differentiation of the Gaussian density in $u$ gives its mixed derivative in the first two coordinates. This follows by differentiation of the density formula or of its Fourier transform. Integrate over the centered box, use central symmetry at the four corners in the first two variables and then integrate over the threshold. This yields
+\[
+   \frac{d}{du}\E\|Z_u\|_\infty
+        =2\int_0^\infty\big(B_u(t;t,-t)-B_u(t;t,t)\big)\,dt .
+\]
+The density differentiation on a finite box is ordinary. For integration over $t$ the boundary terms are dominated by $C e^{-c t^2}$ uniformly down to $u=0$, since the first two coordinates have a positive definite covariance even at zero. This uses the third active cell.
+
+For fixed $t>0$ both boundary terms converge as $u\downarrow0$. The conditional normal means and covariances are continuous. Even in the case of three positive cells and no blank, the remaining coordinate at $u=0$ is fixed at $0$ or $-2t$, away from the boundary. Otherwise the remaining active coordinates have positive conditional variances.
+
+At zero one can obtain the law by conditioning independent centered normals of variances $p_i$, and one extra variable of variance $1-\sum p_i$ if positive, to have sum zero. This gives the covariance $\Sigma_0$ by Gaussian conditioning. The first two unconditioned densities have the same product at the two corners. The remaining factor in $B_0$ is proportional to a convolution at $0$ in the first case and at $2t$ in the second. Its factors are centered normal densities restricted to $[-t,t]$ for the remaining active cells and the unrestricted blank density if present.
+
+This convolution is strictly larger at zero. Write the densities as integrals of indicators of centered intervals. Convolutions of those indicators are even and nonincreasing on $[0,\infty)$ by iterating the interval overlap formula. For a positive measure of choices the sum of their radii is below $2t$ and each radius is positive, giving strict inequality. Thus the limit of the derivative is positive. Continuity at zero proves the lemma.
+\end{proof}
+
+\secpage{Reducing all possible rows to a few cases}\label{reduce}
+We prove the decision rule on page~\pageref{test}. Every class of type $\lp$ passes it by the singleton bounds above. For a one-function class with at least two labels, the first value is $1/2$. Suppose now that two distinct concepts agree somewhere, so $U_1\ge4/7$.
+
+\head{Three concepts agreeing at one input.}
+On these three columns, rows $111,000$ occur. If any input separates all three we get configuration I. Otherwise at least two different nonconstant binary partitions occur, since the functions are distinct. These give configuration II up to renaming. In both cases $\sd>16/25$.
+
+Henceforth every label class at a fixed input has size at most two. Draw a graph on the concepts with an edge whenever two can agree. An edge $\{v,a\}$ is witnessed by an input at which the two have their own common label. Edges occurring at one input form a matching.
+
+\head{Five or more concepts and two incident edges.}
+Let $\{v,a\}$ be witnessed at $x$ and $\{v,b\}$ at $y$. Choose a fourth vertex $c$ outside $\{v,a,b\}$ avoiding the mate of $b$ at $x$ and the mate of $a$ at $y$, when present. Projection on $(v,a,b,c)$ gives the two pair rows and the three singleton rows at $a,b,c$, hence configuration III.
+
+If no such $c$ exists there are exactly five vertices. The two excluded mates $b'$ at $x$ and $a'$ at $y$ are distinct and outside $\{v,a,b\}$. Now use the projection $(a,v,a',b')$ on the same inputs. Its two required edges are present. At $x$ the last two columns have singleton rows in the projection, and at $y$ the second column does too. This is again III.
+
+\head{Disjoint edges.}
+If the graph is a matching, every singleton row occurs, since a vertex must differ from its possible sole mate at some input. Two disjoint edges give configuration IV. This leaves an isolated edge and the cases with at most four concepts.
+
+\secpage{Completing the distinction}\label{finish}
+\head{Just one edge, at least five concepts.}
+If the class is infinite then $U_1=1$ from the singleton rows, and the computation on page~\pageref{tail} gives $U_2>14/27$. If its size is $m<\infty$ the singleton rows and Lemma~\ref{uone} give $U_1=1-1/m$. A separating input for the edge must separate all $m$ concepts, so there are at least $m$ labels. A blank is therefore available at an input witnessing the edge. Lemma~\ref{strict} yields $\sd>A_m$.
+
+\head{Two, three or four concepts.}
+Two give the full square, so $U_1=4/7$ and $U_2\ge11/27$. With three or four, project onto three containing an agreeing pair. If they can all be separated at one input, or all three nonconstant binary partitions occur, we have $100,010,001,110$ up to permutation. Then $U_2>23/50$ and $U_1\le3/4$, excluding every applicable row in the test.
+
+Otherwise just two binary partitions occur on this triple, giving
+\[
+                            110,\ 001,\ 101,\ 010 .
+\]
+With at least three labels the projection also has $000$ at either input. Flip the first column. The resulting list again contains the three singleton rows and a pair.
+
+With two labels and three concepts the last two columns in the display are complementary, so the deviations reduce to those of the full square. With four concepts and two labels, every input is a partition into two pairs, since no three may agree. Each of the three possible partitions restricts to a different split of the projected triple. Thus only two partitions occur. The four functions then form two complementary pairs, with one function from each giving the full square. In either case $U_1=4/7$, $U_2\ge11/27$.
+
+This exhausts the alternatives. With the finite bounds verified below, the rule on page~\pageref{test} proves Theorem~\ref{detect}.
+
+\secpage{Arithmetic for the two-observation calculation}\label{certtwo}
+The following pages specify the finite checks used in the proof. The reference implementation is \texttt{search/uniform\_ambiguity.py}. It uses only integers and rational numbers, including enclosing intervals for normal probabilities.
+
+\head{The two small simplices.}
+For each $m=2,4$ let $d$ start at the least common multiple of $1,\ldots,m$. Use integer rows for the simplex vertices on page~\pageref{two}, multiplying each by $d$. Start with the all-blank vertex, followed by uniform laws on the first $j$ cells in increasing order of $j$. For any three scaled vertices $A,B,C$ compute
+\[
+     Q(A,B,C)=\sum_{i,j=1}^{m+1} A_i B_j
+        \max_{1\le k\le m}|d(\bbone_{k=i}+\bbone_{k=j})-2C_k|.
+\]
+This is $2d^3 T(A/d,B/d,C/d)$. The following recursive test uses bound $b_m$.
+\begin{verbatim}
+Check(V,d)
+  for each vertex triple A,B,C with repetition
+    if Q(A,B,C)+Q(B,C,A)+Q(C,A,B) > 6*d^3*b_m
+      choose a longest edge i,j of V
+      for k in {i,j}
+        W = 2*V
+        W[k] = V[i]+V[j]
+        Check(W,2*d)
+      return
+  accept this leaf
+\end{verbatim}
+Ties for longest edge use the lexicographically first index pair. At a given depth denominators are equal. The order of examining the vertex triples does not matter. The exact results are
+\[
+\begin{array}{c|ccc}
+        m & b_m &\text{accepted leaves}&\text{greatest depth}\\\hline
+        2 & 2/5   &13&5\\
+        4 & 23/50 &50&9
+\end{array}
+\]
+The two lower bounds from page~\pageref{two} can also be evaluated using $Q$ after substituting the specified rows for the singleton and blank entries.
+
+\secpage{Scalar integral bounds for the Gaussian upper estimate}\label{tangent}
+We give details of Lemma~\ref{gausshi}. Use $N=4096$, $M=512$. The function $g$ on page~\pageref{gaussup} decreases on $[0,1]$. Thus
+\[
+ C\le\frac{\sqrt3}{4}
+        \left(\frac1N\sum_{j=0}^{8N-1}g(F(j/N)^4)+10^{-12}\right).
+\]
+For $y\ge1$ we have $1-F(y)\le e^{-y^2/2}$ by integrating the normal density and $L(y)\le2e^{-y^2/2}$ since $F(1)>1/2$. This last inequality also follows from integrating $1-x^2/2$ on $[0,1]$ in the density formula. Use $g(F^4)\le1-F^4\le4(1-F)$ and $\int_8^\infty e^{-y^2/2}\,dy\le e^{-32}/8$ for both tail allowances here.
+
+When $0<t\le1/100$, $F(c(t)y)\le3ty$. We have $L(y)\le3/y$ on $0<y\le1$ by $F(y)\ge y/3$. The large-$y$ bound above now gives $\int_0^\infty y^4L(y)\,dy<9$ using the fourth normal moment. Consequently $R(t)\le 81\cdot9\,t^3<1/1000$ in this interval.
+
+Cover the rest of $[1/100,1]$ by intervals $[l,h]$ starting at $1/100$, with
+\[
+                    h=\min(1,10^{-6}\lfloor10^6\cdot 201l/200\rfloor).
+\]
+Continue at the previous endpoint. There are $926$ intervals. For $l\le t\le h$,
+\[
+ R(t)\le\frac1l\left(\frac{61}{M^4}+10^{-12}+
+      \frac1M\sum_{j=1}^{8M-1}
+            F\big(c(h)(j+1)/M\big)^4 L(j/M)\right).
+\]
+Here $c$ is increasing on $[0,1]$, $L$ is decreasing and $F$ increasing. For the omitted first mesh interval integrate $(3y)^4(3/y)$. All evaluations use outward bounds, specified next.
+
+\secpage{Enclosing the elementary functions}\label{elementary}
+Use a table at $j/N$ up to $10$. In the preceding upper sum round the argument of $F$ upward to the next grid point, using $4/\sqrt3<2.309402$. For $C$ use $\sqrt3/4<0.433013$.
+
+\head{Normal density.}
+For $v=1/(2N^2)$ start $q=e^{-v}$ between $1-v$ and $1-v+v^2/2$. Obtain the successive values $q^{j^2}$ by multiplication by the odd powers $q^{2j+1}$, themselves updated by multiplying by $q^2$. Round products outward on scale $10^{28}$. This gives the density factor $e^{-x^2/2}$ before the half-normal normalizing constant. Its second derivative has absolute value at most one. For the integral through $j/N$ use the trapezoidal sum with error $j/(12N^3)$ and $0.79788455<\sqrt{2/\pi}<0.79788457$. Store enclosures on scale $10^{16}$, clipping upper endpoints to one.
+
+\head{Logarithms.}
+Double a positive input to $[1/2,1]$, adding the corresponding multiples of $\log 2$ to the negative logarithm. For $x$ in this interval put $z=(1-x)/(1+x)$. Then
+\[
+  0\le -\log x-2\sum_{j=0}^{13}\frac{z^{2j+1}}{2j+1}
+                   \le\frac{3}{29\cdot 3^{29}} .
+\]
+Use the same formula at $x=1/2$ for $\log 2$ and round outward on scale $10^{16}$. At $g(0)$ use one directly. For the bounds on $\pi$ use ten terms and the next-term error of the arctangent series in $16\arctan(1/5)-4\arctan(1/239)$.
+
+The resulting upper sums for $C$ and the largest $R$ interval are strictly below $4282852/10^7$ and $2080308/10^7$. All signs of approximation can be checked in the functions \texttt{cdf\_bounds}, \texttt{neglog} and \texttt{upper}. This proves Lemma~\ref{gausshi}.
+
+\secpage{Bounds on the Gaussian cone integrals}\label{cones}
+For the integrand on page~\pageref{gausslow} write
+\[
+      H(y)=\|B v_j(y)\|_\infty,\qquad
+      G(y)=(1+\|y\|_2^2)^{-(d+1)/2}.
+\]
+Divide each axis into $M$ equal parts. For a small cube of center $z$ and half-side $1/M$ the average of $HG$ is at least
+\[
+ \frac{H(z)}{(1+\|z\|_2^2+(d-1)/(3M^2))^{(d+1)/2}}
+                         -\frac{(d-1)(d+1)}{2M^2}.
+\]
+Indeed $H$ is convex and has Lipschitz constant at most $1/2$ because each row of $B$ has squared length the variance of a bit. The gradient norm of $G$ is at most $d+1$. Expand the product around $H(z)$ and $G(z)$. The mean of $(H-H(z))G(z)$ is nonnegative, and the product of differences is bounded in absolute value by the displayed error. Jensen on $G$ as a function of $\|y\|_2^2$ proves the first term.
+
+For the rational covariance matrix take successive positive diagonal pivots $v$, subtracting the outer product of the pivot column with itself divided by $v$. Each column of the real factor $B$ is a pivot column divided by $\sqrt v$. Zero residual diagonals can be skipped. Use integer square roots to approximate entries toward zero on scale $10^{10}$, subtracting $d/10^{10}$ from the final mean for the error in $H$. Round remaining square roots and cell contributions downward. The table gives lower bounds after accounting for the errors and multiplying by volume and $c_d$.
+\[
+ \begin{array}{c|rrr}
+          &d&M&\text{lower bound}\\\hline
+   \mathrm{I}&3&96 &0.661820\\
+   \mathrm{II}&3&128 &0.641878\\
+   \mathrm{III}&3&128&0.643597\\
+   \mathrm{IV}&4&80&0.646768
+ \end{array}
+\]
+In each case this is strictly above $16/25$. This finishes the finite inequalities used by the decision rule.
+
+\secpage{What the conclusion uses}\label{checks}
+\head{Two-sided result.}
+The classification and the upper bound in this paper are independent of any proposed pair witnessing a large difference in rates. The lower bound in Theorem~\ref{top} uses the equal-curve theorem in~\cite{ternary}. Its parameters controlling the dimension are existential. Small examples alone would not ensure equality of the marginal curves for arbitrarily large samples.
+
+The threshold $16/25$ is an intermediate separator. We have not optimized the supremum of the Gaussian coefficient over all singleton experiments. Nor do we assert that these three marginal statistics recover the star number or the exact product dimension.
+
+\head{Reproduction.}
+Run the following command at the project root.
+\begin{verbatim}
+python3 -B search/uniform_ambiguity.py
+\end{verbatim}
+The simplex and integration inequalities are computer-assisted parts of the proof. The script also checks the two-input projections of page~\pageref{reduce} for pairs of partitions on five through eight vertices. This last finite test is supplementary. The written proof covers all sizes. The code uses the Python standard library and has no simulation step.
+
+\begingroup\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, PMLR 247. Question 2.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint. Theorem 4.1.
+\bibitem{sidak} Z.~\v Sid\'ak.
+\href{https://www.math.toronto.edu/mccann/assignments/477/Sidak67.pdf}{Rectangular confidence regions for the means of multivariate normal distributions}. Journal of the American Statistical Association 62 (1967), 626--633.
+\bibitem{sat} Companion paper. \emph{When is the uniform convergence curve equal to one?} File \texttt{uniform\_saturation.pdf}.
+\bibitem{uniform} Companion paper. \emph{Uniform convergence of powers and the star number}. File \texttt{uniform\_powers.pdf}.
+\bibitem{ternary} Companion paper. \emph{Three labels suffice to hide the uniform convergence rate of a product}. File \texttt{ternary\_separation.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

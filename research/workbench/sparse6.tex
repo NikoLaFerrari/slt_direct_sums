@@ -1,0 +1,25 @@
+\secpage{Local covers for the selected families}
+Fix one track of alphabet size $b$. For a realized sample on distinct inputs let its \emph{error graph} have the positive (nonzero) labeled inputs as vertices, with an arc from $x$ to $z\ne x$ if $\lambda(x,z)$ differs from the observed label at $z$.
+
+\begin{lemma}\label{local}
+The cutoff $L$ in Lemma~\ref{sparse} can be chosen so that for every track, and every set of $u$ inputs on that track, the selected partial concepts have a single-label cover of size at most
+\[
+                            1+(b-1+\delta)u .
+\]
+On each realizable sample, either one record or a default state predicts all its labels, or the sample contains a pair of inputs of each of the $M$ colors. No two inputs are Natarajan-shattered.
+\end{lemma}
+
+\begin{proof}
+Every nonempty realizable sample lies in a selected copy on the track. Predictions into its zero labels are always correct. Every error arc projects to an arc of $D$. If the graph has a cycle, its projection contains a directed cycle and the required colors occur. If it has no cycle, either all labels are zero, or a sink $x$ predicts every other label correctly. Keep its actual label at $x$. In particular, the latter rules suffice on samples with at most $T$ distinct points.
+
+For $u\le L$ use the all-zero map and, at each point, the $b-1$ possible nonzero sink rules. Every lift meeting the set in at most $T$ points is covered, along with all restrictions. At most $\delta u$ lifts remain by Lemma~\ref{sparse}. Extend the trace of each by arbitrary labels to get one more map per such lift.
+
+For $u>L$ and $b\ge2$ cover \emph{all} partial patterns on at most $m$ points by $u$ independent uniform random maps. The probability of any uncovered pattern is at most
+\[
+                (m+1)(bu)^m\exp(-u/b^m).
+\]
+Choose $L$ so this bound is less than one for every $u>L$ and every such track, before choosing $N$. The case $b=1$ takes only the zero map.
+
+Finally on any two co-occurring points $x,z$, at least one of $\lambda(x,z)$ and $\lambda(z,x)$ is correct since there is no two-cycle. For any two labels per input one can choose one at each point avoiding both predictions. This pattern cannot occur. Here Natarajan shattering asks that all choices of one of two prescribed distinct labels at each point be realized there.
+\end{proof}
+

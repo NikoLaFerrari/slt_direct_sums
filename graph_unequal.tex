@@ -1,0 +1,513 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Graph dimension with unequal factors},
+pdfsubject={A square-root gain for graph products}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Graph dimension with unequal factors}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Graph dimension with unequal factors\par}
+\vspace{4mm}
+\newcommand{\GD}{\operatorname{Gdim}}
+\newcommand{\VC}{\operatorname{VC}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\FA}{\mathcal A}
+\newcommand{\FB}{\mathcal B}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ber}{\operatorname{Bernoulli}}
+\newcommand{\lsup}[1]{\|#1\|_\infty}
+\newcommand{\lp}[1]{\mathcal L(#1)}
+Let $M(a,b)$ be the largest graph dimension of a product of two classes of graph dimensions $a,b$. In the graph part of COLT 2024 Question 6~\cite{colt}, the linear order is known~\cite{wang}. When $a/b\to0$ with $a\ge1$, the leading term is $2b$~\cite{pair}. We study the \emph{excess} over this term.
+
+\begin{theorem}\label{top}
+Let $1\le a\le b$ be integers and put $\lambda=a/b$. Suppose
+\[
+           \lambda\to0,\qquad
+           \frac{b\lambda^{7/2}}{\log(1/\lambda)}\longrightarrow\infty .
+\]
+Then
+\[
+  \boxed{\quad M(a,b)\ge 2b+(2\sqrt2-o(1))\sqrt{ab} .\quad}
+\]
+The bound holds for finite binary classes. More precisely, for every $\eta>0$ the coefficient $2\sqrt2-\eta$ is valid for all sufficiently small $\lambda=a/b$ and all $b$ with $b\lambda^{7/2}\ge C_\eta\log(1/\lambda)$.
+\end{theorem}
+
+\head{A comparison.}
+The known walk for one deletion gives $M(1,b)=2b+1$. Juxtaposing two such walks gives $M(a,b)\ge 2(a+b)-2$. The new excess is larger in the regime of Theorem~\ref{top}. The counting bound gives an upper excess of $(2+o(1))\sqrt{ab\log(b/a)}$, with natural logarithms. A factor of order $\sqrt{\log(b/a)}$ remains between these estimates.
+
+\head{Method.}
+Predict each bit from the number of matches so far. Admitting $k$ deletions produces $k+1$ possible minimum scores that evolve together. After a controlled error, their last score is a minimum over monotone paths through independent fair bits. A stationary comparison gives its mean. A short preliminary test handles sparse targets, after which random block constructions turn the mean advantage into a shattered set.
+\secpage{The problem as a covering of a binary cube}\label{problem}
+For a class $F\subseteq Y^X$, its graph dimension is the supremum of the VC dimensions of its error families over finite labeled lists,
+\[
+           \{\{i:f(x_i)\ne y_i\}:f\in F\}.
+\]
+A set of positions is shattered when every pattern on it occurs. VC dimension is the largest size of a shattered set. For binary classes graph dimension coincides with ordinary VC dimension.
+
+In a product, hypotheses map $(x,z)$ to $(f(x),g(z))$. An error occurs whenever at least one factor makes an error. Consequently $M(a,b)$ is the largest $m$ for which families $\FA,\FB$ on $[m]=\{1,\ldots,m\}$ of VC dimensions at most $a,b$ satisfy
+\[
+                    \{X\cup Y:X\in\FA,\ Y\in\FB\}=\Pow([m]).
+\]
+For the converse use indicator functions, matching positions across the domains, and reference $(0,0)$. Extra independent coordinates can bring either dimension up to its stated budget.
+
+\head{A useful upper estimate.}
+When $m>2b$, the Sauer bounds for the two family sizes imply
+\[
+         2^m\le(em/a)^a 2^m\exp\big(-(m-2b)^2/(2m)\big).
+\]
+Here the second factor uses the lower tail of a fair binomial. Thus
+\[
+                      m-2b\le\sqrt{2ma\log(em/a)} .
+\]
+Also $m=O(b)$ since both Sauer sums are at most $(em/b)^b$. This gives $m\le(2+o(1))b$ for $\lambda\to0$, and substitution gives the upper estimate on page one. The bound is immediate if $m\le2b$.
+
+\head{Our choice for the first family.}
+We take all sets of size at most $a$. To cover the cube it suffices to find, for every target $T$, some $Y\in\FB$ obtainable from $T$ by deleting at most $a$ of its ones. We construct $\FB$ by putting a cap on the number of correct predictions in a word.
+
+\secpage{A cost with a missing pattern on every set}\label{cost}
+
+Let a table contain a bit $P(i,z)$ for each step $1\le i\le n$ and score $0\le z\le i-1$. On a binary word, start at score zero and add one at each step where the current bit equals the prediction $P(i,z)$ at the current score. Call the final score the cost.
+
+\begin{lemma}\label{force}
+On any $j$ positions some pattern forces cost at least $j$. For any disjoint blocks with such tables, the family of words with total cost at most an integer $B$ has VC dimension at most $B$. Adding the empty word raises that bound by at most one.
+\end{lemma}
+\begin{proof}
+On the chosen positions $i_1<\cdots<i_j$, prescribe bit $P(i_h,h-1)$ at step $i_h$. There are at least $h-1$ matches before that step by induction. If there are exactly $h-1$, the prescription forces another. Thus any extension has at least $j$ matches.
+
+On several blocks prescribe a forcing pattern on the chosen positions of each. The costs add. Finally, if adjoining one row shatters $B+2$ positions then the old rows already shatter any $B+1$ of them. Every pattern on these positions had two extensions and the new row accounts for at most one.
+\end{proof}
+
+\head{Two types of randomness.}
+The table itself may be sampled at random, but Lemma~\ref{force} holds for every outcome. To estimate its usefulness first consider a target $T$ with independent bits of probability $p$ of one. Later, for an arbitrary \emph{fixed} target, a random permutation and conditioning on size will transfer the estimates. All randomness serves to prove existence of finite families.
+
+\head{The local objective.}
+We seek tables of length $N$ such that a suitable rule can delete at most $k$ ones from $T$ and give a mean cost below $N/2$ by about $\sqrt{kN}$. We first fix $k$, take the table long, and only then consider the quality of the coefficient at large $k$.
+
+\secpage{Scores with several deletion budgets}\label{rec}
+On $n$ positions use independent fair table entries. For $0\le j\le k$ let $S_j(t)$ be the minimum cost through time $t$ obtainable by deleting at most $j$ ones of the target prefix. Initially $S_j(0)=0$. Write $\xi_z$ for the event indicator of a match at step $t+1$ and score $z$ with the original bit $T_{t+1}$. Conditional on the past, these are independent fair bits, independent also of $T_{t+1}$.
+
+\head{The exact update.}
+If $j=0$ or $S_j(t)<S_{j-1}(t)$, then
+\[
+                    S_j(t+1)-S_j(t)=\xi_{S_j(t)} .
+\]
+Otherwise we call this a contact at layer $j$ and the update is
+\[
+              S_j(t+1)-S_j(t)=(1-T_{t+1})\xi_{S_j(t)} .
+\]
+Indeed the map $z\mapsto z+\xi_z$ is nondecreasing. Hence a minimum current score is sufficient if no deletion is made at the new step. With a strict gap, deleting the current one requires starting at least one unit higher and cannot improve the answer. At equality, if the bit is one, we can choose either bit at the common minimum score and avoid a match. If it is zero, no deletion is possible.
+
+\head{The dependence.}
+Layers at the same score use the same table entry. Treating them as independent would change the recursion. There is also a bias at a contact, since the conditional mean of the increment is $(1-p)/2$ there and $1/2$ elsewhere.
+
+Let $N_j(t)$ count contacts at layer $j$ in the first $t$ updates, with $N_0=0$. Define
+\[
+ R_j(t)=\tfrac p2 N_j(t),\qquad
+ D_j(t)=S_j(t)-t/2+R_j(t).
+\]
+Each $D_j$ is a martingale starting at zero with increments bounded in absolute value by one. The nondecreasing correction $R_j$ grows only on steps starting with $S_j=S_{j-1}$.
+
+\secpage{How much time can the layers spend together?}\label{contacts}
+Write $\lsup{f}=\max_{0\le t\le n}|f(t)|$ and, for $j\ge1$, put
+\[
+           A_j(t)=\max_{0\le u\le t}
+                    \{u/2+D_j(u)-S_{j-1}(u)\}.
+\]
+Time zero is among the choices. We have
+\[
+                         A_j(t)\le R_j(t)\le A_j(t)+p/2.
+\]
+Indeed $S_j(u)\le S_{j-1}(u)$ and $R_j$ is nondecreasing. For the upper bound look at the last increase. Just before it the two scores are equal, and the increase is $p/2$. If there is no increase the claim follows from $A_j\ge0$.
+
+\head{Uniform tails.}
+Put $Q_j(t)=S_j(t)-t/2$. The preceding inequalities give
+\[
+       \lsup{Q_j}\le 2\lsup{D_j}+\lsup{Q_{j-1}}+1,\qquad
+                  Q_0=D_0 .
+\]
+For every fixed $k$ there exist positive constants $C_k,c_k$, independent of $p$ and $n$, such that
+\[
+      \Pr\!\left(\max_{0\le j\le k}\lsup{Q_j}>v\sqrt n\right)
+                       \le C_k e^{-c_k v^2}\qquad(v\ge0).
+\]
+To see this, each $D_j$ has maximum absolute value exceeding $x$ with probability at most $2e^{-x^2/(2n)}$. A centered increment bounded by one has conditional moment generating function at most $\cosh(\theta)\le e^{\theta^2/2}$ by convexity. Stop the corresponding exponential supermartingale at the first crossing of $x$ or time $n$, take $\theta=x/n$, and repeat for the negative. Induction and a union bound suffice.
+
+\head{A contact count.}
+Since $R_j\le\lsup{D_j}+\lsup{Q_{j-1}}+1$, integration gives
+\[
+                  \EE N_j(n)=O_k(\sqrt n)\qquad(p\ge1/16).
+\]
+Only the contact count requires a lower bound on $p$. The preceding tail estimate holds for every $p$.
+
+\secpage{Replacing shared bits by independent rows}\label{couple}
+
+At each step retain the actual match bit in every layer without a contact. The occupied scores of these layers are distinct. At every layer in contact instead supply a fresh independent fair bit. This gives independent fair bits $W_{i,j}$ over all steps $i$ and layers $j$. Indeed their conditional joint law given the past is always the same product. Write $U_j(t)=\sum_{i=1}^t W_{i,j}$.
+
+\head{Error before reflection.}
+The process $E_j(t)=D_j(t)-(U_j(t)-t/2)$ is a martingale with increments bounded by two, zero except at contacts. Orthogonality of martingale differences and the maximal inequality give, for $p\ge1/16$,
+\[
+ \EE E_j(n)^2\le4\EE N_j(n),\qquad
+ \EE\lsup{E_j}\le2\sqrt{\EE E_j(n)^2}=O_k(n^{1/4}).
+\]
+For the last inequality, if $Z$ is the maximum absolute value of a martingale $D$ starting at zero, stopping at the first crossing of $x$ gives $x\Pr(Z\ge x)\le\EE[|D(n)|\Ind_{\{Z\ge x\}}]$. Integrating twice the two sides over $x$ yields $\EE Z^2\le2\EE[|D(n)|Z]$, so Cauchy--Schwarz suffices.
+
+\head{Error after reflection.}
+Let $V_0=U_0$ and for $1\le j\le k$ put
+\[
+           V_j(t)=U_j(t)-\max_{0\le u\le t}
+                                  \{U_j(u)-V_{j-1}(u)\}.
+\]
+The bound on $R_j-A_j$ and the Lipschitz property of a maximum give
+\[
+     \lsup{S_j-V_j}\le 2\lsup{E_j}+\lsup{S_{j-1}-V_{j-1}}+1.
+\]
+Since $S_0=V_0$, the final expected error is $O_k(n^{1/4})$, uniformly for $p\ge1/16$. The compensator $R_j$ accounts for the nonzero bias at contacts. Bounding just the number of such steps would give an error of the same order as the gain sought.
+
+\secpage{A maximum over paths}\label{path}
+
+The recursion for $V_j$ takes the equivalent form
+\[
+        V_j(t)=\min_{0\le u\le t}\big(V_{j-1}(u)+U_j(t)-U_j(u)\big).
+\]
+Thus $V_k(n)$ is the least total of the bits along a path that chooses one layer per column, with layers nondecreasing as the column increases. Unused layers are permitted. Let $L(n,k)$ be the largest total on the same set of paths. Complementing the independent fair bits gives
+\[
+          \EE S_k(n)=n-\EE L(n,k)+O_k(n^{1/4})
+                                 \qquad(p\ge1/16).
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=.77cm,font=\sffamily]
+\foreach \i in {1,...,8}\foreach \j in {0,...,3}
+   \fill[navy!8] (\i-.38,\j-.38) rectangle (\i+.38,\j+.38);
+\draw[teal,very thick] (1,0)--(2,0)--(2,1)--(5,1)--(5,3)--(8,3);
+\foreach \row [count=\y from 0] in {{1,1,0,1,0,0,1,0},{1,0,1,1,1,0,1,0},{0,1,1,0,1,0,1,0},{1,0,0,1,0,1,1,1}}{
+   \foreach \b [count=\x from 1] in \row
+     \node[fill=white,inner sep=1.6pt] at (\x,\y) {\b};
+   \node[anchor=east,navy] at (.37,\y) {$\y$};}
+\foreach \x/\y in {1/0,2/0,3/1,4/1,5/1,6/3,7/3,8/3}
+   \draw[teal,thick] (\x,\y) circle (.32cm);
+\end{tikzpicture}
+
+{\small The circled path takes two bits in layer zero, three in layer one and three in layer three. Vertical moves collect no bits.}
+\end{center}
+
+\begin{lemma}\label{last}
+For integers $k\ge16$ and $n\ge4k$,
+\[
+  \frac n2+\sqrt{nk}-\frac k2-O(k^{-1/4}\sqrt{nk})
+       \ \le\ \EE L(n,k)\ \le\ \frac n2+\sqrt{nk}-\frac k2 ,
+\]
+where the constant in $O(\cdot)$ is absolute.
+\end{lemma}
+
+We give a proof by adding random increments on the bottom and left edges of the rectangle. Their distributions are preserved through each cell. Changing their parameters slightly controls how much of either edge an optimizing path used.
+
+\secpage{A boundary law preserved by one cell}\label{stationary}
+
+The unmodified maximum satisfies, for $i,j\ge1$,
+\[
+         X(i,j)=\max\big(X(i-1,j)+W_{i,j},\ X(i,j-1)\big).
+\]
+On the bottom edge $X(i,0)=U_0(i)$, on the left $X(0,j)=0$, and $X(n,k)=L(n,k)$. Horizontal edges collect a bit and vertical edges have weight zero except for the following modification.
+
+\head{Modified edges.}
+Take $0<x<1/2$, set $q=1/2+x$ and $\rho=(1-q)/q$. Replace the horizontal increments on the bottom edge by independent $\Ber(q)$ variables. Replace the vertical increments on the left edge by independent geometric variables with probabilities
+\[
+                         \Pr(V=v)=(1-\rho)\rho^v,\qquad v\ge0.
+\]
+All initial edge and interior variables are independent. Keep $X(0,0)=0$ and the same interior recursion. Denote the new endpoint by $Z_x$.
+
+\head{One cell.}
+Let $H,V$ be the incoming bottom and left increments of a cell, and $W$ its new fair bit. Direct subtraction at the four corners gives the outgoing top and right increments
+\[
+                  H'=\max(W,H-V),\qquad V'=H'-(H-V).
+\]
+Suppose $H,V$ are independent with the stated laws and independent of $W$. Their difference is preserved. If $H-V=1$ the input pair is $(1,0)$ and is unchanged. For $H-V=d\le0$, the input pairs $(1,1-d)$ and $(0,-d)$ have probability ratio
+\[
+                           \frac{q\rho}{1-q}=1 .
+\]
+The output chooses between these two pairs by a fair bit. Thus $(H',V')$ has exactly the input product law.
+
+\head{Across the rectangle.}
+Sweep along the first row of cells from left to right, then along the next row, and so on. Each update replaces two independent increments on the current boundary by two with the same product law, using a fresh independent interior bit. Thus the outgoing right increments are independent geometric variables. The same argument gives the outgoing top increments their independent Bernoulli laws.
+
+\secpage{The cost of changing the boundary parameter}\label{objective}
+We continue the proof of Lemma~\ref{last}. A vertical increment has
+\[
+           \mu_x=\frac1{4x}-\frac12,\qquad
+           \Var(V)=\frac{\rho}{(1-\rho)^2}\le\frac1{16x^2}.
+\]
+Add the bottom and outgoing right edges. Independence \emph{between} these two edges is unnecessary. The preceding calculation gives
+\[
+       \EE Z_x=\frac n2+nx+\frac{k}{4x}-\frac k2,\qquad
+       \sqrt{\Var(Z_x)}\le \frac{\sqrt n}2+\frac{\sqrt k}{4x}.
+\]
+The mean is minimized at $x=\frac12\sqrt{k/n}$. From here on $x$ denotes this choice. In particular $0<x\le1/4$. The original endpoint $L(n,k)$ is at most $Z_x$ under the coupling that uses the same uniform random number to form each bottom increment and leaves the interior unchanged. This proves the upper bound.
+
+\head{Two neighboring parameters.}
+Let $u=k^{-1/4}\le1/2$ and $x_\pm=x(1\pm u)$. Couple all three modified models with the same interior, using shared independent uniform numbers for corresponding boundary increments. For geometric variables use the inverse distribution function. For either sign,
+\[
+   \EE Z_{x_\pm}-\EE Z_x=\frac{nxu^2}{1\pm u},\qquad
+               \sqrt{\Var(Z_{x_\pm})}=O(\sqrt n).
+\]
+Indeed $nx=k/(4x)=\sqrt{nk}/2$ and the mean formula simplifies. Consequently
+\[
+        \EE (Z_{x_\pm}-Z_x)_+
+                     =O(u^2\sqrt{nk}+\sqrt n).
+\]
+Here and below $v_+=\max(v,0)$. The estimate follows by subtracting the means and using the second moment bounds.
+
+\head{Why vary the two sides?}
+A path starting along the bottom has an advantage when $x$ grows. A path starting up the left edge has an advantage when $x$ decreases. A long initial segment would produce too large a gain under one of these perturbations.
+
+\secpage{Removing the modified edges}\label{exit}
+
+For the original and the three modified models let $A$ be the sum of the maximal absolute deviations from the mean of the partial sums on their two initial edges. This includes every prefix of each edge. By the maximal inequality on page~\pageref{couple} and the variance estimates, $\EE A=O(\sqrt n)$ with an absolute constant.
+
+Choose a maximizing path for $Z_x$ by any deterministic tie rule. It starts along just one initial edge before entering the interior. All weights after leaving the initial edges are common to the four models. We can evaluate this same path in each model.
+
+\head{Bottom first.}
+If the path takes $r$ bottom increments, comparison with the original gives $Z_x-L(n,k)\le xr+A$. Comparison with $x_+$ gives
+\[
+                         Z_{x_+}-Z_x\ge uxr-A.
+\]
+The random choice of $r$ causes no bias in these inequalities, since $A$ bounds every prefix.
+
+\head{Left first.}
+If the path takes $s$ left increments, we have $Z_x-L(n,k)\le s\mu_x+A$. Moreover
+\[
+       Z_{x_-}-Z_x\ge s(\mu_{x_-}-\mu_x)-A
+                    =\frac{su}{4x(1-u)}-A\ge us\mu_x-A .
+\]
+
+\head{Combining the two cases.}
+In either case,
+\[
+  Z_x-L(n,k)\le
+   \frac{(Z_{x_+}-Z_x)_++(Z_{x_-}-Z_x)_++A}{u}+A .
+\]
+Taking expectations bounds the difference by $O(u\sqrt{nk}+\sqrt n/u)$, which is $O(k^{-1/4}\sqrt{nk})$. Together with the mean at the minimizing parameter, this proves Lemma~\ref{last}.
+
+In particular for each $\eps>0$, all sufficiently large fixed $k$ and then all sufficiently large $n$, the minimum score with $k$ deletions satisfies
+\[
+          \EE S_k(n)\le n/2-(1-\eps)\sqrt{kn}
+                                     \qquad(p\ge1/16).
+\]
+This follows from page~\pageref{path}. The threshold for $n$ may depend on $k$ and $\eps$.
+
+\secpage{A single table distribution for every density}\label{prefix}
+
+The estimate for $S_k$ uses $p\ge1/16$. For a sparse target the walk may seldom have a chance to separate two layers. We now construct one table distribution that handles all densities with the same bound. Set
+\[
+           s=\lceil 2\sqrt{kn}\rceil,\qquad N=n+2s .
+\]
+For the first $s$ steps predict one. For the next $s$ steps predict one if the current score is strictly below $s/4$, and zero otherwise. For the remaining $n$ steps use independent fair entries. Keep the first $2s$ target bits unchanged and optimize up to $k$ deletions in the last $n$. Denote the cost of the resulting word by $Z$.
+
+\head{Sparse case.}
+If $p\le1/16$, the total number of ones in the first $2s$ steps is below $s/4$ except with probability exponentially small in $s$, by the bounded variable inequality. On that event every prefix prediction is one. Hence the expected prefix score is at most $2ps+o(1)\le s/8+o(1)$. The subsequent expected cost is at most $n/2$ by making no changes. The prefix alone therefore saves at least $7s/8-o(1)$ relative to $N/2$.
+
+\head{Intermediate case.}
+If $1/16\le p\le1/2$, the first $s$ steps have mean score $ps$ and the next $s$ have conditional match probability at most $1-p$ at each step. The total prefix expectation is at most $s$.
+
+\head{Dense case.}
+If $p\ge1/2$, the score after $s$ steps already exceeds or equals $s/4$ except with probability exponentially small in $s$. Scores cannot decrease. Thus the mean prefix score is at most $ps+(1-p)s+o(1)=s+o(1)$.
+
+In the last two cases, conditional on the prefix score, the remaining table is a fresh independent table with scores shifted by that initial score. Its expected additional cost is $\EE S_k(n)$. This shift does not change the missing-pattern property on page~\pageref{cost}. The predictions on the entire block depend only on the current time and total score.
+
+\secpage{A uniform bound on the chance of overflow}\label{tails}
+Fix $0<\eps<1/10$. For all sufficiently large fixed $k$, and all sufficiently large $n$ after fixing $k$, the construction gives
+\[
+                  \EE Z\le N/2-(1-\eps)\sqrt{kN}
+                              \qquad\text{for all }0\le p\le1.
+\]
+Indeed apply the estimate on page~\pageref{exit} with $\eps/2$ and use $N/n\to1$ at fixed $k$.
+
+\head{An exponential moment independent of length.}
+Put $W=(Z-N/2)/\sqrt N$. The absolute deviation of the prefix score from $s$ is at most $s=O_k(\sqrt N)$. Conditional on the prefix, the remaining deviation satisfies the bound of page~\pageref{contacts} for all $p$, including the two endpoints. Hence
+\[
+                          \EE e^{2|W|}\le C_k
+\]
+for a constant depending only on $k$. For example, integrate the Gaussian tail bound against $2e^{2v}$ after adding the bounded prefix shift.
+
+\head{Independent blocks.}
+For independent copies $Z_1,\ldots,Z_R$, including independent targets and tables, there exists $c=c(k,\eps)>0$ with
+\[
+ \Pr\!\left(\sum_{\ell=1}^R Z_\ell>
+               RN\left(\frac12-(1-2\eps)\sqrt{k/N}\right)\right)
+             \le e^{-cR}.
+\]
+For details, write $W'=W-\EE W$. For $0\le t\le1$,
+\[
+    \EE e^{tW'}\le1+\tfrac12t^2\EE[(W')^2e^{|W'|}]
+                                      \le e^{C'_k t^2},
+\]
+using the uniform exponential moment. Exceeding the threshold requires an average centered deviation greater than $\eps\sqrt k$ on this scale. Apply Markov's inequality to the product of exponentials with $t>0$ small enough that $C'_k t\le\eps\sqrt k/2$.
+
+The independence is only for the present estimate. The next page transfers it to arbitrary fixed binary words, with no assumption that their positions or their local densities are random.
+
+\secpage{Groups that work for arbitrary targets}\label{group}
+
+Fix $k,\eps$ as on the preceding page. Put
+\[
+ R=\lceil C\log N\rceil,\quad H=RN,\quad
+ B=\left\lfloor H\left(\frac12-(1-2\eps)\sqrt{k/N}\right)\right\rfloor ,
+\]
+where $C$ is a sufficiently large constant depending on $k,\eps$. Take $m=rH$ positions in $r$ consecutive groups of size $H$. This partition is the same in all constructions to follow.
+
+\head{Within one group.}
+Permute the positions of that group independently and uniformly. Split them in that order into $R$ blocks of length $N$, each carrying an independent table of the type on page~\pageref{prefix}. Permit all group words having total cost at most $B$, and add the all-zero word. By Lemma~\ref{force} the resulting group family has VC dimension at most $B+1$.
+
+Fix \emph{any} target on this group. If it has $h$ ones, set $p=h/H$. The permuted target has the distribution of an independent Bernoulli word of parameter $p$ conditioned to have exactly $h$ ones. This event has probability at least $1/(H+1)$ since $h$ is a mode. Conditioning does not affect the distribution of the independent tables.
+
+Thus, except with probability at most
+\[
+                  (H+1)e^{-cR}\le N^{-4},
+\]
+the rule on the $R$ blocks gives a permitted word using at most $kR$ deletions. The inequality holds for all large $N$ by choice of $C$. If the cap is exceeded, call this a failure and use the all-zero word instead. This uses at most $H$ deletions.
+
+\head{Why the prefix matters.}
+The value $p$ is used only in estimating the probability. It can differ arbitrarily across the fixed groups. Neither the distribution of the tables nor the family of permitted words needs to know $h$. In particular the proof uses permutations within groups only. This gives an additive cost linear in $H$ per extra family in the union step, as in the block argument of~\cite{equal}.
+\secpage{Covering the whole cube with a bounded union}\label{union}
+
+Take a product of the $r$ independent group families and call it one family on the full $m$ positions. For a fixed target the failures are independent and each has probability at most $N^{-4}$. Set $t=\lceil r/N\rceil$. The probability of at least $t$ failures is at most
+\[
+       \binom rt N^{-4t}\le(eN^{-3})^t
+        \le \exp\big(-2r\log N/N\big)
+        \le \exp(-c_0m/N^2)
+\]
+for a constant $c_0>0$ depending only on $C$, since $R\le2C\log N$ for large $N$. With fewer than $t$ failures the total number of deletions is at most
+\[
+                   rkR+(r/N)H=m(k+1)/N.
+\]
+
+\head{Existence for all targets.}
+Sample $K=\lceil 2N^2/c_0\rceil$ independent families, keeping the partition into groups fixed. The probability a given target fails in every one is at most $e^{-2m}$. A union bound over $2^m$ targets gives a choice working for all of them. Let $\FB$ be the union of these $K$ families.
+
+\head{Cost in VC dimension.}
+We claim
+\[
+                    \VC(\FB)\le r(B+1)+(K-1)H .
+\]
+Indeed any larger set of queried positions has at least $K$ groups containing more than $B+1$ queried positions. Select distinct such groups for the $K$ families. The assigned family misses some pattern in its group. Combine these patterns, which occur on disjoint positions, and extend to the rest of the queried set. The resulting pattern is impossible in every family.
+
+\head{Consequence.}
+With $D$ depending only on $\eps,k$, we have achieved
+\[
+ \begin{aligned}
+    \text{deletions}&\le m(k+1)/N,\\
+    \VC(\FB)&\le m\left(\frac12-(1-2\eps)\sqrt{k/N}+\frac1H\right)
+                    +D N^3\log N .
+ \end{aligned}
+\]
+The bound holds for every positive multiple $m$ of $H$ and all sufficiently large $n$.
+
+\secpage{Choosing lengths and budgets}\label{end}
+We finish Theorem~\ref{top}. Fix $0<\eps<1/10$ and choose a sufficiently large fixed $k$ so that the local estimates hold and $(1+1/k)(1-\eps)<1$. Set
+\[
+      n=\left\lceil\frac{2k}{(1-\eps)\lambda}\right\rceil,\qquad
+      m=H\left\lfloor
+             \frac{2b+2\sqrt2(1-4\eps)\sqrt{ab}}{H}
+            \right\rfloor ,
+\]
+with $s,N,R,H$ as above. Thus $N\sim2k/((1-\eps)\lambda)$ and $H=O_{\eps,k}(\lambda^{-1}\log(1/\lambda))$. The growth condition makes $H=o(\sqrt{ab})$ and $N^3\log N=o(\sqrt{ab})$, since $\sqrt{ab}=b\sqrt\lambda$.
+
+\head{The first dimension.}
+The ratio of the deletion bound to $a$ tends to $(1+1/k)(1-\eps)<1$. Thus the family of all sets up to size $a$ suffices for the first side.
+
+\head{The second dimension.}
+Using $1/H=o(\sqrt\lambda)$ and the preceding page,
+\[
+ \VC(\FB)\le b+\sqrt2\left(
+          1-4\eps-(1-2\eps)\sqrt{1-\eps}+o(1)\right)\sqrt{ab}.
+\]
+The coefficient in parentheses is strictly negative for all small $\lambda$, since $(1-2\eps)\sqrt{1-\eps}\ge(1-2\eps)(1-\eps)>1-4\eps$. Hence the second budget is respected. The union formulation gives $M(a,b)\ge m$. Let $\eps$ decrease to zero.
+
+\head{A uniform version.}
+For a prescribed loss $\eta$ first choose $\eps$ small enough to leave room for rounding. The term $DN^3\log N/\sqrt{ab}$ can be made smaller than any fixed fraction of the displayed slack by requiring $b\lambda^{7/2}\ge C_\eta\log(1/\lambda)$ with a sufficiently large constant. All other errors tend to zero uniformly under this requirement as $\lambda\to0$. This gives the last assertion of Theorem~\ref{top}.
+
+\secpage{What follows for fixed ratios}\label{fixed}
+
+For $\lambda>0$ set
+\[
+       G(\lambda)=\lim_{b\to\infty}
+                        \frac{M(\lfloor\lambda b\rfloor,b)}{b}.
+\]
+The limit exists. Indeed independent juxtaposition on disjoint blocks adds both VC budgets and both numbers of positions. The floor is superadditive and the maximum is monotone in the budgets. Thus the numerator is superadditive in $b$, and it is bounded above linearly in $b$ for fixed $\lambda$. Repeating any chosen block and then padding proves the limit equals the supremum of the ratios.
+
+\begin{corollary}
+For the limiting profile just defined,
+\[
+         \liminf_{\lambda\downarrow0}
+                 \frac{G(\lambda)-2}{\sqrt\lambda}\ge2\sqrt2 .
+\]
+\end{corollary}
+\begin{proof}
+Given $\eta>0$, take $\lambda$ small enough for the uniform version of Theorem~\ref{top}, and put $a=\lfloor\lambda b\rfloor$. For all sufficiently large $b$ the ratio $a/b$ satisfies its growth condition and tends to $\lambda$. Divide the lower bound by $b$ and take the limit, then let $\eta$ tend to zero.
+\end{proof}
+
+\head{Open gap.}
+The upper estimate on page~\pageref{problem} gives
+\[
+      G(\lambda)\le2+(2+o(1))\sqrt{\lambda\log(1/\lambda)}.
+\]
+There are two distinct losses that one might try to remove. The upper argument ignores the structure of the error families beyond their cardinalities. The lower argument pays $O(N^3\log N)$ positions in its dimension estimate to make the construction work for every target.
+
+The restriction on joint growth is real for this proof. For example $a=1$ gives $M(1,b)=2b+1$, so a lower excess of order $\sqrt{ab}$ cannot hold uniformly down to that endpoint. The proof does not locate the first scale on which a square-root lower bound is possible.
+
+\secpage{Verification and sources}\label{sources}
+
+\head{Finite checks.}
+From the project directory run
+\begin{verbatim}
+python3 -B search/graph_unequal.py
+\end{verbatim}
+The program uses only the Python standard library. Its recorded output is in the file \texttt{research/graph-unequal-tests.log}.
+
+\begin{itemize}
+\item On $1{,}473$ prediction tables it checks $91{,}332$ forcing patterns and the same number of deletion problems, comparing the score recursion with an exhaustive minimization over all subsets. The tests include every table through length four and a reproducible sample at lengths five through nine.
+\item It checks $15{,}690$ arrays against direct enumeration of nondecreasing paths, for both maxima and minima.
+\item It checks the boundary update at $510$ choices of parameter and difference, including the geometric probabilities, and verifies the moment and perturbation identities by rational arithmetic.
+\item It computes $49$ prefix score distributions and checks the corresponding expectation bounds.
+\end{itemize}
+
+\head{Proof status.}
+The proof is independent of the tests. In particular no simulation is used to infer the coefficient $2\sqrt2$. The stationary boundary argument and the conversion from one random word to all words are given in full. There is no formal verification of this note.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024. Question 6.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint, Theorem 4.1.
+\bibitem{pair} \emph{Graph dimension with one factor fixed}. Companion research draft, \texttt{graph\_pairs.pdf}. See pp.\ 2--5 and 10.
+\bibitem{equal} \emph{Graph dimension of products. Bounds on the leading constant}. Companion research draft, \texttt{graph\_constants.pdf}. See pp.\ 6--9 for the block and permutation argument.
+\end{thebibliography}
+\endgroup
+\end{document}

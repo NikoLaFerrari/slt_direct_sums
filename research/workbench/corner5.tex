@@ -1,0 +1,22 @@
+\secpage{Symbols for positions in a sample}\label{symbols}
+Fix two tracks, left and right, with labels $[m]$ and $[n]$. A finite directed graph $D$ without loops or opposite arcs has sites $i\in[L]$. Both tracks use every site. At site $i$ there is one left symbol $X_i^h$ per label $h$ and one right symbol $Z_i^l$ per label $l$. A symbol is a vector of public entries. The label indexing that vector is hidden. Symbols with different indices need not be distinct.
+
+We specify the entries by a finite collection of choices. Each choice uses its own pair of structures from Section~\ref{two}. The large palette size $p$ may differ between choices. A configuration chooses one ordered tuple in each of the two structures for every choice, independently.
+
+\head{Between tracks.}
+For each ordered pair of sites $i,j$, including $i=j$, and each $(u,v)\in\hole$, use Theorem~\ref{corners}. From chosen edges $(x_0,x_1)$ and $(z_0,z_1)$ put
+\[
+             x_{\ind_{h=u}}\ \text{in }X_i^h,
+             \qquad z_{\ind_{l=v}}\ \text{in }Z_j^l .
+\]
+These entries appear nowhere else. For inputs at sites $i,j$ the $k$ associated four-colorings give a vector of at most $4^k$ possible values. Even when the left and right configurations are independent, the label pairs sharing one vector have size at most $w$ by Lemma~\ref{holes} and the absence of a monochromatic rectangle.
+
+\head{Within each track.}
+For a track with $q$ labels and each ordered pair $i,j$, use Theorem~\ref{diagonals}. For the left track put $u_h$ in $X_i^h$ and $v_h$ in $X_j^h$ from the chosen tuples $(u_h),(v_h)$. Use two separate entries even if $i=j$. Do the same on the right. When two concepts on this track are selected independently, read the first entry at $i$ in the first concept and the second entry at $j$ in the second concept. On the resulting grid of label pairs every fixed color gives a functional list.
+
+\head{Cost.}
+The table of allowed pairs for all site pairs and small colors can be specified by one index from $[M]$, where it suffices to take
+\[
+           M\ge 2^{L^2\max\{mn\,4^k,\ m^2c(m),\ n^2c(n)\}} .
+\]
+This choice does not involve any of the large palette sizes.

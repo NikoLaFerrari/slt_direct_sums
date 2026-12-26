@@ -1,0 +1,30 @@
+\newpage
+\section*{Four times the binary minimum}\label{pg:factorfour}
+
+\begin{theorem}
+Let $W$ be a $d$-position product witness and suppose its marginal dimensions sum to at most $s<d$. Then
+\[
+                        |W|\ge 4\cdot 2^d\,2^{d-s-1}.
+\]
+\end{theorem}
+
+For dimension-three factors, this improves the seven-position lower bound on page~\pageref{pg:vol} from $448$ to $512$. On eight positions, fix an input with $q\ge5$ joint symbols as guaranteed on page~\pageref{pg:cap4}. Each symbol leaves a seven-position witness, giving
+\[
+                            |W|\ge512q\ge 2{,}560 .
+\]
+The full proof is in \texttt{volume\_four.pdf}. It uses \texttt{parity\_size.pdf} for the cost of a slice without a nonempty even subset.
+
+\textbf{The extra freedom in a product.}
+The parity argument on page~\pageref{pg:rows} excludes an even subset anywhere inside $F\times G$. To use this, project onto three inputs and form blocks of cells linked by two-point lines. All cells of block $i$ have the same residual set $R_i$. At a fixed residual word $u$, the blocks containing $u$ form a layer $h$. This layer is a pseudocube on the displayed inputs.
+
+A block of size $s_i$ costs at least $s_i$ in units of $2^{d-3}$ rows. If $R_i$ is not a binary box it adds at least $s_i/2$. For each possible choice of the nonboxes, use a binary matrix whose columns correspond to the remaining boxes and are even in the three displayed directions. The output at $u$ is the sum of the columns of the boxes containing $u$. In the residual directions this output is even since it combines indicators of boxes.
+
+Require the output at each layer $h$ to be supported inside $h_F\times h_G$. Every resulting row belongs to the product. Thus every such matrix must give zero on every layer that actually occurs. These tests are homogeneous linear equations over $\mathbb F_2$.
+
+\textbf{Verification.}
+The search below 32 units retains 100,588 assignments of marginal labels. Of these, 4,516 reach the full product test, which excludes them all. For the check, run the two parity scripts, then use
+\begin{verbatim}
+c++ -O3 -std=c++20 search/volume_four.cpp -o /tmp/volume_four
+python search/volume_four.py /tmp/volume_four --repeat
+\end{verbatim}
+

@@ -1,0 +1,536 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Conflicting assignments in agnostic direct sums},
+pdfsubject={Exact agreement with the realizable benchmark at large powers}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Conflicting assignments in agnostic direct sums}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 25 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Conflicting assignments\\[2pt]in agnostic direct sums\par}
+\vspace{2mm}
+{\large\color{navy}Exact agreement with the realizable benchmark at large powers\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rnd}{\mathrm{rnd}}
+\newcommand{\detm}{\mathrm{det}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Eprof}{\mathcal E}
+\newcommand{\er}{E^{\rnd}_{n,r,m}}
+\newcommand{\ed}{E^{\detm}_{n,r,m}}
+In the product of $r$ copies of the class of two-input functions $(0,j)$, one test asks for an assignment on some subset of a word. The realizable problem has a hidden word. In Question 3 of Hanneke, Moran and Waknine~\cite{colt} different observations can instead give conflicting assignments. The learner competes against the best fixed word.
+
+Let $E$ denote agnostic minimax excess risk and $F$ optimal worst-case realizable success. Write $n$ for the training size and $2\le m\le\infty$ for the number of names, allowing countably many. Use superscripts for private randomization and ordered deterministic prediction, and write $F=F^{\rnd}$.
+
+\begin{theorem}\label{top}
+For every $n\ge1$ and every $m$,
+\[
+              \boxed{\quad r\ge20n\quad\Longrightarrow\quad
+                      \er=1-F_{n,r,m}.\quad}
+\]
+Uniformly over $m$, the equality also holds for all sufficiently large $n$ and $r\ge8.1n$. In either range
+\[
+           0\le \ed-(1-F^{\detm}_{n,r,m})
+                              \le (C/n)e^{-cn}
+\]
+for absolute $c,C>0$. When $(n+1)F_{n,r,m}\le1$ both conventions give exact equality with their own realizable risk, without a ratio restriction.
+\end{theorem}
+
+The ratio bounds are sufficient conditions. At small positive ratios the two limits differ. The main construction pairs conflicting observations and discards both endpoints. A fresh test can be treated as an extra vertex of the same matching.
+
+\secpage{The experiment}\label{model}
+A record is $(T,y)$, where $T\subseteq[r]$ and $y\in I^T$ for $|I|=m$. All records are drawn independently from the same arbitrary law $P$. The learner sees the $n$ training records and the test subset. It must predict the full test assignment correctly. Its predictions can be improper. Define
+\[
+ E_{n,r,m}=\inf_A\sup_P\left(\sup_{v\in I^r}P\{y=v|_T\}
+                          -\Prb\{A(\text{training},T)=y\}\right)
+\]
+with either convention on randomization. Realizable success $F$ uses laws with all assignments given by one fixed word and optimizes worst-case success directly.
+
+This is the product experiment in which a coordinate of the input either asks for the name or has a common label. In the original product there can also be labels contradicting a common coordinate. These are incorrect for every comparator. Replace each such record by the empty assignment and use common labels on the corresponding coordinates of predictions. Comparator success in the translated problem increases by the mass of replaced records, and learner success can increase by at most that mass. The reverse comparison uses only ordinary assignments. See also~\cite{growth}.
+
+\head{Why this case of Question 3?}
+The binary class occurs in the rate separation of More, Das and Gupta~\cite{more}. Wang~\cite{wang} used a many-name version in a separation with identical agnostic curves. In the countable deterministic setting, the agreeing class in every pair with identical one-task curves and the two different rate regimes reduces to this experiment for some $m\ge3$~\cite{powers}. Thus the endpoint near one describes the harder of those two products.
+
+Even at $m=2$ the experiment gives a lower bound for every product of copies of a class having distinct concepts that agree at one input. Restrict to two such concepts, a common input and a differing input. Extra comparators can only improve the benchmark. This observation does not extend the upper bound of Theorem~\ref{top} to arbitrary classes.
+
+\secpage{Realizable success and the proportional curve}\label{background}
+Set $b=1-1/m$, using $1/\infty=0$. Unless specified otherwise, write $F_j=F_{j,r,m}$ at a fixed power and alphabet. For a law $\mu$ of subsets of $[r]$ define
+\[
+ g_j(\mu)=\E(1-b)^{|T\setminus(S_1\cup\cdots\cup S_j)|},
+                       \qquad F_j=\min_\mu g_j(\mu)
+\]
+for independent $\mu$-draws, including $j=0$. Use $0^0=1$. Copying observed names and making independent uniform guesses at unseen entries gives this guarantee. A uniform prior on words gives the converse. At infinity use arbitrary guesses and take the prior uniform on larger and larger finite name sets for the converse. Equivalently mark each test entry independently with probability $b$. The score is the probability all marked entries are covered.
+
+For $s\ge0$ let $H_b$ be the lower convex envelope of
+\[
+     f_0(s)=1,\qquad f_k(s)=(1-b e^{-k/s})^k\quad (k\ge1),
+             \qquad f_k(0)=1.
+\]
+We use the following results from~\cite{transition}. The function $H_b$ is positive, continuously differentiable on $(0,\infty)$ and decreasing. A Poisson sample of mean $\lambda$ has expected coverage score at least $H_b(r/\lambda)$ for every $\mu$. At fixed sample size, $F_n\to H_b(t)$ when $r/n\to t\in(0,\infty)$. Put
+\[
+                         D_b(t)=H_b(t)-tH_b'(t).
+\]
+This is the vertical intercept of the tangent. It is nonincreasing by convexity.
+
+\begin{theorem}\label{local}
+If $n\to\infty$, $r/n\to t>0$ and $b_n=1-1/m_n\to b$, then
+\[
+       D_b(t)\le1/2\quad\Longrightarrow\quad
+       E_{n,r,m_n}\longrightarrow1-H_b(t)
+\]
+for both conventions. If $D_b(t)<1/2$, the randomized equality with $1-F_n$ holds exactly for all sufficiently large indices of this sequence.
+\end{theorem}
+
+\secpage{When it suffices to be correct on consistent data}\label{simple}
+For any word $v$ fixed for analysis call a record good if its assignment agrees with $v$. Let $p$ be this probability and $\eps=1-p$. A learner need not know which records are good.
+
+A learner of realizable success at least $S$ succeeds with probability at least $p^{n+1}S$ under the arbitrary law. Indeed, conditional on all training records and the test being good, they have a common independent realizable law. This applies when $p>0$, and the bound is trivial at zero. Consequently its excess against $v$ is at most
+\[
+                             p-p^{n+1}S.
+\]
+If $(n+1)S\le1$ the expression is nondecreasing on $[0,1]$. Take near-optimal realizable learners under either convention and pass to the supremal guarantee. Since $F_n^{\detm}\le F_n$, the condition $(n+1)F_n\le1$ proves equality for both. The reverse inequality always follows from realizable laws.
+
+\head{A closed sufficient condition.}
+Choosing independent entries in each input with probability $1/(n+1)$ gives
+\[
+ F_n\le \left(1-b\frac{n^n}{(n+1)^{n+1}}\right)^r
+                   \le e^{-bt/4}\le e^{-t/8},\qquad t=r/n.
+\]
+Here $(n/(n+1))^{n+1}\ge1/4$ by monotonicity, which follows by differentiating the logarithm and using $\log(1+1/n)<1/n$. Thus $t\ge8\log(n+1)$ suffices for exact equality even for deterministic learners.
+
+\head{The difficulty in proportional growth.}
+At any fixed $t>0$ the realizable success tends to a strictly positive number, so the preceding monotonicity criterion eventually fails. If a fraction $\eps$ of records is bad, demanding that the entire training history be good can cost a factor of order $n\eps$. We will control the loss by the expected fraction of observations removed from a consistent part of the sample.
+
+\secpage{A greedy matching of conflicts}\label{match}
+Two records conflict if they give different names at some common entry. Form the graph on the training observations joining conflicting pairs. Attach to every observation an independent uniform mark on $(0,1)$, almost surely distinct. These marks order observations, independently of their contents. They are separate from the auxiliary marking of test entries on page~\pageref{background}.
+
+Order the edges by the pair of endpoint marks, smaller mark first, using lexicographic order. Process edges in this fixed order, matching their endpoints when both are still free. Erase every matched pair. The unmatched observations are jointly consistent because no two of them conflict. Use all names they specify and complete unseen entries by independent uniform guesses, or by arbitrary names at infinity.
+
+\head{A deterministic insertion fact.}
+Adding a new marked record leaves the old edges in the same relative order. If the new vertex is unmatched at the end, none of its edges was used, and the previous matching is unchanged. The converse test for remaining unmatched is also simple. Each edge from the new vertex to an old neighbor must occur after the old matching edge of that neighbor. In particular a neighbor left unmatched in the original graph would force the new vertex to be matched. These statements follow by following the edge order up to the first possible change.
+
+Removing any group of unmatched vertices leaves the matching on the remaining vertices unchanged. Conversely, if several proposed extra vertices are mutually compatible and each would remain unmatched on separate insertion, all of them remain unmatched on simultaneous insertion. Their incident edges cannot create a first change.
+
+\head{Why the edge order is specified.}
+The argument requires deletion of an unused observation to preserve the decisions on old pairs. Choosing a maximum matching with an unspecified tie rule would require a separate justification of this property. Greedy selection has it directly. The independent marks make the training algorithm symmetric in the observations, which we use when inserting the test as one more vertex.
+
+\secpage{The law of the surviving good observations}\label{safe}
+Fix a comparator $v$. Let $k$ count the bad training records and $\ell$ the good records that were matched. No edge joins two good observations, so $\ell\le k$. Put $J=n-k-\ell$.
+
+\begin{lemma}\label{sampling}
+Condition on the indices and marked values of all bad observations, and on the indices and marked values of all matched good observations. Call this the base. Define the safe region as the set of good marked records that would remain unmatched if appended to the base. Let $s$ be its probability under a new marked observation, including its probability of being good. Conditional on the base, the $J$ remaining observations are independent draws from the law restricted to the safe region. Furthermore
+\[
+            \E(1-s)\le2\eps,\qquad
+            \E(n-J)\le2n\eps .
+\]
+\end{lemma}
+\begin{proof}
+Fix candidate disjoint index sets for the base and their values. Compute the matching on the base itself. It must match all its designated matched good observations. If it does, the remaining observations produce this base exactly when they are all good and would remain unmatched. By the insertion fact and mutual compatibility of good observations, this requires each separately to lie in the same safe region. These are independent restrictions. This proves the claimed conditional law by integration over the base values, including continuous marks. A zero-mass restriction contributes only when $J=0$.
+
+Insert an independent extra marked observation. A good insertion remains unmatched exactly on the safe region, since the current surviving good records are mutually compatible with it. Therefore $\E(p-s)$ equals the probability that in a sample of $n+1$ records the last is good and matched. By symmetry this is the expected fraction of matched good records. It is at most the expected fraction of bad records, namely $\eps$. This proves the first inequality. The second follows from $\ell\le k$ and $\E k=n\eps$.
+\end{proof}
+Good and bad are defined relative to the chosen word throughout the proof. The actual algorithm only needs the labeled observations and their independently drawn marks.
+
+\secpage{A bound at the actual sample size}\label{fixed}
+Consider a test with an independent observation mark. Conditional on the base and safe membership, its input subset and those of the surviving good records are independent draws from the same law. It conflicts with no surviving bad observation by the insertion criterion. Its marked entries covered by surviving good observations have their correct names. Surviving bad observations can supply extra correct names on this test.
+
+Thus conditional success averaged over all tests is at least $s F_J$. If $s=0$ this contribution is zero. By Lemma~\ref{sampling} the rule has excess against $v$ at most
+\begin{equation}\label{core}
+                           p-\E[s F_J].
+\end{equation}
+This holds at every law. It is important that the good observations being used in this bound are independent after conditioning on the base, since an arbitrary consistent subset chosen from the data need not have this property.
+
+\begin{corollary}\label{finitecrit}
+Define
+\[
+                 L_n=\max_{0\le j<n}\frac{F_n-F_j}{n-j}.
+\]
+If $2(F_n+nL_n)\le1$ then $\er=1-F_n$.
+\end{corollary}
+\begin{proof}
+Since $F_J\le F_n$,
+\[
+ F_n-\E[sF_J]\le F_n\E(1-s)+L_n\E(n-J)
+                        \le 2\eps(F_n+nL_n).
+\]
+Under the condition in the corollary the loss is at most $\eps$. Substitute into~\eqref{core}, take the supremum over words, and use the converse from realizable laws.
+\end{proof}
+
+We will bound the changes in $F_n$ by counting pivotal training rows. First the corresponding comparison with a Poisson sample gives the threshold involving $D_b(t)$ and an explanation of the factor two.
+
+\secpage{Poisson samples and the safe mass}\label{pois}
+Use the same algorithm with training count $N\sim\Pois(\lambda)$. Define the base as before using marked records, without recording the total number of observations. The residual good count now satisfies
+\[
+              J\mid\text{base}\ \sim\ \Pois(\lambda s).
+\]
+Conditional on the base and $J$, the residual records are still independent from the restricted law.
+
+\begin{proof}
+For $k$ bad observations, $\ell$ matched good and $j$ other good observations, allocate the $k+\ell+j$ positions to these types. When integrating a symmetric statistic of the base and residual observations, the Poisson probability and multinomial choice of positions contribute the factor
+\[
+                e^{-\lambda}\frac{\lambda^{k+\ell+j}}{k!\ell!j!}.
+\]
+For a feasible base all residual records have only the separate restrictions to the safe set. Integration gives the factor $s^j$ and the remaining relative weights in $j$ are exactly Poisson. This also proves the conditional statement by testing against arbitrary bounded functions of the base. One may order the base records by their independent marks.
+\end{proof}
+
+We still have $\E(1-s)\le2\eps$ by conditioning first on the total count and using Lemma~\ref{sampling}. The Poisson coverage bound on page~\pageref{background} now gives success at least $\E[s H_b(t/s)]$ at $t=r/\lambda$, with value zero at $s=0$.
+
+\head{One supporting line.}
+Convexity gives
+\[
+            s H_b(t/s)\ \ge\ H_b(t)-D_b(t)(1-s)
+                         \quad(0\le s\le1).
+\]
+This follows by multiplying the tangent inequality at $t$ by $s$. Thus the excess is at most
+\begin{equation}\label{poi}
+             1-H_b(t)-\eps\big(1-2D_b(t)\big).
+\end{equation}
+When $D_b(t)\le1/2$ the matching rule therefore meets the limiting realizable benchmark as an upper bound at every Poisson block. The sharper finite-sample assertion requires control on the original experiment with exact count.
+
+\secpage{How quickly can coverage improve?}\label{piv}
+For a fixed input law $\mu$, use the marked-entry interpretation of $g_j=g_j(\mu)$ on page~\pageref{background}. On success let $\tau$ count the training rows whose individual removal would turn success into failure. Set $\tau=0$ on failure. Write $(x)_l=x(x-1)\cdots(x-l+1)$ for falling factorials.
+
+\begin{lemma}\label{mom}
+For $1\le l\le j$ and $p_i=\Prb\{i\in T\}$,
+\[
+ \E\tau=j(g_j-g_{j-1}),\qquad
+ \E(\tau)_l\le(j)_l\, l!\, b \sum_{i=1}^r p_i^{l+1}(1-p_i)^{j-l}.
+\]
+\end{lemma}
+\begin{proof}
+The first identity is deletion of a uniformly chosen row. For the second, expose all but the last $l$ training rows and let $M$ be the set of marked test entries still missing. We need success with each of the last $l$ rows essential. Conditional on $M$, this has probability at most
+\[
+                        l!\left(\max_{i\in M}p_i\right)^l ,
+\]
+where the maximum is zero on the empty set.
+
+Indeed choose any missing entry and sum over at most $l$ possible rows covering it. Expose that one row. The others must still cover every remaining entry and each must be essential for this residual problem. If there are rows left but no missing entry, this is impossible. Otherwise repeat with one fewer row and a subset of the original missing set. This argument uses no independence within a row.
+
+Bound the maximum to the power $l$ by $\sum_{i\in M}p_i^l$ and use $\Prb\{i\in M\}=b p_i(1-p_i)^{j-l}$. Finally sum over the $(j)_l$ ordered choices of rows by exchangeability.
+\end{proof}
+In particular the second moment stays bounded when $j\to\infty$ at bounded $r/j$. An application of the fourth factorial moment will give an explicit finite threshold.
+
+\secpage{A derivative estimate at the minimizing law}\label{moment4}
+For $j\ge40$, $u=r/j$, Lemma~\ref{mom} gives
+\[
+                   \E(\tau)_4\le 600 b u.
+\]
+To see this maximize $p^5(1-p)^{j-4}$ at $5/(j+1)$. The resulting multiplier of $bu$ is at most
+\[
+    75000\exp\left(-5+\frac{25}{2(j-4)}-\frac{11}{j+1}\right)<600 .
+\]
+Indeed $j(j)_4/(j+1)^5\le e^{-11/(j+1)}$ and $(1-p)\log(1-p)\le-p+p^2/(2(1-p))$ by the series. The exponent is decreasing for $j\ge40$.
+
+The function equal to $(x)_4$ at $x\ge3$ and zero below three is convex on $[0,\infty)$. For $x\ge4$ it is at least $(x-2)^4$ by expansion. Conditional on success, Jensen's inequality now yields
+\[
+    j(g_j-g_{j-1})\le
+                   \max\{4g_j,\ 2g_j+(600 b u\,g_j^3)^{1/4}\}.
+\]
+If the conditional mean is below four use the first term. Otherwise use the fourth factorial moment and multiply the conditional estimate by $g_j$.
+
+\head{Passing to the minimum.}
+Take a law minimizing $g_{j-1}$. On division by $g_j$ the left side becomes $j(1-F_{j-1}/g_j)$, increasing in $g_j$, while the right side is nonincreasing. We can replace $g_j$ by the smaller $F_j$ on both sides. These denominators are positive for $j\ge1$ because a test repeating a training input is covered and the number of input subsets is finite. We obtain
+\begin{equation}\label{der}
+        j(F_j-F_{j-1})
+         \le \max\{4F_j,\ 2F_j+(600 b u\,F_j^3)^{1/4}\}.
+\end{equation}
+This replacement avoids any continuity assumption on optimizing laws as the sample size changes.
+
+\secpage{A level bound for the required range}\label{rate}
+For $u=r/j\ge20$ we use
+\begin{equation}\label{explicit}
+   F_j\le
+      \begin{cases}
+           e^{-0.38 b u} &j\ge12,\\
+           e^{-0.40 b u} &j\ge40 .
+      \end{cases}
+\end{equation}
+The second estimate is the stronger one in its range.
+
+\begin{proof}
+Use a uniform subset of size $k=\lfloor u\rfloor$ for every input. The score is at most $(1-b(1-k/r)^j)^k$. To separate the factors, fix the test subset and condition on the membership indicators for its first entry across training rows. Its coverage factor is increasing, whereas the conditional expectation of the product of the other factors is decreasing. A row containing this entry has one fewer place for other entries. Couple by uniform permutations of the remaining entries. The indicators being conditioned on are independent, so covariance has nonpositive sign. Iterate to prove the bound.
+
+Write $x=k/u\in[20/21,1]$ and $y=-j\log(1-x/j)$. Then $x\le y\le x+1/(2(j-1))$ by the logarithm series. Set
+\[
+ d(x)=-\log(1-e^{-x}/2),\quad h(x)=1/(2e^x-1),\quad q(x)=x d(x).
+\]
+On this interval $h(x)<0.24$, $q$ is decreasing and $q(1)>0.2032$. For the sign use $q'(20/21)=d(20/21)-(20/21)h(20/21)<0$ and $q''<0$ as on page 6 of~\cite{transition}. The elementary numerical bounds have rational checks described on page~\pageref{verify}.
+
+Convexity in $b$ gives $-\log(1-b e^{-y})\ge2b d(y)$ for $b\ge1/2$. As $d'=-h$ we obtain
+\[
+              -\log F_j\ge2bu\left(0.2032-\frac{0.12}{j-1}\right),
+\]
+which implies both estimates.
+\end{proof}
+\secpage{An explicit sufficient power at every sample size}\label{twenty}
+Suppose $t=r/n\ge20$. We verify the first claim of Theorem~\ref{top}.
+
+If $n\le11$, the independent-entry bound on page~\pageref{simple} gives $F_n\le e^{-2.5}<1/12$. Use the all-good argument. For $n\ge12$ we may also assume $(n+1)F_n>1$. By~\eqref{explicit}, $n+1>e^{3.8}>44$, so $n\ge44$.
+
+\head{Large decreases in sample size.}
+For $j\le0.9n$,
+\[
+       F_n+\frac{n(F_n-F_j)}{n-j}\le11F_n\le11e^{-4}<1/2.
+\]
+
+\head{Small decreases.}
+For $0.9n<j<n$ telescope~\eqref{der} over $i=j+1,\ldots,n$. At each step $i\ge40$, $u=r/i\ge t$ and $a=bu\ge10$. By~\eqref{explicit} and $n/i=u/t\le a/10$,
+\[
+ n(F_i-F_{i-1})\le
+ \frac a{10}\max\big\{4e^{-0.4a},\
+           2e^{-0.4a}+(600a e^{-1.2a})^{1/4}\big\}.
+\]
+Each term after multiplication by $a$ is decreasing on $[10,\infty)$ by its logarithmic derivative. Use $a=10$, average these bounds and add $F_n\le e^{-4}$ to get
+\[
+     F_n+\frac{n(F_n-F_j)}{n-j}
+        \le \max\big\{5e^{-4},\ 3e^{-4}+(6000e^{-12})^{1/4}\big\}<1/2 .
+\]
+Corollary~\ref{finitecrit} proves $\er=1-F_n$.
+
+This estimate uses the fourth factorial moment for its numerical margin. The next argument identifies the exact first-order change in the minimized coverage score at any fixed positive limiting ratio. That sharper estimate yields the second range of the theorem.
+
+\secpage{How the minimum changes by one observation}\label{asym}
+\begin{proposition}\label{slope}
+Let $n\to\infty$ with $r/n\to t\in(0,\infty)$ and $b_n\to b\in[1/2,1]$. At the same $r,m_n$ in both scores,
+\[
+                 n(F_n-F_{n-1})\longrightarrow -tH_b'(t).
+\]
+\end{proposition}
+
+\begin{proof}
+For any input law, replacing $b_n$ by $b$ changes the score by at most
+\[
+           |b_n-b|\sum_i p_i(1-p_i)^n\le |b_n-b|\,r/(n+1)
+\]
+by coupling the marking. Thus $F_n$ and $F_{n-1}$ both tend to $H_b(t)$. A minimizing law at $n$ gives $g_{n-1}$ between $F_{n-1}$ and $F_n$. At a minimizing law for $n-1$, $g_n$ differs from $F_{n-1}$ by at most $\sum_i p_i^2(1-p_i)^{n-1}=O(r/n^2)$, by the need for a first hit. Hence both sequences of laws are nearly minimizing at $n$ for the fixed parameter $b$.
+
+We recall the needed structural conclusion of Theorem 6 in~\cite{transition}. On a random test $T$ at either sequence of laws, form the sorted list of $1/x_i$ for $i\in T$, where $x_i=np_i$, and append zeros. This random list converges in distribution in $\ell^1$ to a mixture of at most two lists of the following kind. A contact of size $k>0$ and total charge $s$ gives $k$ copies of $s/k$ and then zeros, and an empty contact gives the zero list. The means of the total charges equal $t$ in the limiting mixture. With $\alpha=-H_b'(t)$, each nonempty contact satisfies
+\[
+                  f_k'(s)=-\alpha,\qquad 1/3\le k/s\le1.
+\]
+Also for every fixed $M$, among pairs in the random test with $x_i,x_j\le M$ the maximum rate $n\Prb\{i,j\in S\}$ for an independent row $S$ tends to zero in probability.
+
+\clearpage
+\head{The number of pivotal rows in the limit.}
+Temporarily ignore the test entries with $x_i>M$ where $M>2$. This changes success or the pivotal count only if some ignored entry occurs at most once in the training data. The probability of this is bounded by
+\[
+    \E_T\sum_{i\in T:x_i>M}(1+e x_i)e^{-x_i}
+              \le \frac rn \sup_{x>M} x(1+e x)e^{-x},
+\]
+using $(1-p_i)^{n-1}\le e^{1-x_i}$ and $\E_T\sum_{i\in T}1/x_i\le r/n$.
+
+The retained entries have, in the limit, one of the finite contact sizes with the corresponding common rate $x=k/s$. This follows by truncating the sorted lists at $1/M$, away from all positive limiting entries. Conditional on a test near such a list, the chance of any training row hitting two retained entries vanishes in probability by the pair condition. The remaining counts converge to independent Poisson variables of mean $x$. Indeed keep only the row types hitting just one retained entry. Their probabilities multiplied by $n$ differ from the marginal rates by at most the sum of the joint rates. The multinomial formula gives the independent Poisson limit for a fixed number of entries. Equivalently one can first restrict to tests with bounded size after truncation, rates within a fixed tolerance and pair rates below that tolerance, then send the tolerance to zero.
+
+With no joint hit, the pivotal rows on success correspond exactly to marked entries with count one. Thus $\tau$ converges in distribution to the mixture given by the independent counts, by taking $M$ large. Lemma~\ref{mom} at $l=1,2$ bounds the second moment uniformly since $r/n$ stays bounded. Hence expectations converge. For a nonempty contact the limiting mean is
+\[
+         k b x e^{-x}(1-b e^{-x})^{k-1}=-s f_k'(s)=s\alpha.
+\]
+The empty contact contributes zero. The mixture gives $t\alpha$. Finally $n(F_n-F_{n-1})$ lies between the expectations of $\tau$ at laws minimizing for $n$ and for $n-1$, respectively, by Lemma~\ref{mom}. This proves the proposition.
+\end{proof}
+
+\secpage{The limit with a prescribed sample count}\label{fixedlimit}
+Continue with the sequences in Theorem~\ref{local}. For the matching rule at exactly $n$ training observations,
+\begin{equation}\label{close}
+                         J/n-s\longrightarrow0
+                      \qquad\text{in probability},
+\end{equation}
+uniformly in the law and comparator. To see this first use Poisson mean $n$. Given the base, $J$ is Poisson of mean $ns$ by page~\pageref{pois}. Thus $\E(J/n-s)^2\le 1/n$. Conditioning on a total count exactly $n$ costs a factor of order $\sqrt n$ by Stirling's formula. This proves~\eqref{close} by the second moment bound. The algorithm requires no knowledge of the law or comparator.
+
+It follows that
+\[
+                       \E[s F_J]=\E[s H_b(t/s)]+o(1)
+\]
+uniformly. Indeed on $s\le\eta$ the contribution to either side is at most $\eta$. On $s>\eta$ we may restrict to $J/n>\eta/2$ by~\eqref{close}. There the convergence of $F_J$ to $H_b(r/J)$ is uniform by the finite bounds of~\cite{transition} and the coupling of markings on page~\pageref{asym}. Use uniform continuity of $H_b$ on the resulting compact interval, then send $\eta$ to zero.
+
+The supporting-line estimate of page~\pageref{pois} now gives, for the matching rule, uniformly in the chosen word and law,
+\begin{equation}\label{maineq}
+        p-\Prb\{\text{success}\}
+             \le 1-F_n-\eps(1-2D_b(t))+o(1).
+\end{equation}
+This proves the limiting equality for randomized learners when $D_b(t)\le1/2$. For deterministic learners the rounding result of~\cite{growth} changes the risk by $O(1/n)$ or less, so it proves the same limit. Observe that the equality includes the boundary $D_b(t)=1/2$.
+
+\secpage{Eventual exact agreement}\label{eventual}
+Now suppose $D_b(t)<1/2$. If the matching rule failed to meet the realizable guarantee at infinitely many indices, choose a law and comparator at those indices with excess strictly above $1-F_n$. By~\eqref{maineq} their error probabilities $\eps$ must tend to zero. Each is positive, since on realizable data the algorithm just copies and guesses.
+
+By Proposition~\ref{slope}, for every $\rho>0$ we can take $\delta>0$ small enough that for all large indices and all $j$ with $(1-\delta)n\le j\le n$,
+\[
+                     n(F_j-F_{j-1})\le -tH_b'(t)+\rho .
+\]
+Otherwise a diagonal sequence with $j/n\to1$ would contradict that proposition.
+
+Write $k$ for the number of bad observations, of law $\Bin(n,\eps)$. When $J<(1-\delta)n$ we must have $k>\delta n/2$. The probability of this is $o(\eps)$ since for large $n$
+\[
+ \Prb\{k>\delta n/2\}
+       \le \frac{8\E[k(k-1)]}{\delta^2 n^2}\le\frac{8\eps^2}{\delta^2}.
+\]
+The estimate is useful even for probabilities $\eps$ far smaller than $1/n$. Using the local change bound on the remaining event gives
+\begin{align*}
+ F_n-\E[s F_J]
+     &\le F_n\E(1-s)+\E(F_n-F_J)\\
+     &\le 2\eps F_n+(-tH_b'(t)+\rho)\E[(n-J)/n]+o(\eps)\\
+     &\le 2\eps(D_b(t)+\rho)+o(\eps).
+\end{align*}
+Choose $\rho$ so $2(D_b(t)+\rho)<1$. This loss is less than $\eps$ for all large indices, contradicting the chosen excess by~\eqref{core}. Theorem~\ref{local} follows.
+
+The argument gives eventual equality itself. It supplies no explicit sample threshold at a ratio such as $8.1$. The fourth-moment calculation gives a separate guarantee with no sample threshold at $20$.
+
+\secpage{Which alphabet gives the largest intercept?}\label{monotone}
+We use the description of $H_b$ on pages 6--8 of~\cite{transition}. Between the consecutive knots $k/w$ and $(k+1)/w$, $k\ge1$, it consists of parts of $f_k$ and $f_{k+1}$ joined by their common tangent. Here $w$ maximizes $-x\log(1-b e^{-x})$. The initial pieces are a line on $[0,1]$ followed by $f_1$. Each positive contact $(k,s)$ has $k/s\le1$.
+
+\begin{lemma}\label{worstb}
+For fixed $t>0$, $D_b(t)$ is nonincreasing in $b\in[1/2,1]$.
+\end{lemma}
+\begin{proof}
+On the initial line it is one. On an arc write $x=k/t$, $p=1-b e^{-x}$. The expression $D_b(t)=p^k+k x b e^{-x}p^{k-1}$ has derivative in $b$ equal to
+\[
+ -k e^{-x}p^{k-1}\left(1-x+(k-1)x\, b e^{-x}/p\right)\le0
+\]
+since $x\le1$.
+
+On a common tangent with contacts $u<v$, write the line as $D-\alpha s$. Its parameters depend smoothly on $b$ by the implicit function theorem. In the equations of contact and matching derivatives the contact equations have zero derivatives in the two locations, the matrix in $(D,\alpha)$ has determinant of magnitude $v-u$, and the two second derivatives of the curves are positive. At the contacts $x_u=k/u<w$ and $x_v=(k+1)/v>w$. The partial derivative of a curve in $b$ at a contact $s$ is $-\alpha s/(b x_s)$ by the slope formula. Differentiate the two contacts to obtain
+\[
+        D'=\frac{\alpha uv}{b(v-u)}
+                         \left(\frac1{x_v}-\frac1{x_u}\right)<0.
+\]
+At fixed $t$ there are only finitely many possible pieces. Their values join continuously since slopes agree at every boundary. A continuous selection from finitely many nonincreasing continuous functions is nonincreasing. Locally to the right only functions agreeing at the current point can be selected, which precludes a first rise above any fixed level.
+\end{proof}
+
+\secpage{A threshold uniform over all name sets}\label{num}
+For two names we certify
+\[
+               D_{1/2}(8.1)<0.4991<1/2.
+\]
+For clarity, let $L_{k,s}(y)=f_k(s)+f_k'(s)(y-s)$ at $b=1/2$. The following loose margins suffice, with the rational arithmetic detailed on page~\pageref{verify}.
+\[
+ \begin{aligned}
+     0.88&<w<0.90,\qquad L_{7,8.1}(0)<0.4991,\\
+     L_{8,8.48}(y)-L_{7,8.1}(y)&>0.0005
+                        \qquad (y=7,\ 10).
+ \end{aligned}
+\]
+The seventh knot interval $[7/w,8/w]$ lies in $[7,10]$ and contains $8.1$ and $8.48$. Both candidate curves are strictly convex throughout the knot interval. By the affine comparison, the tangent to the seventh curve at $8.1$ is below the eighth curve there and throughout the interval. Therefore the seventh curve is retained at $8.1$ by the interval construction of the convex envelope. This proves the claimed intercept bound.
+
+\head{Completing Theorem~\ref{top}.}
+Suppose there were exceptions to the randomized equality at arbitrarily large $n$ and $r\ge8.1n$. By page~\pageref{twenty} we can restrict to $r<20n$. Pass to a subsequence with $r/n\to t\in[8.1,20]$ and $b_n\to b\in[1/2,1]$. By Lemma~\ref{worstb} and monotonicity in $t$, $D_b(t)<1/2$, contradicting Theorem~\ref{local}.
+
+For deterministic learners recall from~\cite[Proposition 5]{growth} that the increase over randomized risk $L$ is at most $(C/n)e^{-cnL}$ for either problem. Throughout both ranges $1-F_n\ge1-e^{-8.1/8}$ by page~\pageref{simple}. The deterministic agnostic excess is at least the deterministic realizable risk and exceeds the common randomized value by at most $(C/n)e^{-c'n}$. This proves the stated comparison. It does not settle exact deterministic equality throughout these ranges.
+\secpage{A range where noise strictly increases the limit}\label{gap}
+Write $\Eprof_m(t)$ for the limiting agnostic excess of our product. It exists and is concave in $t$ by~\cite{growth}. In this section $m$ is fixed.
+\begin{theorem}\label{small}
+For every $2\le m\le\infty$,
+\[
+   \Eprof_m(t)>1-H_b(t)
+          \quad\text{for}\quad 0<t<\frac1{\sqrt3-1}.
+\]
+For $m=2,3$ the inequality holds through the right endpoint of the first common tangent between $f_1$ and $f_2$, in particular for $0<t\le2$.
+\end{theorem}
+
+\begin{proof}
+Use a singleton row with total probability $\theta\in(0,1]$, choosing the coordinate uniformly. Otherwise use the empty row. Give the hidden word independent uniform entries among $m$ names for finite $m$. Independently on each singleton, corrupt its name with probability $\eta$, choosing uniformly from the other names.
+
+At a singleton test the number of training observations at that entry tends in distribution to $\Pois(x)$ with $x=\theta/t$. Given the inputs, the other observations carry no information about that name. For small $\eta$, the most likely name given the data is any empirical mode and it is also a most likely test answer. Compare with the hidden word. If the probability of failing to estimate its name is $a_x(\eta)$ in the Poisson experiment, the limiting excess is at least
+\[
+             \theta\left(1-\eta\,\frac m{m-1}\right)a_x(\eta).
+\]
+Indeed a wrong guess loses $1-\eta-\eta/(m-1)$ in conditional test success compared to the correct hidden name. The prior average lower bounds worst-case excess.
+
+With zero observations the estimation error is $b$. With one observation a corruption gives an error. With two observations exactly one corruption causes a tie, with error $1/2$ under uniform tie breaking. At larger counts one corruption is insufficient to dislodge the true name. Thus
+\[
+       a_x(\eta)=b e^{-x}+\eta e^{-x}(x+x^2/2)+O(\eta^2).
+\]
+The remainder is uniform in $m$ at bounded $x$ by the second factorial moment of the count.
+
+\clearpage
+The derivative of the excess lower bound at zero noise is therefore
+\[
+                    \theta e^{-x}\big(x+x^2/2-1\big).
+\]
+It is strictly positive when $x>\sqrt3-1$. At infinitely many names use the same laws with an increasing finite number of names. The remainder is uniform, and the noiseless value increases to $\theta e^{-x}$. The strict improvement persists.
+
+For $t\le1$ take $\theta=t$ and $x=1$. The baseline at $\eta=0$ is $bt/e=1-H_b(t)$. For $t>1$ on the retained first curve use $\theta=1$ and $x=1/t$. This proves strict improvement up to the stated threshold while on that curve, including its endpoint if strictly below the threshold.
+
+\head{Propagation across a tangent segment.}
+Let $u,v$ be the two positive contacts of the first common tangent. If $u<1/(\sqrt3-1)$, the gap is positive at $u$. By concavity of $\Eprof_m$ and linearity of $1-H_b$ on $[u,v]$, it stays positive up to $v$ exclusive. It must also be positive at $v$. Otherwise for the differentiable lower curve $B(t)=1-H_b(t)$ we would have
+\[
+   \frac{\Eprof_m(v)-\Eprof_m(u)}{v-u}
+       < B'(v)
+       \le \liminf_{\eta\downarrow0}
+                 \frac{\Eprof_m(v+\eta)-\Eprof_m(v)}{\eta},
+\]
+contradicting concavity. We always have $v\ge2$ by the rate bound $2/v\le1$ for contacts, so the two cases for $u$ give the first assertion.
+
+For $m=2,3$ the tangent to $f_1$ at $s=1.36$ lies strictly above $f_2$ at $2.1$, as checked by the inequalities on page~\pageref{verify}. If $u\ge1.36$, that tangent would support the entire convex envelope, which is impossible. Thus $u<1.36<1/(\sqrt3-1)$, and the second assertion follows.
+\end{proof}
+
+The interval between these strict lower bounds and the equality condition $D_b(t)\le1/2$ remains to be determined. The results here do not assume there is just one transition between the two behaviors.
+\secpage{Verification of the numerical margins}\label{verify}
+All decimals used to justify inequalities are finite rationals. For reproducibility run
+\begin{verbatim}
+python3 -B search/assignment_checks.py
+python3 -B search/conflict_matching.py
+\end{verbatim}
+Both programs use the Python standard library. The first checks the first differences, second differences and factorial moment estimates in small instances. The second enumerates small conflict graphs from actual partial assignments, tests removal and insertion, and verifies the numerical comparisons.
+
+\head{Rational enclosures.}
+For a positive rational $x\le12$ enclose $e^x$ between its Taylor polynomial through degree 48 and that polynomial plus the first omitted term divided by $1-x/50$. For $0<z<1$ enclose $-\log(1-z)$ by the sum of $z^j/j$ through degree 48 and that sum plus $z^{49}/(49(1-z))$. These are geometric tail bounds. Apply reciprocals and monotone products with the outward endpoints. The checks include
+\[
+\begin{array}{ll}
+ q_{1/2}'(0.88)>0,\quad q_{1/2}'(0.90)<0,
+       & q_{1/2}'(20/21)<0,\\
+ q_{1/2}(1)>0.2032,& h_{1/2}(20/21)<0.24,\\
+ 75000e^{-5+25/72-11/41}<600,
+       &3e^{-4}+(6000 e^{-12})^{1/4}<1/2 .
+\end{array}
+\]
+The last comparison can be raised to the fourth power after subtracting the first term. Check the tangent estimates on page~\pageref{num} with the same exponential bounds. For the small-ratio results, $L_{1,1.36}(2.1)-f_2(2.1)$ exceeds $0.01$ at $b=1/2$ and $0.0008$ at $b=2/3$, using the corresponding alphabet in each tangent.
+
+The inequalities have margins so the exact rational sums can also be evaluated with lower degree. The matching proof, the uniformity of the asymptotic result and the derivation of the real-variable comparisons are mathematical arguments. The programs do not formalize them.
+\secpage{Scope and sources}\label{sources}
+The finite-sample and proportional results compare the same product and the same convention on randomness. The agnostic learner may give a different prediction on each test subset. Its performance is measured by expected excess on one fresh example. The comparison is not a high-probability statement or a requirement to return the best word.
+
+\head{What is still needed.}
+For the partial-assignment product, can one determine $\Eprof_m(t)$ in the range where it is strictly above the coverage value? Can one determine the exact set where equality holds? Does equality persist for deterministic learners at every finite $n$ in the randomized range? A further question raised by the equal-curve examples is how precisely one can recover each limiting function from the marginal agnostic curve within a single rate regime.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, Question 3.
+\bibitem{more} M.~More, A.~Das and D.~Gupta.
+\href{https://arxiv.org/abs/2608.06951}{A Rate Separation for Agnostic Direct Sums}. 2026.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint, Theorems 3.1 and 3.2.
+\bibitem{powers} \emph{Agnostic learning curves under powers}. Companion draft. Equal-curve classification with deterministic prediction.
+\bibitem{growth} \emph{Learning curves when tasks and sample size grow together}. Companion draft. Concavity and the cost of determinism.
+\bibitem{transition} \emph{The realizable transition for a product of partial assignments}. Companion draft. The coverage formula, its tangent construction and Theorem 6 on nearly minimizing laws.
+\bibitem{sat} \emph{Agnostic excess risk near one}. Earlier companion draft. A relative asymptotic for the deterministic problem as $r/n\to\infty$ at $n\ge2$.
+\end{thebibliography}
+\endgroup
+\end{document}
+

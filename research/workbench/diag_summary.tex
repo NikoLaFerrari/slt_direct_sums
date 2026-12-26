@@ -1,0 +1,16 @@
+\newpage
+\section*{Constructing tables from finite transition diagrams}\label{pg:diagrams}
+
+At each of finitely many types use $d$ slots and, on each side at each slot, a finite set of tokens with a marked member $0$. Each edge $e:v\to w$ permutes the slots by $p_e$ and acts by partial injections of tokens from each source slot to its image on the same side. Include the inverse edge. A path matches at a slot on a side if it carries the mark to the mark. An edge supplies a joint move at $i$ if all slots except $i$ match on both sides and $i$ mismatches on at least one side.
+
+To test a side at $k\ge2$ start with all $(v,U)$ for $|U|=k$. Delete a position if some $i\in U$ has no reduced path $P:v\to w$ matching on $U\setminus\{i\}$, mismatching at $i$ and ending with $(w,p_P U)$ still present. Intermediate positions are unrestricted. This is a finite test by keeping track of transported tokens, slots and the last edge.
+
+\begin{theorem}
+A product witness on eight inputs with dimensions at most three exists exactly when some diagram supplies all eight joint moves at each type and both tests at $k=4$ finish empty.
+\end{theorem}
+
+A table gives a diagram by taking its joint rows as types and transporting the actual labels unchanged between adjacent rows. For the other direction, \href{https://www2.mathematik.tu-darmstadt.de/~otto/papers/hrfinal25.pdf}{Auinger, Bitterlich and Otto, Theorem 2.4 and Lemma 2.5}, give a finite group in which every element has a reduced representative extending the partial actions of all its representatives. Adjoining disjoint test paths protects a prescribed finite list of reduced words. Rows indexed by group elements and types can then use equivalence classes of token occurrences as labels. All agreements between two rows are witnessed by the same reduced path as soon as there is one agreement.
+
+\textbf{Obstruction.} Neither side can use only its marks. Unfold the permutations and contract edges preserving the first side, keeping only joint move edges throughout. Each vertex of the resulting multigraph has at least five incident colors or the other side has a four-slot witness. At any original type a minimal set of slots whose agreement along reduced closed paths forces agreement everywhere has size at most three. Otherwise each member could change alone on that set. Avoiding these at most three colors leaves minimum degree two. A reduced closed walk can therefore start through any remaining incident edge, using paths inside contracted components to join endpoints. Its changed mark must have a defined nonzero image to allow the walk to restore every mark.
+
+See \texttt{transition\_diagrams.pdf} for the realization, an algorithm and a five-input check. The size of a successful diagram at eight is unrestricted.

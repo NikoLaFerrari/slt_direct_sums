@@ -1,0 +1,19 @@
+\secpage{Combining ordinary and higher ranks}\label{ordinary}
+Suppose $k=1$ and $\ell\ge2$. The upper bound
+\begin{equation}\label{wang}
+                      m\le 2a-1+b,\qquad a\ge1,\quad q\ge\ell
+\end{equation}
+is Wang's~\cite[Proposition D.3]{wang}. A row in the ordinary marginal trace has moves at at most $2a-1$ positions by the ordinary density lemma. Fix that row and remove these positions. Every line at a remaining position keeps the first row fixed, so at least $s$ second labels remain. These positions form a rank-$q$ witness in the second class.
+
+\head{The ordinary building block.}
+We recall the precise properties of the ordinary construction from~\cite[Sections 2--3]{ordinary}. For every $t\ge0$ there is a finite class $A_t$ of dimension $t+1$ on $t$ triples of inputs, a shared color input and a constant. Each triple has two slots and a tag. A graph with root $0$ corresponds to each triple. Choose a permitted tuple of edges with a color. For each triple independently, put one endpoint of its edge on one slot and $0$ on the other. The tag records the edge and the choice of slot. The color is visible at its own input. The following properties are used.
+\begin{enumerate}
+\item Holding all edges fixed, the color has at least two choices.
+\item Holding the color and other edges fixed, at every nonroot endpoint of an occurring edge there is a different edge with the same endpoint.
+\item When both slots are zero, either choice of slot is available with no change in the edge.
+\end{enumerate}
+In particular the chosen slot has two values when the tag is fixed. The graph existence and dimension assertions are also proved in the accompanying Lean development, in \texttt{Existence.lean}, \texttt{Marginal.lean} and \texttt{Square.lean}.
+
+\head{Where to place the extra labels.}
+For a desired $t\le\min(a-1,b)$ use $A_t$ in the first factor and $t$ independent copies of $B_\ell$ in the second. Adjoin $a-1-t$ independent binary inputs to the first factor. Give the second factor a separate independent $\ell$-valued input for each of these and for the color of $A_t$. Each contributes zero at rank $\ell$. Give the second factor another $b-t$ independent inputs with $s$ labels and a constant. This gives exactly the prescribed marginal dimensions.
+

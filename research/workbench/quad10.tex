@@ -1,0 +1,33 @@
+\secpage{Checks and references}
+The proof above uses the multigraph construction from~\cite{three}. The aligned replacement argument allows any number of incoming contacts. Together with the equality argument this gives the strict upper bound at the twelfth power. The proof is written, with the following separate finite checks.
+
+\head{Marginals.}
+The Python program \texttt{search/four\_color\_pairs.py} constructs the 196 functions. It repeatedly deletes singleton lines on each of the $\binom{18}3=816$ triples of inputs and checks that every projection becomes empty. It also checks a two-input binary square.
+
+\head{The large witness.}
+The eleven-factor table has $17\,575\,417\,203\,602\,227\,200$ rows. Appending a square gives
+\[
+                     70\,301\,668\,814\,408\,908\,800
+\]
+rows on 29 positions. The program uses a local check. For each of the eight pairs, take the owner and the three blanks, in every order. Include all local rows and blank color choices. Every move of this four-factor table lifts with all seven other owners unchanged. This gives
+\[
+                        8\cdot24\cdot4\cdot4!\cdot6=110\,592
+\]
+row and position tests. The program additionally checks the independent color choices in the equality argument, and the gain arithmetic on page~\pageref{end}.
+
+\head{Scope.}
+The exact powers of this four-color example beyond the cases proved here are left open. The Lean proof of the general bound in~\cite{many} does not cover this example.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. 2024.
+\bibitem{wang} M.~Wang. \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. Preprint, December 2026.
+\bibitem{many} \emph{Sharp bounds for the DS dimension of finite products}. Companion draft, \texttt{many\_ds\_products.pdf}.
+\bibitem{powers} \emph{Powers of a single DS class}. Companion draft, \texttt{ds\_powers.pdf}.
+\bibitem{windows} \emph{Moving windows and exact delays in powers of a DS class}. Companion draft, \texttt{cycle\_windows.pdf}.
+\bibitem{three} \emph{Three colors for the spare factors in a power of a DS class}. Companion draft, \texttt{gated\_pairs.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

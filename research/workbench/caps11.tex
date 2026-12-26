@@ -1,0 +1,31 @@
+\secpage{Joint growth rates on finite alphabets}\label{profile}
+Take $l$ nondegenerate classes $H_i$ over finite alphabets. For $n\in\mathbb N_0^l$, take the independent product with $n_i$ copies of $H_i$ and denote its widths by $P(n),B(n),\cb(n),K(n)$. Give the empty product width one. Use the notation $a^n=\prod_i a_i^{n_i}$, $k_i=K(H_i)$ and $h_i=\cb(H_i)$. Then $k\le h$ coordinatewise and
+\[
+               K(n)=k^n,\qquad \cb(n)=h^n.
+\]
+The first formula is Wang's PAC product theorem~\cite[Theorem 5.1]{wang} and the second is Theorem~\ref{main}.
+
+\begin{theorem}\label{rates}
+The limit $Q(n)=\lim_{t\to\infty} B(tn)^{1/t}$ exists. For fixed positive integer vectors $k\le h$, the possible simultaneous functions $P,Q$ are precisely
+\[
+        \boxed{\quad P(n)=\max_{u\in\mathcal U}u^n,\qquad
+                     Q(n)=\max_{v\in\mathcal V}v^n,\quad}
+\]
+where the two sets of positive integer vectors are nonempty and finite,
+\[
+           u\ge k,\quad v\ge h,\qquad P(n)\le Q(n)\text{ for all }n .
+\]
+For each such choice there are countable partial classes on finite alphabets with these values and $B(n)=Q(n)$ at \emph{every} multiplicity.
+\end{theorem}
+
+\head{Example.}
+For two factors take $k=(1,1)$, $h=(2,1)$, $\mathcal U=\{(1,3)\}$ and $\mathcal V=\{(2,3),(4,1)\}$. There exist classes with
+\[
+         P(r,s)=3^s,\qquad \cb(r,s)=2^r,\qquad
+         B(r,s)=\max\{2^r3^s,4^r\}.
+\]
+Thus $P$ and $\cb$ can be ordered in either direction, even on the two margins of one example. The individual compression widths are four and three, while the product width is six.
+
+\head{Interpretation.}
+For an arbitrary given family, the theorem describes the exponential rates of $B$. Equality $B(n)=Q(n)$ is guaranteed for the constructed representatives.
+

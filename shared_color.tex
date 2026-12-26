@@ -1,0 +1,376 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tikz,microtype,fancyhdr,xcolor}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Two switches with a shared color},
+pdfsubject={Constructions for the eight-input DS product problem}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}DS dimension of a product}
+\fancyhead[R]{\small\color{navy}Two switches and a color}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.37em}
+\setlength{\parindent}{0pt}
+\linespread{1.055}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH NOTE\hfill 22 December 2026}\par\vspace{2mm}
+{\color{navy}\LARGE\bfseries Two switches with a shared color\par}
+\vspace{2mm}
+Two classes of ordinary Daniely--Shalev-Shwartz dimension three can have product dimension seven. Eight is the only larger possibility under Wang's bound. Here are two constructions for eight proposed inputs. The first meets the two dimension bounds with a precise description of the missing moves. The second supplies all moves and isolates the projection where the dimension bound fails.
+
+\head{Definitions.}
+A row of a finite table has a \emph{move} at an input if another row differs there alone. A nonempty finite table with every move at every row is a \emph{pseudocube}. The largest size of a projection containing a pseudocube is the dimension $\DS$. At each paired input the product predicts the pair of answers.
+
+One round of \emph{deletion} removes simultaneously all rows lacking some move. The final set is the largest pseudocube, possibly empty, since no deletion can touch a pseudocube. A table \emph{peels} if that set is empty.
+
+\begin{theorem}\label{bounded}
+For every $L\ge1$ there is a class $H_L$ of $256L+1{,}360$ rows on seven inputs and an additional constant. Its dimension is three and its square has dimension seven. On the eight paired inputs on page~\pageref{test} the full product takes precisely $2L+1$ rounds of deletion to become empty.
+
+In the marginal, $256L$ rows have five moves and $1{,}360$ have four. The latter lack a move at the same private input. For every $L$, no subtable can gain a fifth move everywhere by adding one arbitrary input while keeping dimension three.
+\end{theorem}
+
+For example, at $L=10{,}000$ the fraction of marginal rows with five moves exceeds $99.94\%$. The initial joint rows with opposite slot choices have all six shared moves. A private move is missing at a fraction $1{,}360/(256L+1{,}360)$ of these rows on each side.
+
+\head{The other construction.}
+Page~\pageref{many} gives arbitrarily many choices of the private label and all eight joint moves. Every four-input projection retaining the private input peels. The remaining tests give dimension four. The unrestricted seven-versus-eight problem remains open.
+
+\secpage{Two graphs and a color}\label{graph}
+Take two finite loopless multigraphs $G,K$, each with a vertex called its root and labeled zero. Edge names distinguish parallel edges. A \emph{cell} is a pair $(e,f)$ with $e$ an edge of $G$ and $f$ an edge of $K$. Give each used cell a nonempty finite list of distinct colors. Write $W_z$ for the cells of color $z$ and $W=\bigcup_z W_z$.
+
+At $(e,f)$, the test at an endpoint $x$ of $e$ asks for $(e',f)$ at another edge $e'$ incident to $x$. Test similarly at the two endpoints of $f$. A set of cells is \emph{stable} when it passes all these tests. It is \emph{rooted stable} when the two root labels are exempt. We require each $W_z$ to be rooted stable.
+
+\head{Making rows.}
+For each colored cell, choose one endpoint $x$ of $e$ and one endpoint $y$ of $f$. This gives the four rows $(e,x,f,y,z)$. For each of those rows and any bits $i,j$ use the seven inputs
+\[
+ A=(i,e),\quad X_i=x,\quad X_{1-i}=0,\qquad
+ B=(j,f),\quad Y_j=y,\quad Y_{1-j}=0,\qquad Z=z .
+\]
+Thus one colored cell gives sixteen rows. The bit in a tag $A$ or $B$ indicates the slot in use. The other slot stays zero.
+
+\head{Moves.}
+The active slots $X_i,Y_j$ can change to the other endpoints. At $A$ one can change $e$ at a nonzero endpoint by rooted stability, or flip $i$ at zero. The same holds at $B$. The unused slots cannot change since the tags fix both bits. The move at $Z$ is available exactly at cells with at least two colors.
+
+\head{Deletion on cells.}
+Apply the endpoint tests repeatedly, deleting any failing cell. Ordinary stability is equivalent to the four-input pseudocube condition after including all four choices of endpoints. In reverse a pseudocube using the inputs $e,x,f,y$ must use all four choices at any cell it meets. Each endpoint has just one alternative. The same equivalence holds with the appropriate root exemptions.
+
+\secpage{Product and dimension tests}\label{test}
+Add a constant input. Write the shared list as $J=(A,X_0,X_1,B,Y_0,Y_1)$. Use the aligned lists
+\[
+                  (J,Z,\text{constant}),\qquad (J,\text{constant},Z).
+\]
+Keep all pairs with opposite bits for each switch. Then every slot moves in the side using it. To change $A$, use a local change of edge on either side if possible. If neither exists then both $x$ values are zero, so flip both bits. The argument for $B$ is identical. Pairs with equal bits at either switch lack a slot move even in the full product.
+
+\head{The dimension test.}
+For $G$ take the table $P_G$ of triples $(e,x,z)$ where $e$ occurs in $W_z$ and $x$ is either endpoint. Similarly define $P_K$.
+
+\begin{lemma}\label{suff}
+Suppose $P_G$ and $P_K$ peel. Then every four-input projection containing $Z$ peels. The class has dimension at most three if and only if $W$ has no nonempty stable subset.
+\end{lemma}
+\begin{proof}
+A pseudocube cannot use both slots of a switch. Their label graph has edges only on the two stars through zero, hence has no cycle. Any four inputs including $Z$ that remain possible contain a tag and one of its slots. Say these are $A,X_0$. An $X_0$ move at fixed $A$ forces $i=0$. Projecting to $A,X_0,Z$ then gives a pseudocube in $P_G$.
+
+Without $Z$, both tags and one slot per switch are necessary. Their bits are forced by the slot moves. This gives exactly the cell test on page~\pageref{graph}. Any larger pseudocube projects to one on four inputs.
+\end{proof}
+
+The conditions on $P_G,P_K$ are sufficient here. The exact test in \texttt{switch\_graphs.pdf} on pages 6--7 only asks for certain subtables to peel. The constructions below pass the stronger test.
+
+\head{Checking $P_G$.}
+In a pseudocube all occurrences of an edge at a given color must use both endpoints. Within each color, the selected edges must therefore have minimum degree two on their used vertices. Every selected edge also needs another selected color. These two conditions suffice as well.
+
+\secpage{A pattern of 23 cells}\label{pattern}
+Use a complete graph on four vertices $0,1,2,3$ on each side. In order, the six edges are
+\[
+           0=01,\quad 1=02,\quad 2=03,\quad
+           3=12,\quad 4=13,\quad 5=23 .
+\]
+Here $03$ denotes an unordered vertex pair. Take the symmetric relation $R$ indicated by the filled cells. The cycle $D=\{0,2,3,5\}$ runs around the square in the picture.
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=8mm]
+\foreach \x/\y/\n in {0/3/0,3/3/1,3/0/2,0/0/3}
+  \coordinate (v\n) at (\x,\y);
+\draw[teal,very thick] (v0)--node[above]{0}(v1)--node[right]{3}(v2)
+     --node[below]{5}(v3)--node[left]{2}(v0);
+\draw[navy] (v0)--node[pos=.3,above right]{1}(v2);
+\draw[navy] (v1)--node[pos=.3,above left]{4}(v3);
+\foreach \i in {0,1,2,3}
+ \node[circle,fill=navy,text=white,inner sep=2pt] at (v\i){\small\i};
+\begin{scope}[shift={(7,3.3)},x=4.8mm,y=-4.8mm]
+\foreach \i/\j in {0/1,0/3,0/4,0/5,1/0,1/2,1/3,1/5,
+  2/1,2/2,2/3,2/4,3/0,3/1,3/2,3/3,3/5,4/0,4/2,4/4,5/0,5/1,5/3}
+  \fill[teal] (\j,\i) rectangle +(1,1);
+\draw[navy!35,thin] (0,0) grid[step=4.8mm] (6,6);
+\foreach \j in {0,...,5}{
+ \node at (\j+.5,-.5){\small\j};
+ \node at (-.5,\j+.5){\small\j};}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Each row of $R$ uses a subgraph with minimum degree two except possibly at vertex zero. Every row uses that vertex, and only row 0 uses it just once. The same holds for columns. Thus $R$ is rooted stable with root 0 on each side. If just the second root is exempt, repeated simultaneous endpoint tests give sizes
+\[
+                     23,22,21,20,17,14,10,6,1,0 .
+\]
+With both vertex 1 labels exempt and no other exemptions the sizes are $23,21,19,14,6,0$. With both vertex 0 labels exempt, omitting any one of the 23 cells leads to the empty set. These are small finite checks by the rule on page~\pageref{graph}.
+
+\head{Cover by paths.}
+Write $p_0,\dots,p_4$ for the five paths from vertex 0 to vertex 1 with edge lists $0$, $13$, $154$, $24$, $253$. Treating the lists as edge sets, $R$ is the union of the seven rectangles $p_i\times p_j$ for
+\[
+                ij\in\{01,02,10,14,20,33,41\}.
+\]
+Thus every cell also occurs in an arrangement of two paths. This gives another way to check the matrix.
+
+\secpage{Attaching the pattern to a path}\label{build}
+We construct $H_L$ for Theorem~\ref{bounded} with colors $z=0,1,2$.
+
+\head{First graph.}
+Take vertices $0,\ldots,5$, root 0. For each color choose a copy of the complete graph of page~\pageref{pattern} by the listed vertex order. Include also a path from the global root to the local vertex 0.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+$z$ & Images of $0,1,2,3$ & Path from the root\\
+\midrule
+0& $2,4,1,5$ & $0,3,2$\\
+1& $2,3,1,5$ & $0,4,2$\\
+2& $0,3,1,4$ & empty\\
+\bottomrule
+\end{tabular}
+\end{center}
+Call the edge map of the copy $a_z$ and the path edge set $S_z$. Let $Q_z=S_z\cup a_z(D)$. Identify edges in the three $Q_z$ by their unordered endpoint pairs. Keep the two edges off $D$ in each copy separate from every other edge, even if endpoints agree. The graph $G$ has eight edges from the $Q_z$ and six extra edges.
+
+\head{Second graph.}
+Use a path $P$ of length $L$ on the vertices $0,\ldots,L$, starting at the global root 0. For each color attach a fresh complete graph by identifying its local vertex 0 with $L$. The other three vertices are separate for each color. Write $b_z$ for its edge map. This graph $K$ has $L+18$ edges.
+
+\head{Cells of color $z$.}
+Use the disjoint union of the following three sets.
+\[
+ \begin{aligned}
+ &(a_z\times b_z)(R),\\
+ &S_z\times b_z(D),\\
+ &Q_z\times P .
+ \end{aligned}
+\]
+The three terms contribute $69$, $16$ and $16L$ colored cells in total. Outside the path $P$ the second edge identifies $z$. On $P$, each edge used in $G$ has two colors. Indeed the eight edges from the $Q_z$ are
+\[
+            03,\ 04,\ 13,\ 14,\ 15,\ 23,\ 24,\ 25 ,
+\]
+each present twice. Thus exactly 85 cells have only one color.
+
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=8mm]
+\foreach \i/\j in {0/1,1/2,3/4}{
+ \draw[navy,thick](\i,0)--(\j,0);}
+\node at (2.5,0){$\cdots$};
+\foreach \i in {0,1,2,3,4}\fill[navy](\i,0) circle (1.7pt);
+\node[below] at (0,0){$0$};
+\node[below] at (4,-.23){$L$};
+\foreach \t/\k in {1.6/0,0/1,-1.6/2}{
+ \pgfmathsetmacro{\dx}{5.45+0.58*(1-abs(\t)/1.6)}
+ \coordinate(a)at(\dx,\t+.48);\coordinate(b)at(\dx+.72,\t);\coordinate(c)at(\dx,\t-.48);
+ \draw[teal,thick] (4,0)--(a)--(b)--(c)--cycle;
+ \draw[teal,thin] (4,0)--(b) (a)--(c);
+ \foreach \n in {a,b,c} \fill[teal] (\n) circle (1.6pt);
+ \node[right,font=\small]at(b){$z=\k$};}
+\node[anchor=west,align=left,text width=5.1cm,font=\small] at (8.3,0){In $K$, the path is common to all colors. The three complete graphs only meet at the vertex $L$.};
+\end{tikzpicture}
+\end{center}
+
+\secpage{Why the dimension is three}\label{verify}
+First check rooted stability in $W_z$. In the copy of $R$, the only possible failures are at a local vertex 0, with opposite edge numbered 0. In the first graph, if the local root differs from the global root, the last edge of $S_z$ supplies the alternative because $0\in D$. In the second graph the last edge of $P$ works because $a_z(0)\in Q_z$.
+
+On $S_z\times b_z(D)$ the cycle supplies both second-graph alternatives. Along $S_z$ only the far end needs checking. Each column of $R$ meets vertex 0, as required. On $Q_z\times P$, each $Q_z$ has all nonroot alternatives. At the end $L$ of $P$ use either the cycle $b_z(D)$ opposite $S_z$, or the fact that each row of $R$ meets vertex 0.
+
+\head{The two tests with the color.}
+In $P_G$, the criterion on page~\pageref{test} discards the six extra edges since they each have just one color. Within color $z$ this leaves $Q_z$. It consists of a cycle with a path attached. Only the cycle could survive at that color. After removing the paths, each cycle has an edge absent from both other cycles. One can use $24,23,03$ for $z=0,1,2$ respectively.
+Thus no cycle survives the color test.
+
+In $P_K$ the edges off $P$ all have only one color. The remaining graph is a path, which has no nonempty subgraph of minimum degree two.
+
+\head{The test without the color.}
+A stable subset of $W$ cannot meet $P$. At fixed $e$ the path in $K$ is attached only at its far end. After dropping it, $f$ identifies the color. At fixed $f$ we can drop $S_z$ in the same way. Each remaining piece is contained in $R$. Pieces can meet in the second graph only at $L$, and even exempting that vertex does not save any cell by page~\pageref{pattern}. This proves the upper bound by Lemma~\ref{suff}.
+
+A cell on $P$ gives a binary cube on its two endpoint inputs and the color. This proves equality. Multiplication by sixteen now gives the row counts of Theorem~\ref{bounded}.
+
+\secpage{Exactly how the product peels}\label{depth}
+Delete simultaneously from the full Cartesian product on the eight inputs of page~\pageref{test}. The first round leaves exactly the pairs with opposite bits at each switch and with both second-graph edges on $P$. Indeed a private move requires two colors at its cell. All six shared moves already work for opposite bits.
+
+In what remains the two parts separate. The first switches with their private colors form a pseudocube on five inputs. Each side uses a row $(e,x,z)$ of the table from the $Q_z$, and one retains opposite bits. All moves follow from the rooted degree condition and the two colors per edge. The second switches use any two path edges with endpoints and opposite bits. These choices are independent, by $Q_z\times P$ on page~\pageref{build}. At all subsequent rounds only the second part suffers deletions.
+
+\head{A grid of endpoint choices.}
+Write $M=2L-1$. Number the path incidences $0,\ldots,M$, listing each successive edge with its lower endpoint first. A pair gives $(r,s)$. The two choices of opposite bits behave identically. At each slot the move exchanges $2a$ with $2a+1$ in the appropriate coordinate. For the shared tag $B$ one may change either or both coordinates by exchanging $2a+1$ with $2a+2$ where available. At $(0,0)$ both bits may instead flip. These are all the moves.
+
+\begin{lemma}
+After the first round, the pair $(r,s)$ is removed in further round
+\[
+           1+\min\{M-|r-s|,\ 2M-r-s\}.
+\]
+\end{lemma}
+\begin{proof}
+The minimum is the grid distance to the nearest of $(M,0),(0,M),(M,M)$. Precisely these three corners lack a move initially. At positive distance every direction has a move reducing distance by at most one, since a single-coordinate tag move is available except at $(0,0)$, where the bits can flip.
+
+Choose a nearest corner. If a slot move takes a step toward it, that move is unique. Otherwise all possible tag moves step closer in one or both coordinates. Indeed a coordinate already at its target endpoint has no such step, and $(0,0)$ has a slot step toward a nearest corner. Thus some direction has only moves to smaller distances. Induction on rounds proves the claim.
+\end{proof}
+The maximum distance is $M$. The total is $1+(M+1)=2L+1$ rounds.
+
+\begin{center}
+\begin{tikzpicture}[x=4.8mm,y=-4.8mm]
+\foreach \r in {0,...,5}{
+ \foreach \s in {0,...,5}{
+  \pgfmathtruncatemacro{\dnum}{1+min(5-abs(\r-\s),10-\r-\s)}
+  \pgfmathtruncatemacro{\strength}{13*\dnum-7}
+  \fill[teal!\strength] (\s,\r) rectangle +(1,1);
+  \node[font=\small] at (\s+.5,\r+.5){\dnum};
+ }}
+\draw[white,thin] (0,0) grid[step=4.8mm] (6,6);
+\node[anchor=west,text width=9.4cm,align=left,font=\small] at (7,3)
+ {At $L=3$ each cell shows its deletion round after the first pass. Incidences increase from 0 to 5 across and down. The three corners labeled 1 are the starting points.};
+\end{tikzpicture}
+\end{center}
+
+\secpage{The full product dimension}\label{exact}
+We now allow arbitrary lists of input pairs, including repeated use of an input on one side.
+
+\begin{lemma}\label{minimum}
+In a product pseudocube of length $d$, if the second dimension is at most $b$, every participating first row has at least $d-b$ moves in the first marginal trace.
+\end{lemma}
+\begin{proof}
+Fix the whole first row. The second side must still move at every inactive direction of that row. Projecting the fiber to those directions gives the bound.
+\end{proof}
+
+\head{No trace of $H_L$ can have five moves everywhere.}
+A constant or repeated input cannot move in that trace. Restrict to the distinct nonconstant inputs used just once. All their original moves persist. If there are five such inputs or fewer, five moves everywhere would force a pseudocube on five inputs or be impossible outright.
+
+With six, one whole switch triple remains. One of its two slots is inactive at every row, so all three other inputs and the tag of this switch must move everywhere. Fix the two slots at any occurring pair of values. This would leave a pseudocube on four inputs.
+
+With all seven, both unused slots are inactive. Every row must therefore move at the color. This restricts the second edge to $P$. Take a furthest used edge. Its higher endpoint must occur by the slot move. The tag cannot change at this nonzero endpoint, a contradiction.
+
+\head{Achieving seven.}
+Use the two first switches and the two private inputs as in the five-input pseudocube of page~\pageref{depth}. Take the second edge on each side to be the first edge of $P$. Use opposite second bits and let the two endpoints vary independently. This gives a product with a binary square on $Y_0,Y_1$.
+
+Thus $\DS(H_L\otimes H_L)=7$. In fact the maximum against any partner of dimension $b\ge2$ is $b+4$. The upper bound follows from Lemma~\ref{minimum}. For $b=2$ take just the first switch of the partner with its color, restricted to the $Q_z$, and a constant. This has dimension two by the argument of page~\pageref{test}, using the two colors above an edge for the lower bound. One independent path endpoint on the first side gives six. Append $b-2$ independent bits on the partner side, paired with constants.
+
+\secpage{Why one more input cannot repair the family}\label{extension}
+Take any nonempty table obtained from $H_L$ by deleting rows and appending one new input $C$. Allow multiple completions of any retained row. Assume five moves at every resulting row.
+
+\head{An occurrence in the copy of $R$.}
+Fix the color, both slot assignments and a value of $C$ occurring at a cell of the first term on page~\pageref{build}. The private move is impossible since the second edge specifies the color. All four switch moves and the move at $C$ are therefore compulsory.
+
+At fixed $C$, both endpoints can change. Thus each present cell occurs at all four corners. At every nonroot vertex of the local copies of the complete graphs, the corresponding change of edge must stay within the same copy of $R$. Indeed, at fixed color the only extra paths attach at local vertex 0. A tag cannot flip its bit at a nonzero endpoint. The retained cells of $R$ are therefore rooted stable. The single-omission test of page~\pageref{pattern} forces the entire pattern.
+
+Apply this at the original $C$ value and at an alternative. In the projection onto $A,X_i,Y_j$ the pattern includes all incidences of the first complete graph times the two second vertices numbered $0,1$. Indeed each row of $R$ uses both second vertices. This is a pseudocube on three inputs. Its two copies at $C$ give dimension at least four.
+
+\head{An occurrence on a first path.}
+A cell of $S_z\times b_z(D)$ again has no private move. Both endpoint changes and all changes required at nonroot vertices are compulsory. Following the first path away from the global root forces an occurrence in $R$ at the far end. This is the preceding case.
+
+\head{Only the second path remains.}
+Choose the largest incidence number $r$ in use, as on page~\pageref{depth}. If it is odd the second tag cannot move. If it is even the assigned second slot cannot move. Both available first-switch moves, the moves at $Z,C$ and the remaining second-switch move are compulsory. Fix the second triple there and then the first slots at values with one positive, possible by the first slot move. This gives a pseudocube on $A,Z,C$. The remaining second move, unique at the fixed triple, copies this pseudocube to another value of one input. Again the dimension is at least four. This completes Theorem~\ref{bounded}.
+\secpage{Arbitrarily many choices of color}\label{many}
+The next family meets all move requirements. It also satisfies the two global peeling conditions involving $Z$ from Lemma~\ref{suff}.
+
+\begin{theorem}\label{rich}
+For any $k\ge2$ there are graphs $G,K$ and $16k$ colors such that
+\begin{enumerate}
+\item each color gives a rooted stable set of cells,
+\item each pair of edges occurs with at least $k$ distinct colors,
+\item both $P_G$ and $P_K$ peel.
+\end{enumerate}
+The seven-input class built from them has dimension four. Its only shattered sets of size four are $A,X_i,B,Y_j$ for $i,j\in\{0,1\}$.
+\end{theorem}
+
+\head{Graph.}
+Put $m=16k$, $n=m/2$. Use the same graph for $G$ and $K$. Two arms numbered 0 and 1 start at a common root and end at a common vertex. They have no other vertices in common. Each starts with a single edge followed by $n$ links numbered from the root, each link consisting of two parallel edges labeled locally by bits.
+
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=8mm]
+\coordinate (r) at (0,0);\coordinate (t) at (6,0);
+\foreach \s in {1,-1}{
+\draw[navy,thick] (r)--(1,\s);
+\foreach \p/\q in {1/2,2/3,4/5}{
+  \draw[teal,thick] (\p,\s) to[bend left=22] (\q,\s);
+  \draw[teal,thick] (\p,\s) to[bend right=22] (\q,\s);
+}
+\draw[teal,thick] (5,\s) to[bend left=18] (t);
+\draw[teal,thick] (5,\s) to[bend right=18] (t);
+\node at (3.5,\s){$\cdots$};
+\foreach \p in {1,2,3,4,5}{\fill[navy](\p,\s) circle(1.6pt);}
+}
+\fill[navy] (r) circle(2pt) node[left]{root};
+\fill[navy] (t) circle(2pt);
+\node[above,navy] at (2,1.35){arm 0};
+\node[below,navy] at (2,-1.35){arm 1};
+\end{tikzpicture}
+\end{center}
+
+\head{Colors.}
+Use tuples $(h,b,h',b',a)$ where the first four entries are bits and $1\le a\le k$. Assign the colors bijectively to the $m$ links of $G$, putting each color on arm $h$. In $K$ do the same using $h'$. There are exactly $n$ colors for either arm in each graph. For numerical counts below use lexicographic order within each arm.
+
+\secpage{Proof of the shared-color construction}\label{manyproof}
+For color $z=(h,b,h',b',a)$ assigned to link $j$ in $G$, form $G_z$ by starting at the root and taking
+\begin{itemize}
+\item the entire opposite arm, using edge $b$ at each link,
+\item the same bit on arm $h$ going backwards from the common end down to but excluding link $j$,
+\item both edges of link $j$.
+\end{itemize}
+Make $K_z$ similarly with $h',b'$. Use
+\[
+                            W_z=G_z\times K_z
+\]
+where the factors denote their edge sets.
+
+\begin{proof}[Proof of Theorem~\ref{rich}]
+The two chosen subgraphs each consist of a path from the root ending at a two-edge cycle. Every nonroot endpoint used has degree at least two. This gives rooted stability.
+
+For an edge of $G$ on arm $s$, take $h=1-s$ and choose $b$ to agree with the edge if it is in a parallel pair. These choices guarantee the edge is used. Independently do the same in $K$ for any specified second edge. The final parameter $a$ still has all $k$ choices.
+
+A pseudocube in $P_G$ could use only the cycle in each $G_z$ by page~\pageref{test}. Each such cycle is assigned to just one color. Thus there would be no way to change color. The argument for $P_K$ is identical.
+
+All edge pairs occur, and both graphs have minimum degree two, including at the root. Hence $W$ itself is stable. Lemma~\ref{suff} gives the claimed four-input sets, and a five-input pseudocube would project to a forbidden four-input one.
+\end{proof}
+
+\head{A limitation of rectangles.}
+In fact even one color consisting of a nonempty rectangle of edge sets, with rooted stability, prevents dimension three. Each factor of the rectangle has minimum degree two except possibly at its root. A finite forest with an edge has at least two leaves, so each factor contains a cycle. The product of these cycles is a stable subset of $W$. This explains the need for a relation such as $R$ in the first construction.
+
+\secpage{Verification and scope}\label{checks}
+The checker uses Python 3.10 or later, the standard library and two local files. Run it from the project directory with assertions enabled.
+\begin{verbatim}
+python search/shared_color.py
+python search/shared_color.py --test
+\end{verbatim}
+
+\head{First construction.}
+The checker builds the colored cells, applies the graph tests, expands all rows of $H_L$ and checks every relevant projection by deletion. At $L=1$ the optional test checks the first simultaneous deletion on all $1{,}616^2=2{,}611{,}456$ joint rows. For $1\le L\le20$ it compares the formula on page~\pageref{depth} with both direct deletion of the path rows and the grid recurrence. It also checks the effect of deleting each row of each copy of $R$ at $L=1$.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$L$ & Colored cells & Rows & Five moves & Rounds\\
+\midrule
+1 &101&1,616&256&3\\
+5 &165&2,640&1,280&11\\
+31&581&9,296&7,936&63\\
+111&1,861&29,776&28,416&223\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Second construction.}
+For $k=2$ there are 22,768 colored cells on $66^2$ pairs of edges. This gives 364,288 rows and $33{,}176{,}436{,}736$ joint rows with opposite slot choices. The joint count is computed as $4(4\cdot22{,}768)^2$ by the product argument. The checker works on the much smaller graph and marginal tables. The large joint set is not enumerated.
+
+\head{What is missing.}
+For dimension three on both sides one needs the color choices and both dimension tests simultaneously. The first construction keeps the dimension and confines all private failures to a fixed number of cells. It shows why checking a bounded number of deletion rounds cannot establish a full pseudocube. The second gains unlimited color choices while failing the test on $W$.
+
+\head{Background.}
+See \href{https://proceedings.mlr.press/v247/hanneke24c.html}{Hanneke et al., COLT 2024, Question 6} and \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{Wang, Theorems 6.1 and 6.2}. Both families use the two-switch criterion of \texttt{switch\_graphs.pdf}.
+\end{document}
+

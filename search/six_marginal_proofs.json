@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "six marginal",
+    "shape": "TTTTBB",
+    "anchor": 0,
+    "proof": "sixsafe-TTTTBB-0-1.drat",
+    "cnf_sha256": "18d1b5333de3331855c0809323e2d7b21bf4d7fd16c44c19f79c35632562c9fd",
+    "variables": 45986,
+    "clauses": 390842,
+    "drat_sha256": "7eef38809424efb7c7df44052aceb67b20487a5bc8ce1f216798c013bd2f057d"
+  },
+  {
+    "kind": "six marginal",
+    "shape": "TTTTBB",
+    "anchor": 1,
+    "proof": "sixsafe-TTTTBB-1-1.drat",
+    "cnf_sha256": "d9e8c80898fa31b723c05ee76f08fda3ce5cbf4776c809dbebcd8e3dcbe974cb",
+    "variables": 45986,
+    "clauses": 390818,
+    "drat_sha256": "81cd2ff5fd26f83c2b0a7fa20bf7006b675f89e2674c8bb7af522c52d5e3d4fb"
+  },
+  {
+    "kind": "six marginal",
+    "shape": "TTTTBB",
+    "anchor": 2,
+    "proof": "sixsafe-TTTTBB-2-1.drat",
+    "cnf_sha256": "361520665a10720e8ff062bf73165641f95ad35cbf417899bdfebe9457ba79db",
+    "variables": 45986,
+    "clauses": 390770,
+    "drat_sha256": "cdae87a3a310345a9c179079c939e0682aa73199444f050d85de673e2eb38351"
+  },
+  {
+    "kind": "six marginal",
+    "shape": "TTTTBB",
+    "anchor": 3,
+    "proof": "sixsafe-TTTTBB-3-1.drat",
+    "cnf_sha256": "8d9470efe00424aa79473b83d0aba4be452b695c02c9cb7073219f5072866744",
+    "variables": 45986,
+    "clauses": 390738,
+    "drat_sha256": "e74248ca5dda8a259ed9720b411ae8f2ef123ff0f97c7082c88a0e8317ea6226"
+  }
+]

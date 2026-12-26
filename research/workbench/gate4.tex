@@ -1,0 +1,15 @@
+\secpage{How to recognize an occupied pair}\label{strip}
+Project the participating rows of a product pseudocube to a single factor on all the queried positions, keeping distinct rows. Fixing one of these marginal rows and discarding the positions where it has moves leaves a pseudocube in the other factors on the remaining positions. Indeed any joint move there keeps that marginal row. The remaining input tuples in the other factors are distinct since each can move separately.
+
+Suppose every participating marginal row has at least three moves in its projected table. A row with any nonzero ordinary entry can move only on its pair and its color. Thus both inputs of that pair and the color are queried once each and all three are movable. In particular its tag is visible. A projected row without nonzero ordinary entries will be called blank. A move at an ordinary position from a blank row must produce a visible nonzero tag of a pair having the current color as endpoint. Indeed the new row needs both inputs of that pair. There is at least one such move, so a blank row has a vertex color. This description is valid even when some original inputs are hidden by projection.
+
+\begin{lemma}\label{square}
+The square has dimension four.
+\end{lemma}
+\begin{proof}
+Two opposite constant inputs permit four positions. In a five-position cube, every participating marginal row on each side must have three or more moves by the fixing argument. Both sides include blank rows. Otherwise a single occupied pair and its color would have all three moves indefinitely, since no move directly switches between occupied pairs.
+
+A blank row needs two tag moves, so each side queries exactly two pairs and its color. Fixing a row on one pair forces the opposite side to support a pseudocube on the two positions of the unused pair. They cannot come from different pairs there. Fixing a blank row gives the same test for the two slots. If the colors coincide, the two pairs must align as unordered pairs, violating the slot test.
+
+If the colors differ, number the pair containing the opposite color as pair one on each side. The two remaining positions of pair two must match as an unordered pair. The slot test forces the first slot on each side to be the opposite color. Thus pair one has a common tag. Every second-side row on pair two occurs with a partner on pair one. Indeed a partner on pair two prevents the common tag from moving, and with a blank partner the move at the common tag gives such a partner on pair one.
+

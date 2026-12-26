@@ -1,0 +1,470 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Triangle-free graphs and powers},
+pdfsubject={Covering bounds and spectra through power seventeen}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Triangle-free graphs and powers}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Triangle-free graphs and powers\\[2pt]of a dimension-two class\par}
+\vspace{4mm}
+\newcommand{\capG}{\operatorname{cap}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+
+We use graph coverings to investigate the ordinary DS dimension of independent powers of a fixed class. Write $P_r(F)=\DS(F^{\otimes r})$. Our convention for the product agrees with~\cite{colt}.
+
+\begin{theorem}\label{top}
+For $2\le r\le17$ the possible values of $P_r(F)$ over all classes $F$ of dimension two are exactly
+\[
+           \boxed{\quad\{r,r+1\}\cup\{2r,2r+1,\ldots,3r-1\}.\quad}
+\]
+Every value here can be obtained with a finite class.
+\end{theorem}
+
+The new cases are $P_{15}=34$, $P_{15}=38$ and $P_{16}=39$, for three different classes. These examples come from a complete bipartite graph and two small multigraphs. A cover by spare factors gives a more general statement.
+
+\begin{theorem}\label{rate}
+For $d\ge2$ the complete bipartite graph $K_{d,d}$ has covering capacity per coordinate tending to $d^2/(2d-1)$. For $d\ge4$ its associated class $F=H(K_{d,d})$ has dimension two and satisfies
+\[
+                    \lim_{r\to\infty}\frac{P_r(F)}r
+                      =3-\frac{4d-2}{d^2+2d-1}.
+\]
+Both limiting ratios are attained at all multiples of the respective block sizes $2d-1$ and $d^2+2d-1$.
+\end{theorem}
+
+The covering problem is from~\cite{fan}. We first give a recursion based on minimum degree. A different argument uses three consecutive changes of color. It proves that certain coincident contacts in a covering would force a triangle. We also relate the first possible strict gain in a power to the girth of the graph.
+
+The upper bounds are uniform over all pseudocubes and all choices of input tuples, including misaligned copies. The proof uses the square and replacement lemmas of~\cite{four}.
+
+\secpage{How to bound the number of names}\label{cover}
+
+A pseudocube on $b$ positions is a nonempty finite set of words such that each entry of each word can be changed alone to give another word in the set. We call such a change a move. Projection preserves this property, as does fixing some entries and keeping the remaining positions in a nonempty slice.
+
+Take a finite loopless multigraph $G$. In each of $b$ copies name some of its edges using distinct names within the copy. A word of vertices, one vertex per copy, covers a name if in some copy its vertex is an endpoint of the edge with that name. Let $\capG_G(b)$ be the largest number of names covered at \emph{every} word in some pseudocube. Set $\capG_G(0)=0$.
+
+For a subgraph on $q$ vertices with $M$ edges, give these edges identical names in $q-1$ copies. All ordered tuples of $q-1$ distinct vertices give a pseudocube covering all $M$ names. Only one vertex is missing, and each entry can switch to it. Independent groups with different names give superadditivity in $b$.
+
+\begin{lemma}\label{degree}
+Suppose $c_0=0$ and $c_i$ are nondecreasing integers for $0\le i\le b$. Assume that for each $1\le i\le b$ every subgraph of $G$ on at least two vertices with at most $c_i+1$ edges has a vertex of degree at most $c_i-c_{i-1}$. Then $\capG_G(i)\le c_i$ throughout this range.
+\end{lemma}
+\begin{proof}
+Induct on $i$. If there are too many names keep just $c_i+1$. In each copy retain only edges with both endpoints among the vertices actually used there. This preserves coverage~\cite{fan}. Indeed if a name is lost at a word, successively change each entry that meets it on an edge with just one available endpoint. Every such move avoids that endpoint and preserves the earlier changes. This gives a word missing the name in the original covering.
+
+In one copy apply the hypothesis to the retained graph on its available vertices, including isolated vertices. There are at least two available vertices. Fix a vertex of degree at most $c_i-c_{i-1}$, drop that copy and discard the names met there. We obtain a covering pseudocube on $i-1$ copies with at least $c_{i-1}+1$ names, contrary to induction.
+\end{proof}
+
+\secpage{Exact capacities for small numbers of copies}\label{small}
+
+\begin{proposition}\label{smallform}
+For the graph $pK_q$ with $p\ge1$ parallel edges on each pair of $q$ vertices, and the complete bipartite graph, one has
+\begin{align*}
+        \capG_{pK_q}(i)&=p\binom{i+1}{2} &&(0\le i\le q-1),\\
+        \capG_{K_{d,d}}(i)&=\fl{(i+1)^2/4} &&(0\le i\le 2d-1).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Use complete or balanced complete bipartite subgraphs on $i+1$ vertices for the lower bounds, taking $i\ge1$. For the first upper bound the increment is $pi$. Minimum degree at least $pi+1$ requires at least $i+2$ vertices and thus at least $(i+2)(pi+1)/2>p\binom{i+1}2+1$ edges.
+
+For the second upper bound the increment is $\lceil i/2\rceil$. Minimum degree at least $a$ requires at least $a$ vertices on each side and at least $a^2$ edges. With $a=\lceil i/2\rceil+1$ one has $a^2>\fl{(i+1)^2/4}+1$. Apply Lemma~\ref{degree}.
+\end{proof}
+
+\head{Perturbations.}
+Let $G_4$ be $2K_4$ with one edge removed and $G_5$ be $K_5$ with one extra edge parallel to an existing edge. Lemma~\ref{degree} gives the bounds below.
+\begin{center}
+\begin{tabular}{@{}clllll@{}}
+\toprule
+Graph & $c_0$ & $c_1$ & $c_2$ & $c_3$ & $c_4$\\\midrule
+$G_4$ &0&2&6&11&\\
+$G_5$ &0&2&4&7&11\\\bottomrule
+\end{tabular}
+\end{center}
+For $G_4$ the first two bounds follow from $2K_4$. There is no subgraph of minimum degree six. For $G_5$ a triple has at most four edges and a four-set has at most seven. Minimum degree three requires at least four vertices and six edges. Minimum degree four requires at least five vertices and ten edges. Minimum degree five is impossible. These give exactly the increments needed. Each final bound is attained by using the entire graph, which in either case has eleven edges.
+
+\secpage{Three moves that force a triangle}\label{triangle}
+In a covering of a \emph{simple} graph fix a word. A name is \emph{sole} at a coordinate if that coordinate alone meets it. An alternative vertex in the same coordinate must still meet all of its sole names. There is at most one such name, since the current and alternative vertices have at most one common edge. Call a coordinate with a sole name marked.
+
+\begin{lemma}\label{twomarked}
+If a name is met exactly twice, by two marked coordinates, there is a triangle in the graph.
+\end{lemma}
+\begin{proof}
+Let $J$ be the common name, met at $j,k$, and let $I,K$ be their respective sole names. These are three distinct names.
+
+Change $j$ alone, from $v$ to $w$. It must move along the edge $I$. Thus it loses $J$ by simplicity. Now $k$ is the only one meeting $J$, so $K$ cannot still be sole there. The change at $j$ must have acquired $K$.
+
+Change $k$ alone. It must move along $J$, losing $K$. Now $K$ is sole at $j$. Consequently $k$ must have acquired $I$.
+
+Change $j$ again, from $w$ to $p$, necessarily along $K$. This loses $I$, which is now sole at $k$. So $j$ must have reacquired $J$, which would otherwise still be sole at $k$. In copy $j$ the edges $I,K,J$ run from $v$ to $w$, $w$ to $p$, and $p$ to $v$ respectively. The three vertices are distinct by simplicity.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1cm,very thick]
+\node[navy] (V) at (0,0) {$v$};
+\node[navy] (W) at (1.45,1.8) {$w$};
+\node[navy] (P) at (2.9,0) {$p$};
+\draw[teal,-Stealth] (V)--node[left]{$I$}(W);
+\draw[teal,-Stealth] (W)--node[right]{$K$}(P);
+\draw[copper] (V)--node[below]{$J$}(P);
+\end{tikzpicture}\\
+\small The two changes at $j$ force the third edge in that copy.
+\end{center}
+The two copies can use unrelated namings. The proof uses only changes of one coordinate that preserve all other entries.
+
+\secpage{A sharp bound for triangle-free coverings}\label{ratecover}
+Let $G$ be simple and triangle-free with maximum degree at most $d$, where $d\ge2$. Consider a covering on $b$ copies with $S$ names. At any one word, write $d_j$ for the number of named edges met in copy $j$ and set $u=\sum_j(d-d_j)$.
+
+\begin{theorem}\label{charge}
+At every such word,
+\[
+                     \boxed{\quad (2d-1)S+(d-1)u\le d^2 b.\quad}
+\]
+\end{theorem}
+\begin{proof}
+Let $T$ count marked coordinates. Write $n_i$ for the number of times name $i$ is met and $E=\sum_i\max(n_i-2,0)$. Counting each sole name a second time gives
+\[
+                        2S=db-u+T-E .
+\]
+Each marked coordinate has $d-1$ places after its sole name. At most $u$ places are unused. A place meeting a twice-met name has an unmarked partner by Lemma~\ref{twomarked}. There are at most $d(b-T)$ such places. Names met at least three times occupy at most $3E$ places in total. Thus
+\[
+             (d-1)T\le u+d(b-T)+3E .
+\]
+Substitution yields $(2d-1)S+(d-1)u+(d-2)E\le d^2b$.
+\end{proof}
+
+\head{Complete bipartite graphs.}
+For $G=K_{d,d}$, the construction on $2d-1$ copies covers $d^2$ names. Grouping copies in blocks and ignoring a remainder proves
+\[
+   \lim_{b\to\infty}\frac{\capG_G(b)}b=\frac{d^2}{2d-1},
+   \qquad
+   \capG_G\bigl((2d-1)l\bigr)=d^2l\quad(l\ge0).
+\]
+This proves the covering part of Theorem~\ref{rate}. It gives another family meeting the proposed subgraph density bound of~\cite{fan}. In fact any subgraph with $x,y$ vertices on the two sides has at most $xy$ edges. The ratio $xy/(x+y-1)$ is nondecreasing in each variable for $x,y\ge1$.
+
+\secpage{From a graph to a class}\label{class}
+We recall the construction of~\cite{four}. Use two ordinary inputs for each edge of a nonempty finite loopless multigraph $G$, called its tag and its slot. Add a color input and a constant input. A blank row has a vertex color and zeros on all ordinary inputs. An occupied row chooses one edge $i=vw$, has zero entries on the other ordinary pairs, and uses the following table with its own red color $R_i$.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Tag & Slot & Color\\\midrule
+$a$ & $0,1$ & $R_i,v$\\
+$b$ & $0,2$ & $R_i,w$\\
+$c$ & $1,3$ & $R_i,w$\\
+$d$ & $2,3$ & $R_i,v$\\
+$e$ & $1,2$ & $v,w$\\
+$f$ & $1,3$ & $v,w$\\\bottomrule
+\end{tabular}
+\end{center}
+Slot and color choices at a tag are independent. This defines $H(G)$, of ordinary dimension two and square dimension four by~\cite[pages 2--5]{four}. Ordinary DS dimension is the supremum of the numbers of inputs on which the projected class contains a pseudocube. An independent power acts by a separate function on each component of the input tuple and returns the tuple of answers.
+
+\head{A witness.}
+For a subgraph on $q$ vertices with $M$ edges use $L=M+q-1$ factors, aligning the ordinary pairs and giving each factor a separate position for its color, with constants in the other factors. Give each pair a different owner. The $q-1$ remaining factors are blank at distinct vertex colors. Keep all such assignments, all choices for the blanks and all legal occupied rows on the assigned edges.
+
+Every color and slot can move. A tag has a move except possibly at a zero slot with a vertex color. There the pair can be transferred to a blank at that color or, if it is missing, to the blank at the other endpoint. The old owner becomes blank and the blank colors remain distinct. Thus
+\[
+                    P_L(H(G))\ge 2M+L=3L-2(q-1).
+\]
+Groups can be combined on disjoint positions using the constants. Each extra factor can supply two private positions, using tags $e,f$ and the two endpoint colors on a single edge.
+
+\secpage{Girth delays the first gain}\label{girth}
+In an $n$-position product pseudocube project the participating rows to one factor, retaining distinct rows on the queried list of inputs. If a marginal row has at most two moves, fix it and discard the positions of those moves. All joint moves at remaining positions preserve that marginal row. The remaining factors give at least $n-2$ positions. Their retained input tuples are distinct since each can move alone.
+
+\begin{proposition}\label{smallpowers}
+Let $g$ be the girth of $G$, counting two parallel edges as a cycle and taking $g=\infty$ for a forest. Then $P_r(H(G))=2r$ whenever $1\le r<g$.
+\end{proposition}
+\begin{proof}
+Private squares give the lower bound. If a gain is possible, take the least such $r<g$ and project to $2r+1$ positions. Every participating marginal row has at least three moves by the removal argument.
+
+Fix a factor. A row having a nonzero ordinary entry can move only on its occupied pair and its color. Thus both ordinary inputs of that pair and the color are queried once each and all three are movable. A row with all ordinary entries zero is called blank on the query list. Every ordinary move from a blank must activate a tag at a zero slot, hence uses an edge incident to its color. There is at least one occupied pair in this factor.
+
+We claim that for every occurring occupied pair $i=vw$ both blank colors $v,w$ occur. At each tag used on this pair both slot choices and both colors are forced. Without red only $e,f$ could occur and they fail at slots 2 and 3 respectively. In red, the path $0,1,3,2,0$ forces all four red tags. Indeed at each internal slot the other red tag must be available, and slot moves connect the two ends of each tag. Hence $a$ at slot zero in color $v$ and $b$ at slot zero in color $w$ both occur. Each tag move there has to release to blank in the same color.
+
+Each of these blanks needs at least two ordinary moves. The graph of occurring pairs therefore has minimum degree at least two on its endpoints. It contains a cycle, so there are at least $g$ pairs, with $2g$ distinct ordinary positions in addition to the color. This is impossible on $2r+1$ positions. For a forest the cycle itself is impossible.
+\end{proof}
+
+\secpage{Counting occupied pairs and contacts}\label{bridge}
+Consider a product witness on $n$ positions with $r$ factors, each participating marginal row having at least three moves. Every occupied row has a support of three positions, the two inputs of its pair and its color. A blank has just the color position in its support.
+
+Use a joint row minimizing the number $b$ of blanks, then the number of blanks whose color shares a position with another support. Call the other blanks private. A private blank can change its color alone, since a further activation at that position would decrease $b$. Such changes preserve both minima. Supports cover all positions since a move outside would again decrease $b$. The excess number of incidences is $e=3r-2b-n$.
+
+Join factors whose supports intersect. Let $S$ count isolated occupied factors and $D$ count components of two occupied factors with one overlap. All remaining components with $z$ occupied factors have excess at least $2z/3$. For $z\ge3$ use connectivity, costing at least $z-1$, and for $z\le2$ use the excluded cases. Thus
+\[
+  r-b\le S+\tfrac32 e+\tfrac12D\le S+2e .
+\]
+A contact is a uniquely queried tag of a blank incident to its current vertex color. Each double component needs a contact in its five positions. Otherwise freeze every other factor at this row, retaining moves there since none of the frozen factors can move there. This would give five positions in a square.
+
+\head{Isolated factors.}
+By~\cite[Lemma 4]{four}, each isolated occupied factor has an aligned contact from a private blank. The two ordinary positions of the blank's pair are exactly those of the isolated factor, in either order. The proof forces the owner to release at a zero slot. A blank must activate at that step or at the next slot move, covering both vacated positions when the blank count returns to its minimum.
+
+Fix occupied and nonprivate factors and keep the private blanks blank. Their colors give a covering pseudocube with one name for each isolated occupied factor. Name every uniquely queried pair aligned with that factor's ordinary positions. In each copy a name occurs at most once, since the positions specify the inputs. A nonprivate blank may be included as a dummy copy with two independent choices and no names. Hence $S\le\capG_G(b)$. If $G$ has maximum degree $d$, the unused count $u$ on page~\pageref{ratecover} is at least $D$, since each double needs a separate contact outside these named incidences.
+
+\secpage{The limiting rate for a bipartite graph}\label{bip}
+\begin{proof}[Proof of the power assertion in Theorem~\ref{rate}]
+For a simple triangle-free graph of maximum degree at most $d$, combine page~\pageref{bridge} with Theorem~\ref{charge}. Whenever all marginal rows have at least three moves,
+\begin{align*}
+   (2d-1)r
+     &\le (d^2+2d-1)b+\tfrac32(2d-1)e+\tfrac12D\\
+     &\le (d^2+2d-1)b+(3d-1)e .
+\end{align*}
+Put $L=d^2+2d-1$. For $d\ge4$, one has $2(3d-1)\le L$. Thus with $\lambda=3r-n=2b+e$ we obtain
+\[
+                    (4d-2)r\le L\lambda .
+\]
+Removing a factor at cost at most two positions decreases $\lambda$ by at least one, so this inequality holds by induction for arbitrary witnesses, starting with zero factors. Here $L\ge4d-2$.
+
+For $K_{d,d}$ take $M=d^2$ and $q=2d$ on page~\pageref{class}. The resulting $L$-factor witness has loss $2(2d-1)$. We obtain equality at all multiples of $L$, and appending private squares for a remainder proves the limit.
+\end{proof}
+
+\head{Example.}
+For $d=4$ the graph has 16 edges and eight vertices. A group has 16 owners and seven blanks, with 32 ordinary positions and 23 private colors. This gives
+\[
+                    P_{23}(H(K_{4,4}))=55 .
+\]
+The graph needs only $34$ inputs and $392$ functions. The full aligned witness need never be enumerated.
+
+\head{Smaller degrees.}
+The comparison $2(3d-1)\le L$ fails for $d=2,3$. In particular the capacity calculation for $K_{3,3}$ does not by itself give the limiting power rate. We next use the structure of equality in a different inequality.
+
+\secpage{A restriction at degree three}\label{cubic}
+\begin{theorem}\label{strict}
+For a simple triangle-free graph of maximum degree at most three,
+\[
+                 2r\le 3\bigl(3r-P_r(H(G))\bigr).
+\]
+Equality requires that $r$ be divisible by six.
+\end{theorem}
+\begin{proof}
+For a witness of size $n$ write $\lambda=3r-n$. Induct on $r$ from zero. Removal of one factor at cost at most two gives the strict inequality $2r<3\lambda$. In the remaining case use page~\pageref{bridge} with $d=3$. Theorem~\ref{charge} and the count of distinct contacts give
+\[
+                          5S+2D\le9b,\qquad S+D\le3b.
+\]
+Adding and dividing by six gives $S+D/2\le2b$. Hence
+\[
+                  r\le b+S+\tfrac32 e+\tfrac12D
+                       \le 3b+\tfrac32 e=\tfrac32\lambda .
+\]
+
+In equality both inequalities on $S,D$ are tight. Thus $S=b$ and $D=2b$. All $3b$ possible contacts are already needed, each going to an isolated factor or a double component. Every other component must attain excess exactly $2z/3$ for its $z$ occupied factors. With $z>0$ this is possible only for three occupied factors, no blanks, and two overlaps, since connectivity costs at least the number of factors minus one.
+
+Such a component uses seven positions and has no incoming contact. Freeze all factors outside it. All seven moves persist, since no outside factor can move there at its fixed row. This contradicts Proposition~\ref{smallpowers}, which gives $P_3=6$. Hence $r=b+S+2D=6b$.
+\end{proof}
+
+\head{The fifteenth power.}
+For $G=K_{3,3}$ we have $M=9$, $q=6$. The fourteen-factor witness gives 32 positions and a further factor gives two more. At $r=15$ equality in Theorem~\ref{strict} is impossible. The loss is therefore at least 11, proving
+\[
+                        \boxed{\quad P_{15}(H(K_{3,3}))=34.\quad}
+\]
+
+\secpage{Two graphs with eleven edges}\label{eleven}
+
+\begin{proposition}\label{pair}
+The graphs on page~\pageref{small} give the values
+\[
+           P_{15}(H(G_4))=38,\qquad P_{16}(H(G_5))=39 .
+\]
+\end{proposition}
+\begin{proof}
+In each case write $t=q-1$, so $t=3,4$ respectively. Page~\pageref{class} uses $11+t$ factors at loss $2t$. Add one private square. We have $r=12+t$ factors at loss $2t+1$.
+
+Suppose a witness has loss at most $2t$. Remove $h$ factors at cost at most two each until the lower bound of three moves applies. There remain $r'=12+t-h$ factors at loss at most $2t-h$, in particular $r'>0$. At the row of page~\pageref{bridge} one has
+\[
+   e\le 2t-2b-h,\qquad
+   12+t-h\le b+c_b+2e\le 4t-2h+c_b-3b .
+\]
+Thus $c_b-3b\ge 12-3t+h$ with $0\le b\le t$. The table on page~\pageref{small} gives
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+ & \multicolumn{5}{c}{$c_b-3b$} & Required minimum\\
+Graph & $b=0$ & $1$ & $2$ & $3$ & $4$ & at $h=0$\\\midrule
+$G_4$ &0&$-1$&0&2&&3\\
+$G_5$ &0&$-1$&$-2$&$-2$&$-1$&0\\\bottomrule
+\end{tabular}
+\end{center}
+Only $G_5$ with $b=h=0$ remains. There are then neither isolated occupied factors nor double components since both would require contacts. Thus $16=r'\le3e/2\le12$, a contradiction.
+\end{proof}
+
+\head{Another example.}
+Take $G$ on four vertices with the three perfect matchings given multiplicities $3,2,2$ respectively. Its fourteen edges give $P_{18}\ge47$. Lemma~\ref{degree} gives $c=(0,3,7,14)$. A triple has at most seven edges, so minimum degree five needs at least ten edges. The maximum degree is seven. If the loss were at most six, the same removal would give $18-h\le12-2h+c_b-3b$, impossible since $c_b-3b\le5$. Hence $P_{18}=47$.
+
+\secpage{Completing the short spectra}\label{table}
+\begin{proof}[Proof of Theorem~\ref{top}]
+For ordinary dimension two, fixing one input to one label can leave maximum dimension either one or two. In the first case, fixing a joint position bounds a power by $r+1$. In the second, the fixed inputs allow disjoint squares, giving at least $2r$. See~\cite{powers} for the gap and the examples at $r,r+1,2r$. The general maximum $3r-1$ follows from~\cite{many}.
+
+The spectra through power 14 and at power 17 are in~\cite{fan}. At a fixed $r$, the following gains over $2r$ occur for $2\le t\le r$, by~\cite{windows,powers,three}. In the last formula $s=r\bmod (2t+3)$.
+\begin{align*}
+ &\fl{r/t},\qquad r-\lceil r/t\rceil,\qquad
+      r-2\fl{r/(t+1)}-\min\{2,r\bmod (t+1)\},\\
+ &r-4\fl{r/(2t+3)}-2\fl{s/(t+1)}-\min\{2,s\bmod (t+1)\}.
+\end{align*}
+Taking their union over this finite range leaves the following positive gains to supply.
+\begin{center}
+\begin{tabular}{@{}cccrrr@{}}
+\toprule
+$r$ & Missing gain & Graph & Inputs & Functions & $P_r$\\\midrule
+15 & 4 & $K_{3,3}$ & 20 & 222 &34\\
+15 & 8 & $G_4$ & 24 & 268 &38\\
+16 & 7 & $G_5$ & 24 & 269 &39\\\bottomrule
+\end{tabular}
+\end{center}
+Theorem~\ref{strict} with its application and Proposition~\ref{pair} provide exactly these examples.
+\end{proof}
+
+\head{Where the argument stops.}
+For $r=18$ the four formulas leave gains five and eleven. Page~\pageref{eleven} supplies eleven. The absence of gain five from this list has no exclusion content. The argument for $G_4,G_5$ works because the early capacity bounds suffice even after allowing two occupied factors for each excess incidence. When the intended gain is smaller, this allowance can lose too much.
+
+\secpage{A longer cycle gives a stronger bound}\label{moore}
+We now extend the argument on page~\pageref{ratecover}. For every simple graph of maximum degree at most $d\ge2$ and girth at least $g\ge3$, put $z=d-1$. Define $h$ and the numbers $B_i$ by
+\[
+  \begin{array}{c|cc}
+     &g=2h+1&g=2h+2\\\hline
+  B_0 &0&1/d
+  \end{array}
+  \qquad B_{i+1}=1+zB_i,\qquad B=B_h,\quad A=B_{h-1}.
+\]
+Thus $1+dB$ is the usual Moore bound for degree $d$ and girth $g$. Here it serves only as a numerical parameter.
+
+\begin{theorem}\label{moorethm}
+For any covering and at each of its words, with $S,b,u$ as on page~\pageref{ratecover}, one has
+\[
+              \boxed{\quad 2BS+(B-A)u\le (dB+1)b .\quad}
+\]
+Consequently $\capG_G(b)\le (d/2+1/(2B))b$. If $G$ is $d$-regular on $1+dB$ vertices this ratio is attained at every multiple of $dB$ copies.
+\end{theorem}
+
+\head{Local restriction.}
+Fix a word and let $N_i$ be the nonempty set of coordinates meeting name $i$ there. For any set $U$ of at most $g-2$ coordinates we have
+\[
+                    \#\{i:N_i\subseteq U\}\le |U|.
+\]
+Indeed freeze every other coordinate at the chosen word. These names must be covered within the slice. For $s\le g-2$ one has $\capG_G(s)\le s$ by Lemma~\ref{degree}, taking $c_s=s$. Any subgraph with at most $s+1$ edges is a forest.
+
+For example, when $g=4$ we recover the prohibition of two marked coordinates meeting a name exactly twice between them. The next two pages count the consequences at longer distances.
+
+\secpage{Disjoint trees around the marked coordinates}\label{trees}
+\begin{proof}[Proof of Theorem~\ref{moorethm} for $d\ge3$]
+Draw a loopless multigraph $L$ on the $b$ coordinates. A name with $|N_i|=1$ marks its unique vertex. Those with $|N_i|=2$ give edges. Leave names met three or more times aside for now. Each vertex receives at most one mark. Write $T$ for the number of marks. In any set of at most $g-2$ vertices, the number of marks plus internal edges is at most the size of the set.
+
+Grow trees in $L$ from all marked vertices to distance $h-1$. No two roots are joined by a path of length at most $g-3$, since such a path and its two marks violate the local restriction. Also no connected subgraph on at most $g-2$ vertices containing a mark can have a cycle, including parallel edges. Thus the trees are disjoint and no branches collide during growth. Two paths from one root to a repeated vertex of length at most $h-1$ each would give a cycle in a connected graph on at most $2h-1$ vertices. For even $g$, no edge joins frontier vertices except tree edges already counted. Such an extra edge would join two roots by a path of length at most $2h-1$, or create a cycle as above.
+
+Each vertex of a tree has $z=d-1$ possible forward incidences after its mark or its parent edge. Missing incidences are either unused or used by names met at least three times. For odd $g$ count the vertices of the trees. For even $g$ also count $1/d$ per edge leaving the frontier. These edges lead outside and each outside vertex receives at most $d$, so the total is at most $b$.
+
+With every slot present the count per tree would be $B_h$, by the recurrence on page~\pageref{moore}. A missing forward incidence at depth $j$ costs $B_{h-1-j}$. This follows by the same recurrence, with a missing frontier edge costing $B_0$. Let $W$ be the sum of these costs over incidences of names met at least three times. The unused incidences cost at most $Au$. Hence
+\[
+                            BT\le b+Au+W .
+\]
+An incidence outside the trees contributes zero to $W$.
+
+\secpage{Controlling the names met many times}\label{branch}
+Write $E=\sum_i\max(|N_i|-2,0)$. We show $W\le BE$. Every incidence costs at most $A$, and $B=1+(d-1)A\ge 2A$. For a name met $k\ge4$ times its cost is at most $kA\le (k-2)B$.
+
+For a name met three times, if $h=1$ its cost is at most $3B_0\le B$ since $d\ge3$. Suppose $h\ge2$. If at most one of the three coordinates is marked, the cost is at most
+\[
+                 A+2B_{h-2}\le 2A\le B.
+\]
+If two are marked, the third cannot have positive cost. Otherwise take those two marked vertices and the path from the third vertex to its root. The path has length at most $h-2$ in the odd case and $h-1$ in the even case. Its union with the two marked vertices has size at most $g-2$. Each vertex of this set already has its own mark or parent edge in the set. The additional name with three incidences would violate the local restriction. This proves $W\le BE$.
+
+Now $2S=db-u+T-E$ as before, giving
+\[
+          2BS\le dBb-Bu+b+Au+W-BE\le (dB+1)b-(B-A)u.
+\]
+If the graph is $d$-regular on $1+dB$ vertices, use all $d(1+dB)/2$ edges on $dB$ copies as on page~\pageref{cover}. This attains the claimed ratio and can be repeated.
+\end{proof}
+
+\head{Values of the parameters.}
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$g$ & $B$ & $1+dB$ & Examples attaining the ratio\\\midrule
+3 & $1$ & $1+d$ & Complete graphs\\
+4 & $1+(d-1)/d$ & $2d$ & $K_{d,d}$\\
+5 & $d$ & $1+d^2$ & Petersen graph at $d=3$\\
+6 & $d+(d-1)^2/d$ & $2(d^2-d+1)$ & Point-line incidence graphs\\\bottomrule
+\end{tabular}
+\end{center}
+Here and below, attainment refers to the covering problem. A separate comparison is needed for powers.
+
+\secpage{Degree two and further examples}\label{examples}
+\begin{proof}[Proof of Theorem~\ref{moorethm} for $d=2$]
+Now $B=(g-1)/2$ and $B-A=1$. At the chosen word construct a graph with one vertex per name. For every coordinate join the two names it meets by an edge, using a distinct dummy vertex for each unused incidence. This gives $b$ edges and $S+u$ vertices. All vertices occur on an edge.
+
+In a connected component let $a$ be its edge count, $s$ its actual names and $v$ its dummy vertices. We claim $(g-1)s+v\le ga$. If $v\ge1$ then $s\le a+1-v$, giving the claim since $(g-1)-(g-2)v\le1\le a$. If $v=0$ we have $s\le a+1$, enough when $a\ge g-1$. For $a\le g-2$ apply the local restriction to the $a$ coordinates of this component to obtain $s\le a$. Summing proves the bound. A cycle of length $g$ attains the ratio by the full graph construction.
+\end{proof}
+
+\head{The Petersen graph.}
+Take all two-element subsets of five elements and join disjoint pairs. This is a cubic graph on ten vertices. There is no triangle and two distinct vertices have at most one common neighbor because their union has size at least three. Thus $g=5$ is allowed and the limiting covering ratio is $15/9=5/3$.
+
+\head{An infinite family of girth at least six.}
+For a prime $p$ use the $p^2$ affine points $(x,y)$ modulo $p$ and $p+1$ extra points, one per direction. Take the lines $y=ax+c$ and $x=c$ with their respective direction points added, plus the line of all direction points. Every point lies on $p+1$ lines and every line has $p+1$ points. Two points have just one common line, by solving for its slope when their first coordinates differ, and directly in the remaining cases. Hence their bipartite incidence graph has no four-cycle. It is $d$-regular for $d=p+1$, on $q=2(p^2+p+1)$ vertices. Its limiting covering ratio is $dq/(2(q-1))$.
+
+\secpage{Additional power rates and finite checks}\label{tests}
+
+\begin{corollary}\label{dspower}
+Suppose $d\ge5$, $G$ is $d$-regular of girth at least $g$ on $q=1+dB$ vertices, and $M=dq/2$. Then
+\[
+           \lim_{r\to\infty}\frac{P_r(H(G))}{r}
+                    =3-\frac{2(q-1)}{M+q-1}.
+\]
+There is equality at every multiple of $M+q-1$. This applies, in particular, to all the incidence graphs on page~\pageref{examples} for primes $p\ge5$.
+\end{corollary}
+\begin{proof}
+Put $\alpha=d/2+1/(2B)=M/(q-1)$. Theorem~\ref{moorethm} gives $S\le\alpha b-(B-A)D/(2B)$ on page~\pageref{bridge}. Thus
+\[
+           r\le (1+\alpha)b + \left(\tfrac32+\frac{A}{2B}\right)e .
+\]
+Since $A/B\le1/(d-1)$ and $1+\alpha\ge1+d/2$, we have $3+A/B\le1+\alpha$. Consequently $2r\le(1+\alpha)(3r-n)$. This persists on restoring removed factors. The full graph construction and appended private squares prove the assertion.
+\end{proof}
+
+\head{Finite checks.}
+Run \texttt{python3 -B search/triangle\_free.py} from the project root. For the three classes on page~\pageref{table} and the fourteen-edge example on page~\pageref{eleven}, the program checks 9,248 projections to triples, verifies a square in each marginal, and tests 8,919,360 local moves with every choice of owner and ordered spare colors. It checks 23,062 subgraphs for the degree recursion, the integer alternatives in the four upper bounds, and the earlier formula gaps. It enumerates the local incidence pattern forced by the three moves on page~\pageref{triangle}.
+
+\head{Formal scope.}
+The two-coordinate lemma on page~\pageref{triangle} is checked in Lean 3.51.1 by \texttt{ds.spare\_triangle}. Its export uses no axioms. Run \texttt{bash lean/check\_spare.sh} with the Lean binary directory as its argument. The general bounds and the limiting assertions are written proofs.
+\secpage{Scope and sources}
+The constructions here vary the class with the desired power and dimension. A single class has one power profile. It is still of interest to determine the profiles themselves, even for the restricted family $H(G)$.
+
+\head{Coverings.}
+For a general finite graph a natural lower bound for the limiting covering ratio is
+\[
+        \max_{J\subseteq G,\ |V(J)|\ge2}\frac{|E(J)|}{|V(J)|-1}.
+\]
+It follows from independent groups on page~\pageref{cover}. Theorem~\ref{moorethm} proves equality for the regular graphs meeting the order bound there. The recursion of Lemma~\ref{degree} applies to arbitrary loopless multigraphs for each finite number of factors.
+
+\head{Powers.}
+Passing from the covering problem to a power introduces overlapping supports. The loss of dimension caused by overlaps needs a separate analysis. Small degrees, including cubic graphs with long cycles, are a natural test.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. 2024.
+\bibitem{many} \emph{Sharp bounds for the DS dimension of finite products}. Companion draft, \texttt{many\_ds\_products.pdf}.
+\bibitem{powers} \emph{Powers of a single DS class}. Companion draft, \texttt{ds\_powers.pdf}.
+\bibitem{windows} \emph{Moving windows and exact delays in powers of a DS class}. Companion draft, \texttt{cycle\_windows.pdf}.
+\bibitem{three} \emph{Three colors for the spare factors in a power of a DS class}. Companion draft, \texttt{gated\_pairs.pdf}.
+\bibitem{four} \emph{The missing value at the twelfth power of a DS class}. Companion draft, \texttt{four\_color\_pairs.pdf}.
+\bibitem{fan} \emph{Covering edges with a pseudocube of spare colors}. Companion draft, \texttt{spare\_colors.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

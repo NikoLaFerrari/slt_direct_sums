@@ -1,0 +1,18 @@
+\newpage
+\section*{Two tags and a private input}\label{pg:vpri}
+
+The five-input construction of \texttt{three\_tags.pdf} requires both ordinary inputs to move everywhere and the other three inputs to move at positive ordinary pairs. To reserve one of the last three inputs as a private input opposite a constant, it must move even at the boundary. This strengthening is possible.
+
+\begin{theorem}
+For every finite group of order $q\ge2$ there are tables of dimension three on $X,Y,A,B,Z$ with $156q^3$ and $164q^3$ rows, respectively, having the following properties. Each of $X,Y$ has a single zero label. Every row has moves at $X,Y,Z$, and whenever both ordinary labels are nonzero it also has moves at $A,B$. For $q=2$ neither table has a proper nonempty subtable with these moves.
+\end{theorem}
+
+Form each base by symmetric differences of boxes on $X,Y,Z$ indexed by $A,B$. Every line on a box input has even size. Seven or six required tag moves are missing. Three group entries displayed through left cosets repair them. The projections onto four inputs peel. In any subtable retaining the requirements, each occurring parameter must still accompany all base words. For $q=2$ the missing moves then force each of the three individual bit changes.
+
+\paragraph{Placing the roles.}
+Assign $X,Y$ to two of four slots, with zeros elsewhere. Pair two copies on complementary assignments with $A,B$ paired and each private $Z$ opposite a constant. If each missing tag move can exchange an assigned zero for either unused slot, the product has all eight moves. When both sides lack a local move at a tag, exchange their two assigned zeros.
+
+\paragraph{Obstruction to placement.}
+Take copies of either table with arbitrary slot assignments. A displayed positive letter records its role and local label, with arbitrary further information depending on the copy and the letter. Keep a single zero. In a projection to one slot and $A,B,Z$, a required tag move at a positive ordinary label with the other role zero also supplies a move at the lowered zero if present. For the first table this alone forces dimension at least four. In the second table this test empties out. Instead, pair copies along a required tag move at $01112$. Count an extra move at the projected word $0102$, supplied by a move at $03102$ and transfer to zero. For all 256 possible agreement patterns on the other symbols a nonempty set remains on four inputs and contains $0102$. This links the pairs and proves the same contradiction. Both arguments allow arbitrary deletions preserving the local requirements within each copy.
+
+See \texttt{private\_input.pdf} for the construction, precise hypotheses and checks. The unrestricted problem remains open.

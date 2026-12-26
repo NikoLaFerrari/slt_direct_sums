@@ -1,0 +1,17 @@
+\newpage
+\section*{Cycles in a six-input marginal}\label{pg:sixlink}
+
+Let $H$ have inputs $(p,a,b,q,c,d)$, dimension at most three and at least five moves at every row. Suppose $p,q$ always move. This is the case in either marginal of an eight-input witness with two private inputs per side, after dropping its two constant inputs. Call a projection thin if each line contains at most two rows.
+
+\begin{theorem}
+Fix a value of $c$ and consider the bipartite graph of $q,d$ labels there. If a component is a four-cycle or a six-cycle, then the projection on $p,a,b$ of the rows over that component cannot be thin.
+\end{theorem}
+
+\textbf{Argument.}
+Suppose it is thin. Write $x=(a,b)$ for a site and $P_x$ for the pair of $p$ labels at that site. Each $d$ label in the component has two $q$ neighbors. Wherever $x,d$ occur together we have all four private combinations. Call $x$ full if it occurs with every $d$ of the component. At a nonfull site, for each $d$ that occurs there, one $q$ neighbor cannot change $d$. This forces both $a,b$ moves there with each $p$ label. If no site were full then at fixed $d$ we would have a three-input pseudocube with both $q$ labels.
+
+Use the full sites as edges $P_x$ of a multigraph. Suppose $p=t$ occurs at just one full site $s$. In the graph of $a,b$ labels at $t$ all edges except $s$ have neighbors at both ends, while $s$ has at least one neighbor. Thinness makes the component of $s$ a cycle. Deleting $s$ leaves a path, and the forced moves along that path give all its edges the same proper set of $d$ labels. At a missing $d$ label, $s$ has neither move, a contradiction.
+
+Thus the multigraph contains a cycle. Taking both $p$ labels per cycle edge gives an even count at each single label, so the full sites with their $p$ labels have dimension at least two by the parity criterion. They combine with the entire $q,d$ cycle, giving dimension at least four.
+
+See \texttt{six\_input\_cycles.pdf} for the full proof, a directed graph test for longer cycles and a separate restriction on two disjoint pair projections.

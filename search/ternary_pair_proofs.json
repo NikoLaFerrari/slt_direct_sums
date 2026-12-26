@@ -1,0 +1,370 @@
+[
+  {
+    "kind": "support",
+    "shape": "TTBBBB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": -1,
+      "residual_rank": true
+    },
+    "proof": "cut-TTBBBB--1.drat",
+    "cnf_sha256": "a5188e95d62b2c34e1a29584ed44573d4699c0f8adaf5ab8b13dc33d82add6f6",
+    "variables": 35029,
+    "clauses": 294106,
+    "drat_sha256": "45cc74d16b038f678e985a25403ad8e3df93f06617c8e2eb894d2823ccd94233"
+  },
+  {
+    "kind": "support",
+    "shape": "TTBBBB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 0,
+      "residual_rank": true
+    },
+    "proof": "cut-TTBBBB-0.drat",
+    "cnf_sha256": "54a754200a2c7ebbb7928d91500ae5e12efb1e4c27b44e1ea12a1d395b5aa91e",
+    "variables": 35029,
+    "clauses": 294074,
+    "drat_sha256": "0edc7d3c57113f5a20d8ff72d5004a36bb19142968f9267ede9bbbf2009db0dc"
+  },
+  {
+    "kind": "support",
+    "shape": "TTBBBB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 1,
+      "residual_rank": true
+    },
+    "proof": "cut-TTBBBB-1.drat",
+    "cnf_sha256": "9d64d72ff958f8f47f9c24d6ea7be6c7d8c46552440ca9aa1d6fcb11cebaddc7",
+    "variables": 35029,
+    "clauses": 294010,
+    "drat_sha256": "1fe459fc79838395776700af96707cabd9680a5478072f170eede02f901cf832"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTBBB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": -1,
+      "residual_rank": true
+    },
+    "proof": "cut-TTTBBB--1.drat",
+    "cnf_sha256": "9eeb0a6fda4bdec3c0bc96965dfae92cbccb96f7b578fb3d390a09d62414b923",
+    "variables": 61527,
+    "clauses": 559374,
+    "drat_sha256": "ee58955fc66b541cdf74f2633422d875ee5344d38e18ba62caa0d33ed7156a78"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTBBB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 0,
+      "residual_rank": true
+    },
+    "proof": "cut-TTTBBB-0.drat",
+    "cnf_sha256": "13db3d580488555e1c467574cc0152f6a7df255111e5eefd9c67421a6baa0628",
+    "variables": 61527,
+    "clauses": 559350,
+    "drat_sha256": "bfe22bac61b5ad586af3243c49093fd34d967b1f6e5db2800606adf8d37e3162"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTBBB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 1,
+      "residual_rank": true
+    },
+    "proof": "cut-TTTBBB-1.drat",
+    "cnf_sha256": "08067ed8a7785361ca0dbd05795e2b275e865d1a40a87b7428a616895b01ae20",
+    "variables": 61527,
+    "clauses": 559254,
+    "drat_sha256": "a2bacf844cec6c13d1938ba53be5695e93be663c949d10cbaafdcd600caff539"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTBBB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 2,
+      "residual_rank": true
+    },
+    "proof": "cut-TTTBBB-2.drat",
+    "cnf_sha256": "310599f2ac1cec3d259f7af4bf7dfd8aced4284c60e937dd59eef66317a31552",
+    "variables": 61527,
+    "clauses": 559158,
+    "drat_sha256": "6f0a536354c19ed542809706917795a340d22ca61d4698e236d1b4b4dcf260cc"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTBB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": -1,
+      "residual_rank": true
+    },
+    "proof": "cut-TTTTBB--1.drat",
+    "cnf_sha256": "116a447050cd08eec9a844f7a69d6aacdea4b49326ce0d5b3c714a5dd4fef112",
+    "variables": 108960,
+    "clauses": 1039311,
+    "drat_sha256": "1daf9f1950137c3d86c62d1ac008e524f59af993981a632e4fc87ce8bdddc711"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTBB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 0,
+      "residual_rank": true
+    },
+    "proof": "cut-TTTTBB-0.drat",
+    "cnf_sha256": "ef44187888375276ac17e56514f36984725079067ff19fae48cb24328f7130bc",
+    "variables": 108960,
+    "clauses": 1039295,
+    "drat_sha256": "cc9c3e6162595acf2228506a9cefba8de171693da2b7500daafae7ee86750c30"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTBB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 1,
+      "double_cycles": true
+    },
+    "proof": "enh-TTTTBB-1-00.drat",
+    "cnf_sha256": "872cf40c0fbb7c66661db5a85d6b6eea11c7a9610f1eb4881e09103637163421",
+    "variables": 124752,
+    "clauses": 1157793,
+    "drat_sha256": "2fba7e804c14fbf647325527edd006a9d4c4214b0391c576f0bfa8c4c336be38"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTBB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 2,
+      "residual_rank": true
+    },
+    "proof": "cut-TTTTBB-2.drat",
+    "cnf_sha256": "328e5278a9cd9a91dbdc3a1e2c50fc030504714ebf95bfd9a559802ad2605b5a",
+    "variables": 108960,
+    "clauses": 1039007,
+    "drat_sha256": "35b375699e276e25242b30286323becbb92c014d3e86ba9946b22d7d28b5a423"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTBB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 3,
+      "residual_rank": true
+    },
+    "proof": "cut-TTTTBB-3.drat",
+    "cnf_sha256": "81360a6a08a33b85e26bfc9f27d3111c6e1aa0ede1da23256280dadf2472ca5b",
+    "variables": 108960,
+    "clauses": 1038879,
+    "drat_sha256": "642cc4a1037f55f10666536b855bc52eb172aa0b6cd0c5895345d82bfc7223db"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTTB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": -1
+    },
+    "proof": "dense-TTTTTB--1.drat",
+    "cnf_sha256": "20a8cfed6ba79ecc16c7fa63c77c20a2a2953a026b0634149be1ee8efc4ab5d9",
+    "variables": 168277,
+    "clauses": 1805344,
+    "drat_sha256": "e117dd2ffd8aecaa565cfb92d359119ae4381778f1b791c99cb2f08384529497"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTTB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 0
+    },
+    "proof": "dense-TTTTTB-0.drat",
+    "cnf_sha256": "d3f75f6519b9418021c2650e47428beff01bf80773ec26b4fbad8d7840252435",
+    "variables": 168277,
+    "clauses": 1805334,
+    "drat_sha256": "f6f60476d50f6472223df1a9a657b3fdc4ece91ff551cb8cc174ce1210d840de"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTTB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 1,
+      "double_cycles": true
+    },
+    "proof": "enh-TTTTTB-1-00.drat",
+    "cnf_sha256": "a6c41e2b61f16ce734365343f049aa17daf9968f2e950bb9b389d0c089765d95",
+    "variables": 201786,
+    "clauses": 2023920,
+    "drat_sha256": "d41f2f2a7eb0e6372c1f8d0698bf47731dd1308869f223c9822615e46103bec0"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTTB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 2,
+      "double_cycles": true
+    },
+    "proof": "enh-TTTTTB-2-00.drat",
+    "cnf_sha256": "a82409af4e849fcdf57be98c82d277143f2feb206c339b37996b102f73bbd5f2",
+    "variables": 201786,
+    "clauses": 2023680,
+    "drat_sha256": "0404475df6938066d538db9643aecbabbc26963f75d216dc3cdb3fc7a5b97685"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTTB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 3
+    },
+    "proof": "dense-TTTTTB-3.drat",
+    "cnf_sha256": "e23495d06b01883ac5e5cfed64c06cac8dce015b4b22e1dc0f8c6acb6d4141e1",
+    "variables": 168277,
+    "clauses": 1804694,
+    "drat_sha256": "81bd9cd86f63f7cfefd8ad3e80ddca022d848ab0ac3db14c609fb55312483ad3"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTTB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 4
+    },
+    "proof": "dense-TTTTTB-4.drat",
+    "cnf_sha256": "a223e5cb72ceb89c65e985b8946e17de60d2066516f70ab6dc3963bd9a0ae7d2",
+    "variables": 168277,
+    "clauses": 1804534,
+    "drat_sha256": "28fc2a36bf150cf5faf2aa193fc99a58d73a5e84fd5d760ddc7309a226859c16"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTTT",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": -1
+    },
+    "proof": "dense-TTTTTT--1.drat",
+    "cnf_sha256": "1aa934151a37ece3405877293935b872ae00c6f46b645d376f4e85df67fd65b3",
+    "variables": 270736,
+    "clauses": 3154766,
+    "drat_sha256": "e442d28cedf4335d96d4d5327553ec6f3aeec73e04ad7da6ad7b28e2a9581413"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTTT",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 0,
+      "double_cycles": true,
+      "pure_layers": true
+    },
+    "proof": "enh-TTTTTT-0-01.drat",
+    "cnf_sha256": "41979f239d3f8c7614d16e2cecafde76b0552d6dcb139f9ca403cf7011a126b1",
+    "variables": 354300,
+    "clauses": 4035177,
+    "drat_sha256": "8dcf46a54ca193900499c6a74bd13f4199b9dd6038afa12c917288dce435964f"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTTT",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 1,
+      "double_cycles": true
+    },
+    "proof": "enh-TTTTTT-1-00.drat",
+    "cnf_sha256": "e04cc0cce202f54846fb3cfcc30337d3f89a403cf2219dc229ec2e1c223256c9",
+    "variables": 321928,
+    "clauses": 3493146,
+    "drat_sha256": "3427c80f7cb53b6a17e9e4652d07850b216177d957cedf848b24ab9a38065efb"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTTT",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 2,
+      "double_cycles": true
+    },
+    "proof": "enh-TTTTTT-2-00.drat",
+    "cnf_sha256": "56c9843f20df4abf5496db9d283c3427d61dedc769322ba7d4360cfb96af790d",
+    "variables": 321928,
+    "clauses": 3492906,
+    "drat_sha256": "1a43f6fbbc29d961f4bcd0fcdc8f924af07f686df75bf2a647ae82ee96517cf3"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTTT",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 3
+    },
+    "proof": "dense-TTTTTT-3.drat",
+    "cnf_sha256": "58cac6a998f7f4447fd02fa15e4c23c3a22739fb46cfd2f0afb47c260c2f439e",
+    "variables": 270736,
+    "clauses": 3153980,
+    "drat_sha256": "c5cf8146d672c68e313d058cd7a6cf06576934d02021a45a606fb7544dbc30f4"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTTT",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 4
+    },
+    "proof": "dense-TTTTTT-4.drat",
+    "cnf_sha256": "6e7970a55506ca3909bb8e7b69387b6c7ebd9579d8f00e43c8dd717bccfb9b8e",
+    "variables": 270736,
+    "clauses": 3153500,
+    "drat_sha256": "e5942e4a4446881278d5f39088eb9edaebd1542d31334190665f8782572e1d90"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTTT",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 5
+    },
+    "proof": "dense-TTTTTT-5.drat",
+    "cnf_sha256": "60169eff53a6d2d6ac1f5e0c53e3c05b85956be9799962087eff7a43669454b8",
+    "variables": 270736,
+    "clauses": 3153308,
+    "drat_sha256": "930985c04a94c9c8f4e78b4731e7a3392ab86ca6c5c63d00929b610e08e79dc3"
+  }
+]

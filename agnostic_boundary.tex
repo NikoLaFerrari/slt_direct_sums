@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Agnostic risk with one or two examples},
+pdfsubject={The threshold for equality of single-task agnostic curves}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Agnostic risk with one or two examples}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Agnostic risk with one or two examples\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\risk}{E_{\cH}}
+\newcommand{\aq}{a_q}
+\newcommand{\Var}{\operatorname{Var}}
+A single entry of the deterministic agnostic learning curve separates two regimes of direct sums for every finite label alphabet. For a countably infinite alphabet the regimes meet at exactly $1/4$. We classify the classes at this boundary and solve the two small games that arise there. The application is to Open Question 3 of Hanneke, Moran and Waknine~\cite{colt}.
+
+\head{Model.}
+Take a nonempty class $\cH\subseteq Y^X$ of total functions on nonempty countable discrete spaces, allowing finite spaces. Given an ordered sample of $n$ examples, a deterministic learner outputs an arbitrary function $X\to Y$. Its excess risk at a joint law $P$ is
+\[
+  \sup_{f\in\cH} P\{f(X)=Y\}
+           -\E_{S\sim P^n}P\{A(S)(X)=Y\}.
+\]
+The inner probability uses a fresh test pair. Write $\risk(n)$ for the infimum over learners of the supremum of this excess. Write $a_q=(q-1)/(4q)$, with $a_\infty=1/4$.
+
+\begin{theorem}\label{simple}
+For a nonsingleton and $q=|Y|$, if distinct concepts differ at every input then $\risk(1)=a_q$. If some two distinct concepts agree somewhere then $\risk(1)\ge1/4$.
+\end{theorem}
+
+\begin{proof}
+At each input name the labels used by the concepts by the identities of the respective concepts. For finite $q$ complete these names by an arbitrary bijection to the remaining slots. Copy the observed name at every test input. With name probabilities $p_j$ and maximum $p_*$ the excess is at most
+$p_*-\sum p_j^2\le a_q$, by spreading the residual mass equally and optimizing $p_*$. For infinite $q$ simply copy a valid name, using any default on invalid data. The excess is at most $p_*(1-p_*)\le1/4$ for the largest valid mass.
+
+For the reverse inequality restrict to one input. Failure to copy an observed label $z$ costs at least $1/4$ in the worst case. Choose a valid label different from the learner's output on $z$ and mix it equally with $z$. If that label is $z$ itself the cost is one. Otherwise the learner succeeds with probability at most $1/4$. If all labels are copied, put mass $(k+1)/(2k)$ on one valid label and share the rest equally over $k-1$ others, giving $a_k$. Take $k=q$ or let $k$ increase.
+
+Finally, given a pair agreeing at $x$ and differing at $u$, choose a target of the pair missed at $u$ after a sample at $x$. Give each input mass $1/2$ with that target's labels.
+\end{proof}
+
+\secpage{The classification}
+An input is \emph{constant} if all concepts give it the same label. Every other input induces a nontrivial partition of the class into its label fibers. Two such inputs have the same partition if their labelings are related by a bijection of occurring labels. We may choose names separately at each input. A pair of different partitions refers to two genuinely distinct equivalence relations on $\cH$.
+
+\begin{theorem}\label{types}
+A nonsingleton has $\risk(1)<2/7$ precisely in the following cases.
+\begin{enumerate}
+\item All nonconstant inputs give the same partition. The value is $a_q$ in the absence of constant inputs, and $1/4$ otherwise.
+\item There are two nontrivial partitions. Each is binary and the joint image, after naming the two labels of each, is
+\[
+                       \{00,10,01\}.
+\]
+Constant inputs and additional labels are allowed. The value is $1/4$.
+\item There are two nontrivial partitions, the joint image is $\{0,1\}^2$, the label alphabet itself is binary and there are no constant inputs. The value is $1/4$.
+\end{enumerate}
+\end{theorem}
+
+We call cases 2 and 3 the \emph{path} and the \emph{square}. The three and four strings in the display represent complete concepts because inputs in a partition merely repeat its labels.
+
+\begin{theorem}\label{games}
+At two observations the deterministic minimax excess risk of the path is strictly between $1/6$ and $3/16$. For the square it is strictly between $3/16$ and $1/5$. More precisely the values are
+\[
+\begin{array}{ll}
+\displaystyle \max_{0\le b\le1/2}
+ \left\{b(1-b)^2+\frac{(1-3b+3b^2)^2}{8(1-b)}\right\}
+    &\simeq 0.172574,\medskip\\
+\displaystyle \max_{0\le g\le1/2}
+ \frac{1+6g-7g^2-8g^3+8g^4}{8(1+g)}
+    &\simeq 0.196889 .
+\end{array}
+\]
+\end{theorem}
+
+For comparison, a class of $m\ge3$ concepts differing everywhere has value $a_m$ at two observations~\cite{powers}. This also holds with countably many concepts. Neither game in Theorem~\ref{games} can have this value. This separation is the reason to compute the two games.
+
+\secpage{What a single observation forces}\label{orient}
+Assume a rule of worst excess strictly below $2/7$. It copies every valid observation at the observed input, by testing a point mass. Fix two inputs $x,u$. Draw the bipartite graph on their occurring labels, with an edge $ab$ if a concept realizes $a$ at $x$ and $b$ at $u$. Put an arrow from each observation to the label predicted at the other input. The arrow need not follow an edge.
+
+\head{Two necessary conditions.}
+Each edge has at least one of its two arrows. Otherwise the uniform law on its endpoints yields excess $1/2$. Suppose it has exactly one arrow, say $a\to b$. For any other observation $z$ to which neither endpoint predicts correctly, training on $z$ must predict correctly on at least one endpoint.
+
+Indeed, give each endpoint mass $3/7$ and $z$ mass $1/7$. If both predictions fail, the learner has success at most
+\[
+                 3(3/7)^2+(1/7)^2=28/49.
+\]
+There are three successful ordered pairs among the endpoints, with training and test roles distinguished. A comparator succeeds on at least $6/7$, leaving excess at least $2/7$. In particular, every other occurring label $b'$ at $u$ must point to $a$ since the learner copies $b'$ at $u$.
+
+\head{A fork forces a four-cycle.}
+Take two distinct nontrivial partitions. Some label has at least two neighbors, say $b$ is adjacent to $a$ and $a'$ on the first side. Otherwise the graph is a matching and the partitions coincide. Take $b'$ different from $b$ on the second side. At most one neighbor of $b$ can lack an arrow from $b$, since every such neighbor must be the prediction from $b'$. Hence $b$ has exactly two neighbors and points to one of them, say $a'$. We have
+\[
+                       a\to b\to a',\qquad b'\to a.
+\]
+
+If $b'$ is adjacent to $a$, the edge $ab'$ has only the arrow from $b'$. Interchanging sides in the necessary condition forces $a'\to b'$. If $b'$ is adjacent to $c\ne a$, then $c\to b'$ is its only arrow and $b\to c$ is forced. Thus $c=a'$ and again $a'\to b'$. One of these alternatives always holds.
+
+Since $b'$ was arbitrary there are just two labels on its side. A third label $c$ on the first side cannot be adjacent to $b$ or to $b'$ since either adjacency would force $c$ to be the arrow destination from the other second-side label. The four arrows form a cycle, and at least three of the four possible edges occur.
+
+\secpage{Completing the one-observation argument}
+\head{At most two nontrivial partitions.}
+If three different nontrivial partitions occur, choose one representative input of each. Under the uniform law with a fixed target, each pair of representatives gives exactly one mistake among its two cross predictions by the cycle just proved. The total error is $3/9>2/7$. Thus the two partitions already account for all nonconstant inputs.
+
+If their joint image is the full square, each of its four edges has exactly one arrow. Suppose there is a constant input. Train on the correct constant and choose a square target missed on both representatives. Put mass $1/3$ on each of the three correctly labeled inputs. The cycle costs one mistake and training on the constant costs two, hence error at least $1/3$, even if the learner always predicts correctly at the constant.
+
+For a third label at a representative input, neither endpoint of any edge predicts it. Whichever two predictions the learner uses upon seeing that label, they miss both endpoints of some edge of the full square, again a contradiction. This proves necessity in Theorem~\ref{types}.
+
+\head{Realizing the bounds.}
+With just one partition each nonconstant input identifies the concept, since otherwise two different functions would agree everywhere. A learner predicts the common labels at constants. On a valid observation at a nonconstant input it follows the named concept elsewhere. On any other observation use a fixed concept. For the valid nonconstant masses $w_i$ of the names, the excess is at most $w_*-\sum w_i^2\le1/4$. Without constants use Theorem~\ref{simple}.
+
+For two partitions, use the four-cycle, copying the observed symbol throughout its own partition. Predict correctly at constant inputs. On a constant or invalid observation use the central concept $00$ of the path. For the square these observations cannot occur. Let $s$ be the mass of valid observations in the two partitions, and $h,k$ the signed excesses of the masses of the two symbols in favor of a chosen comparator. The cycle contributes success
+\[
+              \sum_{i=1}^4 p_i^2+(p_1+p_2)(p_3+p_4)
+                       =(s^2+h^2+k^2)/2
+\]
+when both observations are valid, where $p_i$ are the four symbol masses. The next page bounds the residual contribution.
+\secpage{Two observations and the square}
+Write $t=1-s$. Against the path's central concept the excess of the cycle rule is
+$\tfrac12(s(h+k)-h^2-k^2)\le s^2/4$. For a leaf differing from the center in the first position, the excess is
+\[
+  \frac{(1+t)h+(1-t)k-h^2-k^2}{2}
+        \le \frac{(h+k)-(h+k)^2/2+t^2/2}{2}
+        \le \frac14.
+\]
+Complete the square in $h-k$ and then use $h+k\le s$. With $t=0$ the same inequality applies to every square target. Together with Theorem~\ref{simple} this finishes Theorem~\ref{types}.
+
+\head{The two-observation square rule.}
+Reduce to two binary inputs by relabeling, with representatives chosen in advance. The upper bounds apply to repetitions and renamings of either input. For lower bounds restrict to the representatives. Predict the first observed label at each observed input. If one input was missed, apply a fixed four-cycle to the first observation to predict there.
+
+\head{Why the rule is minimax.}
+Consider any learner of worst excess less than $1/5$. It copies a repeated identical observation there. At a single input, given opposite labels in the two possible orders, the learner must follow each label once. Otherwise a law giving the disfavored label probability $3/4$ costs $(1/2)(1-9/16)=7/32$.
+
+On each of the four realizable pairs of labels, put uniform mass on its two observations. Each mistake among the eight ordered training and test triples costs $1/8$, so there can be at most one. For each of the four possible identical training pairs its prediction at the other input fails on exactly one of the four laws. All four mistakes are thus used. The four repeated-pair predictions must form a cycle, and mixed-input training must copy both labels.
+
+This leaves only the predictions at the missing input after conflicting observations at the seen input. Average the learner over the four rotations of its cycle, undoing the rotation at prediction time. The worst risk can only decrease. Rotation by two steps swaps both pairs of labels. On the two equally likely orders of a conflict, the missing label therefore has a uniform prediction on average. The excess at every law is now precisely that of the proposed rule. This averaging proves a lower bound against deterministic competitors. The rule itself is deterministic.
+
+\secpage{Optimizing the square risk}
+Write $p\le1/2$ for the mass of the less frequent input. Put $g,h$ equal to the absolute differences of the two symbol masses at the first and second inputs respectively, with $0\le g\le p$ and $0\le h\le1-p$. Use signs $\pm1$ for each binary alphabet.
+
+Whenever the first input is seen, its prediction has the conditional mean of its label. This contributes the signed mass difference multiplied by $2-p$ to the unconditional mean of the prediction. When the input is missed the contribution is the other signed difference times $1-p$, with sign determined by the cycle. At the second input the cross coefficient is $p$ with opposite sign. Maximizing over the two majority signs, the excess becomes
+\[
+             \frac12\left(g+h-(2-p)g^2-(1+p)h^2+(1-2p)gh\right).
+\]
+The optimum in $h$ is $(1+(1-2p)g)/(2(1+p))$, feasible because $g\le p$. Substitution gives
+\[
+          \frac{1+6g-(7+8p-8p^2)g^2}{8(1+p)}.
+\]
+The numerator is positive and nonincreasing in $p$ for $g\le p\le1/2$. Taking $p=g$ proves the formula in Theorem~\ref{games} once it is checked to be below $1/5$.
+
+\head{Locating the maximum.}
+The derivative with respect to $g$ of the displayed formula with $p=g$ is
+\[
+       \frac{5-14g-31g^2+16g^3+24g^4}{8(1+g)^2}.
+\]
+The numerator decreases strictly over $[0,1/2]$ since $48g^2+96g^3\le48g$. Its zero is in $(0.246,0.247)$ by substitution. The value at $1/4$ is $63/320>3/16$. Between the zero and $1/4$ the absolute derivative is below $1/80$, so the maximum is below $1/5$.
+
+\head{Why exact intervals matter.}
+In the equal-curve problem the relevant comparisons are with $a_4=3/16$ and $a_5=1/5$. The deterministic prediction constraint on repeated samples enters even in this two-input square. Unrestricted randomization in that step would require a separate calculation.
+
+\secpage{Two observations and the path}\label{prule}
+Use $a,b,c,d$ both for the four observation types and for their masses. In order these types are first input with symbol $0$, first with $1$, second with $0$, and second with $1$. Set $t=1-a-b-c-d$. An observation in the remaining mass is called blank. It occurs at a constant input or has an invalid label. Predict the common labels at constants. Use the following rule on the two partitions, translating the predictions to each input's names.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Unordered sample & Predictions on the two partitions\\\midrule
+$aa,cc,ac$ or two blanks & $00$\\
+$bb,bc$ & $10$\\
+$dd,ad$ & $01$\\
+$ab$ & First observed bit on input one, $1$ on input two\\
+$cd$ & $1$ on input one, first observed bit on input two\\
+$bd$ & $1$ on the first input seen, $0$ on the other\\
+One blank & Copy the valid bit, use $0$ elsewhere\\\bottomrule
+\end{tabular}
+\end{center}
+
+The prediction probabilities of bit $1$ on the two partitions are respectively
+\[
+             B=b(1+c+t)+2cd,\qquad D=d(1+a+t)+2ab.
+\]
+The comparator advantage over $00$ is $\max\{0,b-a,d-c\}$. By symmetry we need only bound the regrets against $00$ and $10$,
+\begin{equation}\label{ri}
+            R_i=(b-a)(i-B)+(c-d)D,\qquad i=0,1 .
+\end{equation}
+We will use $R_i$ only when $i0$ is optimal. The upper bound allows arbitrary blank mass. The lower bound needs no blanks.
+
+\head{A candidate family of worst laws.}
+Take $a=t=0$ and $c=1-b-d$ with $c-d\ge b>0$. For these laws the excess simplifies to
+\begin{align*}
+ F(b,d)&=b(1-b)^2+(1-3b+3b^2)d-2(1-b)d^2\\
+       &=f(b)-2(1-b)(d-d_*(b))^2,\\
+ d_*(b)&=\frac{1-3b+3b^2}{4(1-b)},\qquad
+ f(b)=b(1-b)^2+\frac{(1-3b+3b^2)^2}{8(1-b)} .
+\end{align*}
+The quadratic also gives $R_1$ without the condition $c-d\ge b$. Let $M=\max_{0\le b\le1/2}f(b)$.
+
+\secpage{A matching adversary for the path}
+For $C=1-b$ one has $8f(b)=C^3-10C^2+15C-6+1/C$ and
+\[
+       f''(b)=\frac{6C-20+2/C^3}{8}<0\qquad(1/2\le C\le1).
+\]
+For the sign use convexity of $6C+2/C^3$ and check the endpoints. Substitution gives $f'(0.258)>0>f'(0.259)$. Hence the maximizer $b_*$ lies between those values and $d_*(b_*)\in(0.14,0.15)$. In particular $c-d\ge b_*$ for our candidate law. Also
+\begin{equation}\label{mb}
+         \frac{11}{64}<\frac{265}{1536}=f(1/4)
+                     \le M\le f(0.258)+10^{-6}<\frac{173}{1000}
+\end{equation}
+by the second derivative bound $|f''|<2$.
+
+\head{Repeated samples force a default.}
+Suppose a rule has worst excess less than $173/1000$. As in the square game, it copies a repeated identical observation there and splits opposing observations at one input equally between the two orders. Each uniform law on a realizable pair $ac,ad,bc$ allows at most one mistake among its eight triples.
+
+Suppose $cc$ predicts $1$ at the first input. The uniform $ac$ law forces $aa$ to predict $0$ at the second, and $ac$ to predict $00$ in both orders. The uniform $ad$ law then forces $ad$ to predict $01$ in both orders. At $(a,b,c,d)=(3,0,6,1)/10$, the comparator is $00$. The $cc$ error on the first input and the $dd,cd,ad$ errors on the second cost at least
+\[
+             0.3(0.36)+0.5(0.01+0.06+0.06)=0.173.
+\]
+Thus $cc$ and symmetrically $aa$ predict $00$. The uniform $bc,ad$ tests force $bb,dd$ to predict $10,01$ respectively, and $bc,ad$ to copy both observed bits.
+
+\head{Averaging two laws.}
+On $bd$ each input must get bit $1$ in at least one of the two orders. Otherwise give its observation mass $4/5$ and the other mass $1/5$. The learner's success is at most $(4/5)^3+(1/5)(1-(4/5)^2)=0.584$, too low.
+
+Average the candidate law at $(b_*,d_*(b_*))$ with its input swap, choosing the law before sampling. The remaining choices and their costs are checked on the next page.
+
+\secpage{Reducing the path upper bound}
+Under the original candidate law the mixed sample $cd$ should predict bit $1$ at the first input in both orders. It cannot occur under the swapped law. The corresponding choice for $ab$ is forced for an optimum in the same way. On $bd$ the two laws give the same training likelihood. Each prediction of a $1$ then has average advantage $(b-(c-d))/2\le0$ over zero, so the minimum allowed count of one per input is best. No sample $ac$ occurs. The proposed rule attains all these choices, yielding average excess $M$. This proves the lower bound against every deterministic rule.
+
+\head{Four coordinates for the upper bound.}
+Write
+\[
+ u=b+d,\quad s=a+c=1-t-u,\quad v=b-d,\quad w=a-c,\quad \theta=v-w.
+\]
+Thus $|v|\le u$ and $|w|\le s$. For $i=0$ we may swap the two inputs so $\theta\ge0$, with $\theta\le s-u$ since both advantages are nonpositive. For $i=1$, optimality of comparator $10$ gives $\theta\ge\max\{0,s-u\}$. Expansion of~\eqref{ri} yields
+\begin{align}
+  4R_i={}&K_i+2i\theta-(1+u+3t)\theta^2
+                     -4t\theta w+(s-u)w^2,\label{form}\\
+  K_i={}&(u-s)(2i-4u+u^2+u(u-s)).\nonumber
+\end{align}
+
+\head{The central comparator.}
+If $i=0$ then $s\ge u$. Use $|w|\le u+\theta$ in both terms involving $w$. Completing the square in $\theta$ gives
+\begin{align*}
+ 4R_0
+ &\le K_0+(s-u)u^2+2u(1-2u+t)\theta-3u\theta^2\\
+ &\le K_0+(s-u)u^2+u(1-2u+t)^2/3\\
+ &=\tfrac83 u(1-2u)(2-u)-\tfrac43 ut(4-2u-t)
+ \le \tfrac23 .
+\end{align*}
+The last step uses $u(1-2u)\le1/8$ and $0\le u\le1/2$. Consequently $R_0\le1/6<M$.
+
+For the other comparator, the sign of $s-u$ in~\eqref{form} suggests treating the two half-spaces separately. We give both estimates to keep the optimization independent of a numerical search.
+
+\secpage{The leaf comparator when zeros predominate}
+Suppose $i=1$ and $s\ge u$. For fixed $u,s,\theta$, the terms involving $w$ in~\eqref{form} are maximized at $w=-s$. This is feasible because $s-u\le\theta\le s+u$, so $v=\theta-s$ satisfies $|v|\le u$. We have reduced to $a=0$ and $b+d=u\le1/2$. Direct substitution now gives
+\[
+             R_1= F(b,d)+ d(b-2d)t-dt^2.
+\]
+When $b\le2d$ this is at most $f(b)$. Otherwise $d<b/2\le1/4$. The last two terms are at most $d(b/2-d)^2$ by completing the square.
+
+\head{Absorbing the extra term.}
+Put $H(b)=b/2-d_*(b)$ and $H_+=\max\{0,H\}$. In the second case,
+\[
+ d(b/2-d)^2\le \tfrac12 H_+^2+\tfrac12 (d-d_*)^2.
+\]
+The negative quadratic in $F$ absorbs the second summand. It thus suffices to show
+\begin{equation}\label{hcomp}
+                   f(b)+H_+(b)^2/2\le M\qquad (0\le b\le1/2).
+\end{equation}
+
+Since
+\[
+ H(b)=\frac{5b-5b^2-1}{4(1-b)},\qquad
+ H'(b)=\frac54-\frac{1}{4(1-b)^2},
+\]
+$H$ increases, is still negative at $b_*$, and $H(1/2)=1/8$. On $[b_*,2/5]$, $H'(b)\le4/5$ while $f''(b)\le-4/5$. For the latter use the formula on page~8 with $3/5\le C\le 3/4$ and check the endpoints of the convex function there. Hence on this interval
+\[
+       f(b)+H_+(b)^2/2
+          \le M-\tfrac25(b-b_*)^2+\tfrac8{25}(b-b_*)^2\le M .
+\]
+Below $b_*$ there is no correction. Above $2/5$ use
+\[
+             f(2/5)+1/128=481/3000+1/128<11/64<M.
+\]
+This proves~\eqref{hcomp} and controls every law in this half-space, regardless of the amount of blank mass.
+
+\secpage{The leaf comparator when ones predominate}
+Suppose $i=1$ and $u\ge s$. In~\eqref{form}, drop the nonpositive quadratic in $w$, use $-w\le s$ and complete the square in $\theta$. This gives
+\[
+               4R_1\le K_1+\frac{(1+2ts)^2}{1+u+3t}.
+\]
+We show that this expression is at most $11/16$, which suffices by~\eqref{mb}.
+
+Put $x=2s$, $y=u-s$, $z=t$. All are nonnegative and $x+y+z=1$. Expanding
+\[
+     32\left((11/16-K_1)(1+u+3t)-(1+2ts)^2\right)
+\]
+in homogeneous degree four using $1=x+y+z$ gives
+\begin{align*}
+ &x^4-5x^3z+11x^2z^2+105xz^3+56z^4\\
+ &\quad -(46x^2+105xz+76z^2)yz
+          +(47x^2+115xz+76z^2)y^2\\
+ &\quad +3x^3y+69xy^3+92y^3z+12y^4 .
+\end{align*}
+Drop the last line. Increasing the coefficient in the negative term to $47x^2+115xz+76z^2$ and using $y^2-yz\ge-z^2/4$ gives the lower bound
+\[
+        x^4-5x^3z-\tfrac34 x^2z^2
+                         +\tfrac{305}4 xz^3+37z^4 .
+\]
+For $z\le x/6$ the first three terms alone are nonnegative. For $z\ge x/6$ the first four terms are at least
+\[
+                         x^2(x^2-5xz+11z^2)\ge0 .
+\]
+This proves the required bound and completes Theorem~\ref{games}.
+
+\head{Scope.}
+The numerical values in the statements are guides to the two exact maxima. The proof uses rational inequalities, including those locating the two critical points. No restriction on the support of a worst law, no symmetry restriction on a deterministic learner and no assumption of proper learning are needed.
+
+\secpage{Consequences for the direct-sum question}
+For a class $\cH$ the product $\cH^r$ chooses $r$ concepts separately, with the loss of one mistake if any coordinate is missed. The agnostic product law can be an arbitrary joint law of labeled vectors.
+
+\head{Using just the first observation.}
+The interval $(1/4,2/7)$ contains no value of $\risk(1)$. A value strictly below $1/4$ identifies a class whose nontrivial power risks stay of order $1/\sqrt n$ in the model of Theorem~\ref{simple}, unless the class is a singleton. A value above $1/4$ identifies a shared label of two distinct concepts at some input. The companion paper~\cite{powers} explains how that condition causes an effective change of sample size from $n$ to $\lceil n/r\rceil$, up to universal factors.
+
+\head{Using the second observation in case of equality.}
+For clarity the possible values when $\risk(1)=1/4$ are displayed below. The entries for one partition use the separate mode calculation in~\cite{powers}.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Structure & $\risk(2)$\\\midrule
+Two concepts, no constant, infinitely many labels & $1/8$\\
+Two concepts with a constant & $4/27$\\
+$m\ge3$ concepts, one partition & $a_m$\\
+Path, with or without constants & $(1/6,3/16)$\\
+Full binary square & $(3/16,1/5)$\\\bottomrule
+\end{tabular}
+\end{center}
+Here $m=\infty$ is allowed. Only the third row can give two different growth regimes from a common pair of values. In that row the two single-task curves actually agree at \emph{every} sample size when the first two values coincide. The companion paper gives the exact equivalence and matching growth bounds.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, PMLR 247. Question 3.
+\bibitem{powers} Companion paper. \emph{Agnostic learning curves under powers}.
+December 2026. File \texttt{agnostic\_powers.pdf}. The one-partition calculations there do not use the path or square games.
+\end{thebibliography}
+\endgroup
+\end{document}
+

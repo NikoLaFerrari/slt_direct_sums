@@ -1,0 +1,28 @@
+\secpage{Counting with a finite second parameter}\label{weights}
+Assume $T<\infty$ in Theorem~\ref{classify} and put $K=\max(1,T)$. Fix a shattered list of $m$ positions. In each factor consider the distinct nonempty events at its positions. A position may repeat an event. Call an observed event \emph{large} if it contains more than $T$ distinct proper events in $\err(f_0)$, whether observed or not. Large events have width at most $K$ by the definition of $T$. Call the remaining events \emph{small}.
+
+Group the observed small events under their maximal observed small members. Each group has at most $T+1$ distinct events, and the groups have disjoint sets of positions. A function can make errors in at most one group. When it does so, the smallest observed event containing the function determines the entire error pattern, including all its large events, by laminarity.
+
+For a marginal error pattern $A$ let
+\[
+           b(A)=\max\{1,\ \#\{\text{small positions in }A\}\}.
+\]
+A group of $n$ positions supplies at most $T+1$ patterns with small errors, each of weight at most $n$. There are at most $m+1$ patterns with no small errors by the VC bound. Thus for $m\ge1$
+\begin{equation}\label{budget}
+                     \sum_A b(A)\le (T+3)m .
+\end{equation}
+
+\head{How much weight is typically used?}
+Choose a uniformly random subset $S\subseteq[m]$, and fix one representation $S=\bigcup_{j=1}^r A_j$ for each possible outcome. Then
+\begin{equation}\label{cost}
+          m+\mathbb E\sum_j\log b(A_j)
+                        \le r\log((T+3)m).
+\end{equation}
+Indeed, by Jensen, two to the expected log product is at most the expected product. The $2^m$ chosen tuples are distinct, so the sum of their products is bounded by the product of the sums in~\eqref{budget}.
+
+Write $x=m/r$. We may assume $x\ge\log r$, and in particular $x\ge 2K$ for large $r$. We will prove
+\[
+                  \frac1r\mathbb E\sum_j\log b(A_j)
+                              \ge \log x-O_T(1).
+\]
+Substitution in~\eqref{cost} gives $m\le r\log r+O_T(r)$.

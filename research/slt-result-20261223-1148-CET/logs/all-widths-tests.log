@@ -1,0 +1,5 @@
+66066 small relations, 1902 passing every disjoint test
+93240 large matchings on 7 marks, 29 identities on their domains
+20736 attempts at an eighth word with joint hidden marks, none passed
+All 7580 nonempty downsets on five binary positions by triple width {1: 1, 2: 5, 3: 10, 4: 26, 5: 100, 6: 547, 7: 761, 8: 6130}
+All finite checks passed.

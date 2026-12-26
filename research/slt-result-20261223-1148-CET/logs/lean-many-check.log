@@ -1,0 +1,6 @@
+Lean (version 3.51.1, commit cce7990ea86a, Release)
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+theorem ds.many : Π {J : Type}, Π s : J, Π l : list J, ds.covers s l -> (Π k : J -> nat, (Π j : J, k j <= k s) -> (Π m : nat, (Π F : J -> ds.family, (Π j : J, ds.family.dim (F j) (k j + has_one.one)) -> ds.family.dim (ds.tensor F) m -> ds.many_range k s l m) /\ (ds.many_range k s l m -> ds.attained k m)) /\ ((Π F : J -> ds.family, (Π j : J, ds.family.at_most (F j) (k j + has_one.one)) -> ds.family.at_most (ds.tensor F) (ds.many_max k s l)) /\ Exists (λ F : J -> ds.family, ds.instance_of F k /\ ((Π j : J, ds.anchor (F j)) /\ ((Π x y : J, k x = k y -> F x = F y) /\ ds.family.dim (ds.tensor F) (ds.many_max k s l)))))) /\ (Π n : nat, Exists (λ F : ds.family, ds.family.finite F /\ (ds.family.inhabited F /\ (ds.anchor F /\ (ds.family.dim F (n + has_one.one) /\ ds.family.dim (ds.tensor (λ _x : J, F)) (list.length l * (n * bit0 (has_one.one) + has_one.one) + (n + has_one.one)))))))
+checked 1234 declarations

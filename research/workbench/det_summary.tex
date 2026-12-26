@@ -1,0 +1,21 @@
+\newpage
+\section*{A determinant for label symmetries}\label{pg:determinant}
+
+Let a group permute labels at each input of a table, fixing the inputs and preserving the table. An \emph{internal move} stays in the same row orbit. Unlike page~\pageref{pg:orbits}, we allow any number of orbits and inputs and keep the inputs fixed.
+
+\begin{theorem}
+If the dimension is at most two and every row has at least three moves, some row has no internal move.
+\end{theorem}
+
+For dimension at most $a\ge2$ and at least $2a-1$ moves at every row, suppose that each row in the largest orbits has an internal move. Write $M$ for the largest orbit size and form an integer matrix. Rows index orbits of size $M$. Columns index projected orbits of size $M$ on sets $T$ of $a$ inputs, including $T$ in the index. Enter zero unless the row projects onto the column. Otherwise enter the sign of that bijection, using any fixed order for each orbit.
+
+\begin{theorem}
+This matrix is square with determinant $\pm1$. Each column has at least $2^{a-1}$ nonzero entries. No set of fewer than $a$ inputs distinguishes all rows in a largest orbit. Each row there has exactly one internal direction and $2a-2$ other moves.
+\end{theorem}
+
+\textbf{Argument.}
+Taking ordered lists of $M$ rows in one orbit at a time, with labels read as lists, preserves dimension. A move of lists gives a move of entries, which the group supplies throughout that projected orbit. Alternating functions on these lists over the orderings of a largest orbit sends the spanning set of functions on at most $a$ inputs to signed columns, allowing smaller sets $T$.
+
+A basis of these columns must spend at least one input per internal direction of each largest orbit and at least half per other active direction. Indeed columns avoiding $i$ factor through the projected orbits of size $M$ after deleting $i$. An internal move loses the whole orbit in this count. A noninternal move identifies at least two orbits. Equality forces the basis to use exactly $a$ inputs per column and every column on $a$ inputs to belong to the basis. This holds over every field.
+
+At $a=3$ this excludes any proposed six-input marginal with four ordinary inputs and two tags when the tags identify a transitive parameter and moves at the tags stay in the same orbit. The precise conditions and the argument for dimension two are in \texttt{orbit\_determinant.pdf}. Pages 10--12 there give a unique matching and a version for partitions with uniform projection counts. Run \texttt{python search/orbit\_determinant.py --test}.

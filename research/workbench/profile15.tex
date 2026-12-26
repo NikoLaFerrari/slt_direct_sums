@@ -1,0 +1,24 @@
+\secpage{The exponential rate of one class}\label{base}
+Let $q=b_1$ be finite. For use below we give the single-class argument of~\cite{sparse}, using Lemma~\ref{shifting}. Put
+\[
+           a=\max\{j\in[q]: b_r\ge j^r\text{ for every }r\ge1\}.
+\]
+The product of marginal schemes gives $b_r\le q^r$. If $a=q$ there is equality for every $r$. Assume $a<q$ and choose $k$ with
+\[
+                            b_{k+1}<(a+1)^{k+1}.
+\]
+For each $r$ fix a downset $W_r$ on $r$ positions of alphabet $[q]$, of size $b_r$, with every $m$-position projection of size at most $b_m$. Such a family exists by Lemmas~\ref{projection} and~\ref{shifting}. Call entries above $a$ special and the other letters base letters. No word can have more than $k$ special entries. Indeed their projection would contain all $(a+1)^{k+1}$ choices on some $k+1$ positions. Consequently
+\[
+          1\le u_r=\frac{b_r}{a^r}\le
+            \sum_{j=0}^{k}\binom{r}{j}\left(\frac{q-a}{a}\right)^j .
+\]
+This proves that $\lim b_r^{1/r}=a$ and bounds the polynomial exponent from above.
+
+\head{A specific obstruction.}
+Suppose for some $t$ that
+\[
+                           b_t<a^t+t a^{t-1}.                 \tag{1}\label{star}
+\]
+No projection of $W_r$ onto $t$ positions contains the whole base cube together with all words having one entry $a+1$ and the others base letters. We show that this forces all $u_r$ to be bounded, and in fact to converge. The proof uses the frequencies with which individual special positions can coexist with unconstrained base letters elsewhere.
+
+If $a=1$, inequality~\eqref{star} says $b_t\le t$ and Proposition~\ref{plateau} suffices. For $a\ge2$ and $a<q$ we necessarily have $t\ge2$ in~\eqref{star}.

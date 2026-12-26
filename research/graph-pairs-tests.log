@@ -1,0 +1,13 @@
+a b n first second projections
+1 1 3 4 3 3
+1 2 5 6 11 10
+1 3 7 8 44 35
+1 4 9 10 202 126
+1 5 11 12 912 462
+2 2 7 29 19 35
+2 3 9 46 71 126
+3 3 11 232 96 330
+component partitions checked through n = 30 3542
+walk words and forced-pattern extensions 699050 126951
+projections after replication 15521
+All checks passed.

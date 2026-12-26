@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Forced deletions in union covers},
+pdfsubject={A choice theorem and the equality case at graph dimension one}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Forced deletions in union covers}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 25 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Forced deletions in union covers\par}
+\vspace{4mm}
+\newcommand{\VC}{\operatorname{VC}}
+\newcommand{\FA}{\mathcal A}
+\newcommand{\FB}{\mathcal B}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\tr}{\operatorname{tr}}
+How can small families generate an entire cube by pairwise unions? This is the extremal graph dimension problem in COLT 2024 Question 6~\cite{colt}. With one factor of VC dimension one and the other of dimension $d$, the maximum length is $2d+1$~\cite{walk}. We study how much freedom an optimal cover has in choosing a representation.
+
+\begin{theorem}[A forced position]\label{forced}
+Let $\FB$ have VC dimension at most $d$ on $2d+1$ positions. Suppose every target outside $\FB$ can be reduced to a member of $\FB$ by removing one element. Then some target outside $\FB$ has exactly one such deletion.
+\end{theorem}
+
+Two missing patterns suffice to certify this. Their sets of positions overlap in one or two places, and the patterns agree there with exactly one common one. This statement holds for every choice of a missing pattern on each $(d+1)$-set.
+
+\head{A consequence for constructions.}
+Suppose the second family is a product over disjoint blocks of lengths $2d_j+1$ and dimensions at most $d_j$. If the first family can touch at most one position in each block, its VC dimension must be at least the number of blocks. Thus a dimension-two family cannot coordinate three such blocks. This obstruction uses no prediction tables.
+
+\head{More general first families.}
+Say a position is forced if all union representations of some target use that position in the first component. We prove that every optimal cover at dimensions $1,d$ has a forced position for $d\le5$. We also give sufficient conditions in arbitrary dimension. For an unrestricted first family of VC dimension one the general case remains open here.
+
+\head{Verification.}
+A formal proof in Lean 3 checks the choice theorem, the short certificate and the obstruction for two families to having two common one-bit repairs. The extensions involving groups of positions are written arguments.
+
+\secpage{The graph dimension problem}\label{graph}
+The graph dimension of a class of functions is the supremum of the VC dimensions of its error families $\{\{i:f(x_i)\ne y_i\}:f\in F\}$ on finite labeled lists. VC dimension is the supremum of sizes of finite sets on which all patterns occur.
+
+A product predicts $(f(x),g(z))$. Its error set is a union. Conversely, binary indicator functions realize any two set families by querying matching positions with reference $(0,0)$. Thus the largest graph dimension $M(a,b)$ of a product at marginal dimensions $a,b$ is the largest $n$ admitting
+\[
+  \VC(\FA)\le a,\qquad \VC(\FB)\le b,\qquad
+  \{X\cup Y:X\in\FA,\ Y\in\FB\}=\Pow([n]).
+\]
+One may raise marginal dimensions to equality with independent points. Both families must contain $\varnothing$.
+
+Wang~\cite{wang} proved linear bounds in $a+b$. At $a=1$, the maximum is $2b+1$. The upper bound uses the laminar structure of a family of VC dimension one containing $\varnothing$. For the lower bound take all sets of size at most one in the first family and a reflecting walk in the second~\cite{walk}.
+
+\head{A question about the equality case.}
+When $\FA$ consists of the empty set and singletons, a target $T$ outside $\FB$ requires a deletion $i\in T$ with $T\setminus\{i\}\in\FB$. This is a directed change of a one to a zero. If such a position is unique, it belongs to the first component in every representation, including representations allowing overlap of the two components.
+
+\begin{theorem}[Common deletions]\label{common}
+On $a+b+1$ positions let $\FA,\FB$ have VC dimensions at most $a,b$, respectively, and contain $\varnothing$. Some target lies outside both families and has at most one deletion that puts it in both.
+\end{theorem}
+
+Theorem~\ref{forced} follows by taking both families equal to $\FB$. To prove Theorem~\ref{common} we first give a finite choice theorem independent of dimension.
+
+\secpage{Choices on two levels of a cube}\label{dual}
+
+Let $N$ have $k+l-1$ elements, where $k,l\ge1$. For every $k$-set $F$ choose $C(F)\subseteq F$, and for every $l$-set $G$ choose $D(G)\subseteq G$. An empty choice is allowed. Say $F,G$ agree when
+\[
+                     C(F)\cap G=D(G)\cap F.
+\]
+We impose two rules only on small overlaps.
+\begin{enumerate}
+\item On a one-element overlap the two choices disagree.
+\item On a two-element overlap, if they agree they select both elements.
+\end{enumerate}
+
+\begin{theorem}[Choice dichotomy]\label{choice}
+Under these rules every agreement selects at least two elements in the overlap, whatever its size. Exactly one of $C,D$ ever takes the empty value.
+\end{theorem}
+
+\begin{corollary}[Short certificate]\label{short}
+If every choice on both levels is nonempty, some $F,G$ agree on an overlap of size one or two and select at most one common element.
+\end{corollary}
+
+Indeed if there were no such pair, both rules would hold, contradicting Theorem~\ref{choice}.
+
+\head{Proof of Theorem~\ref{common} from the corollary.}
+Set $k=a+1$, $l=b+1$. For each $F$ take $C(F)$ to be a pattern missing from the projection of $\FA$ on $F$. Do the same for $D(G)$ using $\FB$. We represent a pattern by its set of ones. Both choices are always nonempty since both families contain the empty word.
+
+Take $F,G$ from Corollary~\ref{short} and set $T=C(F)\cup D(G)$. Agreement makes its two restrictions exactly the prescribed missing patterns, so $T$ belongs to neither family. A common deletion must occur in $F\cap G$ and be a one of both patterns. There is at most one such position. If the families coincide and have the one-deletion property there must be exactly one.
+
+\secpage{A local order on the rows}\label{order}
+Fix $U\subseteq N$ of size $k+1$. Index its $k$-subsets by their omitted positions. For distinct $i,j\in U$ draw an arrow
+\[
+               i\longrightarrow j
+            \quad\text{if}\quad j\in C(U\setminus\{i\}).
+\]
+Call an arrow strict if the reverse arrow is absent.
+
+\begin{lemma}\label{arrows}
+If $i,j$ point to each other, every other row points to at least one of them. If $i\to j$ is strict, every other row pointing to $i$ points to $j$ as well. The strict arrows form a strict partial order.
+\end{lemma}
+\begin{proof}
+Put $G=(N\setminus U)\cup\{i,j\}$, of size $l$. The one-element rule, used with the rows omitting $j$ and $i$, respectively, says
+\[
+ i\in D(G)\ \Longleftrightarrow\ j\not\to i,\qquad
+ j\in D(G)\ \Longleftrightarrow\ i\not\to j .
+\]
+For every other row $y$ the overlap with $G$ is exactly $\{i,j\}$. When the arrows are reciprocal, $D(G)$ selects neither, so the two-element rule forces row $y$ to select at least one. When $i\to j$ is strict, $D(G)$ selects $i$ alone, so row $y$ cannot select just $i$ of these two.
+
+If $u\to v$ and $v\to w$ are strict, then $u\to w$ by the second implication. If $w\to u$, the same implication for $u\to v$ forces $w\to v$, a contradiction. This proves transitivity. Strict arrows are irreflexive.
+\end{proof}
+
+\head{How we use the order.}
+If one row $y$ avoids a set $W\subseteq U\setminus\{y\}$, there are no reciprocal arrows inside $W$. Every internal arrow is then strict, and each nonempty subset of $W$ has a maximal element. This lets us exchange an element of an overlap for a fresh position while retaining the agreed bits at all positions left in the overlap.
+
+\secpage{From small overlaps to all overlaps}\label{prop}
+Suppose there is an agreement selecting at most one common element. Choose such a pair $F,G$ with $W=F\cap G$ of minimum size. The sizes force $|W|\ge1$, and the first rule excludes equality. Hence
+\[
+                  |N\setminus(F\cup G)|=|W|-1\ge1 .
+\]
+Take $y$ outside the union. In the graph on $U=F\cup\{y\}$, row $y$ records $C(F)$. We will replace $F$ by $U\setminus\{w\}$ for some $w\in W$.
+
+\head{No position selected in $W$.}
+There are no reciprocal arrows in $W$ by Lemma~\ref{arrows}. Choose a maximal $w$ in the strict order on $W$. It has no arrow to any other element of $W$. Its row agrees with $D(G)$ on $W\setminus\{w\}$, contradicting minimality.
+
+\head{One position $i$ selected in $W$.}
+Write $V=W\setminus\{i\}$. Again there are no reciprocal arrows in $V$. If row $i$ avoids $V$, we can take $w=i$.
+
+Otherwise choose $w$ maximal among the vertices of $V$ to which $i$ points. If $w$ pointed to $z\in V$ the arrow would be strict. Lemma~\ref{arrows} would then force $i\to z$, contrary to maximality. Thus $w$ avoids $V$.
+
+Also $w$ points to $i$. Otherwise $i\to w$ would be strict and $y\to i$ would force $y\to w$. The latter is excluded because $i$ was the only selected position of $W$ in row $y$.
+
+So row $w$ agrees with $D(G)$ throughout $W\setminus\{w\}$. Its overlap has again decreased, a contradiction. This proves the first assertion of Theorem~\ref{choice}.
+
+\head{Two immediate exclusions.}
+The systems cannot both take the empty value. Nor can there be two sets with $C(F)=D(G)=\{i\}$. Each situation would give an agreement with fewer than two selected positions.
+
+\secpage{Why one choice must be empty}\label{split}
+
+Here is a version allowing the two families to use sets of varying sizes. It needs the agreement condition on all overlaps. This version will be useful when several positions belong to a group.
+
+\begin{lemma}\label{cuts}
+Let $\mathcal F,\mathcal G$ be collections of subsets of a finite set $P$. Suppose that for each $S\subseteq P$ either $S\in\mathcal F$ or $P\setminus S\in\mathcal G$, possibly both. Give each set in each collection a nonempty choice contained in that set, using $C$ and $D$ respectively. Then some $F\in\mathcal F$ and $G\in\mathcal G$ agree and select at most one element of their intersection.
+\end{lemma}
+\begin{proof}
+Induct on $|P|$. At zero the hypotheses are impossible. Otherwise suppose no such agreement exists and choose $i\in P$. Consider only cuts with $i$ on the first side. On $P\setminus\{i\}$ take
+\[
+  \mathcal F'=\{F\setminus\{i\}:F\in\mathcal F,\ i\in F\},
+    \qquad
+  \mathcal G'=\{G\in\mathcal G:i\notin G\}.
+\]
+Remove $i$ from the first choices. Every cut of the smaller set still satisfies the hypothesis, and intersections between the two collections have stayed unchanged. Thus all choices cannot have stayed nonempty by induction. Some original $C(F)$ must have been $\{i\}$.
+
+Putting $i$ on the second side yields $D(G)=\{i\}$ in the same way. These two choices agree and select just $i$, a contradiction.
+\end{proof}
+
+\head{A short proof of the common deletion bound.}
+For each of the two families take all sets on which its projection misses a pattern. In a partition of $a+b+1$ positions, one side has at least $a+1$ positions or the other has at least $b+1$. Thus the cut hypothesis holds. Choose any missing pattern for each failure, and apply the lemma. Joining the agreeing patterns proves Theorem~\ref{common} directly.
+
+\head{Role of the two arguments.}
+Lemma~\ref{cuts} allows a different collection of sets on each side and does not limit the overlap size in the conclusion. For choices on the two prescribed levels, the previous page provides exactly the step that forces a certificate on a small overlap. We give the induction on those levels explicitly, as in the formal proof.
+\secpage{Completion on the two prescribed levels}\label{completion}
+Suppose every choice on the two levels is nonempty. If $k=1$ the first choices are singletons and the only second set is $N$. The one-element rule forces $D(N)=\varnothing$. The case $l=1$ is symmetric.
+
+For $k,l\ge2$ induct on $k+l$. Fix $i\in N$ and use the ground set $N\setminus\{i\}$ with levels $k-1,l$ and choices
+\[
+                C'(F)=C(F\cup\{i\})\setminus\{i\},
+             \qquad D'(G)=D(G).
+\]
+Both rules persist since $i\notin G$. All the second choices are nonempty. By induction some $C'(F)$ is empty, hence $C(F\cup\{i\})=\{i\}$. Exchanging the roles of the choices produces some $G$ with $D(G)=\{i\}$. This contradicts page~\pageref{prop}, proving Theorem~\ref{choice}.
+
+\head{A short example.}
+Take $k=l=2$ on the positions $1,2,3$ and the same missing patterns for both systems. Write $C(12)=\{1\}$, $C(13)=\{3\}$, $C(23)=\{2\}$. The one-element rule holds. On $12$ the two systems agree with only one common selected position. This failure of the second rule explains why inspection of only the smallest possible overlap would be insufficient.
+
+\head{From a certificate to a test.}
+To find a forced deletion in a family as in Theorem~\ref{forced}, list one missing pattern for each $(d+1)$-set. For each such set inspect the $d+1$ others obtained by adjoining one of its elements to its complement. If none gives agreement, inspect the sets obtained by adjoining two of its elements to the complement and dropping one complement element. A pair with the claimed property must occur. The union of the two patterns supplies the target, independent of how any other missing patterns were chosen.
+
+The special case $d=0$ uses just one position. In this case the two sets in the test coincide.
+
+\secpage{Consequences for the number of forced positions}\label{many}
+
+There is a sharp count for families that attain the Sauer bound. Write $s(n,d)=\sum_{j=0}^d\binom nj$, with the convention $s(n,d)=0$ for $d<0$.
+
+\begin{proposition}\label{max}
+Under the assumptions of Theorem~\ref{forced}, suppose $|\FB|=s(2d+1,d)$. At least $d+1$ different positions occur as unique deletions, and the bound is sharp.
+\end{proposition}
+\begin{proof}
+For every $d$-set $S$ there is a cube in $\FB$ with $S$ free and all other bits fixed. To see this, project away a position in $S$. The projection has VC dimension at most $d$. The subfamily of patterns present with both values of the removed position has dimension at most $d-1$. Their sizes add to $|\FB|$. Since
+\[
+                   s(n,d)=s(n-1,d)+s(n-1,d-1),
+\]
+both attain their respective bounds. Continue on the second family with the remaining free positions to obtain the cube.
+
+Write $F=N\setminus S$, and let $v$ be the fixed pattern on $F$. A missing pattern on $F$ must differ from $v$ at some $i$. Every missing pattern on $S\cup\{i\}$ has bit $1-v_i$ at $i$, by the cube. Thus the two missing patterns agree on their singleton overlap. This forces a deletion at $i$, since agreement at zero is impossible under the covering hypothesis. As this holds for every $F$, at most $d$ positions can fail to be forced.
+\end{proof}
+
+\head{Sharpness.}
+Use the walk of~\cite{walk}. Start at height zero. Predict one at nonnegative height and zero at negative height, moving up on a match and down otherwise. Take the words ending negative. The match bits determine the word bijectively and the family has size $s(2d+1,d)$. On any $d+1$ positions prescribing the prediction at the $j$th selected position for $j-1$ prior matches forces at least $d+1$ matches. Thus its VC dimension is at most $d$.
+
+For a positive ending the step after the last visit to zero is up. Deleting its one reflects the rest of the path, giving a negative ending. This deletion is always at an odd position, so at most $d+1$ positions can ever be unique.
+\secpage{Blocks and the first family}\label{blocks}
+Now partition the positions into $r$ blocks $N_j$ of sizes $2d_j+1$. Suppose the second family is contained in the product of families $\FB_j$ on these blocks with $\VC(\FB_j)\le d_j$. In a product every choice of one word per block is permitted. The first family can impose arbitrary dependence between its blocks.
+
+\begin{theorem}\label{coord}
+If every member of $\FA$ uses at most one position per block and $\FA\vee\FB$ covers the cube, then $\VC(\FA)\ge r$.
+\end{theorem}
+\begin{proof}
+Each $\FB_j$ has the one-deletion property by restricting union representations. Take a target $T_j$ forcing $i_j$ from Theorem~\ref{forced}. For any subset of the blocks use $T_j$ on those blocks and the empty word elsewhere. In any representation the first component contains $i_j$ on every selected block and cannot use it elsewhere. Thus the $r$ positions are shattered.
+\end{proof}
+
+The same proof works whenever the marginal union problem on each block has a position forced in the first component. This suggests studying first families with VC dimension one that can use several positions.
+
+\head{Groups from VC dimension one.}
+Work on one block with $n=2d+1$. Let $\VC(\FA)\le1$, $\VC(\FB)\le d$ and $\FA\vee\FB=\Pow([n])$. Since $\varnothing\in\FA$, the events
+\[
+                        E_i=\{X\in\FA:i\in X\}
+\]
+are laminar. Intersecting incomparable events would shatter a pair. Choose a root position for each distinct maximal nonempty event, and group with it every position whose nonempty event lies inside that event. Give each position with empty event a separate singleton group. These are the groups used in~\cite{walk}.
+
+Every nonempty member of $\FA$ lies in one group and contains its root. If all representations of a target need this group, they force the root. If no position is forced, every target outside $\FB$ must therefore admit representations using at least two distinct groups.
+
+\secpage{What happens when one group is unavailable}\label{slice}
+
+Suppose there is no forced position. Fix a group $G$ of size $g$. Any target admits a representation in which the first component avoids $G$. For each assignment $x$ on $G$, let $\FB_x$ be the family on the remaining positions obtained from rows of $\FB$ having assignment $x$ there.
+
+Split the other groups arbitrarily into two sides with unions of positions $U,V$. Write $X_U$ for the set of assignments $x$ for which $\FB_x$ shatters $U$, and define $X_V$ similarly.
+
+\begin{lemma}\label{slicelemma}
+The two families $X_U,X_V$ partition the cube on $G$. Each attains its respective Sauer bound, with dimension budgets $d-|U|$ and $d-|V|$. A negative budget means an empty family.
+\end{lemma}
+\begin{proof}
+If an assignment is in neither, take a missing pattern on each side under that assignment. Join them with $x$ on $G$. A first component avoiding $G$ can affect only one side, which makes the other impossible. Thus $X_U,X_V$ cover the cube.
+
+If $X_U$ shatters $L\subseteq G$ then $\FB$ shatters $U\cup L$. Therefore $|X_U|\le s(g,d-|U|)$, with the analogous bound for $V$. Since $|U|+|V|=2d+1-g$, the two dimension budgets sum to $g-1$. The two bounds add to $2^g$ by binomial symmetry, so equality and disjointness follow.
+\end{proof}
+
+\head{An example.}
+On three positions take $\FA=\{\varnothing,\{1\},\{2\}\}$ and $\FB=\{\varnothing,\{1\},\{3\},\{2,3\}\}$. There is a cover and position three is unavailable on the first side. With $G=\{3\}$, $U=\{1\}$ and $V=\{2\}$, the first side is shattered at $x=0$ and the second at $x=1$.
+
+The proof of the lemma only needs that this particular group can be avoided on every target. A change of the shattered side between two different cuts need not furnish a common target, since the two missing patterns can disagree on a shared position.
+\secpage{First families with few groups of size above one}\label{few}
+
+\begin{theorem}\label{fewthm}
+Suppose $\VC(\FA)\le1$, $\VC(\FB)\le d$ on $2d+1$ positions, and all targets have a union representation. There is a position forced in the first component if any of the following holds.
+\begin{enumerate}
+\item At most three groups have more than one position.
+\item Exactly four groups have more than one position, and each of the four has size two.
+\item $d\le5$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof in the first case]
+Suppose no position is forced. If all groups are singletons, Theorem~\ref{forced} applies. Otherwise choose a group $G$ of size above one and fix all its bits to zero. Write $P$ for the positions in singleton groups. The other nonsingleton groups can be put on two sides $U,V$, at most one on each. Either side may be empty.
+
+For $F\subseteq P$ put $F\in\mathcal F$ when $\FB_0$ fails to shatter $U\cup F$. Define $\mathcal G$ using $V$ in place of $U$. For any split of $P$, Lemma~\ref{slicelemma} at zero shows that exactly one of the two sides, enlarged by its assigned positions of $P$, fails to be shattered. This is the cut hypothesis of Lemma~\ref{cuts}.
+
+For each failure take a missing pattern. Its ones among the singleton positions form a nonempty choice. Indeed, if these bits are all zero, the target consisting of the ones of the pattern alone lies outside $\FB$ and can use only the one group on its side. That would force its root, or make coverage impossible if the side is empty.
+
+Lemma~\ref{cuts} gives two compatible patterns with at most one common one in the singleton positions. Join them, filling other bits with zero. Since $G$ stays empty, any first component must affect both missing patterns. The only possible group is a common positive singleton. This contradicts the assumption.
+\end{proof}
+
+\secpage{Four groups of size two}\label{four}
+Suppose now that the four nonsingleton groups all have size two and that there is no forced position. Let $t$ be the number of nonroot positions. All targets with at most one root present belong to $\FB$, since otherwise a group would be forced. Consequently, the nonroots together with any one root are shattered by $\FB$, giving
+\[
+                        t+1\le d .
+\]
+In this case $t=4$ and $d\ge5$. There are $2d-7$ singleton positions, forming a set $P$.
+
+\head{One missing pattern for each pairing.}
+Split the four groups into pairs with unions $U,V$, each of size four. For each $(d-3)$-set $F\subseteq P$, take a missing pattern on $U\cup F$ of size $d+1$, and similarly for $V$. If every selected pattern had a positive bit on its singleton part, apply Corollary~\ref{short} to these positive subsets of $F$, since $2(d-3)-1=|P|$. Joining the two agreeing patterns would again leave at most one possible singleton group.
+
+Thus one pair of groups has a missing pattern on its four positions and $d-3$ singleton positions, with all the latter bits zero. There must be a positive bit in each of the two groups. Otherwise the pattern itself, extended by zeros, would force a group or have no representation.
+
+\head{Both bits of each group must be one.}
+Keep the pattern and vary all $d$ remaining positions freely. Every extension must have representations using each of the two groups, since these are the only groups that can affect the pattern. If a group had just one positive bit $i$, a representation using it would have to change $i$ to zero in the second component. A representation using the other group would leave $i$ one. Both leave the $d$ free positions unchanged in that component. This shatters $d+1$ positions in $\FB$, a contradiction.
+
+Take the patterns supplied by two distinct pairings. Their selected pairs share exactly one group. They agree there, both using two ones, and all common singleton positions are zero. Their union therefore forces the shared group. This proves the second case of Theorem~\ref{fewthm}.
+
+For $d\le5$, the same inequality $t+1\le d$ leaves at most four nonsingleton groups, and four would have to be pairs. This finishes the proof.
+
+\secpage{Verification and open directions}\label{check}
+
+\head{Reproduction.}
+Run from the project directory
+\begin{verbatim}
+bash lean/check_odd_choices.sh research/workbench/certlean/bin
+python3 -B search/odd_choices.py
+\end{verbatim}
+
+The first script compiles the sources in a fresh directory, exports the theorem \texttt{ds.odd\_choices} and replays its dependencies with the separate checker. This checked 510 declarations using only propositional extensionality, the quotient axiom and classical choice. The statement covers the choice dichotomy, short certificate and common deletion obstruction. The proof includes the propagation step on arbitrary overlaps.
+
+The Python program independently tests the local rules. On five positions with $k=l=3$ there are $2^{30}$ assignments on the first level. The one-element rule determines the second. Rejecting a partial assignment as soon as a two-element rule fails leaves 625,696 full assignments. All satisfy the dichotomy. The test checks the larger overlaps too, including 206,420 agreements. It also checks the walk through $d=8$ and the example on page~\pageref{slice}. Logs are in \texttt{research/}.
+
+\head{Where to go further.}
+Does the forced-position conclusion hold for every optimal pair with one factor of VC dimension one? Is the lower bound of $d+1$ distinct forced positions in Proposition~\ref{max} valid without the size assumption in the one-deletion setting? For $M(2,b)$, the block obstruction leaves room for constructions using several positions in a block and marginal first families of dimension two.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024. Question 6.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint, Theorem 4.1.
+\bibitem{walk} \emph{Graph dimension with one factor fixed}. Companion note, 24 December 2026. Sections 1--4.
+\end{thebibliography}
+\endgroup
+\end{document}
+

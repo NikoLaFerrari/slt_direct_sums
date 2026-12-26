@@ -1,0 +1,34 @@
+{\color{navy}\LARGE\bfseries When must a product decoder\\[2pt]couple its queries?\par}
+\vspace{3mm}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\VC}{\operatorname{VC}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\A}{\mathcal A}
+\newcommand{\set}[1]{\left\{#1\right\}}
+
+In list compression a decoder gets a bounded number of labeled training records and a finite state. Write $B(H)$ for its least possible list width. A product decoder sees several query inputs at once. How much does it gain by using them together?
+
+Call a scheme \emph{rectangular} if its list has the form
+\[
+        A_1(x_1)\times A_2(x_2)\times\cdots\times A_r(x_r).
+\]
+The entire message is shared. Only dependence on the query is restricted. Write $R$ for the least width of such a scheme, relative to the displayed factors.
+
+\begin{theorem}\label{intro}
+On an independent power of any class $H$,
+\[
+                 \boxed{\quad R(H^{\otimes r})=B(H)^r.\quad}
+\]
+The same lower bound holds if one permits arbitrary lists but requires the relations between the query coordinates to have uniformly bounded VC dimension, in the precise sense on page~\pageref{vc}.
+\end{theorem}
+
+For example, there is a binary partial class with $B(H^{\otimes r})=2$ for every $r\ge1$~\cite{axis}. Even the first saving from four to three in a square forces arbitrarily complicated Boolean matrices inside the decoder. Both bits of the excluded label pair must exhibit this behavior, on the same training grid.
+
+\head{Results.}
+We give a conversion to rectangular lists using a finite minimax argument and two small samples. It works for different classes as well. We then classify all joint profiles of $B$ and $R$ on products, also allowing prescriptions of the PAC, sample-size-dependent and local cover widths. For two binary factors the possible pairs $(B,R)$ at marginal widths two are
+\[
+                       (2,2),\quad (2,4),\quad (3,4),\quad (4,4).
+\]
+The definitions concern independent tasks as in~\cite{colt,list,wang}. Our conversion does not assume finite alphabets or total concepts.
+

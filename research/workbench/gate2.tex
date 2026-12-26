@@ -1,0 +1,27 @@
+\secpage{A class from a multigraph}\label{class}
+In a product, a tuple of inputs is labeled by the tuple of answers of independently chosen functions, one per factor. On any list of queried inputs, call the distinct label rows the trace. A move at one position changes just that entry of a row. A finite nonempty table in which every row has a move at every position is a pseudocube. Dimension is the supremum of the numbers of positions on which the trace contains such a table.
+
+Take a finite loopless multigraph $G$. Give every edge $i$ a separate ordered pair of inputs, a tag and a slot. Add a color input and a constant input. The color labels include the vertices of $G$ and a separate red label $R_i$ for each edge $i$. Use the following functions.
+\begin{itemize}
+\item A blank function has zero on all tag and slot inputs and any vertex color.
+\item An occupied function uses exactly one pair $i$ with endpoints $v,w$. Use the table below for the tag, slot and color. The slot is one of the two ends of the indicated local edge. All other pairs are zero.
+\end{itemize}
+The constant is always zero. The six local edges are distinct nonzero tag labels. The end 0 is called the root. When used in pair $i$, the three colors in the table are red $R_i$, blue $v$ and green $w$.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Tag & Slot choices & Colors\\\midrule
+$a$ & $0,1$ & red, blue\\
+$b$ & $0,2$ & red, green\\
+$c$ & $1,3$ & red, green\\
+$d$ & $2,3$ & red, blue\\
+$e$ & $1,2$ & blue, green\\
+$f$ & $1,3$ & blue, green\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are $24|E(G)|+|V(G)|$ functions. The local rule is from~\cite{many}. A cycle of pairs with this rule was used in~\cite[Theorem 11]{powers}.
+
+\head{Dimension.}
+On the tag and color of a pair use $e,f$ in blue and green. A triple in a pseudocube would have to be a whole pair and the color. Entries on different pairs cannot both be nonzero, and a blank tag on a retained pair prevents a slot move. Every used tag must then have both colors and both ends, with another tag at either end within its color. This first excludes $a,b$ at the blue and green roots, then $c,d$ in red at vertices 1 and 2, then $e,f$ at 2 and 3. Thus for any graph with an edge the dimension is two.
+

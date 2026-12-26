@@ -1,0 +1,19 @@
+\secpage{Surviving every decoder}
+Let $\mathcal J$ consist of all induced copies of $J$ in $X_0$, each marked with its intended labels. The finite order makes these marks unambiguous. Given a marked copy, take as a sample the full Cartesian grid of its tracks, with the tuple of intended labels at each grid point. A decoder fails the sample if no permitted message from the sample works.
+
+\begin{lemma}\label{obstruction}
+For every decoder of width less than $\prod_\nu b_\nu$ using at most $d$ records and at most $2^d$ states, some copy in $\mathcal J$ has a grid on which it fails.
+\end{lemma}
+
+\begin{proof}
+Color each induced type of at most $t$ points by the table of all decoder answers using those points. Entries specify an ordered record layout with all labels supplied as variables, a state and one query layout. A layout specifies positions by their order among the points and may use repetitions. Include every length from zero to $d$. There are finitely many possible tables, bounded solely in terms of the parameters fixed before the host was chosen. Impossible messages may receive arbitrary answers. Use these bounds in the simultaneous Ramsey construction.
+
+On a homogeneous copy, a message from the full grid touches at most $ld$ base vertices. Choose a common out-neighbor block. Compare all queries consisting of one point per track in this block. Relative to the recorded points, all these queries have the same ordered type. Within one track the prediction from a record to a query is zero. In reverse it is the recorded label since a reverse arc would form a two-cycle. The pair colors agree, and cross-track relations are constant. The record and query positions together use at most $t$ points.
+
+Thus the same decoded list must serve all the queries. Their true labels run through $\prod_\nu b_\nu$ possibilities. Every message fails at least one query.
+\end{proof}
+
+\head{Tests after lifting.}
+Give the clones the same track as their originals, order them consecutively and inherit all pair data between distinct originals. On each track, for each selected lift use its intended partial concept, supported on the positions of that track, and allow all restrictions. Each grid remains realizable under independent concept choices.
+
+A test is specified by a decoder on the lifted domains, with the budgets in Lemma~\ref{obstruction}. A lift passes when the decoder fails on its grid. Each transversal contains a passing lift for this test by pulling the decoder back to $X_0$ and using the lemma. A decoder table has $O(N^{l(d+1)})$ entries, with a bounded number of choices per entry. Hence there are at most $\exp(O(N^t))$ tests. Lemma~\ref{sparse} applies for any fixed cutoff $L$, which we choose next.

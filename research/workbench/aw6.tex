@@ -1,0 +1,23 @@
+\clearpage
+\head{Combining the groups.}
+Between representatives of distinct groups the mark relation is a double star by Lemma~\ref{matching}. Replacing each mark by the observed word of its group takes a double star into a double star. We can therefore regard $T$ as a family of words indexed by groups whose pair projections are all double stars.
+
+For any finite nonempty family of distinct words with this property, with $d_J$ distinct symbols in position $J$, one has
+\[
+                             |T|\le 1+\sum_J(d_J-1).            \tag{3}\label{starbound}
+\]
+Here is a direct injection. Fix a base word $o$, giving it the one extra code. For each other $u$, choose a position $J$ at which $u$ differs from $o$ and where its fiber $\{v:v_J=u_J\}$ is as small as possible among such positions. Encode $u$ by $(J,u_J)$. These pairs give $\sum_J(d_J-1)$ possible codes.
+
+If distinct words $u,v$ choose the same pair, some other position $K$ separates them. In the $J,K$ projection their shared row has at least two entries. Outside this row, including at $o$, the $K$ symbol is constant by the double-star property. At least one of $u,v$ differs from $o$ in $K$. Its $K$ fiber is strictly contained in the shared row, since the other word is excluded. This contradicts the choice.
+
+Applying~\eqref{starbound} and~\eqref{group} gives
+\[
+                |T|\le1+\sum_J(|\Proj_J D|-1)\le|\Proj_S D|.
+\]
+For the last inequality, embed each group projection into $\Proj_S D$ by filling every other position with one. Downward closure permits this. The embedded sets intersect pairwise only at the all-ones word.
+\end{proof}
+
+\head{What the counting theorem gives.}
+The family $T$ need not be a subset of $\Proj_S D$. The bound controls its size even if different tracks explain the same word using different marks. Conversely the relations that consist just of equal mark pairs permit every word in $\Proj_S D$.
+
+For the decoder it suffices to give one passing relation per pair and take all words admitting simultaneous witnesses. Choose one set of witnesses for each such word to apply Theorem~\ref{count}. The resulting pair relations are subsets of the original relations, so they still pass the tests.

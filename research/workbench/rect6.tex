@@ -1,0 +1,21 @@
+\secpage{The cost of saving one label}\label{square}
+
+\begin{proof}[Proof of Theorem~\ref{intro}]
+The marginal upper bound follows by taking products. For the lower bound assume $a=B(H)<\infty$ and a rectangular scheme of width below $a^r$. Use the same nonempty training sample $S$ in all $r$ positions. Some side bound is less than $a$. Retain its index and the entire grid message, using at most $r$ records in $S$ per grid record. This predicts on $S$ at width $a-1$, a contradiction. The equivalence on page~\pageref{vote} proves the last assertion. For $B(H)=\infty$ use projection.
+\end{proof}
+
+\head{A smaller matrix suffices for the obstruction.}
+Suppose $H$ has alphabet $[a]$, $B(H)=a\ge2$ and a square decoder has width $w<a^2$. Given a successful message on $S\times S$, consider
+\[
+              C(x,z)={\bf1}\{[a]\times\{f(z)\}\subseteq L(x,z)\}.
+\]
+Define $\widetilde C$ by reversing the two roles. For every $D$ there is a sample $S$ such that \emph{every} successful message has both $\VC(C)>D$ and $\VC(\widetilde C)>D$.
+
+Indeed if always one of the two matrices had bounded VC for some successful message, send the orientation and run just the size-$a$ test of pages~\pageref{split}--\pageref{vote}. Its nonzero rows are exactly those candidates. In the failure case the probes give a first list of size at most $a-1$. In the success case the vote gives a second list of size at most $\lfloor w/a\rfloor\le a-1$. Both act on $S$. This contradicts $B(H)=a$.
+
+\head{Three labels.}
+In particular a total three-label class with $B=3$ and square width six would require this complexity on both sides. The seven-label lower bound in~\cite{erase} is for the independent erasure construction. The present argument does not decide the unrestricted total case.
+
+\head{Arbitrary alphabets.}
+One may run a marginal width-$a$ scheme on $S$ and test its whole predicted set at $x$ when of size $a$, using a zero row otherwise. Intersect the first lists with these predictions in the failure case. The same proof applies to the augmented messages.
+

@@ -1,0 +1,112 @@
+\secpage{A pattern of 23 cells}\label{pattern}
+Use a complete graph on four vertices $0,1,2,3$ on each side. In order, the six edges are
+\[
+           0=01,\quad 1=02,\quad 2=03,\quad
+           3=12,\quad 4=13,\quad 5=23 .
+\]
+Here $03$ denotes an unordered vertex pair. Take the symmetric relation $R$ indicated by the filled cells. The cycle $D=\{0,2,3,5\}$ runs around the square in the picture.
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=8mm]
+\foreach \x/\y/\n in {0/3/0,3/3/1,3/0/2,0/0/3}
+  \coordinate (v\n) at (\x,\y);
+\draw[teal,very thick] (v0)--node[above]{0}(v1)--node[right]{3}(v2)
+     --node[below]{5}(v3)--node[left]{2}(v0);
+\draw[navy] (v0)--node[pos=.3,above right]{1}(v2);
+\draw[navy] (v1)--node[pos=.3,above left]{4}(v3);
+\foreach \i in {0,1,2,3}
+ \node[circle,fill=navy,text=white,inner sep=2pt] at (v\i){\small\i};
+\begin{scope}[shift={(7,3.3)},x=4.8mm,y=-4.8mm]
+\foreach \i/\j in {0/1,0/3,0/4,0/5,1/0,1/2,1/3,1/5,
+  2/1,2/2,2/3,2/4,3/0,3/1,3/2,3/3,3/5,4/0,4/2,4/4,5/0,5/1,5/3}
+  \fill[teal] (\j,\i) rectangle +(1,1);
+\draw[navy!35,thin] (0,0) grid[step=4.8mm] (6,6);
+\foreach \j in {0,...,5}{
+ \node at (\j+.5,-.5){\small\j};
+ \node at (-.5,\j+.5){\small\j};}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Each row of $R$ uses a subgraph with minimum degree two except possibly at vertex zero. Every row uses that vertex, and only row 0 uses it just once. The same holds for columns. Thus $R$ is rooted stable with root 0 on each side. If just the second root is exempt, repeated simultaneous endpoint tests give sizes
+\[
+                     23,22,21,20,17,14,10,6,1,0 .
+\]
+With both vertex 1 labels exempt and no other exemptions the sizes are $23,21,19,14,6,0$. With both vertex 0 labels exempt, omitting any one of the 23 cells leads to the empty set. These are small finite checks by the rule on page~\pageref{graph}.
+
+\head{Cover by paths.}
+Write $p_0,\dots,p_4$ for the five paths from vertex 0 to vertex 1 with edge lists $0$, $13$, $154$, $24$, $253$. Treating the lists as edge sets, $R$ is the union of the seven rectangles $p_i\times p_j$ for
+\[
+                ij\in\{01,02,10,14,20,33,41\}.
+\]
+Thus every cell also occurs in an arrangement of two paths. This gives another way to check the matrix.
+
+\secpage{Attaching the pattern to a path}\label{build}
+We construct $H_L$ for Theorem~\ref{bounded} with colors $z=0,1,2$.
+
+\head{First graph.}
+Take vertices $0,\ldots,5$, root 0. For each color choose a copy of the complete graph of page~\pageref{pattern} by the listed vertex order. Include also a path from the global root to the local vertex 0.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+$z$ & Images of $0,1,2,3$ & Path from the root\\
+\midrule
+0& $2,4,1,5$ & $0,3,2$\\
+1& $2,3,1,5$ & $0,4,2$\\
+2& $0,3,1,4$ & empty\\
+\bottomrule
+\end{tabular}
+\end{center}
+Call the edge map of the copy $a_z$ and the path edge set $S_z$. Let $Q_z=S_z\cup a_z(D)$. Identify edges in the three $Q_z$ by their unordered endpoint pairs. Keep the two edges off $D$ in each copy separate from every other edge, even if endpoints agree. The graph $G$ has eight edges from the $Q_z$ and six extra edges.
+
+\head{Second graph.}
+Use a path $P$ of length $L$ on the vertices $0,\ldots,L$, starting at the global root 0. For each color attach a fresh complete graph by identifying its local vertex 0 with $L$. The other three vertices are separate for each color. Write $b_z$ for its edge map. This graph $K$ has $L+18$ edges.
+
+\head{Cells of color $z$.}
+Use the disjoint union of the following three sets.
+\[
+ \begin{aligned}
+ &(a_z\times b_z)(R),\\
+ &S_z\times b_z(D),\\
+ &Q_z\times P .
+ \end{aligned}
+\]
+The three terms contribute $69$, $16$ and $16L$ colored cells in total. Outside the path $P$ the second edge identifies $z$. On $P$, each edge used in $G$ has two colors. Indeed the eight edges from the $Q_z$ are
+\[
+            03,\ 04,\ 13,\ 14,\ 15,\ 23,\ 24,\ 25 ,
+\]
+each present twice. Thus exactly 85 cells have only one color.
+
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=8mm]
+\foreach \i/\j in {0/1,1/2,3/4}{
+ \draw[navy,thick](\i,0)--(\j,0);}
+\node at (2.5,0){$\cdots$};
+\foreach \i in {0,1,2,3,4}\fill[navy](\i,0) circle (1.7pt);
+\node[below] at (0,0){$0$};
+\node[below] at (4,-.23){$L$};
+\foreach \t/\k in {1.6/0,0/1,-1.6/2}{
+ \pgfmathsetmacro{\dx}{5.45+0.58*(1-abs(\t)/1.6)}
+ \coordinate(a)at(\dx,\t+.48);\coordinate(b)at(\dx+.72,\t);\coordinate(c)at(\dx,\t-.48);
+ \draw[teal,thick] (4,0)--(a)--(b)--(c)--cycle;
+ \draw[teal,thin] (4,0)--(b) (a)--(c);
+ \foreach \n in {a,b,c} \fill[teal] (\n) circle (1.6pt);
+ \node[right,font=\small]at(b){$z=\k$};}
+\node[anchor=west,align=left,text width=5.1cm,font=\small] at (8.3,0){In $K$, the path is common to all colors. The three complete graphs only meet at the vertex $L$.};
+\end{tikzpicture}
+\end{center}
+
+\secpage{Why the dimension is three}\label{verify}
+First check rooted stability in $W_z$. In the copy of $R$, the only possible failures are at a local vertex 0, with opposite edge numbered 0. In the first graph, if the local root differs from the global root, the last edge of $S_z$ supplies the alternative because $0\in D$. In the second graph the last edge of $P$ works because $a_z(0)\in Q_z$.
+
+On $S_z\times b_z(D)$ the cycle supplies both second-graph alternatives. Along $S_z$ only the far end needs checking. Each column of $R$ meets vertex 0, as required. On $Q_z\times P$, each $Q_z$ has all nonroot alternatives. At the end $L$ of $P$ use either the cycle $b_z(D)$ opposite $S_z$, or the fact that each row of $R$ meets vertex 0.
+
+\head{The two tests with the color.}
+In $P_G$, the criterion on page~\pageref{test} discards the six extra edges since they each have just one color. Within color $z$ this leaves $Q_z$. It consists of a cycle with a path attached. Only the cycle could survive at that color. After removing the paths, each cycle has an edge absent from both other cycles. One can use $24,23,03$ for $z=0,1,2$ respectively.
+Thus no cycle survives the color test.
+
+In $P_K$ the edges off $P$ all have only one color. The remaining graph is a path, which has no nonempty subgraph of minimum degree two.
+
+\head{The test without the color.}
+A stable subset of $W$ cannot meet $P$. At fixed $e$ the path in $K$ is attached only at its far end. After dropping it, $f$ identifies the color. At fixed $f$ we can drop $S_z$ in the same way. Each remaining piece is contained in $R$. Pieces can meet in the second graph only at $L$, and even exempting that vertex does not save any cell by page~\pageref{pattern}. This proves the upper bound by Lemma~\ref{suff}.
+
+A cell on $P$ gives a binary cube on its two endpoint inputs and the color. This proves equality. Multiplication by sixteen now gives the row counts of Theorem~\ref{bounded}.
+

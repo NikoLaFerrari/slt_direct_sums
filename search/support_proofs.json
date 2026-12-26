@@ -1,0 +1,185 @@
+[
+  {
+    "kind": "binary",
+    "mask": 4095,
+    "axes": 4,
+    "exceptional_anchor": false,
+    "cnf_sha256": "320ae97a69dd23c8302a7a8ce8fcc0a8c3a6bc2a1041e927cdf98d311394ca35",
+    "proof": "four-4095.drat",
+    "variables": 12534,
+    "clauses": 49700,
+    "drat_sha256": "3afe9628aa9429064c54f86905c26cb8ab964349962b95760e04c5dc3ab124bd"
+  },
+  {
+    "kind": "binary",
+    "mask": 16380,
+    "axes": 4,
+    "exceptional_anchor": false,
+    "cnf_sha256": "3fcdbc0e9cc0666270f2402a1bb08e00d8656dfade4b9475de98ac1e70420742",
+    "proof": "four-16380.drat",
+    "variables": 12619,
+    "clauses": 49699,
+    "drat_sha256": "c33a7c5dcacb3598dfd00a239b4db5b61e2af62288d3af1a81069865f0897268"
+  },
+  {
+    "kind": "binary",
+    "mask": 16381,
+    "axes": 4,
+    "exceptional_anchor": false,
+    "cnf_sha256": "1bc4156c71c1d0ff1532286b0ce4f03a04437295bfb566674aba528b7a604130",
+    "proof": "four-16381.drat",
+    "variables": 12932,
+    "clauses": 52270,
+    "drat_sha256": "b8215f4b7a1b159e356c20d74c226f1507048e6e60ee32b43fafdf7587aa5630"
+  },
+  {
+    "kind": "binary",
+    "mask": 996159,
+    "axes": 5,
+    "exceptional_anchor": true,
+    "cnf_sha256": "adfe498ef949345ffaa4e2ee4a279adb2e0f0be936823d8b3e9bed9d2d5fb869",
+    "proof": "exception-996159.drat",
+    "variables": 19536,
+    "clauses": 188222,
+    "drat_sha256": "af98573f73ce83b971fcbdb65c71d5f3773df9e5440acf44c10dabb7ea903da6"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTBB",
+    "cnf_sha256": "431ac23d6ba851b9ea110b87d0c0971462f082dd5ae39d91e6ac193e5ea6cdf7",
+    "proof": "support-TTTBB.drat",
+    "variables": 10711,
+    "clauses": 112881,
+    "drat_sha256": "767a1ab4eb2163791d2bd57b205484f47be26edd38bd08caeece6d67a9f06785"
+  },
+  {
+    "kind": "support",
+    "shape": "TTBBB",
+    "options": {
+      "project_cost": true,
+      "pure_layers": true
+    },
+    "cnf_sha256": "e5bafe647bde0e6ed3ae6528e167ca27183b9d07945275223bb8e6e6f8613783",
+    "proof": "layer-TTBBB.drat",
+    "variables": 14026,
+    "clauses": 104204,
+    "drat_sha256": "8bac35684dcd43cd7783d280a8e9db120677e3feefab65192e741504fa41c201"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTB",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true
+    },
+    "cnf_sha256": "44e885efad32dca7a6c5cddb34c382b5069da9a56ad5e5b273b4a758c6325a73",
+    "proof": "cuts-TTTTB.drat",
+    "variables": 37505,
+    "clauses": 307319,
+    "drat_sha256": "2f851654e3ff102336412f64e7b5dd205462628fc97ec0c8d1b198bff6f9eaea"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTT",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": -1
+    },
+    "cnf_sha256": "a531967f4c0ed849e9d0ead163ae6eb97e741c398b5d1107039360519edf038a",
+    "proof": "last--1.drat",
+    "variables": 64933,
+    "clauses": 574559,
+    "drat_sha256": "fdc089b523b5fecca1798c90e561b912226cc94c62e10f767de2194deb51d62c"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTT",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 0
+    },
+    "cnf_sha256": "4687e8c518d84f1e846362ad40dfcb7617a69ec98156c92be785de8f9fef638b",
+    "proof": "last-0.drat",
+    "variables": 64933,
+    "clauses": 574554,
+    "drat_sha256": "124967c3e5ce89f507b34e380ff1a7415989d1a8f7e28bc5c2b938c317eb4901"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTT",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 1
+    },
+    "cnf_sha256": "c0fe6001987ff8ddd0c2dedd2c0cd392ed5168672908476a3644a2f866aae48b",
+    "proof": "last-1.drat",
+    "variables": 64933,
+    "clauses": 574514,
+    "drat_sha256": "41d0ac76249786a3e26fa944fd897be2944b08e109aa43442968868660af0154"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTT",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 2
+    },
+    "cnf_sha256": "e61a67f863196862184b265de86131ca95649cc792670b26474db7904d69b854",
+    "proof": "last-2.drat",
+    "variables": 64933,
+    "clauses": 574394,
+    "drat_sha256": "0e02451ce078dfc3f8a7a54d2901fb701ab04ccca91e8bf1a24b1ec4961532fc"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTT",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 3
+    },
+    "cnf_sha256": "d48774e379a808f3964bf5327701fb268a96d3c1c5d8c2d48a3281c792342ea0",
+    "proof": "last-3.drat",
+    "variables": 64933,
+    "clauses": 574234,
+    "drat_sha256": "d63ad02500c2fd5e44f396ce9c2b3690a045b35e8e1ec83a912d27b3c9707043"
+  },
+  {
+    "kind": "support",
+    "shape": "TTTTT",
+    "options": {
+      "project_cost": true,
+      "cut_caps": true,
+      "case": 4
+    },
+    "cnf_sha256": "b2cb9b8b9a200f550b5220c0fa2816cff0fa29d2dc38c82ea18fa8707707af7d",
+    "proof": "last-4.drat",
+    "variables": 64933,
+    "clauses": 574154,
+    "drat_sha256": "780d5d16ec20a8c44ee2c4fddacd425ce1cc42c5b065ad5e09a86cc7ec9c9313"
+  },
+  {
+    "kind": "filling",
+    "shape": "TTBBB",
+    "contexts": "sample-TTBBB.json",
+    "cnf_sha256": "043e5ab02cf8b615e57745a7f52bbef560de5314da1288f9cf26eb5741bcabb3",
+    "proof": "sample-TTBBB.drat",
+    "variables": 4188,
+    "clauses": 24376,
+    "drat_sha256": "0d2e28123b16462b836ec605f42df84aab0257d7e47c70a0ae09d3dfec6dac94"
+  },
+  {
+    "kind": "filling",
+    "shape": "TTTTB",
+    "contexts": "sample-TTTTB.json",
+    "cnf_sha256": "2adbd0fd68529846fc9252da36d46703dca7cdf7df84a211b9a977d5fbace69f",
+    "proof": "sample-TTTTB.drat",
+    "variables": 34959,
+    "clauses": 104843,
+    "drat_sha256": "df45a29adc9bcf568bab952b584393db2b8b7aac506bcb14e8030cb96dac06dd"
+  }
+]

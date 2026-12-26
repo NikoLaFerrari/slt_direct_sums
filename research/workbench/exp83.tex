@@ -1,0 +1,70 @@
+\secpage{Verification results}\label{results}
+Simultaneously adding a fixed residue to all copy indices preserves the relation. Every tested line on page~\pageref{proof} in the edge-pair algorithm fixes at least one edge or color. Its copy index selects exactly one translate of each incident orbit. Thus one may count in the quotient by normalizing the fixed index to zero. This argument continues to hold at every simultaneous round since the set remaining is invariant. The Python program uses this reduction.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Edge test & Pairs & Representatives & Rounds to empty\\
+\midrule
+$e,f$ &279,162&7,158&141\\
+$e,z$ &10,374&266&83\\
+$f,z$ &10,374&266&83\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $z$ in a finished table denotes the entire color, including its copy. The C++ program uses all 39 copies. It checks every one of the 817,401 nonempty fibers at nonzero vertices on each side and finds no singleton. It obtains the following color multiplicities.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Colors & 2&3&4&5&6&7&8&9\\
+Pairs &34,359&233,454&3,822&2,613&4,563&195&117&39\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three tables of individual rows from page~\pageref{proof} have sizes $1{,}116{,}648$, $20{,}748$, $20{,}748$. They empty in $271,164,164$ rounds respectively.
+
+\head{Every four-input projection.}
+The check on the full marginal gives the following distribution. The longest runs use the two tags with one slot per tag. All runs empty.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Rounds &1 &2 &165 &272 &Total\\
+Projections &ROUNDHIST\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The dimension and product claims follow from pages~\pageref{switch}--\pageref{proof} and Wang's upper bound. The seven nonconstant marginal alphabet sizes in order are
+\[
+           3{,}666,\ 196,\ 196,\ 3{,}666,\ 196,\ 196,\ 117 .
+\]
+Each graph uses $39(21+26)$ edge names. Each tag also identifies its bit. Every slot uses all $39\cdot 5$ local vertices and the global root.
+
+\secpage{Reproducing the checks}\label{run}
+From the project directory run the following. Both programs use only their standard libraries. The Python command needs Python 3.10 or later with assertions enabled.
+\begin{verbatim}
+cd search
+python explicit_eight.py
+c++ -O3 -std=c++20 verify_eight.cpp -o verify_eight
+./verify_eight < eight.dat
+./verify_eight --all < eight.dat
+\end{verbatim}
+
+The first C++ run checks all color and nonzero endpoint moves and the three smaller tables of page~\pageref{proof}. The last command also forms all 13,239,408 marginal rows and performs the 35 deletion tests. Each projected table is deduplicated. For each line the program keeps a count and the bitwise exclusive-or of the remaining row indices. At count one the latter gives the unique remaining row. All members of the current deletion round are processed before starting the next.
+
+\head{Input format.}
+The file \texttt{eight.dat} contains nonnegative decimal integers separated by whitespace. Indices start at zero. A list is preceded by its length.
+\begin{enumerate}
+\item Read the number of copies. Then read one list of endpoint pairs for each of the two graphs.
+\item Read the list of triples $(e,f,z)$ from the local relations $R_z$.
+\item Read the number of local colors. For each, read the lists $Q_z,U_z$ in that order.
+\item Read the number of path segments. For each, read one shift and then the two edge lists.
+\end{enumerate}
+For a single edge the program uses the first endpoint in the input, which is the smaller one in both files.
+
+\head{Second example.}
+Use \texttt{eight\_large.dat} in place of \texttt{eight.dat}, or pass the filename to the Python program. This example uses 91 copies and 3,207,659 colored cells, giving 51,322,544 marginal rows. The C++ check also empties all 35 projections in that example. The larger run takes more memory. No check enumerates the joint rows. Their moves follow from the verified marginal tests and the opposite-bit rule.
+\end{document}
+

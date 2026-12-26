@@ -1,0 +1,21 @@
+{\color{navy}\LARGE\bfseries A square complex for six-input DS tables\par}
+\vspace{2mm}
+In the ordinary DS direct-sum problem the maximum product dimension for two factors of dimension three is seven or eight. One way to seek eight is to give each factor two private inputs and share four inputs between the factors. We show that this rules out a natural class of constructions on all finite alphabets.
+
+\head{Definitions.}
+A row of a finite table has a \emph{move} at an input if another row differs there alone. A finite nonempty set with all moves at every row is a \emph{pseudocube}. The largest number of inputs on which the projection contains a pseudocube is the Daniely--Shalev-Shwartz dimension $\DS$. A line fixes all but one input. We call a projection \emph{thin} if each line has at most two rows. All counts in projections are of distinct rows.
+
+\begin{theorem}\label{both}
+Let $H$ be a nonempty table on $(p,a,b,q,c,d)$. Suppose every row has at least five moves, including $p,q$. If the projections on $p,a,b$ and $q,c,d$ are both thin, then $\DS(H)\ge4$.
+\end{theorem}
+
+Consequently, in the proposed eight-input construction, \emph{every} partition of the four shared inputs into two pairs, one appended to each private input, must give at least one triple projection with a line of size three or more.
+
+\head{Proof idea.}
+Use the two possible private moves to make squares. At each vertex the incident squares form a subset of a grid on two cycles. Three of the four grid moves must be present. Counting the squares this forces gives a collection with even incidence on every edge. Taking the rows of these squares cancels every function of three inputs over $\F$.
+
+Pages~\pageref{grid}--\pageref{count} give the proof and a numerical criterion that also applies to thicker projections. Pages~\pageref{pair}--\pageref{applications} give separate local restrictions that need only part of the structure in Theorem~\ref{both}.
+
+\head{Context.}
+See \href{https://proceedings.mlr.press/v247/hanneke24c.html}{Hanneke et al., COLT 2024, Question 6} and \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{Wang, Theorems 6.1 and 6.2}. The unrestricted problem remains open.
+

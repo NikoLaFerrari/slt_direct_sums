@@ -1,0 +1,26 @@
+\secpage{Selecting typical successes}\label{trim}
+We impose additional conditions on a successful tuple. In every regime each selected core must have size at most $5L/g$. In the middle regime, for every nonempty proper subset $I$ of the pools, require that the selected cores in $I$ have union of size at most
+\[
+  (\alpha(u)+\varepsilon)s,\qquad
+  u=g^{-1}\sum_{i\in I}\xi_i,\quad
+  \alpha(u)=2(1-2^{-u}),\quad
+  \varepsilon=\frac{1}{10^4 g\ln(eg)} .
+\]
+Let $E_\tau$ be success of tuple $\tau$ with all these requirements, including the regime match. Uniformly in the target, for an absolute $c>0$,
+\begin{equation}\label{event}
+  c^g J\le\Pr(E_\tau)\le J,\qquad
+  J=
+  \begin{cases}
+     q^s(1-q)^{L-s} &\text{low or high},\\
+     2^{-L}&\text{middle, one set},\\
+     2^{-L}\binom{s}{g}&\text{middle, stars},\\
+     2^{-L}D_H&\text{middle, chains}.
+  \end{cases}
+\end{equation}
+
+Indeed, condition on the regimes, the levels if used, and the prescribed core union, with any missing set specified. In the middle regime each point of that union belongs to the partial union in $I$ independently with probability $\alpha(u)$. This follows by dividing the unconditional partial probability by $1/2$. Negative positions and missing points make no contribution. The extra conditions on leaves and next levels use only those latter positions.
+
+Thus the probability of violating a partial bound is at most $\exp(-2\varepsilon^2 s)$ by the binomial tail inequality, padding with extra trials if needed. Even multiplied by $2^g$ this tends to zero, since $s\ge L/8$ and $\ln r/(g^2\ln^2(eg))\to\infty$. The singleton bounds imply the stated core sizes. In the other regimes the conditional inclusion probability is $p/q\le 2/g$, so the individual size bounds hold with probability tending to one by the same estimate. The calculations on page~\pageref{complete} give~\eqref{event}.
+
+\head{Many expected successes.}
+Writing $\mu=\sum_\tau\Pr(E_\tau)$, we have $\mu\ge(\ln r)^{10}$ for sufficiently large absolute $A$. In the tails $J\ge 2^{-0.7 L}$. In the middle $J\ge 2^{-L}(c\log M)^{bg}/(2gH+1)$ and $nB\ge M/5$. Increasing $A$ makes the resulting exponential in $g$ dominate every fixed power of $\ln r$.

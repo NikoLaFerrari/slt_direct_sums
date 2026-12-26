@@ -1,0 +1,24 @@
+\secpage{How to obtain a short list of candidate gains}
+For any $r$, the two sequences of Theorem~\ref{top} and the matched pairs of~\cite{powers} are useful in conjunction with the general maximum and the additive example. For instance, for $1\le g<r$ the moving windows attain $2r+g$ whenever
+\[
+                       \frac{r}{g+1}<t\le\frac rg
+\]
+contains an integer $t\ge2$. The loss $l$ from $3r$ is attainable using $A_t$ whenever $r/l\le t<r/(l-1)$ contains such an integer, interpreting the right endpoint as infinity for $l=1$. Both tests therefore cover growing intervals of length at least $\sqrt r-O(1)$ from the two ends of the range above the additive value.
+
+\head{Scope.}
+These tests are sufficient. At $r=8$ they and the matched pairs leave $P_8=19$ undecided. The three-color construction in \texttt{gated\_pairs.pdf} attains this value. The proof of the rate bound uses a radius assumption only in the argument on pages~\pageref{cost}--11. The moving windows do not require sparsity from any fixed reference.
+
+\head{Checks and proof status.}
+The formulas in this paper have written proofs. The earlier finite check in \texttt{search/many\_factors.py} expands the $A_3$ witness and checks the marginal triples as well as over a million joint moves. The new script \texttt{search/cycle\_windows.py} checks the windows as described on page~\pageref{delete}. The general product theorem used for context is formalized in \texttt{lean/Many.lean}.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. 2024.
+\bibitem{wang} M.~Wang. \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. Preprint, December 2026.
+\bibitem{many} \emph{Sharp bounds for the DS dimension of finite products}. Companion draft, \texttt{many\_ds\_products.pdf}.
+\bibitem{sparse} \emph{The cost of extremal powers in sparse DS classes}. Companion draft, \texttt{sparse\_powers.pdf}.
+\bibitem{powers} \emph{Powers of a single DS class}. Companion draft, \texttt{ds\_powers.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}

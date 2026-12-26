@@ -1,0 +1,10 @@
+Layer inequalities, covariance and full matrix checks: 22221 136 40
+Direct subset sums: 672
+Central coefficient and valuation identities: 512
+Variance bounds and inverse-weight tests: 15 1842
+Signed matching comparisons: 7 96 row 24 mean 35/4
+Size partitions: 1 lowest single-component bound 23
+Signed matching comparisons: 15 322560 row 1228 mean 6435/64
+Size partitions: 32 lowest single-component bound 765
+Schur tests, PSD, negative diagonal, nonzero cross term: [1051, 642, 60]
+All checks passed.

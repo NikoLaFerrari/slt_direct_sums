@@ -1,0 +1,14 @@
+Earlier triple subsets and cutoffs: 139392
+Reduced triple capacities and lifts: 6622
+Feasible path ends with allowable adjacent totals: 37434
+Charges on even cycles, including opposite vertices: 2280
+Exact risks of a triple and a triangle of triples: 108
+Admissible endpoints at a varying coefficient: 332
+Refined path and branch charge comparisons: 62320
+Possible branch counts and strict deficit estimates: 57690
+Cycle and matching subsets: 75642
+Subsets in the associated triple families: 696316
+Subset and transfer tests on tight stars: 1149
+Subsets in the four-target construction: 3330
+Boundary quotients and endpoint comparisons: 5555
+All checks passed.

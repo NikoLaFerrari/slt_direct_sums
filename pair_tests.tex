@@ -1,0 +1,587 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Why testing pairs is optimal under permutation symmetry},
+pdfsubject={The leading uniform deviation for a product of binary choices}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Why testing pairs is optimal under permutation symmetry}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 25 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Why testing pairs is optimal\\[2pt]under permutation symmetry\par}
+\vspace{2mm}
+{\large\color{navy}The leading uniform deviation for a product of binary choices\par}
+\vspace{4mm}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cpair}{c_{\rm pair}}
+\newcommand{\gB}{\gamma_{\rm B}}
+\newcommand{\gp}{\gamma_{+}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\lap}{\langle}
+\newcommand{\rap}{\rangle}
+Take the binary class $\BB=\{00,01\}$. Each of $N$ tasks has a known answer on its first input and one free bit on its second. A labeled record tests some subset of the bits. How should the law of these records be chosen to maximize the expected uniform deviation? We solve the leading-order problem under invariance by permutations of the tasks.
+
+\begin{theorem}\label{top}
+Let $U_n^{\sym}(\BB^N)$ be the worst expected absolute uniform deviation over such laws. As $N\to\infty$ with $N/n\to0$,
+\[
+            \boxed{\quad\sqrt{n/N}\, U_n^{\sym}(\BB^N)
+                           \longrightarrow \cpair,\qquad
+                   0.42178<\cpair<0.42194.\quad}
+\]
+A law attaining the limit chooses two different tasks uniformly, asks for a one in both, and asks for the known answer in every other task. The result holds also for either one-sided deviation.
+\end{theorem}
+
+\begin{theorem}\label{stability}
+A sequence of permutation-invariant laws attains the limit if and only if its probability of asking for two ones, or its probability of asking for two zeros, tends to one after choosing the better orientation separately at each size. In both tests all remaining coordinates ask for the known answer.
+\end{theorem}
+
+For comparison the best leading constant using one free input at a time is $1/\sqrt{2\pi}=0.39894\ldots$. The result gives a strict improvement for Question 2 of Hanneke, Moran and Waknine~\cite{colt}. It also raises the lower bounds for the unrestricted assignment constants of~\cite{gpowers}. We do not assume that symmetrizing the law preserves optimality.
+
+\secpage{Records and their Gaussian scores}\label{scores}
+Identify a hypothesis of $\BB^N$ with $x\in\{0,1\}^N$. Its success indicator $f_x(z)$ at a record $z$ is one when every coordinate is correct. If an input with known answer zero has label one, the record gives a constant failure. Otherwise it tests the free bits present in the record and specifies one label per tested bit. The empty test is constant. These are all partial assignments of $N$ binary variables.
+
+For a law $P$ on the finite record space, the quantity before taking the worst law is
+\[
+ u_n(P)=\E\max_x |(P_n-P)f_x|,
+\]
+where $P_n$ is the empirical law of $n$ independent records. The signed versions use $\max_x\pm(P_n-P)f_x$ without the absolute value. Let $g_z$ be independent standard normals. Use the normalization
+\[
+        X_P(x)=\sqrt N\sum_z\sqrt{P_z}\,g_z f_x(z),
+          \qquad A_N(P)=\frac1N\E\max_x X_P(x).
+\]
+Its covariance at $x,y$ is $N$ times the probability a record succeeds at both.
+
+\head{Uniform approximation at each law.}
+Uniformly over $P$ and all three conventions,
+\begin{equation}\label{comparison}
+        \left|\sqrt{n/N}\,u_n(P)-A_N(P)\right|
+                  \le C\big((N/n)^{1/6}+N^{-1/2}\big)
+\end{equation}
+for $n\ge2N$. Indeed the comparison for finitely many columns in~\cite[p.~6]{gpowers} applies to at most $2^{N+1}$ signed columns. It compares the empirical maximum multiplied by $\sqrt n$ to the corresponding centered Gaussian one within $C n^{-1/6} N^{2/3}$. Removing the common centering and taking a single sign cost $O(1)$ by the variance argument on page 9 of that paper. Divide by $\sqrt N$ to get~\eqref{comparison}. Thus it suffices to study Gaussian maxima including for stability of the optimizing laws.
+
+\head{Symmetry convention.}
+A simultaneous permutation moves each input together with its label. It need not preserve the law under any change of the labels. Imposing separate label symmetries would exclude the optimizing law.
+
+\secpage{The pair experiment}\label{pair}
+Use the field
+\[
+        H_N(x)=\frac1{\sqrt N}\sum_{i,j=1}^N g_{ij}x_i x_j,\qquad
+        R(x,y)=\frac1N\sum_{i=1}^N x_i y_i ,
+\]
+where the $g_{ij}$ are independent standard normals. Its covariance is $N R(x,y)^2$. This is the score of two uniformly sampled indices with replacement, with equal indices giving a one-bit test. Omitting repeats changes $A_N$ by $o(1)$. Indeed the repeated part has mass $1/N$ and expected absolute maximum after division by $N$ at most $C/\sqrt N$, by the Gaussian maximum bound on $2^N$ indices. The rest scales by $\sqrt{1-1/N}$.
+
+\begin{proposition}\label{pairvalue}
+Write $|x|=\sum_i x_i$. The following limit exists and equals a supremum of finite Gaussian values.
+\[
+      \cpair=\lim_{N\to\infty}\frac1N\E\max_x H_N(x)
+           =\sup_{\substack{N\ge1\\0\le s\le N}}
+                       \frac1N\E\max_{|x|=s} H_N(x).
+\]
+\end{proposition}
+
+\head{Plan of the proof.}
+We give the Gaussian comparison and the proof of this proposition first. A lower bound follows by revealing independent directions of a symmetric Gaussian matrix. A separate interpolation gives an upper bound within $0.00016$ of the lower one.
+
+For optimality among all permutation-invariant laws, fix the number of ones of the optimizing word. On each such set the covariance is determined by $R(x,y)$. We compare all tests involving at least two bits to positive pair tests in the relevant range. The obstacle is a mixture with one-bit tests. A simultaneous comparison for two words gives a strict deficit when their common ones are too few. We use this to control the derivative when replacing one-bit tests by pair tests.
+
+\head{Related models.}
+The maximum over a prescribed number of ones is a Gaussian principal submatrix problem. Related maximum-average submatrix questions are studied in~\cite{erba}. The matrix exposure and upper bound have connections to the spin glass methods in~\cite{mon,guerra}. The calculations for the present normalization are given here.
+
+\secpage{Three elementary Gaussian facts}\label{tools}
+\head{Expected maximum.}
+For a centered Gaussian vector on $J\ge2$ indices, each of variance at most $v$, the expected maximum is at most $\sqrt{2v\log J}$ by exponential moments. Throughout the paper $\log$ is natural.
+
+\head{Concentration.}
+For the maximum of any subfamily of the scores $X_P$, its centered exponential moment at argument $t$ is at most $\exp(Nt^2)$. Reveal each independent normal in turn. Its coordinate Lipschitz constant is at most $\sqrt{NP_z}$, also after averaging over later coordinates. For a function $F$ of Lipschitz constant $b$, and independent standard normals $g,g'$, Jensen and symmetry give
+\[
+ \E e^{t(F(g)-\E F(g))}\le
+ \E\cosh(t(F(g)-F(g')))\le\E\cosh(tb(g-g'))=e^{t^2b^2}.
+\]
+Iterate over the differences of conditional means. This proves the claim and gives two-sided tails $2\exp(-u^2/(4N))$. For the maximum of sums of two scores replace $N$ by $4N$. In particular the normalized expected maximum over all words differs from the largest normalized expectation over the $N+1$ possible sizes by $O(\sqrt{\log(2N)/N})$.
+
+\head{Interpolation and comparison.}
+For independent centered Gaussian fields $U,V$ on the same finite set let $Z_t=\sqrt{1-t}\,U+\sqrt t\,V$. Put $B(x,y)=\E[V_x V_y-U_xU_y]$. For $\beta>0$ denote averages under probabilities proportional to $\exp(\beta Z_t(x))$ by brackets, using independent draws $x,y$ given the field. Then
+\begin{equation}\label{der}
+ \frac{d}{dt}\frac1{\beta N}\E\log\sum_x e^{\beta Z_t(x)}
+  =\frac{\beta}{2N}\E\lap B(x,x)-B(x,y)\rap .
+\end{equation}
+Differentiate the finite sum and use Gaussian integration by parts on each independent normal. For the normalized exponential weights one uses $\partial p_x/\partial Z_y=\beta p_x(\ind_{\{x=y\}}-p_y)$. Symmetrizing the right side shows that increasing every increment variance increases the expected maximum, by integration and passage to $\beta\to\infty$.
+\secpage{Combining matrices at one density}\label{join}
+\begin{proof}[Proof of Proposition~\ref{pairvalue}]
+Fix $N,s$ and use $l$ groups of $N$ coordinates. Restrict words to contain exactly $s$ ones in each group. Write $q_j$ for the overlaps of two words within the groups. On these words the field $H_{lN}$ has covariance
+\[
+          lN\left(\frac1l\sum_{j=1}^l q_j\right)^2
+                  \le N\sum_{j=1}^l q_j^2 .
+\]
+The right side is the covariance of the sum of independent copies of $H_N$, one per group. The two variances agree since all groups have density $s/N$. Thus the full field has larger increment variances, and by page~\pageref{tools} its expected maximum is at least $l$ times the expected maximum at size $s$.
+
+For arbitrary $M\ge N$ take $l=\lfloor M/N\rfloor$ and fill unused positions by zero. The field restricted in this way has law $\sqrt{lN/M}\,H_{lN}$. Taking $M\to\infty$ after dividing by $M$ proves the lower limit is at least each finite value in the displayed supremum. The upper limit is at most that supremum by concentration over the possible sizes, again by page~\pageref{tools}.
+\end{proof}
+
+\head{Other covariance comparisons.}
+We also use the following small-error version. If the increment variances of a field $U$ on at most $2^N$ words are bounded by those of $V$ plus $\delta N$, add an independent normal of variance $\delta N/2$ at each index of $V$. Comparison with this enlarged field gives
+\[
+              \frac1N\E\max U\le\frac1N\E\max V+\sqrt{\delta\log 2}.
+\]
+In particular uniform $o(N)$ errors in the covariance kernel can be dropped throughout comparisons of normalized expectations. The same concentration bound handles mixtures of independent fields of the record form as long as their total mass is at most one.
+
+\secpage{A lower bound by successive revelations}\label{reveal}
+Write $\phi$ and $\Phi$ for the standard normal density and distribution. For $b\in\mathbb R$ and $0\le u\le1$, let
+\[
+      Q_b(u)=\Prb(Z\ge-b,\ Z'\ge-b)
+\]
+for standard normals of correlation $u$. Fix an integer $l\ge1$ and positive weights $v_1,\ldots,v_l$ summing to one. Write $\rho_j=\sum_{i=1}^j v_i$, $\rho_0=0$.
+
+\begin{lemma}\label{revlb}
+Put $q_0=0$ and $q_i=Q_b(\rho_{i-1})$ for $1\le i\le l$. Then
+\begin{equation}\label{lb}
+                \cpair\ge
+          \sqrt 2\,\phi(b)\sum_{i=1}^l\sqrt{v_i(q_i-q_{i-1})}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The field $H_N$ has the law of $x^\top W x/\sqrt 2$, where $W$ is a real symmetric Gaussian matrix with independent upper triangular entries, of variance $1/N$ off the diagonal and $2/N$ on it. This follows by covariance. Its law is invariant under orthogonal conjugation, also by covariance.
+
+Draw independent standard normal vectors $g_1,\ldots,g_l$ in $\mathbb R^N$. Define
+\[
+        x_j=\ind\left\{b+\sum_{i=1}^l\sqrt{v_i}(g_i)_j\ge0\right\},
+       \qquad m_i=\E[x\mid g_1,\ldots,g_{i-1}].
+\]
+The conditional means are vectors. We will couple $W$ to these normals. The proposed word $x$ will have a high expected score under that coupling.
+
+\head{The directions.}
+Assume $N\ge l$. At step $i$ let $e_i$ be the unit vector in the direction of $m_i$ projected orthogonally to the preceding directions. In case of a zero projection take any measurable orthogonal unit vector. Write $P_i$ for the orthogonal projection off $e_1,\ldots,e_i$. The vector $e_i$ and projector $P_i$ are determined before drawing $g_i$.
+
+\secpage{Building the Gaussian matrix}
+At step $i$ expose the symmetric part of the matrix along $e_i$ in the remaining subspace by using
+\[
+        W_i=d_i e_i e_i^\top+
+                  \frac{e_i(P_i g_i)^\top+(P_i g_i)e_i^\top}{\sqrt N}
+\]
+where $d_i$ are independent normals of variance $2/N$ independent of the $g_i$. After $l$ steps complete the matrix by adding $P_l W' P_l$ for an independent matrix $W'$ of the required law.
+
+This sum has exactly the law of $W$. In an orthonormal basis starting with the proposed direction the fresh first diagonal and off-diagonal entries have precisely the displayed distribution. The remaining matrix is an independent symmetric Gaussian matrix on the orthogonal complement with the same variance normalization. Formally one may induct backwards over the remaining steps conditional on the past, using invariance at each step. The argument permits using even the discarded components of $g_i$ in the next choice of direction.
+
+\head{Normalized inner products.}
+With $l$ fixed, the law of large numbers over coordinates gives
+\begin{align*}
+ \frac1N m_i^\top m_j &\longrightarrow q_{\min(i,j)},&
+ \frac1N x^\top m_i &\longrightarrow q_i,\\
+ \frac1N x^\top g_i &\longrightarrow\sqrt{v_i}\,\phi(b).
+\end{align*}
+For the first two identities use the nested conditional means. The second moment of one entry of $m_i$ is the probability that two independent completions give a one, with their common initial normals contributing variance $\rho_{i-1}$. For the last identity project $(g_i)_j$ onto the final normal in the definition of $x_j$.
+
+The limiting Gram matrix of the conditional means is positive definite. Indeed it is the Gram matrix of partial sums of orthogonal increments of squared lengths $q_i-q_{i-1}>0$. Positivity follows also from the integral on page~\pageref{qlaw}. Thus the normalized inner product $x^\top e_i/\sqrt N$ converges in probability to $\sqrt{q_i-q_{i-1}}$ by continuity of orthogonalization at that positive definite matrix.
+
+\secpage{The score of the selected word}\label{qlaw}
+Given the past, $\|(1-P_i)g_i\|^2$ has mean $i$. It follows that
+\[
+          \frac{x^\top P_i g_i}{N}
+                  \longrightarrow \sqrt{v_i}\,\phi(b)
+\]
+in probability. Since $|x^\top e_i|/\sqrt N\le1$ and $\|g_i\|/\sqrt N$ has bounded second moment, the expected off-diagonal contributions converge too. The diagonal terms and the final residual matrix have mean zero conditional on the $g_i$. Therefore
+\[
+          \lim_{N\to\infty}\frac1{\sqrt 2 N}\E\,x^\top W x
+                      =\sqrt2\,\phi(b)\sum_i\sqrt{v_i(q_i-q_{i-1})}.
+\]
+Maximization can only improve this value. This proves Lemma~\ref{revlb}.
+\end{proof}
+
+\head{Computing the increments.}
+For two standard normals the joint density at correlation $u$ has derivative in $u$ equal to its mixed spatial derivative, by direct differentiation. Integrate over the two upper rays to get
+\[
+      Q_b(0)=\Phi(b)^2,\qquad
+      Q_b'(u)=\frac{\exp(-b^2/(1+u))}{2\pi\sqrt{1-u^2}} .
+\]
+For $0\le a<c\le1$, substitution $y=\sqrt{1-u}$ thus gives
+\begin{equation}\label{qint}
+ Q_b(c)-Q_b(a)=\frac1\pi
+        \int_{\sqrt{1-c}}^{\sqrt{1-a}}
+                    \frac{\exp(-b^2/(2-y^2))}{\sqrt{2-y^2}}\,dy .
+\end{equation}
+At $b=0.3144$ the integrand is convex on $[0,1]$. Its logarithmic derivative is $y(T^{-1}-2b^2T^{-2})$ with $T=2-y^2$, nonnegative and increasing since $4b^2<1$. Midpoint sums are therefore lower bounds.
+
+With $256$ weights given as positive integers divided by $10^{11}$ in \texttt{search/pair\_tests.py}, the right side of~\eqref{lb} exceeds $0.42178$. The check uses $8{,}544$ midpoint panels. Details appear on page~\pageref{checks}. Only this specific finite choice of weights is needed.
+
+\secpage{Size constraints and a linear comparison}\label{shell}
+Write $a=s/N$ and work on the set $|x|=s$, called the shell of density $a$. We use kernels of the form
+\[
+                 \E X(x)X(y)=N C(R(x,y)).
+\]
+If $C$ is convex and nondecreasing on $[\max(0,2a-1),a]$, increment variances are bounded by those of the linear field $\sqrt{C'(a)}\sum_i g_i x_i$. Indeed
+\[
+                   C(a)-C(q)\le C'(a)(a-q).
+\]
+For $0<a<1$, put $b=\Phi^{-1}(a)$. For every realization
+\[
+      \max_{|x|=s}\sum_i g_i x_i\le\sum_i (g_i+b)_+-b s .
+\]
+The expectation of the right side is $N\phi(b)$. Consequently the normalized Gaussian maximum on this shell is at most
+\begin{equation}\label{linear}
+                          \sqrt{C'(a)}\,\phi(b).
+\end{equation}
+
+\head{A short list of scalar inequalities.}
+For $j\ge1$ define
+\[
+                     A_j(b)=\sqrt{j\Phi(b)^{j-1}}\ \phi(b).
+\]
+We will use
+\begin{align}
+  \sup_{j\ne2,\, b\ge0} A_j(b)&<0.42167,\label{not2}\\
+  \sup_{b\ge0} A_2(b)&<0.424,\qquad
+  \sup_{\substack{b\ge0\\\Phi(b)\notin(0.58,2/3)}} A_2(b)<0.42167 .
+                                  \label{window}
+\end{align}
+The supremum over integers $j\ne2$ is attained at $j=3$. The inequalities, including how to reduce infinitely many degrees to nine, are verified on page~\pageref{degreecheck}.
+
+For pair tests alone $C(q)=q^2$. Densities below $1/2$ give at most $\phi(0)$ by~\eqref{linear}. Thus to improve the upper bound $0.424$ for $\cpair$ only densities in $[0.58,2/3]$ need to be considered. We first prove the improved upper bound and then turn to arbitrary symmetric laws.
+\secpage{A two-level Gaussian upper bound}\label{upper}
+Here is a version of Guerra's interpolation~\cite{guerra} for a fixed shell of the binary matrix problem. We give the proof to specify all constants.
+
+\begin{lemma}\label{onelevel}
+For $0<q<a$, $m>0$ and $\lambda\in\mathbb R$ let
+\[
+  \psi(x)=\frac1m\log \E_Z\exp\left(m(x+\sqrt{2(a-q)}\,Z)_+\right)
+\]
+for a standard normal $Z$. With $G$ also standard normal,
+\begin{equation}\label{upformula}
+ \frac1N\E\max_{|x|=aN}H_N(x)
+   \le \E\psi(\lambda+\sqrt{2q}\,G)-\lambda a-\frac m2(a^2-q^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use independent standard normal vectors $g,h$ independent of $H_N$, and form
+\[
+   Z_t(x)=\sqrt t\,H_N(x)+
+        \sqrt{1-t}\sum_i(\sqrt{2q}\,g_i+\sqrt{2(a-q)}\,h_i)x_i
+                       +\lambda |x| .
+\]
+For $\beta>m$ put
+\[
+   L=\frac1\beta\log\sum_{|x|=aN} e^{\beta Z_t(x)},\qquad
+   F(t)=\frac1{mN}\E_{H_N,g}\log\E_h e^{mL}.
+\]
+Inside a fixed outer realization first weight $h$ by $e^{mL}/\E_h e^{mL}$, then draw $x$ with its exponential probabilities in $L$. Use $\lap\cdot\rap_{\rm in}$ for drawing $x,y$ independently with the same weighted $h$ and $\lap\cdot\rap_{\rm out}$ for drawing them with two independent weighted $h$'s, keeping the outer realization fixed.
+
+For $u=R(x,y)$ set $D_c(u)=u^2-2cu$. Integration by parts gives
+\begin{align*}
+       2F'(t)={}&\beta D_a(a)
+           -(\beta-m)\E\lap D_a(u)\rap_{\rm in}
+                   -m\E\lap D_q(u)\rap_{\rm out}.
+\end{align*}
+We justify this step on the next page.
+
+\secpage{Differentiating the two averages}\label{twoderiv}
+In the derivative the weight of $x$ is its conditional exponential probability times the weight of $h$. For an outer Gaussian linear term with score coefficients $v_x$, differentiating the conditional probability of $x$ multiplies it by $\beta(v_x-\overline v_h)$, where $\overline v_h$ is its conditional mean at fixed $h$. Differentiating the weight of $h$ gives the multiplier $m(\overline v_h-\overline v)$, where $\overline v$ also averages over weighted $h$.
+
+For an inner normal $h_i$, the denominator $\E_h e^{mL}$ is constant in the integration variable. Its weight therefore has just the multiplier $m\overline v_h$. Combining, the self term has coefficient $\beta$ for all normals. The same-$h$ pair has coefficient $-(\beta-m)$ for all normals. The pair sharing only the outer data has coefficient $-m$ for the outer normals alone.
+
+The derivative of the full covariance divided by $N$ is $u^2-2au$ and that of the shared outer covariance is $u^2-2qu$. Multiplication by the covariance derivatives and the factor $1/2$ proves the displayed derivative on page~\pageref{upper}. All calculations may first be made on a compact subinterval of $0<t<1$. The finite sums and Gaussian exponential moments justify the differentiations, and the final bound is integrable up to the endpoints.
+
+\head{Completing the interpolation.}
+Since $D_c(u)\ge-c^2$ and $D_a(a)=-a^2$,
+\[
+                     F'(t)\le-\frac m2(a^2-q^2).
+\]
+At $t=1$ the original maximum divided by $N$ plus $\lambda a$ is at most $F(1)$. At $t=0$ remove the restriction on $|x|$ in the sum to obtain an upper bound. The exponential sum then factors by coordinate. Each scalar $\beta^{-1}\log(1+e^{\beta v})$ is within $\beta^{-1}\log 2$ of $v_+$. Hence
+\[
+            F(0)\le\E\psi(\lambda+\sqrt{2q}\,G)+\beta^{-1}\log 2.
+\]
+Integrate the derivative and let $\beta\to\infty$ to obtain~\eqref{upformula}.
+\end{proof}
+
+\secpage{One bound for all the relevant densities}\label{quadrature}
+Choose
+\[
+         m=8.33,\qquad \delta=a-q=0.0317,\qquad\lambda=0.081.
+\]
+Write $s=\sqrt{2\delta}$. The function in Lemma~\ref{onelevel} is independent of $a$ and equals
+\[
+     \psi(x)=\frac1m\log\!\left(
+         \Phi(-x/s)+ e^{m(x+\delta m)}\Phi(x/s+ms)\right).
+\]
+It is convex by H\"older's inequality, with slopes between zero and one and $\int\psi''\le1$. Also $0\le\psi(x)\le |x|+1$, by bounding its exponential moment by $1+e^{m(x+\delta m)}$.
+
+For $0.58\le a\le0.668$ let $f$ be the normal density with mean $\lambda$ and variance $2q$. Write
+\[
+        B(a)=\int f(x)\psi(x)\,dx-\lambda a-m\delta(a-\delta/2).
+\]
+The heat equation gives $B''(a)=\int f''(x)\psi''(x)\,dx$, where primes on $f,\psi$ denote spatial derivatives. Since $2q>1$,
+\[
+        |B''(a)|\le \|f''\|_\infty
+                      \le\phi(0)/(2q)^{3/2}<0.4 .
+\]
+The error of linear interpolation at spacing $0.004$ is at most $0.4(0.004)^2/8=0.0000008$.
+
+\head{Integrating the scalar expression.}
+Since $1<2q<1.28$, the tails beyond $[-10,10]$ cost less than $10^{-10}$ by $|x|+1$ and the Gaussian tail. Also $\int|(f\psi)''|\le8$. Indeed $\int |f''|(|x|+1)$ is at most $\sqrt{2}(\sqrt{2q+\lambda^2}+1)/(2q)$ by Cauchy--Schwarz. The remaining terms are bounded in sum by $2\int |f'|+\|f\|_\infty<3$. On a panel of width $h$ the absolute midpoint error is bounded by $h^2/8$ times the integral of the absolute second derivative there, by integrating Taylor's formula. With $h=0.001$ the total error is at most $10^{-6}$.
+
+The 23 grid values with all three margins give $B(a)<0.42194$, as certified on page~\pageref{checks}. With~\eqref{window} this proves the upper bound for $\cpair$.
+
+\secpage{The kernel of a symmetric record law}\label{law}
+Now let the law be arbitrary subject to permutation invariance. A nonconstant test is uniform over the coordinates given its size $k$ and number $j$ of required ones. Call its total probability $p_{k,j}$. On the shell of density $a\ge1/2$ put $q=R(x,y)$ and $h=2a-1$. There are $Nq$ positions where the two words both have one and $N(q-h)$ positions where both have zero.
+
+The contribution per unit of mass to the covariance divided by $N$ is
+\begin{equation}\label{kernel}
+               \frac{(Nq)_j(N(q-h))_{k-j}}{(N)_k},
+                 \qquad (z)_l=z(z-1)\cdots(z-l+1).
+\end{equation}
+Use $(z)_0=1$. The factors correspond to sampling the specified types of coordinates without replacement. Complementing the words and reversing the tested labels reduces densities below one half to this setting. The orientation may be chosen separately for each $N$.
+
+\head{Subsequence reduction.}
+For any sequence of laws choose a shell maximizing the expected maximum, using concentration from page~\pageref{tools}. Pass to a subsequence so that its density converges to $a_0\in[1/2,1]$ in the chosen orientation and $p_{k,j}$ converges to $p^*_{k,j}$ at each fixed pair of indices. If $a_0=1$ the normalized maximum tends to zero by the Gaussian maximum bound and $\log\binom N{aN}=o(N)$.
+
+For $a_0<1$, constants may be discarded, since common Gaussian terms have mean zero. The remaining kernel is uniformly within $o(1)$ of
+\begin{equation}\label{poly}
+            C_a(q)=\sum_{k\ge1}\sum_{j=0}^k
+                            p^*_{k,j}\,q^j(q-h)^{k-j}.
+\end{equation}
+Indeed, for fixed $k$ the difference between sampling with and without replacement is $O(k^2/N)$. For large $k$, one required bit occurs at least $k/2$ times. Even satisfying just these requirements has probability at most $a^{k/2}$ at a given word, uniformly small in the tail. The comparison on page~\pageref{join} justifies dropping this error. Mass lost to constants or escaping to unbounded sizes is allowed, so the weights in~\eqref{poly} may sum to less than one.
+
+\secpage{Reduction to a mixture of singletons and pairs}\label{mixed}
+All terms of~\eqref{poly} are convex and nondecreasing on $h\le q\le a$, and the derivative of a degree-$k$ term per unit mass is at most $k q^{k-1}$. These bounds justify termwise differentiation uniformly when $a$ stays below one. Thus~\eqref{linear} bounds the normalized maximum by $\sup_k A_k(\Phi^{-1}(a))+o(1)$. By~\eqref{not2}--\eqref{window}, a sequence reaching at least $\cpair$ in the limit must have
+\[
+                            0.58<a_0<2/3 .
+\]
+Here one can also pass to limits in the bound by truncating the degrees, since $k a^{k-1}$ tends uniformly to zero in the tail.
+
+On a compact subinterval of this open range, $q\ge h$ stays bounded below by a positive constant. Every term of degree $k\ge3$ has derivative at most $3q^2<2q$, with a uniform positive gap from $2q$. The bound $kq^{k-1}\le3q^2$ follows since the ratio of successive terms is at most $(4/3)(2/3)$. A degree-two term involving a zero has derivative at most $2q-h$. Both kinds of one-bit tests have derivative one.
+
+Set $p=p^*_{1,0}+p^*_{1,1}$ and $v=1-p-p^*_{2,2}$. With a constant $\eta>0$ on this compact range,
+\begin{equation}\label{strict}
+       C_a'(q)\le (1-\eta v)\big(p+2(1-p)q\big).
+\end{equation}
+Indeed each term counted by $v$ loses a fixed amount in derivative relative to $2q$, including missing mass, and the parenthesized expression is at most two.
+
+Define $X_t$ to have covariance $N K_t(q)$, where
+\[
+                 K_t(q)=(1-t)q+tq^2,\qquad 0\le t\le1 .
+\]
+Use independent linear and pair fields with coefficients $\sqrt{1-t},\sqrt t$. By integrating~\eqref{strict} and using the comparison of increments, our upper bound reduces to $\sqrt{1-\eta v}$ times the normalized expected maximum of $X_{1-p}$, plus $o(1)$. What remains is to compare this mixture with $X_1$.
+\secpage{Two configurations with few common ones}\label{overlap}
+The increment variance at overlap $q$ increases when replacing a linear field by a pair field exactly when
+\[
+                        (a-q)(a+q-1)\ge0 .
+\]
+Thus direct comparison can fail for $q<1-a$. We show that overlaps in this range cannot contribute significantly near the optimal value.
+
+\begin{lemma}\label{two}
+There is a constant $\epsilon_0>0$ such that on every shell with $0.58\le a\le2/3$, for every $0\le t\le1$ and every feasible overlap $q\le 1-a+\epsilon_0$,
+\[
+ \frac1{2N}\E\max_{\substack{|x|=|y|=aN\\R(x,y)=q}}
+                     \big(X_t(x)+X_t(y)\big)\le0.4215 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $s=K_t'(a)=1-t+2ta$ and $r=K_t'(q)/s$. Thus $1\le s\le2a$ and $q/a\le r\le1$. Use independent pairs of standard normals $(g_i,g_i')$ of correlation $r$ across the $N$ coordinates. On pairs of words with the required overlap the increment variances of the sum field are bounded above by those of
+\[
+                         \sqrt s\sum_{i=1}^N(g_i x_i+g_i' y_i).
+\]
+To see this, compare an index $(x,y)$ with $(u,v)$ in the same set. The variance minus the covariance of the sum field, divided by $N$, consists of
+\begin{align*}
+ &K_t(a)-K_t(R(x,u))+K_t(a)-K_t(R(y,v))\\
+ &\quad + K_t(q)-K_t(R(x,v))+K_t(q)-K_t(R(y,u)).
+\end{align*}
+Bound the first two differences by their tangent estimates at $a$ and the other two at $q$. The resulting expression is exactly the corresponding difference for the coupled linear fields. This argument uses convexity also when a cross overlap exceeds $q$. Comparison on page~\pageref{tools} bounds the expected maximum by that for the coupled fields.
+\secpage{The cost of changing the selected bits}\label{margins}
+Set $b=\Phi^{-1}(a)$ and use the indicator of each normal exceeding $-b$ as the preliminary choice of its bit. Write $c_0=\phi(0)$. Before multiplication by $\sqrt s$, changing any of the preliminary choices costs its margin $|g_i+b|$ or $|g_i'+b|$ in the shifted sum. To return to the original score subtract $2baN$ for every admissible pair.
+
+The preliminary choices have $NQ_b(r)$ common ones in expectation. Hence the expected number of removed ones is at least $N\Delta$, where
+\[
+                        \Delta=(Q_b(r)-q)_+.
+\]
+The same bound holds for added ones, because the expected initial total and the required final total are both $2aN$. This applies to the actual optimizing pair.
+
+For any $u\ge0$, the cost of the removals is at least $u$ times their number minus the sum of $(u-\text{margin})_+$ over all preliminary ones. The expectation of this last sum is at most $2Nc_0\int_0^u (u-z)\,dz=Nc_0 u^2$. The same argument applies to the added ones. Taking $u=\Delta/(2c_0)$ gives a combined expected cost of at least $N\Delta^2/(2c_0)$. Therefore the upper bound per word and per coordinate is
+\begin{equation}\label{twocost}
+         \sqrt s\left(\phi(b)-\frac{\Delta^2}{4c_0}\right)
+              \le \sqrt{2a}\,\phi(b)-\frac{\Delta^2}{4c_0}.
+\end{equation}
+
+For $q\le1-a$ we have $Q_b(r)-q\ge Q_b(q/a)-q$. The last function decreases in $q$, since $q/a\le(1-a)/a<3/4$ and $Q_b'(q/a)/a<1$ by page~\pageref{qlaw}. Integrating $Q_b'(u)\ge\phi(b)^2$ gives
+\[
+               \Delta\ge \left(a^2-(1-a)+
+                               \phi(b)^2\,\frac{1-a}{a}\right)_+ .
+\]
+With this bound the right side of~\eqref{twocost} is below $0.4213$ throughout the window by page~\pageref{checks}. Uniform continuity on the compact range therefore gives the stated extension by some $\epsilon_0>0$ at the slightly higher threshold $0.4215$.
+\end{proof}
+
+\secpage{Increasing the pair weight}\label{pressure}
+Use the same shell and $X_t$ as in Lemma~\ref{two}. Put
+\[
+   M_N(t)=\frac1N\E\max_{|x|=aN}X_t(x),\qquad
+   F_N(t)=\frac1{\beta N}\E\log\sum_{|x|=aN}e^{\beta X_t(x)},
+                         \qquad\beta=N.
+\]
+We have $0\le F_N(t)-M_N(t)\le(\log2)/N$. In particular the difference tends to zero uniformly in $a,t$.
+
+\begin{lemma}\label{increase}
+There exist constants $c>0$ and $N_0$ such that for $N\ge N_0$,
+\[
+          F_N(t)\ge0.42170\quad\Longrightarrow\quad F_N'(t)\ge c
+\]
+for every interior $t$ in $[0,1]$ and $0.58\le a\le2/3$.
+\end{lemma}
+
+\begin{proof}
+Let $\lap\cdot\rap$ denote independent sampling of two words $x,y$ from the exponential weights given the field. For $R=R(x,y)$ we claim that under the premise of the lemma
+\begin{equation}\label{bad}
+              \E\lap\ind_{\{R\le1-a+\epsilon_0\}}\rap
+                            \le e^{-c_1 N}
+\end{equation}
+for large $N$. Indeed the actual maximum divided by $N$ is at least $0.42165$ except with probability exponentially small in $N$, by page~\pageref{tools}. By Lemma~\ref{two} and the same concentration bound for a sum, with the same type of exception the average normalized score of every pair at the specified overlaps is at most $0.42155$. There are at most $N+1$ possible overlaps. Thus on the good event the exponential probability of all the indicated pairs is at most
+\[
+              4^N\exp\big(-2\beta N(0.42165-0.42155)\big).
+\]
+This proves~\eqref{bad} with room to spare. The constants are uniform because no threshold in these comparisons depends on $t$ or the shell.
+
+\secpage{Optimality and the equality condition}\label{pure}
+By~\eqref{der}, differentiating the interpolation from the linear field to $H_N$ gives
+\[
+            F_N'(t)=\frac\beta2\E\lap (a-R)(a+R-1)\rap .
+\]
+On the complement of the event in~\eqref{bad} the last factor is at least $\epsilon_0$. Thus $F_N'(t)\ge \epsilon_0\beta\,\E\lap a-R\rap/2-o(1)$ uniformly, since $\beta=N$.
+
+To keep the remaining expectation away from zero at the required scale, use Gaussian integration by parts on the weighted mean score. It gives
+\[
+ \frac1N\E\lap X_t(x)\rap=
+       \beta\E\lap K_t(a)-K_t(R)\rap\le2\beta\E\lap a-R\rap.
+\]
+The normalized mean score is at least $F_N(t)-(\log2)/\beta$, by the entropy bound on the weights over at most $2^N$ words. This yields a positive constant lower bound for $F_N'(t)$ and completes Lemma~\ref{increase}.
+\end{proof}
+
+\head{Conclusion for symmetric laws.}
+Whenever $F_N(t)>0.42170$, continuity and Lemma~\ref{increase} give $F_N(1)\ge F_N(t)+c(1-t)$. Indeed the function cannot return to the threshold as $t$ increases. The endpoints follow by continuity. Since $M_N(1)\le\cpair$ by Proposition~\ref{pairvalue}, the limiting upper bound for the mixtures is $\cpair$, strict if the singleton weight stays positive.
+
+Using the reduction on page~\pageref{mixed}, every limiting value of at least $\cpair$ must therefore equal $\cpair$, with $v=0$ and $p=0$. Hence $p^*_{2,2}=1$ in the chosen orientation. Applying the same argument on any subsequence proves the necessity in Theorem~\ref{stability}. Conversely mass $1-o(1)$ on a single orientation of the pair test gives the pair value by the Gaussian maximum estimate for the discarded part. Equation~\eqref{comparison} proves the two theorems for the original empirical experiment, subject to the scalar checks below.
+\secpage{Reducing all degrees to nine}\label{degreecheck}
+Recall $A_j(b)=\sqrt{j\Phi(b)^{j-1}}\ \phi(b)$. The case $j=1$ has maximum $\phi(0)$. For real $j>1$ the logarithmic derivative in $b$ is
+\[
+                        -b+\frac{(j-1)\phi(b)}{2\Phi(b)} .
+\]
+It strictly decreases through zero for $b\ge0$. The root $b_j$ increases with $j$ and $b_9>1$. The derivative of $\log A_j(b_j)$ in $j$ is $(1/j+\log\Phi(b_j))/2$. For $b=b_j\ge1$ this is negative. Indeed the normal tail bound
+\[
+   1-\Phi(b)\ge\frac{b}{b^2+1}\phi(b)
+\]
+follows by integrating by parts and bounding the remainder by $(1-\Phi(b))/b^2$. Substituting $j=1+2b\Phi(b)/\phi(b)$ gives $j(1-\Phi(b))\ge1$, and $-\log\Phi(b)>1-\Phi(b)$.
+
+\head{Finite check of the smaller degrees.}
+The table gives upper bounds rounded upward from the interval calculations at the roots. Each root for degrees two through nine was bracketed in $[0,2]$ by $48$ bisections with derivative signs verified at the final endpoints.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+ \toprule
+ $j$&2&3&4&5\\\midrule
+ upper bound &0.423992&0.421663&0.412988&0.402831\\
+ \midrule
+ $j$&6&7&8&9\\\midrule
+ upper bound &0.392661&0.382960&0.373871&0.365409\\\bottomrule
+\end{tabular}
+\end{center}
+For $j=2$ the root is between $0.205$ and $0.43$. We have $\Phi(0.205)>0.58$, $\Phi(0.43)<2/3$, and both endpoint values of $A_2$ are below $0.42167$. This proves~\eqref{not2}--\eqref{window}. The lower bound at $j=3$ needed only to identify the maximizing degree among $j\ne2$ follows already by substituting $b=1/2$.
+
+\secpage{The interval certificate}\label{checks}
+Run \texttt{python3 -B search/pair\_tests.py} in the project directory. This uses only the Python standard library. The table records the margins used in the proof. The decimal constants in the comparisons are rationals.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+ \toprule
+ Check & Lower or upper bound & Used on page\\\midrule
+ $256$ matrix directions & $>0.42178497$ & \pageref{qlaw}\\
+ Degrees other than two & $<0.42167$ & \pageref{degreecheck}\\
+ Two constrained words & $<0.42118$ & \pageref{margins}\\
+ Pair upper bound with errors & $<0.42193790$ & \pageref{quadrature}\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Finite partitions.}
+The integer weights in the script sum to $10^{11}$. In~\eqref{qint} use $512$ midpoint panels for each of the first nine nontrivial differences and $16$ for each remaining difference. The first term $q_1=\Phi(b)^2$ is computed directly. In~\eqref{twocost} use $2{,}500$ intervals of length $10^{-4}$ in $0.19\le b\le0.44$, containing the whole density window. For~\eqref{upformula} the $23$ densities from $0.58$ to $0.668$ use $20{,}000$ midpoint panels each with all margins from page~\pageref{quadrature}.
+
+\head{Arithmetic.}
+All interval operations round outward on a grid of spacing $10^{-50}$. Square roots use integer square roots and $\pi$ uses Machin's formula and alternating series. For $\exp$ the argument in absolute value is divided by $1024$ before the Taylor sum and ten squarings. The remaining positive tail is bounded by the last retained term. For logs, factor out a power of two and use the series for twice the inverse hyperbolic tangent at $(x-1)/(x+1)$ with a geometric tail.
+
+For $0\le x<8$ use
+\[
+       \Phi(x)=\tfrac12+\phi(x)
+             \left(x+\frac{x^3}{3}+\frac{x^5}{3\cdot5}+\cdots\right),
+\]
+which follows by differentiating. Once the term ratio is at most $1/2$, twice the next term bounds the tail. For $x\ge8$ use $1-\Phi(x)\le\phi(8)/8<10^{-15}$.
+
+\secpage{What the comparison says about Question 2}
+\head{One task at a time.}
+If the record law only tests one bit at a time, with total test masses $p_i$ per bit, its normalized Gaussian value is
+\[
+                     \frac1{\sqrt{2\pi N}}\sum_i\sqrt{p_i}.
+\]
+Indeed opposite label requirements on one bit give two independent Gaussian scores, with difference of variance $Np_i$. Optimizing over that bit uses the expected positive part of this difference. The displayed value is maximized at uniform masses. The strict improvement by a pair test therefore holds even relative to all one-bit allocations.
+
+\head{Independent label reversals.}
+Suppose instead the law is invariant under reversing the requested value separately for each tested bit. Conditional on the set $S$ of tested bits, all $2^{|S|}$ sign choices are equally likely. The probability of different success bits for two words is at most
+\[
+                   2^{1-|S|}\sum_{i\in S}\ind_{\{x_i\ne y_i\}}
+\]
+when $S$ is nonempty. Averaging over the tests, the coefficients $b_i$ of the disagreement indicators sum to at most one since $k2^{1-k}\le1$ for $k\ge1$. Gaussian comparison with $\sqrt N\sum_i\sqrt{b_i}\,g_i x_i$ gives the same upper bound $1/\sqrt{2\pi}$ after normalization. The distinction between permuting tasks and reversing requested labels thus affects the leading value.
+
+\head{What remains unrestricted.}
+In the notation of~\cite{gpowers} the assignment constants satisfy
+\[
+             0.42178<\cpair\le\gp\le\gB\le\sqrt{\log(2)/2}.
+\]
+The lower bound holds because the optimizing symmetric test asks for two positive bits. It applies also in the minimum over classes of given graph dimension via the stacking argument in that paper. We have not proved that either unrestricted constant equals $\cpair$. In particular there is no use here of concavity of the Gaussian maximum as a function of its test law.
+
+The results concern the regime $N=o(n)$ and do not determine the complete limiting curve when $N/n$ stays bounded away from zero.
+
+\secpage{Proof dependencies and sources}
+The matrix lower bound applies to each fixed finite number of revelation steps before sending $N$ to infinity. The numerical certificate selects $256$ steps. The upper bound on the same matrix problem uses just one intermediate overlap parameter. The reduction from arbitrary permutation-invariant laws to pair tests uses the lower bound and the scalar inequalities, independently of the sharper two-level upper bound.
+
+The Gaussian arguments on pages~\pageref{pair}--\pageref{degreecheck} use no external optimization theorem for random matrices. The references give context for the methods and for the original learning question. The link to the empirical problem uses the finite-vector Gaussian comparison of the companion paper.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, PMLR 247. Question 2.
+\bibitem{gpowers} Companion paper. \emph{Leading constants for uniform convergence of powers}. File \texttt{gaussian\_powers.pdf}. December 2026.
+\bibitem{erba} V.~Erba, F.~Krzakala, R.~P\'erez and L.~Zdeborov\'a.
+\href{https://arxiv.org/abs/2303.05237}{Statistical mechanics of the maximum-average submatrix problem}. 2023.
+\bibitem{mon} A.~Montanari.
+\href{https://doi.org/10.1137/20M132016X}{Optimization of the Sherrington--Kirkpatrick Hamiltonian}. SIAM Journal on Computing.
+\bibitem{guerra} F.~Guerra.
+\href{https://arxiv.org/abs/cond-mat/0205123}{Broken Replica Symmetry Bounds in the Mean Field Spin Glass Model}. Communications in Mathematical Physics, 2003.
+\end{thebibliography}
+\endgroup
+
+\head{Reproducibility.}
+All scalar calculations used in the paper are in \texttt{search/pair\_tests.py}. The output is stored in \texttt{research/pair-tests.log}. The weights are a feasible vector found numerically, with each entry subsequently fixed as an integer. The proof does not require the optimization that found them to have reached a maximum. The interval computations certify the scalar bounds, leaving the Gaussian and asymptotic arguments for mathematical review.
+\end{document}
+

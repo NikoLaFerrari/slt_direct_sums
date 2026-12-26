@@ -1,0 +1,359 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Positive supports and the largest product widths},
+pdfsubject={Sharp finite-alphabet products and erasure bounds}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Positive supports and the largest product widths}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Positive supports and the largest\\[2pt]product widths\par}
+\vspace{2mm}
+How much can the width of a list compression scheme increase when several classes are used together? The largest width consistent with given pair widths is bounded by an elementary optimization over finite sets of words. We show that this bound can survive the requirement that every concept be total on a finite alphabet. Our result includes repeated factors and prescribes every finite product at once.
+
+Fix finitely many types. A vector $n$ gives $n_i$ occurrences of type $i$. Use a position set $I_n$ with type map $\tau$, and write $n(S)$ for the vector on $S\subseteq I_n$. The empty product has width one. Prescribe integers $a_i\ge2$ and a symmetric array $w_{ij}$, including the squares. Let
+\[
+ U(n)=\max\left\{|D|:D\subseteq\prod_{u\in I_n}[a_{\tau(u)}],\
+      |\pi_{\{u,v\}}D|\le w_{\tau(u)\tau(v)}\quad(u\ne v)\right\},
+\]
+where $[a]=\{1,\ldots,a\}$ and $\pi$ is projection.
+
+\begin{theorem}\label{top}
+Suppose for every pair
+\[
+       2\max(a_i,a_j)+\min(a_i,a_j)-2\ \le\ w_{ij}\ \le\ a_i a_j .
+\]
+There are countable total classes on $a_i$ labels with compression widths $a_i$, pair widths $w_{ij}$ and product widths $U(n)$ at \emph{every} multiplicity. These are simultaneous maxima. The same result holds for the uniform list covers with a public index of~\cite{cover}.
+\end{theorem}
+
+For example, at width three and square seven the largest $r$th power is $2^{r+1}-1$. At square eight it is $(r+2)2^{r-1}$. The first value is forced in the public-index model and in the independent erasure construction below.
+
+We also determine the largest widths after independent erasure given the \emph{entire} profile before erasure. Adding separate bounds for the supports can overestimate the sharp answer by an arbitrarily large factor. A fourth-power spectrum with a gap at $43$ appears on page~\pageref{fourth}.
+\secpage{Compression and independent erasure}\label{definitions}
+A sample consists of finitely many input-label records agreeing with one concept on its domain. The encoder retains at most $d$ of them and a state from a fixed finite set. The decoder sees this message and a query and gives a list of at most $w$ labels. A successful message includes the true label in the list at every training input. Let $B$ be the least $w\ge1$ for which fixed budgets suffice. We allow ordered records and repetitions. All classes in the erasure problem have finite alphabets and at least one valid record.
+
+The product uses independent concepts and returns the tuple of their labels on the Cartesian product of their domains. It suffices to cover full grids of marginal samples. Any requested grid record can be reconstructed from at most one original record per position, with the layout given by the state.
+
+For a partial class $F$, reserve a new label zero. A concept of $\star F$ on $X\times\mathbb N$ takes the value of one $f\in F$ on any finite set of copies of inputs where $f$ is defined, and zero everywhere else. Put
+\[
+ b(n)=B\left(\bigotimes_i F_i^{\otimes n_i}\right),\qquad
+ e(n)=B\left(\bigotimes_i (\star F_i)^{\otimes n_i}\right).
+\]
+Call an ordinary profile $b$ feasible if it occurs before erasure. It is nondecreasing. By~\cite{axis} feasibility has an exact test by finite word sets.
+
+For a set $D$ of words on positions $I_n$ with zero available, put
+\[
+ C_D(T)=\big|\{\pi_T z:z\in D,\ z_i\ne0\text{ for every }i\in T\}\big|.
+\]
+Define $E_b(n)$ as the largest size of a nonempty $D$ closed under turning entries to zero, with
+\[
+     C_D(T)\le b(n(T))\quad (T\subseteq I_n).
+\]
+Each position needs at most $b(n(\{i\}))$ positive letters by the singleton test. Hence this is a finite optimization.
+
+\begin{theorem}\label{maxerase}
+For any feasible $b$, every erased profile satisfies $e(n)\le E_b(n)$. One family of countable partial classes of profile $b$ attains equality simultaneously for all $n$.
+\end{theorem}
+
+\secpage{Why the lists for different supports interact}\label{interaction}
+If $D$ is closed under turning entries to zero, its layer on support $T$ has exactly $C_D(T)$ words. Indeed each positive projection can be extended by zeros. Consequently
+\[
+               E_b(n)\le\sum_{T\subseteq I_n} b(n(T)).
+\]
+Two layers cannot be chosen freely. Every word on a larger support requires all its restrictions to be present in the smaller layers.
+
+\begin{proof}[Upper bound in Theorem~\ref{maxerase}]
+Take a training sample for the erased product. At each position collect every nonzero record, dropping the copy index. These are ordinary marginal samples. On each subset $T$ with nonempty marginals run a width-$b(n(T))$ scheme on the full product of these marginal samples. Send all messages. Lift each requested component through a training record carrying it. Record the missing marginals in the state.
+
+At a query, use the underlying inputs. Keep the zero word. Keep a word of support $S$ if it uses no missing marginal and, for every nonempty $T\subseteq S$, its restriction belongs to the ordinary list on $T$. Every training word survives since its nonzero parts occur on the respective grids.
+
+The output at a single query is now closed under setting entries to zero. All its positive projections on $T$ lie in \emph{one} ordinary list of size at most $b(n(T))$. This gives the claimed bound, with arbitrary invalid messages handled by clipping.
+\end{proof}
+
+\head{A shift used later.}
+For each position, on each line replace the positive letters by an initial segment $1,\ldots,h$ of the same size, leaving zero in place. Closure under erasure persists because the positive fiber on any more restricted line contains the original fiber. The sizes of all support layers stay fixed, hence so do all $C_D(T)$. Earlier downward closures persist by the same nesting argument. Thus one may use downward-closed positive layers throughout.
+
+For ordinary compression without erasure, run the same grid argument with singleton and pair schemes. At each query intersect their restrictions. Some list must have at least the optimal product width, giving the upper bound $U(n)$ in Theorem~\ref{top}. For the public-index model, intersect the bounded families of predictors instead.
+\secpage{A common binary partition}\label{cuts}
+The construction uses a finite set $\Omega$ of marks. Each mark is one word of a proposed diagram. Some letters can be zero. At an active position its own letter is required to be positive, while other letters of the mark may vanish. Different occurrences can use different marks.
+
+\begin{lemma}\label{cut}
+Let $W$ index distinct visible words. At position $i$ let $x_i(w)\in\Omega$ be the hidden mark, from which the visible letter is read by a fixed function. Suppose that for each pair of positions and every $A\subseteq\Omega$, at most two bit pairs
+\[
+              \big(\mathbf1_A(x_i(w)),\mathbf1_A(x_j(w))\big)
+                 \qquad(w\in W)
+\]
+occur. If $|W|\ge3$, all nonconstant $x_i$ are identical as functions of $w$.
+\end{lemma}
+\begin{proof}
+A nonconstant $x_i$ determines every $x_j$. Otherwise take two rows with equal $x_i$ and different $x_j$, and a third with a different $x_i$. Choose a cut separating both the two $x_j$ values and the two $x_i$ values. This is possible since a graph of two edges is bipartite. Three bit pairs result. Hence each nonconstant $x_i$ distinguishes all rows.
+
+Take two such injections $x,y$. A mark cannot appear at $x(a)=y(b)$ for distinct rows $a,b$. Cutting out this mark gives $10,01$ and $00$ on a third row. Now suppose $x(a)\ne y(a)$. Take distinct rows $a,b,c$. Use the cut $\{x(a),y(b)\}$. Row $a$ gives $10$, row $b$ gives $01$ or $11$, and row $c$ gives $00$, again impossible.
+\end{proof}
+
+For a diagram $D$ on tracks, use $\Omega=D$. If the represented tracks form a set $S$, write
+\[
+                  H_D(S)=\max_{T\subseteq S} C_D(T).
+\]
+When all visible coordinates are positive, Lemma~\ref{cut} gives $|W|\le H_D(S)$. Indeed keep the tracks of the nonconstant marks. The common mark projects positively there and determines all varying letters. A repeated track reads the same letter. For two distinct visible words some track has at least two positive letters, which also proves the bound. One word is automatic.
+
+\secpage{A construction with zeros inside a diagram}\label{construction}
+A diagram has a finite set of tracks $J$, each with a type, and a nonempty finite set $D$ of words on those tracks. Letter zero on a track means that the mark makes no ordinary prediction there. Every type has a bounded positive alphabet. Use a countable family of diagrams containing a positive letter for every type. A track with no positive letter can be omitted and then restored by monotonicity of product widths.
+
+\begin{proposition}\label{stage}
+There are countable partial classes with the following properties.
+\begin{enumerate}
+\item On one occurrence of every track of a diagram $D$ the erased width is at least $|D|$. If all the letters of $D$ are positive, the ordinary width is at least $|D|$ as well.
+\item On any multiplicities $n$ the ordinary width is at most
+\[
+           \max\big(\{1\}\cup\{C_D(T): D\text{ in the family},\
+                                               n(T)\le n\}\big).
+\]
+\item Suppose the numbers of positive letters per type are bounded by $a_i-1$, with $a_i\ge2$. For the erased width on a pair of types $i,j$ an upper bound is the larger of
+\[
+       1+(a_i-1)+(a_j-1)+\max(a_i-1,a_j-1)
+\]
+and all the following numbers for pairs of tracks $s,t$ of those types in one diagram, allowing $s=t$,
+\[
+          1+C_D(\{s\})+C_D(\{t\})+H_D(\{s,t\}).
+\]
+\end{enumerate}
+\end{proposition}
+
+The rest of the construction uses the finite stages of~\cite[pp.\ 6--13]{axis}. We give the changes explicitly. They consist of binary tests on a whole word, followed by omitting positions with a zero letter from the ordinary domain. In particular we need to force the zeros as well as the positive letters in part 1.
+
+\head{Small palette fact.}
+Use the diagonal lemma of~\cite[pp.\ 3--4]{axis} for two marks. For any requested $p$ there are ordered pairs in finite sets $U,V$ and a coloring $\chi:U\times V\to[c]$ with $c$ absolute. Each color on any two prescribed pairs is functional in one direction, so has at most two bit pairs. Every $p$-coloring is constant on the two diagonal cells of some pair of prescribed pairs.
+\secpage{How to encode the tests}\label{tests}
+Fix a stage with diagram $D$, $r$ tracks and a competing decoder budget of $d$ records and $2^d$ states. Use a tournament of sites with a common out-neighbor for any at most $rd$ sites. Such a tournament exists by a union bound. Write $P_t$ for the sites pointing to site $t$.
+
+For each ordered pair of sites and each $A\subseteq D$, allocate a separate instance of the small palette fact. A configuration chooses prescribed pairs $(u_0,u_1)$ and $(v_0,v_1)$ in every instance. Give mark $\omega$ the public symbol $X_t(\omega)$ at site $t$, common across all tracks, with entries as follows. In an instance for $t,t'$ use
+\[
+                u_{\mathbf1_A(\omega)}\text{ at }t,\qquad
+                v_{\mathbf1_A(\omega)}\text{ at }t'.
+\]
+For equal sites these are two separate entries. For two independent concepts, the first's chosen $U$-pair and the second's chosen $V$-pair specify which bit pairs are allowed for each small color. The table sizes depend only on the diagram and the number of sites. At a query it suffices to read $\chi$ on the two public entries. The actual bits always survive.
+
+\head{Making the symbols indistinguishable.}
+For a given finite color bound, the instances can be chosen large enough that for any colorings of
+\[
+          \left(X_t(\omega),\
+                 (X_z(\nu))_{z\in P_t,\,\nu\in D}\right)
+\]
+one configuration gives constant color over the query mark $\omega$ at each site. This is the simultaneous selection argument of~\cite[p.\ 8]{axis}, with $\mathbf1_A$ as the index map. Order the instances and select them in reverse. For each selection record the answers for every possible earlier query entry and earlier predecessor array, with later predecessor arrays fixed and later query entries at one reference mark. These are bounded vectors since earlier sets were built first.
+
+For a single site use the diagonal property on that vector. For two distinct sites choose first at the tail of their arc, which does not see the head as a predecessor. Then choose at the head with the chosen tail pair fixed. Each one-sided choice follows by ignoring the other variable in the diagonal property. Now change the query entries to those of the reference mark in reverse order. Each change preserves the color. Repetitions of a bit on different marks require no additional equality.
+\secpage{Forcing a whole diagram in one answer}\label{host}
+Here are the other details of the stage, to specify the role of zero. Choose $M$ large enough to index all required pair tables for the stage and the earlier data on page~\pageref{assembly}. This choice precedes the large palette sizes. Use the block digraph from~\cite[p.\ 6]{axis}, of directed girth greater than $2M$, $rd+2$ and a prescribed cutoff, with a common out-neighbor for each at most $rd$ blocks.
+
+For each configuration form the lexicographically ordered template
+\[
+             (\text{block},\text{site},\text{track }i,\text{mark }\omega).
+\]
+Publish the first three indices and the site symbol, omitting the mark and label. The auxiliary label at a point is $\omega_i$ if positive and $1$ otherwise. Publish the same within-track pair data as in~\cite[p.\ 9]{axis}. Prediction from $x$ to $y$ gives $1$ on a forward block arc and the auxiliary label at $y$ otherwise. Also give the smaller directed block distance when it lies in $[M]$, with a default of one. Cross-track pair data are constant.
+
+Use the ordered relational Ramsey host of~\cite[pp.\ 9--10]{axis}, following Wang~\cite[Appendix C]{wang}, for the concatenation of the templates. In each induced copy and template include an ordinary concept on each track, defined \emph{only} at its positive positions, with their indicated labels. Include restrictions. For the erased lower bound take all template positions in each track, using one fixed copy index. Keep all positives and fill the remaining positions with zeros. This is a legitimate erased sample. In the all-positive case the ordinary sample also works.
+
+Color occurrences of at most $r(d+1)$ points by all decoder lists for all layouts of records, states and a query on these points. Use every possible label, including zero in the erased case. On a homogeneous copy, when the recorded sites precede $t$ by arcs and their blocks point to the query block, the answer for equal-mark queries depends only on the data of page~\pageref{tests} and the layout. Indeed predictions into a query are one. Reverse predictions use the known recorded marks. The query points belong to distinct tracks and the new block fixes all comparisons to records.
+
+The number of layouts and answer vectors is bounded before choosing the large palettes. Apply the selection on page~\pageref{tests} to all layouts. For each message choose a common out-neighbor site and a common out-neighbor block. At those two indices the queries for all marks have the same decoded list. Their true words run over $D$, proving part 1.
+\secpage{Why the upper schemes work together}\label{assembly}
+Visit every diagram with unbounded budgets, keeping the finite stages and their tracks disjoint. A partial concept is supported in one such track. A nonempty ordinary marginal sample identifies its track by one record. On the digraph induced by its sampled blocks, a sink predicts all sampled positive labels by the auxiliary rule, using the chosen sink record's own label at itself.
+
+Otherwise a directed cycle gives two records that transmit any index in $[M]$. For $h\le M$ start at a sampled block of the cycle and follow the cycle until the forward distance first reaches $h$. It starts at zero and increases by at most one at a step. At the final predecessor it is at least $2M$ by girth. At distance $h$ the reverse distance exceeds $M$ by girth, giving the desired published number.
+
+For a product of length $m$, choose the latest stage with a cyclic marginal. Later projections need just their sinks. At stage $j$ choose $M$ to encode the earlier concepts, layouts and pair tables for at most $j$ occurrences. For the finitely many stages $j<m$ use finite states instead. Thus earlier projections can be predicted exactly, and at the selected stage the decoder knows one table per pair, site pair and test. The public query entries supply the small colors.
+
+On these occurrences retain the positive words consistent with some marks and all indicated bit tables. Each word has a witnessing assignment of marks. Choose one such assignment per word and apply page~\pageref{cuts}. The number of words is at most $H_D(S)$ for the represented tracks $S$, even for repeated occurrences. All true words survive on the grid. If there are no cycles, sink predictions alone suffice. All ordinary messages are bounded in size for fixed $m$, proving part 2.
+
+For an erased pair, ignore zeros in both marginal samples. An empty positive sample requires only zero. When at most one side is unresolved, including zero gives a bound of $2\max(a_i,a_j)$. Otherwise both are at the same stage. Use its pair tables for the positive-positive case, and the two track alphabets for the two axes. Add the origin. This gives exactly the estimate in part 3, completing the proof of Proposition~\ref{stage}.
+
+The optional sparse lift of~\cite[p.\ 14]{axis} works with these auxiliary labels. The lower-bound coloring includes zero and uses exactly the same number of positions. On ordinary samples only positive points are present, so the sink and small-intersection arguments are unchanged.
+\secpage{Attaining both optima}\label{attainment}
+\begin{proof}[Attainment in Theorem~\ref{maxerase}]
+Choose a maximizing diagram for $E_b(n)$ at each nonzero multiplicity. Use also, for each $n$, an ordinary diagram of $b(n)$ positive words whose projection on each $T$ has size at most $b(n(T))$. These ordinary witnesses exist by the word criterion of~\cite{axis}. Use both families in Proposition~\ref{stage}.
+
+For each diagram $C_D(T)\le b(n(T))$, so the ordinary widths are at most the prescribed ones by part 2 and monotonicity of $b$. Part 1 on the positive diagrams gives equality. Part 1 on the other diagrams forces the erased optima. The upper bound on page~\pageref{interaction} now applies to the actual profile $b$.
+\end{proof}
+
+\begin{proof}[Attainment for compression in Theorem~\ref{top}]
+Take a maximizing word set for each $U(n)$. Shift it down on the alphabets $0,\ldots,a_i-1$ by replacing letters on each line by an initial segment starting at zero. This preserves cardinality and cannot increase any projection. For a projection retaining the shifted coordinate, a union of initial segments has size equal to the largest one. A projection dropping it stays unchanged. After all shifts we have a downset $D$.
+
+Apply Proposition~\ref{stage} to these diagrams. The erased classes have at most $a_i$ labels. The singleton diagrams and part 1 force equality of their widths to $a_i$. For distinct tracks $s,t$ of types $i,j$,
+\[
+     1+C_D(\{s\})+C_D(\{t\})+C_D(\{s,t\})
+        =|\pi_{\{s,t\}}D|\le w_{ij}.
+\]
+Replacing the last term by $H_D(\{s,t\})$ still gives at most $w_{ij}$. Indeed each extra candidate is at most $\max(a_i-1,a_j-1)$. The same numerical bound covers the repetition $s=t$. Thus every term of part 3 is at most the prescribed pair width.
+
+For two positions the maximum $U$ is $w_{ij}$ itself, so all pair widths are exact. Part 1 now gives $U(n)$ at all products and page~\pageref{interaction} gives the reverse inequality.
+\end{proof}
+
+In this construction each marginal can have PAC width, polynomial local cover width and bounded-sample compression width all equal to two. Use the sparse lift, increasing the cutoff with the stage. Before erasure the three widths are one by the sparse covers and the sink argument. Independent erasure raises each by one~\cite{erase}.
+
+\secpage{The same maxima without records}\label{public}
+For a sequence of finite total problems, the index is public and the decoder has boundedly many states but no sample records. One predictor must cover a whole concept. The least list width $W$ equals the least $k$ for which a bounded coloring of the inputs makes each concept use at most $k$ labels per color~\cite{cover}. The alphabet is fixed and finite.
+
+\begin{proof}[Public-index assertion in Theorem~\ref{top}]
+Use the same downsets as on page~\pageref{attainment}. At stage $N$ take the first $N$ diagrams, including all singletons, on disjoint tracks. Extend each word by zero on the other tracks and take the union $D$. This adds no positive pairs across components.
+
+For each ordered pair of tracks $s,t$, including equal tracks, and every subset $A$ of the \emph{pair alphabet}, allocate one small palette system from page~\pageref{construction}. Use the bit $\mathbf1_A(\omega_s,\omega_t)$ of a mark $\omega\in D$. In each track use inputs with one entry per incident slot, including two slots at a loop. A concept chooses one track of its type and a prescribed pair in each incident slot. For each $\omega$ positive there, at the point given by the bits of $\omega$ put its track label. Give every other point of the type label zero. The loop tests distinguish different labels, so this is well-defined.
+
+For two queries use the vector of their small colors on their ordered pair of tracks. Its length is bounded by the size of the two alphabets alone through the number of subsets. It need not encode the track names. For fixed concepts all positive-positive outcomes use their two chosen tracks. Apply page~\pageref{cuts} to marks projected to this pair alphabet, since every common cut of that alphabet was tested. The axes and the origin have the same bounds as in part 3 of Proposition~\ref{stage}. Thus the pair bound is uniform even as the number of tracks grows.
+
+To force any included diagram, color the product with one input per track by $N$ colors, ignoring unused tracks. Order the systems and take their parameters to be $N$ raised to the product of the sizes of all earlier slot domains. Choose the pairs in reverse order using the diagonal property on vectors over earlier slots. The whole product of diagonal choices is then monochromatic. All marks use such choices. At a track with a zero letter the loop separates that point from all positive letters of the concept. Thus one color sees every word of the diagram. Each diagram persists for all sufficiently large $N$, proving the claim.
+\end{proof}
+
+\secpage{A loss of four on four positions}\label{four}
+The upper bound in Theorem~\ref{maxerase} is sometimes strictly smaller than the sum over subsets. Consider two types with ordinary profile
+\[
+                        b(n_1,n_2)=2^{\max(n_1,n_2)} .
+\]
+This is feasible. At each product use all binary words on the more frequent type and a fixed letter on the other. The projections pass the test for $b$.
+
+Take two positions of each type, named $A,C$ and $B,D$. Adding the bounds for all supports gives
+\[
+          1+4\cdot2+(2\cdot4+4\cdot2)+4\cdot4+4=45.
+\]
+We claim the sharp maximum is instead $41$.
+
+\head{Encoding a shifted diagram by arrows.}
+Shift its positive layers as on page~\pageref{interaction}. A positive letter is one or two. On a cross-type pair, the positive layer has size at most two. It cannot permit both positions to use two, even in separate words, since this would force $11,12,21$. Direct the pair from the position allowed to vary to the other, choosing arbitrarily if neither varies.
+
+For a support $S$, write $J(S)$ for the vertices in $S$ that beat every vertex of a different type in $S$. Only these may vary. They belong to at most one type. Conversely the layer containing every choice of ones and twos on $J(S)$ and just ones on the rest gives a valid diagram when used on all $S$. Indeed a winning vertex stays winning if other vertices are removed. Every layer meets its cap.
+
+It follows that the answer is the largest of
+\[
+                       \sum_{S\subseteq\{A,B,C,D\}}2^{|J(S)|}
+\]
+over orientations of the four cross-type edges. If all point from the first type to the second, supports meeting the first type contribute $(3^2-1)2^2$ and the remaining supports give $3^2$, totaling $41$. The general argument on page~\pageref{groups} proves optimality. A direct enumeration of the sixteen orientations gives just the values $34,37,41$.
+
+The distinct maxima for the separate triples are incompatible. A triple with two positions of one type wants that type to win, and the same edge occurs with the opposite preference in another triple.
+
+\secpage{The factor lost by adding can be unbounded}\label{groups}
+Use $k$ types with $b(n)=2^{\max_i n_i}$, again feasible, and $t$ occurrences of each. The orientation argument on page~\pageref{four} now uses the complete $k$-partite graph with parts of size $t$. Write $d_v$ for outdegree and $N(A)$ for the common out-neighbors of a nonempty set $A$ in one part.
+\begin{theorem}\label{groupmax}
+For $n=(t,\ldots,t)$ with $t,k\ge1$ the maximum erased width is
+\[
+        E_b(n)=2^{kt}+(3^t-2^t)\sum_{j=0}^{k-1}2^{jt}.
+\]
+For each fixed $k$ the ratio $\sum_{S}b(n(S))/E_b(n)$ tends to $k$ as $t\to\infty$.
+\end{theorem}
+\begin{proof}
+Count pairs $S,A$ with $A\subseteq J(S)$. Empty $A$ gives $2^{kt}$. For nonempty $A$ in one part, select any other vertices of that part and any subset of $N(A)$. The contribution is
+\[
+       2^{t-|A|}2^{|N(A)|}\le
+                    \frac{2^{t-|A|}}{|A|}\sum_{v\in A}2^{d_v}.
+\]
+Summing by symmetry gives at most $(3^t-2^t)\sum_v 2^{d_v}/t$ in addition to the empty term.
+
+Order the parts and direct every edge from earlier to later. The resulting outdegrees majorize those of every orientation. Indeed for any $h$ vertices their degree sum is $h(k-1)t$ less the number of internal edges and the number of incoming edges from outside. Internal edges are minimized by filling whole parts and then at most one partial part, since this maximizes the sum of squares of the part counts. The first $h$ vertices of the ordered construction achieve both minima. Total outdegree is fixed. Convexity now bounds the sum of powers of two by that of the ordered construction. Equality holds in the common-neighbor estimate there, proving the formula.
+
+For the ratio, adding $2^{|S\cap V_i|}$ over all parts $V_i$ and supports gives $k3^t2^{(k-1)t}$. Replacing the sum on each support by the maximum loses at most the sum of pairwise minima. Each pair costs at most $(1+\sqrt2)^{2t}2^{(k-2)t}$ by the geometric mean. Since $(1+\sqrt2)^2<6$, this is negligible for fixed $k$. The displayed formula is asymptotic to $3^t2^{(k-1)t}$.
+\end{proof}
+
+\secpage{Rigidity at a square of seven}\label{rigid}
+For one type of width three write $w_r$ for the width of its $r$th power. In the following upper bounds one may use arbitrary list compression or the public-index model.
+
+\begin{corollary}
+If $w_2=7$, then $w_r\le2^{r+1}-1$. If $w_2=8$, then $w_r\le(r+2)2^{r-1}$. Each bound is attained at every power by one class in Theorem~\ref{top}. At seven, equality is forced in the public-index model and for independent erasures.
+\end{corollary}
+\begin{proof}
+Shift a word witness for the upper bound down on $0,1,2$. When $w_2=7$ every pair projection is contained in a downset of size seven in the three by three square. Its row lengths are $3,3,1$ or $3,2,2$. Direct the pair from $i$ to $j$ if letter two in $j$ requires zero in $i$, choosing one valid direction.
+
+There are at most $2^r$ words without two. Each other word has exactly one two, at the position that beats all others in its nonzero support. Each nonempty support has at most one such winner. This gives another $2^r-1$ words. A transitive tournament realizes this count by allowing a two at the first positive position and ones at the remaining positive positions, in addition to all binary words.
+
+When $w_2=8$ every pair forbids $22$. All words with at most one two attain the bound $2^r+r2^{r-1}$. Theorem~\ref{top} turns both word counts into simultaneous examples.
+
+For the public-index model the general power lower bound of~\cite{cover} at marginal width three is $1+2(2^r-1)$. For erasures, marginal width three means that the ordinary width is two. The repetition bound of~\cite[p.\ 8]{erase} again gives $1+2(2^r-1)$. These prove rigidity.
+\end{proof}
+
+The direction of an edge records a constraint that applies whenever the losing position carries the letter two. The choice of an initial ordering realizes the maximum independently of the size of the support. For arbitrary total finite-alphabet compression the upper bound is sharp, but we have not proved rigidity at seven in that model.
+\secpage{Extremal profiles for binary ordinary words}\label{binary}
+Consider a partial class with ordinary compression widths $b_1=2$ and $b_2\le3$. Its powers satisfy~\cite[p.\ 3]{powers}
+\[
+      b_r=1+\min(r,M),\qquad M\in\{1,2,\ldots,\infty\}.
+\]
+Write $e_r$ for its erased widths. These bounds are simultaneous over $r$ for fixed $M$, and one class attains each endpoint profile.
+\[
+ \boxed{\quad 2^r+\sum_{j=1}^m(2^r-2^{r-t_j})
+ \ \le\ e_r\ \le\
+              \sum_{s=0}^r\binom rs\big(1+\min(s,M)\big).\quad}
+\]
+Here $m=\min(r,M)$, and the positive integers $t_j$ sum to $r$ and differ by at most one.
+
+\begin{proof}
+For the upper bound, use the layers in Theorem~\ref{maxerase}. On support $S$ allow the all-one positive vector and one additional word for each of the first $\min(|S|,M)$ positions of $S$, changing just that position to two. Removing other positions preserves eligibility, so the layers are compatible. This proves equality for the upper endpoint.
+
+For the lower bound apply the repetition theorem of~\cite[pp.\ 4--8]{erase} at $m$. Its ordinary witness has $m+1$ words and all pair projections of size at most three. After shifting to a binary downset it consists of the empty support and all singletons. Its projections before shifting therefore have at least $1+|T|$ words on $T$. Assigning $t_j$ occurrences to position $j$ gives the left side since exactly $2^r-2^{r-t_j}$ subsets use position $j$.
+
+Conversely, use the positive diagrams of all binary words of weight at most one on $s$ positions, for $1\le s\le M$, in the exact repetition construction of~\cite[Theorem 4]{erase}. Its erased width is the largest of the same expressions over assignments. Assign all occurrences and use as many positions as possible. Splitting a group cannot decrease the count. Balancing the positive group sizes minimizes the sum of $2^{-t_j}$, giving equality.
+\end{proof}
+
+At $M=2$ the endpoints through power five are $(3,3),(8,8),(18,19),(40,42),(84,89)$. The theorem specifies the two extrema, without asserting that all profiles between them occur.
+\secpage{A missing number at the fourth power}\label{fourth}
+\begin{theorem}
+For independently erased classes with $e_1=3$ and $e_2=8$, the possible values of $e_3$ are $18,19,20$. The possible values of $e_4$ are
+\[
+                        40,\ 41,\ 42,\ 44,\ 45,\ 46,\ 47,\ 48.
+\]
+\end{theorem}
+\begin{proof}
+Here $b_1=2$ and $b_2=3$. The sum bound forces $b_2\ge3$, and $b_2=4$ would give $e_2\ge9$ by the repetition bound of~\cite{erase}. Thus $M\ge2$ in the preceding formula. It gives the three values at power three by taking the two endpoints for $M=2$ and the common value for $M\ge3$. At power four it gives the intervals $[40,42]$ for $M=2$, $[44,47]$ for $M=3$ and just $48$ for $M\ge4$.
+
+For the interior examples use one diagram on four tracks in Proposition~\ref{stage}. On support $S$ take all ones and permit a single two at any position in $J(S)\subseteq S$, with zeros outside. We will maintain $J(S)\cap T\subseteq J(T)$ whenever $T\subseteq S$, so $C_D(S)=1+|J(S)|$. The erased upper scheme of page~\pageref{assembly} gives
+\[
+                  e_4\le\max_{\phi:[4]\to[4]}
+                      \sum_{S\subseteq[4]} H_D(\phi(S)).
+\]
+Indeed use all pair tables at the selected stage and test the positions of each positive support separately. Solved positions add at most one positive choice. Assign them arbitrary tracks in $\phi$, which cannot decrease $H_D$. The same bound works with no cycle. The lower bound is $|D|$ by part 1.
+
+Start with the first $\min(|S|,M)$ positions of $S$. For $M=2$ delete position four from $J(\{3,4\})$. This preserves the restriction rule and leaves the counts nondecreasing. Each permutation costs $41$. A noninjective map loses at least one unit from the upper bound $42$ at a repeated pair. For $M=3$ delete position four on any one or two of the triples containing it. The rule and monotonicity again persist. Permutations cost $46$ or $45$. A noninjective map costs at most $44$ by the allocation formula for at most three tracks.
+
+In both cases the ordinary singleton and pair upper bounds are two and three. The diagram forces the erased marginal and pair widths by projection onto a pair retaining the two choices of a single two. This yields eight words. Part 3 gives the reverse inequality.
+\end{proof}
+\secpage{Scope, checks and sources}\label{refs}
+\head{Which pair widths are covered?}
+The threshold in Theorem~\ref{top} is the exact minimum for the public-index model when the marginal difficulties diverge together. For ordinary compression on total finite alphabets the theorem is sufficient for the maximum construction. At width three and PAC width two it leaves the square of width six unresolved. A pair of different classes of these widths can have product width six~\cite{erase}.
+
+\head{Two separate optimizations.}
+The maximum $U(n)$ uses only marginal and pair information. In $E_b(n)$ we instead specify every compression width before independent erasure. That formula uses one finite diagram per multiplicity with consistent positive projections. The same classes attain the maxima at all multiplicities. These theorems do not assert that every admissible intermediate profile has been classified.
+
+\head{Proof status.}
+The binary-partition argument is formalized in \texttt{lean/SharedCuts.lean}. Its theorem \texttt{ds.shared\_cuts} assumes functional determination in one direction on each pair of bit columns. This is equivalent to at most two bit pairs. It concludes that all varying marks agree and that the visible letters on those positions distinguish the words. A separate Lean 3.51.1 checker replayed 138 declarations. The constructions and optimization arguments have written proofs.
+
+The program \texttt{search/positive\_supports.py} checked 66,062 nonempty mark relations on up to four marks, 33,866 ternary orientation bounds through six positions, 5,722 multipartite orientations and 227,239 allocations in the binary endpoint formula. It also checked 2,816 maps of the four positions to the four tracks. No argument depends on a numerical solver.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{axis} \emph{All product widths for list compression}. Companion paper, \texttt{compression\_by\_diagonals.pdf}. Includes the finite diagonal lemma, the ordered host construction adapted from Wang and its references.
+\bibitem{cover} \emph{Uniform list covers of finite classes at a common index}. Companion paper, \texttt{finite\_covers.pdf}.
+\bibitem{erase} \emph{Product widths for total classes on finite alphabets}. Companion paper, \texttt{finite\_label\_compression.pdf}.
+\bibitem{powers} \emph{Powers of a compression class and the information in pair widths}. Companion paper, \texttt{compression\_powers.pdf}. Includes the pair optimization for arbitrary alphabets and the binary profile.
+\bibitem{wang} M.~Wang. \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. Preprint, December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

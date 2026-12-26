@@ -1,0 +1,20 @@
+\secpage{Unions of errors and the upper bounds}\label{general}
+On any shattered list of $m$ labeled product inputs the all-correct pattern supplies one reference function in each factor. At a given position the joint prediction is incorrect exactly when some factor is incorrect. Thus every subset of $[m]$ is a union of one error pattern per factor. Conversely, realizing all subsets in this way proves shattering. The labeled product inputs are then necessarily distinct.
+
+\head{Counting.}
+If the marginal graph dimensions are at most $d$ and $m\ge d$, the Sauer bound gives
+\[
+               2^m\le\bigg(\sum_{j=0}^d\binom mj\bigg)^r
+                    \le (em/d)^{rd}.
+\]
+For clarity, the first bound on each trace follows by deleting its last input. The number of traces is the size of the projected family plus the number with both extensions. The latter family has VC dimension at most $d-1$. Induction gives the binomial sum. Weighting its terms by $(d/m)^{j-d}\ge1$ gives the last bound.
+
+Writing $x=m/(rd)$ gives $x\le\log r+\log x+\log e$. First this gives $x=O(\log r)$, then $x\le\log r+\log\log r+O(1)$. This proves all required universal upper bounds.
+
+\head{Bounded width.}
+For each position assign its singleton error pattern to a factor that makes this error. The events for positions assigned to the same factor are pairwise incomparable, since either can occur without the other. By laminarity they are disjoint, giving $m\le wr$. The same argument applies to a union of patterns restricted to any selected events of width at most $w$ per factor, treating all other entries as always correct.
+
+If no two distinct functions agree anywhere, a factor departing from the reference errs everywhere, so $G_r=1$. If two distinct functions agree somewhere, use the agreement input as an anchor. One disagreement at a private position per factor gives $G_r\ge r$.
+
+\head{The limit.}
+In any shattered list, require the first position to be correct. The remaining $G_r-1$ positions can realize every pattern with the first as an anchor. Using these anchored lists in two groups of factors gives $G_{r+s}-1\ge (G_r-1)+(G_s-1)$. For bounded width the limit of $(G_r-1)/r$ equals its supremum, by taking many copies of any fixed group and ignoring leftover factors.

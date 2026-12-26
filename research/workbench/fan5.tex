@@ -1,0 +1,25 @@
+\secpage{From the graph to dimensions}\label{class}
+We recall the class $H(G)$ of~\cite[pages 2--6]{four}. For every edge of $G$ use two inputs, its tag and its slot. Add a color input and a constant input. A blank row has a vertex color and zeros at all ordinary inputs. An occupied row uses one edge $i=vw$ and has zeros on all other pairs. Its nonblank pair and color use the following table, with a different red $R_i$ per edge.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Tag & Slot & Color\\\midrule
+$a$ & $0,1$ & $R_i,v$\\
+$b$ & $0,2$ & $R_i,w$\\
+$c$ & $1,3$ & $R_i,w$\\
+$d$ & $2,3$ & $R_i,v$\\
+$e$ & $1,2$ & $v,w$\\
+$f$ & $1,3$ & $v,w$\\\bottomrule
+\end{tabular}
+\end{center}
+For each tag the slot and color choices are independent. There are $24|E|+|V|$ functions and $2|E|+2$ inputs. With at least one edge the marginal and square dimensions are two and four~\cite[Lemma 3 and page 2]{four}. Write $H_{k,t}=H(G_{k,t})$.
+
+\head{Lower bound.}
+For a subgraph on $q$ vertices with $M$ edges use $l=M+q-1$ copies, align the $M$ pairs across all copies and give each copy a private color position with constants elsewhere. Assign a different owner to each pair. The $q-1$ unused factors are blank at distinct vertex colors. Keep all assignments and legal rows of this form.
+
+Each slot and every color can move. A tag has a move except at a zero slot with vertex color. There the pair can be transferred to a spare at the owner's color, or at the other endpoint if that color was missing. The owner becomes blank, preserving the distinct spare colors. Only the joint tag changes. Thus
+\[
+                          P_l\ge 3l-2(q-1).
+\]
+Groups can be combined with constants on the inputs of other groups. Each additional factor on its own contributes two positions. This is the construction of~\cite[page 3]{four}.
+

@@ -1,0 +1,16 @@
+\secpage{A forced exchange}\label{exchange}
+\begin{lemma}\label{switch}
+Let an isolated occupied actor $i$ have just one contact within its triple, coming from a blank actor $j$. The pair of $j$ giving that contact uses the same \emph{unordered} pair of positions as the pair of $i$. The blank actor $j$ is private.
+
+For either vertex color of the pair of $i$, we can reach a row with $i$ blank in that color and $j$ occupying the corresponding pair at its unchanged color. The other actors remain fixed. The same two minima $b,b_o$ hold.
+\end{lemma}
+\begin{proof}
+Write $p,q,c$ for the tag, slot and color of $i$. Let $x$ be the contact from $j$. Freeze every actor except $i,j$ and retain all their entries outside this triple. Moves in the triple survive since none of the frozen actors can move there at its fixed row.
+
+While $i$ is occupied, $j$ must remain blank by minimality of $b$. Both color choices and both slot choices of a local edge are forced by the corresponding moves. At a nonroot endpoint the tag cannot be erased since that would also change the slot. Thus at such an endpoint there must be a different local edge in the same color. Red must occur, since otherwise only $e,f$ in the table on page~\pageref{class} would be possible and they fail at 2 and 3. In red, the path $0,1,3,2,0$ forces all four local edges by the slot moves and the tag moves at its internal vertices. This forces both $a$ at the blue root and $b$ at the green root.
+
+Choose the requested root. At that row the tag $p$ must move. The only possible change by $i$ is to become blank, retaining its color. If $j$ activates in this move, its contact is $p$. If $j$ stays blank, a move at $q$ immediately afterwards must activate $j$ there. Indeed $i$ is blank and its slot cannot be the site of an activation. The color of $j$ stays fixed in either case.
+
+The number of blanks has returned to its minimum. The positions $p,q$ have to be covered again. Only the newly occupied pair of $j$ can cover them. Thus its positions are exactly $p,q$, possibly in reverse order. Every position has its original support multiplicity. Since the new blank $i$ has a private color position, minimality of $b_o$ shows that $j$ was private too.
+\end{proof}
+

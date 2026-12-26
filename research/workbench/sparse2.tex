@@ -1,0 +1,23 @@
+\secpage{Realizing the growth formulas exactly}
+Let the rows of an $h\times s$ matrix $A=(a_{ij})$ be vectors of positive integers. Put $q_j=\max_i a_{ij}$. For a vector $r$ of nonnegative integers let $H^r$ denote the product with $r_j$ copies of $H_j$, on the Cartesian product of their domains, with tuple labels. A tuple is defined exactly when every coordinate is defined.
+
+\begin{theorem}\label{general}
+There exist countable partial classes $H_1,\ldots,H_s$, each on a countable domain with $q_j$ labels, for which simultaneously for every $r\ne0$,
+\[
+                  \boxed{\quad B(H^r)=\max_{1\le i\le h}
+                       \prod_{j=1}^s a_{ij}^{\,r_j}.\quad}
+\]
+Every factor satisfies $C_{H_j}(n)=1+(q_j-1)n+o(n)$ and has Natarajan dimension one if $q_j\ge2$, zero otherwise. For each fixed product, $C_{H^r}(n)=O_r((n+1)^{\sum_j r_j})$.
+\end{theorem}
+
+Applying the theorem to any prescribed set of rows will finish the proof of Theorem~\ref{rates}. Taking $s=h=1$ gives Theorem~\ref{simple}. For a two-column example take $a,b\ge2$ and $1\le u\le a$, $1\le v\le b$. The rows
+\[
+                        (a,1),\quad (1,b),\quad (u,v)
+\]
+give marginal widths $a,b$ and product width $\max\{a,b,uv\}$. In particular both endpoints $\max\{a,b\}$ and $ab$ are possible with linear single-label covers on both margins. The same classes realize all mixed powers with widths $\max\{a^p,b^t,u^pv^t\}$ at multiplicities $p,t$.
+
+\head{Relation to the product question.}
+Hanneke, Moran and Waknine ask about compression width under independent products~\cite[Appendix C, Question 6]{list}. Wang gives both endpoints, a profile formula for local list covers, and a necessary condition for independent binary factors of width two to have joint width three~\cite[Theorems 5.2, 5.3 and C.6]{wang}. Such a product would yield a binary partial class with $P=1$ and $B=2$. Theorem~\ref{simple} supplies a class with precisely that separation. The two-column construction above produces only two and four for binary factors. A different construction in the companion draft \texttt{width\_three.pdf} realizes three and all other intermediate widths.
+
+\head{Proof outline.}
+A finite obstruction at each stage defeats all decoders up to a specified budget. Every small restriction is easy by a directed graph argument. We lift the finite obstruction to a larger set and select comparatively few copies. On each small set, only a controlled number of the selected copies have a large intersection. For larger sets a universal cover suffices. A pair of training inputs in a difficult sample can communicate a choice of concepts in earlier finite stages.

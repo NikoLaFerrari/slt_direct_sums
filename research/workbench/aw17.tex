@@ -1,0 +1,25 @@
+\secpage{Binary powers through the third position}
+For $B(H)=2$, identify a binary word with the set of its twos. A downset becomes a simplicial complex including the empty face. Projection onto positions $S$ gives exactly the faces contained in $S$. Theorem~\ref{main} says that the width at $r$ must be witnessed by a complex on at most $r$ vertices with that many faces whose induced subcomplexes satisfy the bounds at all smaller sizes. Conversely the maximum face counts on sets of at most $r$ vertices from \emph{any} collection of finite complexes give an attainable sequence.
+
+Suppose $b_1=2$ and $b_2=4$. The possibilities at $b_3$ and the largest simultaneous extension for $r\ge3$ are
+\[
+\begin{array}{cll}
+\toprule
+ b_3&\text{permitted complexes}&\text{maximum }b_r\\
+\midrule
+ 4&\text{isolated vertices or a single edge alone}&1+r\\
+ 5&\text{matchings with isolated vertices}&1+r+\lfloor r/2\rfloor\\
+ 6&\text{triangle-free graphs}&1+r+\lfloor r^2/4\rfloor\\
+ 7&\text{all graphs, with no faces of size three}&1+r+\binom r2\\
+ 8&\text{all complexes}&2^r\\
+\bottomrule
+\end{array}
+\]
+To see this, a face of size three already forces eight faces on its vertices. On a triple of active vertices of a graph there are four faces before the edges are counted. The limits on edges in every triple give the displayed restrictions. The graph with only a single edge has four faces. A graph with one vertex or none is allowed throughout. For triangle-free graphs the upper bound follows by summing $d(x)+d(y)\le r$ on edges and using Cauchy--Schwarz. The complete balanced bipartite graph attains it.
+
+\head{Exact sequences when $b_3\le5$.}
+A matching on $t$ vertices including isolated vertices, with $e$ edges, contributes
+\[
+                         1+\min(r,t)+\min(\lfloor r/2\rfloor,e).
+\]
+Choose as many whole edges as possible and then fill unused positions. The possible profiles in these cases are precisely the maxima of these expressions over collections of such matchings giving the prescribed initial widths. The $b_2\le3$ case reduces to isolated vertices and gives $1+\min(r,M)$ as in~\cite[Theorem 1]{powers}.

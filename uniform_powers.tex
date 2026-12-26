@@ -1,0 +1,449 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Uniform convergence of powers},
+pdfsubject={Question 2. Rates with a prescribed star number}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Uniform convergence of powers}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Uniform convergence of powers\\[2pt]and the star number\par}
+\vspace{4mm}
+\newcommand{\GD}{\operatorname{Gdim}}
+\newcommand{\VC}{\operatorname{VC}}
+\newcommand{\st}{\mathfrak s}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Fam}{\mathcal A}
+\newcommand{\vp}{\mathcal V}
+
+Question 2 of Hanneke, Moran and Waknine~\cite{colt} asks how the expected uniform deviation of a class $C$ changes under $r$ simultaneous tasks. Write $U_n=U_n(C)$ for the worst expected deviation at sample size $n$. We give a rate in terms of just two values of the single-task curve when the output labels are binary.
+
+\begin{theorem}\label{top}
+Let $C$ be binary with finite graph dimension $d$. For $\Delta=(1-U_1)^{-1}$, with $\Delta=\infty$ at $U_1=1$, define
+\[
+  L_r=\begin{cases}
+           1& U_1=1/2,\\
+           r\log_2(2+\min\{r,\Delta\})&U_1>1/2 .
+       \end{cases}
+\]
+Uniformly in $n,r\ge1$,
+\[
+              \boxed{\quad U_n(C^{\otimes r})
+                   \asymp_d \min\{1,\sqrt{L_r}\,U_n\}.\quad}
+\]
+The two comparison constants may depend only on $d$.
+\end{theorem}
+
+For a fixed binary class this distinguishes three regimes prior to saturation. A value $U_1=1/2$ gives no increase in order. A value strictly between $1/2$ and one gives growth by $\sqrt r$ as $r$ increases. A value of one gives growth by $\sqrt{r\log r}$ for large $r$.
+
+For general labels the star number supplies the corresponding parameter. We give bounds with absolute constants and determine the upper and lower extrema of the graph dimension of powers at prescribed dimension and star number, through their logarithmic terms. The latter results also concern the graph case of Question 6. The rate statements are separate from exact equality to one, treated in~\cite{sat}.
+
+\secpage{The two extremal rates with arbitrary labels}\label{extrema}
+
+For $C\subseteq Y^X$ let $d=\GD(C)$ and $s=\st(C)$, where the star number counts the maximum number of inputs on which the class realizes a reference labeling and all single errors relative to it. Use $s=\infty$ when unbounded. For arbitrary labels we use disagreements with one reference, extending the binary star definition~\cite{hy}. Write $G_r=\GD(C^{\otimes r})$.
+
+All logs are base two unless written $\ln$. Take $1\le d\le s$, $d$ finite, and put
+\[
+       B=\max\{d,\log\min(r,s)\},\qquad z=\min(r,s/d),\qquad
+       L(z)=\log(2+z)+\log\log(2+z).
+\]
+Call a class \emph{nontrivial for powers} if two distinct hypotheses agree somewhere. If no such pair exists and $d\ge1$, every two distinct functions disagree everywhere, so $G_r=1$ for every $r$.
+
+\begin{theorem}\label{bounds}
+Over classes nontrivial for powers with prescribed $d,s$,
+\[
+ \boxed{\begin{aligned}
+           \min G_r &= r\big(B+O(1)\big),\\
+           \max G_r &= rd\big(L(z)+O(1)\big).
+ \end{aligned}}
+\]
+The error constants are absolute. For each $(d,s)$ a fixed binary class attains the first estimate at every power, and a second fixed binary class attains the other estimate. In particular with absolute comparison constants,
+\[
+               \min G_r\asymp rB,\qquad
+               \max G_r\asymp rd\log(2+z).
+\]
+\end{theorem}
+
+Thus when $s$ is finite, increasing $r$ eventually stops increasing the ratio $G_r/r$ in order. For fixed $C$ the ratio then has a limit. When $s$ is infinite and $d$ is fixed, every such class has $G_r\asymp_d r\log(2+r)$.
+
+Wang~\cite[Theorem 4.1]{wang} gives the worst rate at fixed $d$ without the star constraint. The second term at unrestricted $s$ and a finer classification at $d=1$ appear in~\cite{graph}. The present estimates are uniform as $r,d,s$ vary together.
+\secpage{What graph dimension measures}\label{graph}
+
+The graph dimension $\GD(C)$ is the VC dimension of the loss indicators
+\[
+            \ell_f(x,y)={\bf1}\{f(x)\ne y\},\qquad f\in C .
+\]
+This equals the usual VC dimension for binary classes. We use nonempty classes of total functions on nonempty domains. A product predicts the tuple of labels given by one function in each factor at its respective input. Its loss is one if any entry is wrong.
+
+On any shattered list of $m$ product observations, each factor $j$ has a family $\Fam_j$ of subsets of $[m]$ specifying its possible error positions. Each family contains the empty set since some product hypothesis is correct on the whole list. Each has VC dimension at most $d$. Every subset of $[m]$ is a union of one member from each family. Conversely these union representations give graph shattering. Repeated marginal inputs are allowed, with their consistent reference labels.
+
+\head{Elementary bounds.}
+The reference and all single errors on $d$ shattered positions give $s\ge d$. On a product list assign each singleton error to a factor that makes it. For each factor the assigned positions form a star. Thus
+\[
+                            G_r\le\st(C^{\otimes r})\le rs .
+\]
+If two functions agree at one input and differ at a second, use a private position per factor, querying the disagreement input there and the agreement input everywhere else. This proves $G_r\ge r$ for classes nontrivial for powers.
+
+Fix the first position of a shattered list to be correct. The remaining list has one fewer position, and the fixed input can now serve as a constant reference on this restricted class. Use copies of that list on disjoint groups of $t$ factors, filling all positions outside a group's list with its fixed input. Leftover factors can use fixed correct predictions. This gives
+\[
+                    G_r\ge\lfloor r/t\rfloor(G_t-1)
+                              \qquad(1\le t\le r).
+\]
+In particular $G_r\ge r(d-1)$. For finite $s$, the limit inferior of $G_r/r$ is at least $(G_t-1)/t$ for every fixed $t$. The limit superior is at most the supremum of those quantities, by applying the definition of the supremum at $t=r$. Hence $G_r/r$ converges to $\sup_{t\ge1}(G_t-1)/t$.
+\secpage{Uniform convergence at a specified dimension}\label{vc}
+
+For a law $P$ on labeled observations let $P_n$ be its empirical law on $n$ independent observations. We use
+\[
+                    U_n(C)=\sup_P\EE \sup_{f\in C}
+                              |P_n\ell_f-P\ell_f|.
+\]
+All laws on the joint labeled space are allowed for a product. The statements hold for the supremum over finite laws, and for ordinary measurable suprema and product integrals by the finite-law reduction in~\cite[Lemma 2]{sat}. In particular countable discrete spaces suffice throughout the examples.
+
+The usual VC comparison~\cite{list,wang} for $d\ge1$ is
+\begin{equation}\label{classical}
+                U_n(C)\asymp \min\{1,\sqrt{d/n}\}
+\end{equation}
+with absolute constants. We include the argument to specify the expectation and the saturation convention.
+
+\head{Lower bound.}
+For $d\ge2$ put the uniform law on $d$ shattered labeled points. The supremum over indicators is the total variation distance. If $n\le d$ the expected mass of unseen points is $(1-1/d)^n\ge1/4$. For $n\ge d$ let $N$ be the count at one point and $\sigma^2=n(1-1/d)/d\ge1/2$. For $W=N-n/d$, expanding the fourth power as a sum over independent centered bounded variables gives
+\[
+                  \EE W^4\le\sigma^2+3\sigma^4\le5\sigma^4 .
+\]
+By H\"older, $\EE|W|\ge(\EE W^2)^{3/2}/(\EE W^4)^{1/2}\ge\sigma/\sqrt5$. Summing the expected absolute deviations over $d$ cells and dividing by $2n$ proves the bound.
+
+For $d=1$ choose two labeled observations on which one fixed function has losses zero and one. Give them equal mass and use the same moment calculation. For $n=1$ the absolute deviation of that function is $1/2$. This argument also applies to a single function with at least two labels. If there is only one possible label then every loss is zero.
+
+\secpage{A short proof of the VC upper bound}\label{chain}
+
+It suffices to work on finite support. Compare the empirical law to an independent second empirical law of the same size, taking the conditional mean of the second first. Randomly exchanging the members of each observation pair preserves their law. Splitting the difference of the two empirical sums by the triangle inequality gives
+\[
+                U_n(C)\le2\sup_P\EE\sup_{f\in C}
+                    \left|\frac1n\sum_{i=1}^n\varepsilon_i\ell_f(Z_i)\right|
+\]
+where $\varepsilon_i$ are independent uniform signs, also independent of the observations.
+
+Fix the observations and let $V\subseteq\{0,1\}^n$ be the loss vectors, with norm $\|v\|^2=n^{-1}\sum_i v_i^2$. A maximal collection separated by more than $\eta\in(0,1]$ in this norm is an $\eta$-net. Its size $M$ satisfies
+\[
+                           \ln M\le C_0 d\ln(2/\eta).
+\]
+Indeed if $M\ge2$ take $k=\lceil 3\eta^{-2}\ln M\rceil$ independent uniform coordinate samples. Each pair remains indistinguishable with probability at most $\exp(-k\eta^2)$, so some list of samples distinguishes all pairs. The Sauer bound gives $M\le2^d$ if $k\le d$, otherwise $M\le(ek/d)^d$. In the latter case $u=(\ln M)/d$ satisfies $u\le \ln(5eu/\eta^2)$, implying the claim since $\ln u\le u/2$.
+
+Use such nets at radii $2^{-j}$ for $j\ge0$, beginning with a singleton. Approximate each vector by a net point at each level, ending with exact equality at a large finite level. Successive approximations differ by norm at most $3\cdot2^{-j}$ at level $j\ge1$. For any $K$ vectors of norms at most $R$, the expected maximum absolute signed average is at most $R\sqrt{2\ln(2K)/n}$. This follows by bounding the exponential moment using $\cosh x\le e^{x^2/2}$ and optimizing.
+
+Sum this estimate for the initial vector and the successive differences. There are at most the products of the two adjacent net sizes to consider. Since $\sum_{j\ge1}2^{-j}\sqrt{j+1}<\infty$, the bound is $O(\sqrt{d/n})$. The trivial bound one completes~\eqref{classical}.
+
+\secpage{How to read the star number from one example}\label{one}
+
+Let $\kappa$ be the greatest length of a list of labeled observations on which each position can be isolated individually, either as the only success or as the only error. The choice of side may depend on the position. As shown in~\cite[pp.\ 14 and 17]{sat},
+\[
+                \frac1{2\kappa}\le1-U_1\le\frac1\kappa .
+\]
+Indeed, for each observation choose a side containing it of minimum mass under a finite law. The expected minimum mass, infimized over laws, equals $1-U_1$. On $M$ independent draws join any two indices when one observation lies in the side of the other. The graph has independence number at most $\kappa$, hence at least $(M^2/\kappa-M)/2$ edges by the random ordering bound. Its expected edge count is at most $M(M-1)$ times the expected minimum mass. Taking $M\to\infty$ gives the left side. For the right side take the uniform distribution on an isolatable list.
+
+\head{Binary labels.}
+The positions isolated as errors number at most $s+1$, since discarding one such position supplies a reference on the rest. The same holds for those isolated as successes by reversing the two labels. Since $\kappa\ge s$, we obtain
+\[
+                        s\le\Delta\le4(s+1).
+\]
+In particular $U_1=1$ exactly at infinite star number.
+
+If no two distinct hypotheses agree anywhere, the class consists of one function or a complementary pair. The deviations reduce to that of a single event and $U_1=1/2$. Conversely two distinct functions agreeing somewhere can give the three loss vectors $(0,0),(1,0),(0,1)$ at suitable labeled observations. Give these vectors probabilities $2/7,2/7,3/7$. The two error probabilities are $2/7,3/7$. The expected larger absolute deviation of the two is
+\[
+                 \frac27\frac37+\frac27\frac57+\frac37\frac47
+                       =\frac47>\frac12 .
+\]
+This detects the exceptional case from the same observation of the curve.
+
+\secpage{How a finite star number limits growth}\label{upper}
+
+Take a shattered list of $m$ product observations with error families $\Fam_j$. Choose a random subset $J$ of positions by independent inclusion with probability $\delta\in(0,1)$. Require every position of $J$ to be correct. The positions still available to the $j$th factor for errors are
+\[
+                  V_j(J)=\bigcup_{A\in\Fam_j:\ A\cap J=\varnothing} A .
+\]
+
+\begin{lemma}\label{support}
+For every $j$ we have $\EE|V_j(J)|\le s(1-\delta)/\delta$.
+\end{lemma}
+\begin{proof}
+For position $i$ let $E_i$ be the event that some $A\in\Fam_j$ contains $i$ and misses $J\setminus\{i\}$. This event is independent of whether $i\in J$. On $J$, every $i\in J$ satisfying $E_i$ can be isolated as the only error. The all-correct reference is also available. Thus $\delta\sum_i\PP(E_i)\le s$. Meanwhile $\EE|V_j(J)|=(1-\delta)\sum_i\PP(E_i)$.
+\end{proof}
+
+All $2^{m-|J|}$ subsets of the complement of $J$ must still be represented by unions. The surviving members of $\Fam_j$ live on $V_j(J)$ and have VC dimension at most $d$. Taking logarithms of the Sauer bound, then expectations and using concavity, gives
+\begin{align*}
+      (1-\delta)m
+       &\le d\sum_{j=1}^r\EE\log\big(e(1+|V_j(J)|/d)\big)\\
+       &\le rd\log\left(e\left(1+\frac{(1-\delta)s}{\delta d}\right)\right).
+\end{align*}
+For $v=s/d\ge2$ choose $\delta=1/(1+\log v)$. This gives
+\[
+                 m/(rd)\le\log v+\log\log v+O(1).
+\]
+For $v<2$ the singleton bound $m\le rs$ suffices. We will combine this estimate with the unrestricted upper bound on the next page.
+
+\secpage{An elementary comparison for every power}\label{basic}
+
+Without restricting the star number, the Sauer bound on each factor gives, for $m\ge d$,
+\[
+                 2^m\le(em/d)^{rd},\qquad
+                  x=m/(rd)\le \log r+\log x+\log e.
+\]
+Thus $x\le \log r+\log\log r+O(1)$ for $r\ge2$, by first obtaining $x=O(\log(2+r))$ and substituting back. With page~\pageref{upper} this gives
+\[
+                         G_r\le rd\big(L(z)+O(1)\big).
+\]
+
+\head{An elementary lower bound from any star.}
+Use a batch of $t\le s$ factors, $t$ sufficiently large. Put
+\[
+                  g=\lfloor t/2\rfloor,\qquad
+                  h=\lfloor(\log t)/2\rfloor.
+\]
+Take $g$ disjoint groups of $h$ positions each. For every factor and every group choose an independent uniform subset of that group. Use a star with $g+1$ inputs in each factor, repeating the group's input on its chosen subset. Fill all unused positions with the spare input. This factor can produce the chosen subset of any one group, or the empty set.
+
+For a prescribed target subset in each group, we need distinct factors whose chosen subsets match the requests. A failure of Hall's condition means some $k$ groups have together fewer than $k$ available factors. The probability of any such failure for any requests is at most
+\[
+        \sum_{k=1}^g\binom gk \binom t{k-1}2^{hk}
+                               (1-2^{-h})^{k(t-k+1)} .
+\]
+This tends to zero, since the positive factors are at most $t^{3k}$ and the last factor is at most $\exp(-k\sqrt t/2)$. Hence some design works for every target.
+
+Partition $r$ into batches as equal as possible with sizes at most $\min(r,s)$, using $\lceil r/\min(r,s)\rceil$ batches. For large $\min(r,s)$ each batch has at least a third of that size. The spare input keeps a batch correct outside its own positions. For bounded $\min(r,s)$ use the linear bound on page~\pageref{graph}. This proves $G_r\ge c rB$ with an absolute $c>0$.
+
+\secpage{The classwise answer for rates}\label{class}
+
+When two distinct functions agree somewhere and $1\le d<\infty$, the preceding arguments imply, with absolute constants,
+\[
+       c\min\left\{1,\sqrt{\frac{rB}n}\right\}
+    \le U_n(C^{\otimes r})
+    \le C_1\min\left\{1,\sqrt{\frac{rd\log(2+z)}n}\right\}.
+\]
+Thus at fixed $d$,
+\[
+ U_n(C^{\otimes r})\asymp_d
+       \min\big\{1,\sqrt{r\log(2+\min(r,s))}\ U_n(C)\big\}.
+\]
+Here the comparison uses~\eqref{classical} for the marginal class as well. If there are distinct hypotheses but no two agree anywhere, every power has graph dimension one, and $U_n(C^{\otimes r})\asymp U_n(C)$.
+
+\begin{proof}[Proof of Theorem~\ref{top}]
+For binary labels page~\pageref{one} allows replacing $s$ by $\Delta$ in this logarithm, changing the result by only absolute factors. It also distinguishes the no-agreement case. A singleton class on a two-element label space and all its powers have just one loss indicator each, which can have any Bernoulli mean. This gives the remaining case.
+\end{proof}
+
+\head{When only the curve is given.}
+Even without a dimension bound as input, one can take
+\[
+                         D=\sup_{j\ge1} j\,U_j(C)^2.
+\]
+For positive finite graph dimension this determines $d$ up to absolute factors by~\eqref{classical}. In the binary case with $U_1>1/2$, replacing $d$ by $D$ and $s$ by $\Delta$ in the two displayed bounds at the top of the page changes their endpoints by at most absolute factors. The lower and upper estimates need not coincide when $d$ is allowed to grow.
+
+The proof of Theorem~\ref{top} uses neither the construction for the sharp second term nor any computational enumeration. We turn to the more precise extrema of Theorem~\ref{bounds} next.
+\secpage{Why the label-space assumption matters}\label{three}
+
+Consider the ternary comparison class on the positive integers. A function indexed by $t$ gives the relation of $x$ to $t$, one of the symbols $<,=,>$. The observations $(i,=)$ for $1\le i\le m$ can each be isolated as successes. Thus $U_1=1$.
+
+\head{The dimension and star number.}
+Viewed as sets of admissible $t$, success events are initial segments, final segments and singletons. No pair gives all four Venn regions. Two rays in opposite directions are either disjoint or have union the entire parameter set. A singleton cannot meet a set and have a nonempty difference from it. Thus the graph dimension is one.
+
+Relative to a reference $t_0$, every nonempty error event is a left ray below $t_0$, a right ray above it, or the complement of $\{t_0\}$. On one side all rays are nested, and the complement contains all of them. At graph dimension one any two error events permitting singletons in both directions are disjoint, since the reference already supplies the fourth region. Thus the star number is at most two and is two by taking a reference away from the boundary and one query on either side.
+
+It follows that $r\le G_r\le 2r$. In contrast, the binary class consisting of the empty set and all singletons also has dimension one and $U_1=1$, and has $G_r\asymp r\log(2+r)$. The one-example value alone cannot diagnose the logarithmic factor in the ternary setting. This comparison makes no assertion of equality of the two full marginal curves.
+
+\head{The one-sided quantity.}
+For arbitrary labels the star number can instead be read to within constants from the one-observation quantity
+\[
+              V=\sup_P\EE \sup_f\big(P_1\ell_f-P\ell_f\big).
+\]
+In fact $s\le(1-V)^{-1}\le2(s+1)$. To see this use just error sides in the argument on page~\pageref{one}. If no error contains an observation give its chosen side mass one by taking the entire space. Such a choice can participate only in a singleton independent set. This version uses extra information beyond the absolute-deviation curve in Question 2.
+
+\secpage{How many branches suffice?}\label{branches}
+
+We use one construction from the companion paper~\cite[pp.\ 6--14]{graph}. Here a branch of a factor is a set of positions. Distinct branches of that factor are disjoint. A factor can make no errors or act on one branch. We use two rules.
+
+\begin{description}
+\item[One set.] The factor may take the whole branch as its error set.
+\item[Chain.] The factor may take a member of a prescribed nested list of subsets on that branch.
+\end{description}
+
+\begin{lemma}\label{limited}
+For all sufficiently large $t$, each of $t$ factors needs at most $t-1$ branches to realize every subset of
+\[
+                    t(\log t+\beta\log\log t-O(1))
+\]
+positions by unions. Here $\beta=0$ for the one-set rule and $\beta=1$ for the chain rule.
+\end{lemma}
+
+\head{The group construction.}
+We spell out the dependence on the number of branches. In the construction on page 7 of~\cite{graph}, reserve $\lceil t/\log t\rceil$ factors. The main factors use $g=\lceil(\ln t)^{1/4}\rceil$ pools. There are at most $t/g$ groups of positions, and each factor uses at most $\lfloor g/4\rfloor$ branches per group. These positions are disjoint across groups, so there are at most $t/4$ branches per main factor.
+
+The group lemma and the union bound there give one arrangement with the following simultaneous property. Every target can be realized group by group with no factor used twice, except for fewer than $\lceil t/(\log t)^4\rceil$ skipped groups. The used factors make no errors on the skipped groups. Each group has size at most $C_2g\log t$ and the total size is $O(t\log t)$. The estimate for the total length, including both logarithmic terms, is exactly the one in that proof.
+
+The original proof allows every reserved factor to mark any one position. This last feature needs adjustment when the number of branches is bounded. We do this on the next page, leaving the main factors unchanged.
+\secpage{Assigning the reserved factors}\label{reserve}
+
+\begin{proof}[Completion of Lemma~\ref{limited}]
+The number of skipped \emph{positions} for any one target is at most
+\[
+             T=\left\lceil C_2g\log t\right\rceil
+                  \left\lceil t/(\log t)^4\right\rceil
+                         =O\big(t/(\log t)^{11/4}\big).
+\]
+Partition the whole list of positions into $O(\log t)$ pieces of size at most $t-1$. Give each piece $T$ of the reserved factors, disjointly across pieces. This uses $O(t/(\log t)^{7/4})$ factors, within the available number for large $t$. Give each assigned factor one singleton branch per position of its piece. This works under either rule.
+
+After the main choices for a given target, each piece needs at most $T$ corrections. Use distinct reserved factors of that piece for its desired skipped positions. No extra errors are made. This proves the branch bound.
+\end{proof}
+
+\head{The universal lower estimate.}
+For a batch of $t\le s$ copies of any class, one star supplies $t-1$ individual error choices and a spare input. Assign one input per branch of the one-set rule and fill all other positions with the spare. The reference gives no errors. Concatenate batches as on page~\pageref{basic}. The logarithms of the batch sizes differ from $\log\min(r,s)$ by at most an absolute additive constant when this minimum is large. Thus
+\[
+                        G_r\ge r\big(\log\min(r,s)-O(1)\big).
+\]
+With $G_r\ge r(d-1)$ this proves the required lower bound on the minimum in Theorem~\ref{bounds}.
+
+\head{Dependence of the proof.}
+The quantitative input used from~\cite{graph} is the group construction, including its estimates for the probability of failing an individual target. These are analytic estimates for the one-set and chain rules. The separate enumeration there for three factors is immaterial here.
+
+\secpage{Attaining the upper extremum}\label{maximum}
+
+For $k\ge2$ take $k$ disjoint ordered copies of the positive integers, called branches in this construction. Allow the empty set and any finite initial segment of a single branch. Include a constant zero input. The indicators have VC dimension one. Two positions in one branch are nested, and positions in different branches cannot both be positive.
+
+\head{Its exact star number is $k$.}
+The empty reference supplies $k$ disjoint single errors. With a nonempty reference on branch $i$, observed errors at positions in that branch fall into two nested groups, according to whether the reference bit is one or zero. Every other branch contributes at most one possible position to a star, by nesting. If a position with reference one occurs in the star, its error event contains all the error events from other branches. None of those can then appear in the star. Thus the size is at most $\max\{k,2\}=k$. With infinitely many branches use $k=\infty$.
+
+\head{Using the chain rule.}
+Under the empty reference, assign each branch of Lemma~\ref{limited} its own ordered copy. Give each position the index of the first nested set containing it, and query the constant input for unused positions. Choosing an initial segment realizes the entire chain rule. Use batches of size comparable to $\min(r,k)$. Since changing a large argument by a fixed factor changes $L$ by $O(1)$,
+\[
+                     G_r\ge r\big(L(\min(r,k))-O(1)\big).
+\]
+For $k=1$ use one variable bit and a constant input, with $G_r=r$.
+
+For arbitrary $d,s$ take $d$ independent classes on disjoint parts of the domain. For finite $s$ choose the $k$'s to be $\lfloor s/d\rfloor$ or $\lceil s/d\rceil$ with sum $s$. For infinite $s$ take all infinite. VC dimensions add and star numbers add, by projection for the upper bounds and independent choices for the lower bounds. On the power carry out the constructions on all parts independently. This gives
+\[
+                           G_r\ge rd\big(L(z)-O(1)\big)
+\]
+for a single class at every $r$. For fixed finite $s$ finite chains suffice since the batch sizes stay bounded.
+
+\secpage{A class at the lower extremum}\label{minimum}
+
+Take a core of $d$ inputs and $s-d$ additional inputs, interpreted as countably many if $s=\infty$. Allow as positive set either any subset of the core or a single additional input. Include a constant zero input. The VC dimension is $d$, and the empty reference gives a star of size $s$. No larger star is possible. The class has distinct functions agreeing somewhere.
+
+Take a shattered list of $m$ positions for its $r$th power and write $x=m/r$. For finite $s$, counting hypotheses gives
+\[
+                          x\le\log(2^d+s).
+\]
+We prove $x\le\max\{d,\log r\}+O(1)$. This will prove the required upper estimate on the minimum. We may assume $x\ge\max\{d,\log r,2\}$.
+
+\head{Weights.}
+In factor $j$ write $Y_j$ for the positions with reference label one. A core choice has at most $2^d$ possible error patterns. An additional input queried on a nonempty set $P$ of positions gives error pattern
+\[
+                                    Y_j\mathbin{\triangle} P.
+\]
+The sets $P$ are disjoint within this factor. Unqueried additional inputs give the empty-core pattern. Give each core choice weight $x$ and each used additional choice weight $|P|$. We may retain duplicate patterns as separate choices. The sum of weights is at most $x2^d+m=x(2^d+r)$.
+
+For each subset $S\subseteq[m]$ fix a representation as a union and write $b_j$ for the weight of the choice in factor $j$. For a uniform random $S$ these $2^m$ representations are distinct. Bounding the sum of their weight products by the sum over all tuples, and then using Jensen's inequality, gives
+\[
+               m+\EE\sum_{j=1}^r\log b_j
+                    \le r\log\big(x(2^d+r)\big).
+\]
+The point is that small singleton choices have low weight and give little information about the target.
+
+\secpage{How much do small choices tell us?}\label{weight}
+
+Fix an integer $1\le u\le\lfloor\log x\rfloor$. Let
+\[
+                I=\{j:b_j\le2^{-u}x\},\qquad \delta=\EE|I|/r.
+\]
+Every choice indexed by $I$ is an additional input. Their union of errors differs from the known set $\bigcup_{j\in I}Y_j$ on at most $2^{-u}x|I|$ positions. For a fixed $I$ this part of the description therefore has at most $2^{m h(2^{-u}|I|/r)}$ possibilities, with $h$ the binary entropy. Indeed the number of subsets of size at most $pm$, $p\le1/2$, is at most $2^{mh(p)}$ by giving each such set its Bernoulli probability with parameter $p$.
+
+The other factors have at most $2^d+m$ choices each. The entropy of $I$ is at most $r$. Since $I$ is a function of $S$, the entropy identity $H(S)=H(I)+H(S\mid I)$ and concavity give
+\[
+             m\le r+(1-\delta)r\log(2^d+m)+m h(2^{-u}\delta).
+\]
+Here $\log(2^d+m)\le x+\log x+1$. Dividing by $m$ yields
+\[
+              \delta\le (2+\log x)/x+h(2^{-u}\delta).
+\]
+If $\delta>2(2+\log x)/x$, then $\delta/2\le h(2^{-u}\delta)\le
+  2^{-u}\delta\log(e2^u/\delta)$. Hence for every $u$,
+\[
+                     \delta\le2(2+\log x)/x+e2^u2^{-2^{u-1}} .
+\]
+Summing over the indicated range gives an absolute constant. Since
+$\max(0,\log(x/b_j))$ is at most one plus the number of these thresholds met by $j$, the mean log weight per factor is at least $\log x-O(1)$.
+
+The weight inequality on page~\pageref{minimum} now gives $x\le\log(2^d+r)+O(1)$. Together with the finite-$s$ count this proves $x\le B+O(1)$. The elementary bounds on pages~\pageref{graph} and~\pageref{basic} cover small parameters and complete Theorem~\ref{bounds}.
+
+\secpage{How to use the estimates}\label{examples}
+
+\head{A large but finite star number.}
+Take a large integer $s$ with $d=1$. Uniformly for $r\ge s$, the possible graph dimensions of powers range, at their endpoints, from $r(\log s+O(1))$ to
+\[
+                       r(\log s+\log\log s+O(1)).
+\]
+For a single fixed finite $s$ both are linear in $r$. Their coefficients grow with $s$. For binary labels $s$ is visible up to factors in the gap between $U_1$ and one. The logarithm of the reciprocal of that gap estimates $\log s$ up to an additive constant.
+
+\head{Growing dimension.}
+At infinite star number the upper and lower extrema have more room to differ. For instance let $r=2^d$ and let $d\to\infty$. The two constructions have
+\[
+               G_r^{\rm low}=r(d+O(1)),\qquad
+               G_r^{\rm high}=rd(d+\log d+O(1)).
+\]
+Their one-task curves are within absolute constant factors at every $n$ by~\eqref{classical}. At $n\ge rd^3$ the ratio of their product deviations has order $\sqrt d$. These examples have the same star number and graph dimension. We do not assert identical one-task curves in this comparison.
+
+\head{Exact values.}
+The different question of numerical equality of the marginal curves has a finite separation in~\cite{sat}. Two classes have equal $U_n$ for every $n$, while their squares give respectively $3/4$ and at least $7/8$ at $n=1$. For a fixed finite graph dimension and binary labels, Theorem~\ref{top} ensures the orders in $n,r$ will agree even in such an example.
+
+\head{Remaining scope.}
+The estimates with absolute constants use the graph dimension and star number. For arbitrary labels the absolute one-example deviation can equal one at finite star number. Whether the full curve alone determines the rate with constants independent of both dimension and alphabet is a separate issue.
+
+\secpage{Verification and sources}\label{checks}
+
+\head{Reproducing the finite checks.}
+Run from the project directory with Python assertions enabled.
+\begin{verbatim}
+python3 -B search/uniform_powers.py
+\end{verbatim}
+The script verifies the counting identity of Lemma~\ref{support} by testing all 32,768 error families containing the empty set on four positions. For each size $k=0,1,2,3$ the sum of the surviving union sizes over all restrictions to $k$ correct positions equals the sum of the numbers of available singleton errors on restrictions of size $k+1$. The correspondence adds the error position to the restriction. These 131,072 equalities test the calculation at all restriction probabilities.
+
+The script computes both graph dimension and star number on 55 finite variants of the two constructions. It also checks the lower bound on $1-U_1$ from the star number for 117,810 combinations of a nonempty binary class on three inputs and a distribution with denominator six. These finite calculations illustrate written proofs. The logarithmic second terms depend on the analytic group construction in~\cite{graph}.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, PMLR 247. Questions 2 and 6.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint, Theorem 4.1.
+\bibitem{list} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24b.html}{List Sample Compression and Uniform Convergence}. COLT 2024, PMLR 247. Graph dimension and uniform convergence.
+\bibitem{hy} S.~Hanneke and L.~Yang.
+\href{https://www.jmlr.org/papers/v16/hanneke15a.html}{Minimax Analysis of Active Learning}. JMLR 16 (2015), 3487--3602. Star number.
+\bibitem{sat} Companion paper. \emph{When is the uniform convergence curve equal to one?} December 2026. File \texttt{uniform\_saturation.pdf}.
+\bibitem{graph} Companion paper. \emph{Graph dimension of powers}. December 2026, pp.\ 6--14. File \texttt{graph\_powers.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

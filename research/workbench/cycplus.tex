@@ -1,0 +1,16 @@
+\secpage{Beyond products of cycles}\label{extension}
+The proof has two useful consequences for testing proposed marginals.
+
+\head{A criterion using only pair projections.}
+Let $H$ have $2m$ inputs, $m\ge3$, and at least $2m-1$ moves at every row. Suppose $\DS(H)\le m$. In every two-input projection, each occurring label has at least two partners. Otherwise fixing that label makes its partner constant. All remaining $2m-2$ inputs must move at every row of this slice, contradicting $2m-2>m$.
+
+Draw an edge between two inputs if their label graph has maximum degree at most two on both sides. \emph{This graph on inputs has no perfect matching.} Otherwise each matched projection is a union of disjoint simple cycles. In a connected component of the row graph, a matched pair stays within one such cycle because a move can change at most one endpoint. The component retains every move of its rows. Theorem~\ref{obstruct} gives the contradiction. In particular every pairing of six nonconstant inputs of a prospective eight-input marginal has a pair with a label admitting at least three partners.
+
+\head{A more general ambient table.}
+The same obstruction works for a product of connected pseudocubes on disjoint blocks of $2m$ inputs, with every nonempty line of each factor of size exactly two. It suffices that two blocks have sizes $s,t\ge2$ with $s+t\le m+1$ and every other block has at most $s+t-2$ inputs.
+
+Indeed, choose the $m+1$ inputs to include both blocks. In the preimage of a missing tuple, take a connected component in each factor separately. Its remaining inputs still give a pseudocube. Enlarge the resulting missing product to a maximal product of connected subsets of the factor row graphs. Propagation to outside layers and corners uses only connectivity and the unique neighbor in each direction.
+
+For either selected block, a proper connected subset has at least two distinct neighboring vertices outside it. A singleton complement would violate the outside layer condition. If the sole adjacent outside vertex separated the subset from other outside vertices, it would be a cut vertex. No factor has one. At any vertex each two neighbors can be joined without it, by following the rest of the cycle on the two corresponding inputs with all others fixed. Thus two proper selected blocks give the two binary choices as before.
+
+If just one selected block fills up, use the outside layer at the other. If both fill up, an outside layer at a different block gains $s+t$ inputs and loses at most $s+t-2$ by the size condition. Each case again gives dimension at least $m+1$.

@@ -1,0 +1,24 @@
+\secpage{Random branches}\label{levels}
+Fix a group of length $L$ and a target $S$ of size $s$. In each factor independently choose a regime, uniformly among low, middle and high. The regime describes how to sample the $B$ branches. Independently at each position allocate it to at most one branch, using the probabilities below for \emph{each} branch. Leave it unused with the remaining probability.
+
+A choice of one factor and one branch per pool is a tuple. There are $N=(nB)^g$ tuples. We use a tuple only if all its factors have the regime indicated by $s$. The probability of this match is $3^{-g}$. Different tuples can meet in the same factor, with either the same branch or different ones.
+
+\head{Low and high.}
+Use the low regime for $s<L/8$ and high for $s>7L/8$. Put $q=1/4$ and $q=3/4$, respectively. Give each branch a single set, called its core, with per-position probability
+\[
+                          p=1-(1-q)^{1/g}.
+\]
+The three rules all permit this. For a fixed tuple with matching regimes the union includes each position independently with probability $q$. Require the union to equal $S$.
+
+\head{Middle.}
+For $L/8\le s\le 7L/8$ use the middle regime.
+\begin{itemize}
+\item For the one-set rule give each branch a core of probability $p=1-2^{-1/g}$ per position. Again require exact equality.
+\item For stars give each branch the same core probability and also a disjoint allocation of extra positions with probability $1/g$ per position. Each extra position can be used as an individual leaf.
+\item For chains put $H=\lfloor\log M\rfloor$ and $\eta=10^{-4}$. In each branch provide nested cores indexed by integers $-H\le z\le H+1$ with per-position probabilities
+\[
+        p(z)=1-2^{-\xi(z)/g},\qquad \xi(z)=1+\eta z/H .
+\]
+Allocate a position to the first level at which it enters the chain, with probabilities given by successive differences starting at zero.
+\end{itemize}
+These distributions exist. For example $p\le(\ln4)/g$ in the low and high regimes and even the middle star uses less than $2/g$ per branch. Since $B\le g/4$, the probabilities sum to less than one.

@@ -1,0 +1,32 @@
+{\color{navy}\LARGE\bfseries Three corners without four\par}
+\vspace{2mm}
+{\large A finite proof by resampling signs\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cube}{\{-1,1\}}
+\newcommand{\mass}{\operatorname{mass}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\hc}{\mathcal L}
+\vspace{3mm}
+
+On the product of two graphs, a rectangle consists of two rows joined by an edge and two columns joined by an edge. A three-corner configuration is any three of the four cells of a rectangle. All graphs below are finite and simple. The independence ratio is the largest fraction of vertices in an independent set.
+
+\begin{theorem}\label{four}
+For every $\delta>0$ there are graphs $A,H$, each with independence ratio less than $\delta$, and a four-coloring of $V(A)\times V(H)$ with no monochromatic rectangle.
+\end{theorem}
+
+\begin{corollary}\label{three}
+For every $p\ge1$ there are graphs $A,H$ such that every $p$-coloring of their grid has a monochromatic three-corner configuration, yet one four-coloring avoids every monochromatic rectangle.
+\end{corollary}
+\begin{proof}
+Take $2p\delta<1$. If there are no three equal corners, each cell has no same-color neighbor in its row or has none in its column. For a fixed color the cells of the first kind occupy less than fraction $\delta$ in each row by independence in $H$. The other kind satisfies the analogous bound in each column by $A$. Summing over colors gives a contradiction.
+\end{proof}
+
+\head{Method.}
+The colors are pairs of signs. Large independent sets of rows would force many families of sign strings to agree on prescribed edges. We prove a quantitative restriction on such agreement for hypergraphs, then apply it to graphs. The proof uses a bounded number of coordinates, independent of the number of vertices. It works entirely with finite graphs and finite-dimensional random variables.
+
+\head{Application.}
+Corollary~\ref{three} is the coloring ingredient for different tracks in the compression problem~\cite{width,all}. The proof here provides a second route to that result. The counting argument for the compression lists is separate.

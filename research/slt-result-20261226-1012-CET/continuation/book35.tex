@@ -1,0 +1,23 @@
+\pg{total}{List compression}{Total concepts on finite alphabets}
+The unrestricted realization uses private labels to fill undefined inputs. If all functions must be total on a finite alphabet a new constraint appears. Write $a=B(F), b=B(G)$ and $k=K(F),\ell=K(G)$.
+
+\band{\textbf{Two independently specified classes.} For $2\le k\le a$ and $2\le\ell\le b$, the complete range is
+\[
+                        \max\{a\ell,kb\}\le B(F\otimes G)\le ab .
+\]
+Each integer occurs for countable classes on $a,b$ labels. If one PAC width is one, its compression width is one and the other factor gives the product width.}
+Wang proved the inequalities and attained both endpoints. The finite-label construction supplies the interior values.
+
+\hd{One way to fill missing entries}
+Reserve a common label zero. Give each original input infinitely many copies, and allow a partial concept to retain its ordinary values on any finite subset of copies where defined. Use zero everywhere else. This operation of independent erasure raises each of $K,P,\beta,B$ by exactly one for a single factor.
+
+For products, suppose a table $D$ of ordinary words is read at positions $I$ using a type-preserving map $\phi$ to its tracks, with repetitions allowed. The cost of all erasure patterns is
+\[
+                  \sum_{S\subseteq I}|\pi_{\phi(S)}D|.
+\]
+Different $S$ give disjoint cases because the nonzero positions are visible. The paper proves when these costs are necessary and when they can be attained together.
+
+\hd{The square problem}
+For a single total class with $B=a$, $K=k\ge2$ every width from $\max\{ak,3a-2\}$ to $a^2$ occurs. This gives the full square interval for $k\ge3$. At $a=3,k=2$, two different classes can give six, but the erasure construction for one repeated class needs at least seven. The general square at six remains a question here.
+\seealso{\paper{finite_label_compression}{Total finite-alphabet classes}\enspace /\enspace \sourcewang, Theorem 5.3}
+

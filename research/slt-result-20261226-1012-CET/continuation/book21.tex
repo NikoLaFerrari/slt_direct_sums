@@ -1,0 +1,17 @@
+\pg{capacity}{Powers of a fixed class}{How many edges can the spares cover?}
+In each of $b$ copies of $G$ give some edges distinct names from a common set. A row chooses one vertex per copy. It covers a name if in some copy its vertex is incident to the edge of that name. Let $\capg_G(b)$ be the largest number of names covered at \emph{every} row of a pseudocube of vertex choices.
+
+\hd{An exact family}
+Take a path on $t\ge2$ vertices and an additional hub. Join the hub to each path endpoint by $k$ edges and to each interior vertex by $k-1$ edges, $k\ge1$. The graph $G_{k,t}$ has $kt+1$ edges. The previous page shows $G_{2,4}$.
+\band{\centering$\displaystyle
+                       \capg_{G_{k,t}}(b)=kb+\fl{b/t}.$}
+For the lower bound group the coordinates in sets of $t$ and use all ordered choices of distinct vertices. Each misses only one vertex and covers every edge. A remaining coordinate can cover $k$ parallel edges.
+
+\hd{Proof idea for the upper bound}
+Delete every named edge lacking one of its endpoints among the available vertex choices. If a name would be missed at some row, change each of its single available endpoints in turn. These moves would make the original row set miss the name, a contradiction.
+
+Freezing a coordinate at a vertex costs at most its current degree in lost names. A choice of degree at most $k$ permits induction. Otherwise every copy must use every edge, since degree at least $k+1$ at one path vertex forces all its neighbors, and the requirement propagates down the path.
+
+If the claimed bound is exceeded by one, incidence counting then gives a name used at least $t$ times. Freeze a path vertex on that edge in one copy at cost $k+1$. The removed name leaves an edge missing in each of $t-1$ other copies. Each now has a choice costing at most $k$. The total cost for $t$ copies is at most $kt+1$, exactly what induction allows.
+\seealso{\paper{spare_colors}{Covering lemma and proof, pp.\ 2--4}}
+

@@ -1,0 +1,27 @@
+\clearpage
+Factor $j$ has added a nonreference entry, filling its support. Just before the move, factor $i$ may already have lost some entries of $T$. We first explain how to obtain a row in which $i$ is supported exactly on $T\setminus\{x\}$ while $j$ is full.
+
+Since $j$ is now full on $S_j\cup\{x\}$ it cannot move at either of the two remaining positions of $T$. Their moves are supplied by $i$ alone and can make each entry nonreference in succession. At the resulting row the sum of support sizes is at least the old maximum. Hence it is exactly that maximum, and $i$ has a reference entry at $x$. In particular $x\in U_i$ because it was nonreference in the original maximizing row.
+
+\head{A second triple.}
+For each of the $b_j-1$ other triples $T'$ that counted only $j$, let $k$ be its factor. Fix all rows except those of $i,k$ at the newly obtained values. The moves on
+\[
+                           (T\setminus\{x\})\cup T'
+\]
+survive. Indeed all unchanged outside factors had no move there at the original maximizing row, and $j$ is full on positions disjoint from these five. We have a five-position pseudocube in two factors.
+
+Each factor must vary in at least four of these positions. Otherwise it has a participating marginal row with at most two moves, since three varying positions with three moves everywhere would give a marginal pseudocube on all three. Fixing such a row would leave at least three positions in the other factor alone. Thus $i$ must have at least two positions of $U_i$ in $T'$. As all the original triples are disjoint, this gives
+\[
+                      N-1\ge |U_i|\ge3+2(b_j-1).
+\]
+This proves~\eqref{sole}.
+
+\head{Summation.}
+If $\delta_j=1$, then $1+(a_j+b_j)/2\le c_N$. For $\delta_j\ge2$ the same expression is at most $N-3+\delta_j\le c_N\delta_j$. Since $c_N\ge2$,
+\[
+         r\le 2e+\sum_{j\in B}\left(1+\frac{a_j+b_j}{2}\right)
+              \le c_N\left(e+\sum_j\delta_j\right)=c_N(3r-n).
+\]
+This proves the assertion. Powers of dimension at most $N$ contribute zero to the limiting upper bound after division by $r$.
+\end{proof}
+

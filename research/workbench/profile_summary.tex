@@ -1,0 +1,19 @@
+\newpage
+\section*{Powers of a compression class}\label{pg:profiles}
+The companion draft \texttt{compression\_powers.pdf} uses the coloring results of \texttt{width\_three.pdf}. It studies the minimum list width $B$ of compression by boundedly many actual records and a fixed finite set of states.
+
+\paragraph{Prescribed pair widths.}
+Given all marginal and pair widths, including the squares, the minimum width of a mixed product is the largest prescribed width among its single positions and pairs. The maximum is the largest number of words on the marginal alphabets satisfying the prescribed bounds on the sizes of all pair projections. Each extreme is attained simultaneously for all mixed powers by one family of classes. For width-two factors the upper bound counts all cliques of the graph joining positions whose pair width is four, including the empty clique.
+
+\paragraph{Binary powers.}
+If $B(H)=2$ and $B(H^{\otimes 2})\le3$, the only possible sequences $b_r=B(H^{\otimes r})$ are
+\[
+                           b_r=1+\min(r,M)
+\]
+for a positive integer $M$ or $M=\infty$. Each occurs for a binary partial class of VC dimension one with linear single-label covers on finite restrictions. The mixed products of classes whose pair schemes have forest lists admit an analogous description by finite maxima of sums of truncated linear functions.
+
+\paragraph{Polynomial exponents.}
+For a general finite width $q$ and integer exponential rate $a$, either $b_r/a^r$ converges to a finite limit or $b_r/a^r\ge1+r/a$ at every positive integer $r$. For $1\le a<q$ the possible lower and upper limits of $\log(b_r/a^r)/\log r$ are $(0,0)$ and every pair $(\alpha,\beta)$ with $1\le\alpha\le\beta<\infty$. Each $\alpha\ge1$ occurs with $b_r=\Theta(a^r r^\alpha)$. The proof constructs classes where the remaining factor is the largest weighted clique count on at most $r$ vertices from a family of graphs.
+
+\paragraph{Checks.}
+The written proofs are independent of the finite tests in \texttt{search/compression\_powers.py}. Those test the two-coordinate shift bounds, every four-bit word family and bounds on the mass of special letters in ternary downsets.

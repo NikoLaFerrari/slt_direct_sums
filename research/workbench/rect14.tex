@@ -1,0 +1,25 @@
+\secpage{Two tasks and the largest possible gap}\label{pairs}
+Consider two separately chosen classes of widths $a,b$ and sample-size-dependent widths $h,l$, with $1\le h\le a$, $1\le l\le b$.
+
+\begin{corollary}\label{pair}
+The possible pairs of unrestricted and rectangular widths $(w,v)$ on the product are exactly
+\[
+ \boxed{\quad\max\{al,hb\}\le w\le v,\qquad
+      v=xy\quad (h\le x\le a,\ l\le y\le b),\quad}
+\]
+where the factors $x,y$ are integers. One may require finite-alphabet partial classes with PAC widths one.
+\end{corollary}
+\begin{proof}
+Necessity follows from the lower floors and Theorem~\ref{rates}. For sufficiency choose $k=(1,1)$, $p$ identically one. For the rectangular envelope use $(a,l),(h,b),(x,y)$. In the finite test prescribe both margins and the two product values. A set of any $w$ distinct cells of the $x$ by $y$ rectangle satisfies the projection bounds. A full singleton alphabet in each type also passes because $w\ge\max\{al,hb\}$. This verifies every prescribed value.
+\end{proof}
+
+\head{Largest gap.}
+For positive marginal widths $a_i$ on any nonempty product, the ratio $R(n)/b(n)$ cannot exceed
+\[
+                   \frac{a^n}{\max_{i:n_i>0} a_i}.
+\]
+It attains this bound at all multiplicities at once. Use just the diagram $D(a)$ on page~\pageref{diagrams} and its projections in~\cite{axis}. The unrestricted width is the largest present alphabet by projection and the nested form of the diagram. Rectangular width is the product by the forced common list.
+
+\head{Total concepts on countable alphabets.}
+One may complete the countable partial examples using an exclusive label per concept on all its undefined inputs, as in~\cite[Lemma C.1]{wang}. A training record containing this label identifies the concept. Use a singleton on that occurrence and compress the remaining subproduct. This preserves $B$ and $R$ by projection and restriction to ordinary samples. It does not assert attainability by total concepts on the original finite alphabets.
+

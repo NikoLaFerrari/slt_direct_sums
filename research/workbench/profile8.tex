@@ -1,0 +1,18 @@
+\secpage{The uniformity needed against a decoder}\label{uniformity}
+At each site $i$ consider an arbitrary coloring of one query symbol per track there, with the entire indexed arrays of symbols on all predecessor sites as additional arguments. The color bound $p_0$ is fixed before choosing the finite ingredients.
+
+\begin{lemma}\label{uniform}
+We can select the finite ingredients so that for every such family of colorings there is one configuration giving the following equalities at all sites. With the actual predecessor arrays as arguments, every query word in $D$ gives the same color at $i$.
+\end{lemma}
+\begin{proof}
+This is the selection argument of~\cite[Lemma 7]{corners}, now with $r$ query symbols. Order the ingredients, choose their structures in this order and select the tuples in reverse. Extend the colorings to arbitrary combinations of entries with defaults. Later query entries use a fixed reference word of $D$ and later predecessor arrays use their selected tuples. Require the current equalities for every possible assignment of earlier entries to the other query and predecessor arguments. This is a finite vector of colors of size bounded before the current structures are chosen.
+
+If both ends have site $i$, no current entry occurs in the predecessor arrays at $i$. Use three equal corners for a between-track choice, since the current test omits $11$ on $D$. For a within-track choice use a monochromatic diagonal. Each time the entire vector of colors is made constant on the indicated inputs.
+
+If the sites are distinct and $j\to i$, first make the entries at $j$ monochromatic for the vector there. Its parameters do not involve $i$. Next select the entries at $i$ with the now specified predecessor entries at $j$. When $i\to j$ use the other order, and with neither arc choose separately. These steps use the one-side conclusions.
+
+In the final configuration change any query word in $D$ to that reference word in reverse ingredient order. Every step preserves the color by the equality chosen for that ingredient, with all predecessor parameters fixed. Intermediate vectors need not themselves occur in the template. The extension to arbitrary vectors accounts for them.
+\end{proof}
+
+\head{Decoder bound.}
+For the opposite direction, on a query involving two different tracks, the vector of fixed colors determines a list given the two actual configurations. Indeed collect all label pairs giving this vector. For each test this list avoids having all four images, even for independently selected configurations. On two copies of one track, the within-track coloring gives a functional list. In each case the table can be sent by an index in $[M]$.

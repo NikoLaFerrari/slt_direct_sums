@@ -1,0 +1,46 @@
+\newpage
+\section*{Excluding two constants with four joint labels}\label{pg:grid4}
+
+\begin{theorem}
+In any eight-position product witness for two factors of DS dimension at most three, some input uses at least five joint labels and neither marginal projection there is injective. The witness has at least $2{,}240$ rows.
+\end{theorem}
+
+The companion note \texttt{four\_label\_bound.pdf} gives a separate route to the alphabet conclusion using only small enumerations and integer arithmetic. It allows arbitrarily large alphabets at injective positions. Here we complete the four-label argument from the 17 profiles on the preceding page.
+
+Suppose the first marginal has two constant positions, called tags. Each other position is disjoint, a square, or compulsory in that marginal. A critical row has exactly five moves. Its inactive positions are the tags and one binary choice in the partner, either at a disjoint star or at the square.
+
+\textbf{Two active disjoint stars are impossible at a critical row.}
+Fix such a row and fix the partner labels off the inactive positions and two proposed active disjoint stars. At each sign pair on these two positions, the partners give a bipartite graph on the tags, repeated at both values of the inactive binary choice. Every occupied vertex has degree at least two by the tag moves. For two adjacent sign pairs, the symmetric difference of their graphs is forced at the corresponding star by the joint moves. If just one of these two graphs were empty, the binary choice, the changing position and the two tags would witness four positions. Thus all four graphs are nonempty.
+
+Write them as $A,B,C,D$ in row order. The other marginal contains both copies of the following array in projection, with the third row and column denoting stars.
+\[
+ \begin{pmatrix}
+ A&B&A\triangle B\\
+ C&D&C\triangle D\\
+ A\triangle C&B\triangle D&\varnothing
+ \end{pmatrix}
+\]
+The lower right cell imposes no condition. For arbitrary tag sets this array has dimension at least three, by Lemma~4 of the companion note. Its proof uses the independence of even $2\times2$ incidence patterns of individual tag pairs. The two copies then give dimension four. The optional checks \texttt{star\_unions.cpp} and \texttt{two\_stars.cpp} verify the same conclusion for tag sets of size at most four by separate enumerations.
+
+\newpage
+\section*{Complementary supports finish the reduction}\label{pg:cap4}
+
+\textbf{Sixteen profiles.}
+No row in the marginal with two constants can have two disjoint stars. Otherwise fix any two such stars. The remaining four nonconstant positions all move at every row of the slice. A failure would make that row critical with both fixed stars active in the original trace, contrary to page~\pageref{pg:grid4}. This gives a four-position witness.
+
+Consequently every row of the opposite marginal has at most one disjoint sign. Choose a row with one, which exists since the disjoint positions use all four symbols. Its other disjoint positions cannot move. It has at most three further nonconstant positions, the tags and a possible square. This contradicts the five required moves.
+
+\textbf{The last profile.}
+Each marginal has five disjoint positions, a bit, an injective four-label position and a constant. Use the counts on pages~\pageref{pg:signbases}--\pageref{pg:signslices}, with $u=0$ and $q=4$. Take averages over the two marginals. A critical row has $k=3$ signs and an active bit, or $k=4$ signs and an inactive bit, since no disjoint star is active there. Let $M_k$ count its possible supports, and put $r=5-k$, $i=4-k$. The partners give all signs on the complementary support times two pure labels, with both bit values if $i=0$. Suppressing the absent indices, we get
+\[
+ h_{rjdf}\ge\binom rd M_k
+ \quad (0\le j\le 1-i,\ 0\le d\le r,\ 0\le f\le1).
+\]
+Indeed the bit face selects the relevant bit monomial. The sign cube times two pure values selects every sign monomial and its product with one pure indicator. Both assertions persist on a superset.
+
+The critical rows at $k=3$ contribute at most two rows per nonbit word in the bit intersection. At $k=4$ they contribute at most one per nonbit word in the union. On the marked supports count the basis terms in these sets. They satisfy
+\[
+ C_k\le(1+i)\sum_{d+f+i\le3} Z_{kdf},\qquad
+ Z_{kdf}\le h_{kidf},\qquad Z_{kdf}\le\binom kd3^f M_k .
+\]
+The integer check for \texttt{D5B1P1C1} in \texttt{search/four\_label\_bound.py} uses the general marked-support count in the companion note. Its 103 positive weights yield $58{,}897{,}200$ plus nonnegative terms at most zero. This excludes the last profile. Splitting at a position with five or more joint labels gives $5\cdot512=2{,}560$ rows or more by page~\pageref{pg:factorfour}. \hfill$\square$

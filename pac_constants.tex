@@ -1,0 +1,765 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Leading constants for realizable PAC direct sums},
+pdfsubject={The sharp improvement over the union bound on countable spaces}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Leading constants for realizable PAC direct sums}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 25 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Leading constants for realizable\\[2pt]PAC direct sums\par}
+\vspace{2mm}
+{\large\color{navy}The sharp improvement over the union bound on countable spaces\par}
+\vspace{4mm}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\az}{\mathsf a}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\PAIR}{\mathsf C}
+\newcommand{\eu}{\mathrm e}
+\newcommand{\R}{R^{\rm rnd}}
+For the distribution-free realizable PAC question on page 2 of Hanneke, Moran and Waknine~\cite{colt}, Wang~\cite{wang} proves that the union bound gives the correct order up to saturation. We determine the sharp improvement in its leading constant. The distinction between deterministic prediction and private randomization matters even with two binary hypotheses.
+
+\begin{theorem}\label{headline}
+Let $R_n(\HH)$ be deterministic minimax expected test error on countable discrete spaces in the model on page~\pageref{model}. The limit $d(\HH)=\lim_n nR_n(\HH)$ exists, possibly infinite. If $0<d(\HH)<\infty$, then for each fixed $r\ge2$,
+\[
+ \boxed{\quad
+       b_r\ \le\ \lim_{n\to\infty}
+          \frac{R_n(\HH^r)}{rR_n(\HH)}
+       \ \le\ 1,\qquad
+       b_r=
+       \begin{cases}
+           0.5322712829541502\ldots &r=2,\\
+           1/2 &r\ge3 .
+       \end{cases}\quad}
+\]
+The lower bound is attained by $\BB=\{00,01\}$ on two inputs. The same value holds for every such $\HH$ in which one observation leaves at most two hypotheses. If a labeled observation is compatible with three distinct hypotheses, the ratio is at least $4/7$. The constant $b_2$ is defined exactly on page~\pageref{eqs}.
+\end{theorem}
+
+With private randomness the limit $c(\HH)=\lim_n n\R_n(\HH)$ is additive under products. The deterministic constant differs from it by at most $1/(2\eu)$. For any $r=r_n\to\infty$ with $r=o(n)$ the deterministic ratio in the theorem tends to $c(\HH)/d(\HH)$.
+
+The exact calculation for $\BB$ uses two reproducible arithmetic certificates. The general reductions do not depend on these computations.
+
+\secpage{The learning experiment}\label{model}
+Take a nonempty class $\HH\subseteq Y^X$ on countable discrete input and label spaces. The class itself need not be countable. A law $D$ on $X\times Y$ is realizable when every finite independent sample from it can almost surely be labeled by a member of $\HH$. Equivalently, every finite subset of its positive-mass records can be labeled simultaneously. A single target for the entire support is unnecessary.
+
+A learner receives $n$ ordered independent labeled observations from $D$ and predicts at a fresh independent test input. An incorrect prediction costs one. Predictions may be improper. Take the infimum over learners of the supremum of expected error over all realizable $D$. Write $R_n(\HH)$ for this value with deterministic learners and $\R_n(\HH)$ for the value with arbitrary private randomization. Only their distributions of answers conditional on the training data and test input matter.
+
+For a finite product $\HH_1\otimes\cdots\otimes\HH_r$ a target tuple acts on an input tuple by applying its $i$th target to the $i$th input. Write $\HH^r$ for repeated copies. The loss is one if any entry is wrong. Observations in different rows are independent. Components within a row can be arbitrarily dependent. In particular these are the distribution-free risks in the open question immediately preceding numbered Question 1 in~\cite{colt}. Question 1 itself fixes an input law and takes its independent product.
+
+\head{Nonzero risks.}
+If every pair of distinct hypotheses disagrees everywhere, one labeled observation identifies the target whenever the data are realizable, by considering the training and test records together. All our risks vanish for $n\ge1$, including for powers. Otherwise two distinct hypotheses agree at some input and disagree at another. On just these two inputs they contain the binary experiment $\BB$ up to renaming labels separately at each input.
+
+\head{Rate background.}
+In this model Wang's Theorem 2.1 gives $R_n(\HH^r)\asymp\min\{1,r R_n(\HH)\}$. In the second case above a finite ordinary DS dimension gives positive finite leading constants, and infinite DS dimension gives risk bounded away from zero. The proofs below use neither rate estimate.
+
+\secpage{An exact formula for the limiting constants}\label{poisson}
+A possible record $z=(x_0,y_0)$ is one labeled by at least one hypothesis. Consider the following experiment, with $z$ fixed and known to the learner. Call $z$ the anchor.
+
+\begin{enumerate}
+\item Choose an unknown finite nonnegative measure $\nu$ on the other records. Require that every finite subset of $\{z\}\cup\supp\nu$ be simultaneously realizable. Write $\lambda=\nu(X\times Y)$.
+\item Draw a count $K\sim\Pois(\lambda)$ and give the learner $K$ ordered independent records of law $\nu/\lambda$. When $\lambda=0$ the record list is empty.
+\item Predict at a test input. Charge the expected error integrated against $\nu$ itself, with no division by $\lambda$.
+\end{enumerate}
+The learner is told neither $\lambda$ nor $\nu$. For any rule $A$ the objective at $\nu$ is
+\[
+            \sum_{(x,y)}\nu(x,y)\,
+               \Prob_\nu\{A(\text{observations},x)\ne y\}.
+\]
+Let $c_z$ be the minimax value allowing private randomization. Define $d_z$ by imposing just one additional condition. On the empty observation list the answer must be a deterministic function of the test input. For both problems the learner can always give the known answer at $x_0$.
+
+\begin{theorem}\label{local}
+With extended nonnegative values,
+\[
+  \begin{aligned}
+           c(\HH)&=\lim_{n\to\infty} n\R_n(\HH)=\sup_z c_z,\\
+           d(\HH)&=\lim_{n\to\infty} nR_n(\HH)=\sup_z d_z .
+  \end{aligned}
+\]
+Both constants are suprema of the respective constants over finite subclasses of $\HH$. For the deterministic value,
+\[
+                c(\HH)\le d(\HH)\le c(\HH)+1/(2\eu).
+\]
+\end{theorem}
+
+The empty-list condition expresses the only asymptotic loss of randomness that the order of the original training sample cannot repair. This also explains why the deterministic constant of a product needs a separate analysis.
+
+\secpage{Finite restrictions of the experiment}\label{compact}
+We give two compactness facts used in the proof. A possible decision is indexed by a finite training history and a test input, so there are countably many decisions. A deterministic default is required only in the definition of $d_z$.
+
+\begin{lemma}\label{compactlemma}
+The value of either experiment at $z$ is the supremum of its values on finite lists of finitely supported measures $\nu$. In the ordinary fixed-sample problem the randomized value $\R_n(\HH)$ is the supremum of Bayes errors for finite priors on realizable laws.
+\end{lemma}
+
+\begin{proof}
+At every decision allow weights $p_y\ge0$ on answers, with $\sum_y p_y\le1$. The unused mass is counted as always wrong. At decisions requiring determinism allow only the zero vector and the unit vectors. Both spaces are closed in $[0,1]^Y$ with coordinatewise convergence. For the deterministic decisions one can require each coordinate to be zero or one in addition to the sum constraint. Their products are compact. Unused mass may always be reassigned to a fixed answer without increasing any risk.
+
+The risk at each fixed law or measure is continuous on the corresponding product. It is a countable sum with weights of finite total mass, and each summand depends continuously on one answer coordinate. Compactness and the finite intersection property give the supremum over finite restrictions for the minimax value, without any convexity assumption.
+
+Restricting $\nu$ to an increasing finite support changes the risk uniformly by a quantity tending to zero. For instance, couple by adding independent Poisson draws of total mean equal to the omitted mass, interleaving the two lists uniformly. The probability of any addition is bounded by the omitted mass. The change in test weights is also bounded by that mass.
+
+For a finite list of ordinary laws the randomized decision space is compact and convex after the relaxation. The vector of risks is affine and continuous. Finite-dimensional minimax on its image gives the maximum Bayes error over priors supported on the list. This proves the claimed prior formula.
+\end{proof}
+
+Each finite list of finite measures and its anchor uses only finitely many targets, choosing one witness for each measure. Thus once the limit formula is established it also implies the assertion on finite subclasses.
+
+\secpage{Why the finite experiment is a lower bound}\label{lower}
+Fix an anchor $z$ and a finite list of finitely supported measures in the experiment on page~\pageref{poisson}. For each listed measure use, in the ordinary problem at sample size $n$, the law
+\[
+                   D_{n,\nu}=(1-\lambda/n)\delta_z+\nu/n .
+\]
+This is a realizable probability law when $n$ exceeds the largest listed mass.
+
+Given a learner for the ordinary problem, make a rule for the experiment by taking the additional observations and putting them in a uniformly chosen set of positions among the $n$ places, in their given order. Fill the remaining places with $z$. If there are more than $n$ observations, use any prediction. When the original learner is deterministic, the new rule is deterministic on the empty list.
+
+Under $D_{n,\nu}$ the number of records other than $z$ has law $\Bin(n,\lambda/n)$. Given this number the placement and additional records have exactly the conditional distribution used in the simulation. The difference from using the Poisson count has total variation tending to zero. This follows for example by convergence at every fixed integer followed by a tail bound from the common mean. The convergence is uniform on the finite list.
+
+Discarding any test error at $z$ and multiplying by $n$ leaves precisely the test weights of the experiment. The change in the scaled risk from replacing the count by its Poisson limit is bounded by $\lambda$ times the count distance, uniformly over rules. Thus the respective lower limits of the scaled ordinary risks dominate the two finite-list values.
+
+Taking the suprema in Lemma~\ref{compactlemma}, then the supremum over $z$, proves
+\[
+       \liminf_n n\R_n(\HH)\ge\sup_z c_z,\qquad
+       \liminf_n nR_n(\HH)\ge\sup_z d_z .
+\]
+
+\head{Why the learner knows the anchor.}
+The simulation supplies a rule in a possibly easier experiment with the anchor given. The reverse bound must explain how to choose this record without knowledge of $D$. One fresh example will suffice, at a negligible cost in sample size.
+
+\secpage{Obtaining the upper bound from ordered data}\label{upper}
+Write $V=\sup_z c_z$ or $\sup_z d_z$ as appropriate, assuming it is finite. Choose a rule within $\eps$ of the value at every possible anchor. This is possible simultaneously since the set of records is countable. Set
+\[
+           \mu=n-n^{2/3},\qquad w_n=\Prob\{\Pois(\mu)\le n-1\}.
+\]
+We have $w_n\to1$ by the variance bound.
+
+Use the first record of a sample of size $n$ as $z$. Draw an independent count of mean $\mu$ with the Poisson law conditioned to be at most $n-1$. Take that many of the remaining observations, and remove all occurrences of $z$. Run the chosen rule on the resulting list, always predicting correctly at the anchor input.
+
+Conditional on $z$, with unlimited data and without conditioning on the count, the retained observations have exactly the distribution of the experiment with $\nu=\mu D|_{\{z\}^{\rm c}}$. This is Poisson thinning. The risk under $D$ is at most $(V+\eps)/\mu$. Conditioning on the count event increases this upper bound by at most $1/w_n$. This proves the randomized upper bound.
+
+\head{Removing the random seed.}
+For the $d_z$ rules the simulation already has a deterministic answer on every constant sample. On a nonconstant multiset of records, average the simulated rule over orders. Conditional on the multiset there are $M\ge n$ equally probable orders. Use their indices in a fixed ordering to implement the $M$ quantiles at $j/(M+1)$, $1\le j\le M$, of the averaged answer law. This works also for a countable answer set.
+
+A correct answer of probability $b$ receives at least $(M+1)b-1$ indices, since its interval of that length after scaling contains at least this many grid points. The resulting conditional error is at most $(1+1/M)(1-b)$. Hence the deterministic upper bound is
+\[
+                   R_n(\HH)\le
+                      (1+1/n)\frac{V+\eps}{\mu w_n}.
+\]
+Taking limits proves both formulas in Theorem~\ref{local}. Note that the comparison uses a factor independent of the class.
+
+\secpage{The cost of a deterministic first answer}\label{default}
+In the randomized experiment at $z$ change the action on the empty list to a most probable answer, separately at each test input. Any correct answer lost this way had probability at most $1/2$. The increase in risk at $\nu$ is at most
+\[
+                        \tfrac12\lambda \eu^{-\lambda}\le1/(2\eu).
+\]
+This completes the proof of Theorem~\ref{local}. The same rounding also bounds deterministic error by twice randomized error, even at finite sample size, by taking a most probable answer on each history.
+
+\head{The smallest positive constants.}
+In $\BB$ write $0$ for the common input and $1$ for the input revealing the unknown bit. With the common record as anchor and intensity $\lambda$ at the revealing input, the only ambiguity is an empty list. A fair guess has risk $\lambda\eu^{-\lambda}/2$ and is optimal under a uniform prior on the bit. A deterministic first answer is wrong on one of the two targets. With a revealing anchor there is no uncertainty. Therefore
+\[
+                     c(\BB)=1/(2\eu),\qquad d(\BB)=1/\eu .
+\]
+Equivalently, writing $a_n=n^n/(n+1)^{n+1}$, the exact finite-sample risks are $a_n/2$ and $a_n$. Indeed the unknown bit occurs with probability $p$ and the event requiring a guess costs $p(1-p)^n$, maximized at $1/(n+1)$.
+
+Whenever two distinct targets agree somewhere, the restriction to their common input and a differing input gives the same lower bounds. Other labels in the original problem can be mapped to either available answer on this restricted experiment. This applies also to powers, with independently chosen target bits.
+
+\head{A question about addition.}
+The leading randomized constant is determined by the worst anchored experiment. Example rows for distinct tasks can be dependent. Even so, a distribution testing only one coordinate at a time will give the entire sum of the randomized leading constants. The deterministic constraint on the empty list is where the two conclusions diverge.
+
+\secpage{Additivity and growing powers}\label{additive}
+\begin{theorem}\label{addition}
+For any nonempty finite list of classes on countable spaces,
+\[
+           c(\HH_1\otimes\cdots\otimes\HH_r)
+                             =\sum_{i=1}^r c(\HH_i).
+\]
+For $r=r_n\ge1$ with $r=o(n)$,
+\[
+         \lim_{n\to\infty}\frac{n}{r}\R_n(\HH^r)=c(\HH).
+\]
+If also $r\to\infty$, the latter identity holds with $R_n$ in place of $\R_n$.
+\end{theorem}
+
+\begin{proof}[Lower bounds]
+Fix a large integer $k$ and put $\alpha=k-k^{2/3}$. For task $i$ take a finite prior on realizable laws with Bayes risk at $k$ examples at least $\R_k(\HH_i)-\eps$, by Lemma~\ref{compactlemma}. Draw the laws $D_i$ independently, and draw an anchor $Z_i$ from each law independently given the laws.
+
+When $r\alpha\le n$, form one law on rows as follows. With probability $\alpha/n$ each select coordinate $i$ alone, draw a fresh record from $D_i$ there and use $Z_j$ in every other coordinate. With remaining probability use just the anchor tuple. Conditional on the laws and anchors, draw all rows independently this way. The row law is realizable almost surely since every finite list is consistent in each coordinate.
+
+On a test selecting $i$, the learner must at least predict its $i$th label. Reveal the anchors and all selection indices, including the test selection, to the learner. For the selected task the data then consist of one anchor and $K_i\sim\Bin(n,\alpha/n)$ additional independent observations. The indices are independent of every law. Given the indices, information from all other tasks is independent of task $i$. Thus the Bayes error for predicting this label is at least the $k$-sample error under its prior whenever $1+K_i\le k$, by monotonicity of Bayes risk. This statement averages over the revealed anchor as one of the observations.
+\end{proof}
+
+\secpage{The limiting comparison}\label{ratios}
+\begin{proof}[Completion of Theorem~\ref{addition}]
+Since the variance of $K_i$ is at most $\alpha$, the probability of $1+K_i\le k$ is at least $1-k^{-1/3}$. Summing over the disjoint test selections and taking $\eps\downarrow0$ gives
+\[
+    n\R_n(\HH_1\otimes\cdots\otimes\HH_r)
+       \ \ge\ \alpha(1-k^{-1/3})\sum_{i=1}^r \R_k(\HH_i).
+\]
+Take $n\to\infty$ then $k\to\infty$. For repeated classes and $r=o(n)$, divide by $r$ before passing to the limits. For every fixed $k$ the required inequality $r\alpha\le n$ holds eventually.
+
+Running the single-task randomized learners on the columns gives the matching upper bounds by the union bound. This uses only realizability of the marginals. For growing $r$ the deterministic upper bound on page~\pageref{upper} applies with $V=d(\HH^r)\le r c(\HH)+1/(2\eu)$ at each $n$. After division by $r$ its extra term vanishes. The randomized lower bound also holds for deterministic learners.
+\end{proof}
+
+For $0<d=d(\HH)<\infty$ write $c=c(\HH)$. The preceding results give, for every fixed $r\ge1$,
+\begin{equation}\label{compare}
+ \frac12\le \frac cd\le
+   \lim_n\frac{R_n(\HH^r)}{rR_n(\HH)}
+         =\frac{d(\HH^r)}{rd}
+        \le\min\left\{1,\frac cd+\frac1{2\eu rd}\right\}.
+\end{equation}
+The limit equals $c/d$ when $r=r_n\to\infty$ with $r=o(n)$. For $\BB$, already~\eqref{compare} bounds the fixed-$r$ ratio by $(r+1)/(2r)$, strictly below one when $r\ge2$.
+
+We will see that the lower bound $1/2$ itself is attained for every $r\ge3$. At two tasks a genuine penalty remains. A reduction to the same binary family proves universality of these sharp values.
+
+\secpage{Why two hypotheses suffice for the extremum}\label{reduce}
+Suppose two distinct targets in $\HH$ agree on some input. For each labeled observation, consider its set of compatible hypotheses.
+
+\begin{proposition}\label{squeeze}
+If every such set has at most two members, then for every fixed $r\ge1$
+\[
+                   d(\HH^r)=d(\BB^r),\qquad
+                   c(\HH^r)=c(\BB^r).
+\]
+If some set contains three distinct members then $c(\HH)\ge2/(3\eu)$, and for finite $d(\HH)$ the ratio in~\eqref{compare} is at least $4/7$.
+\end{proposition}
+
+\begin{proof}
+The two-input restriction on page~\pageref{default} gives one direction of both equalities. For the reverse, use the first training row to form a list of at most two targets per column. Duplicate any sole target. At each subsequent input in a column give the binary learner the common input if the two candidates agree, the revealing input if they differ. In the latter case label the training input by the index of the correct candidate. Use the same input mapping at test time and translate predicted bits back to labels.
+
+Conditional on the first row, the later rows are still independent and this mapped law is realizable. Indeed all finite lists must be consistent with a candidate in each column, also when the first row is included. This gives an upper bound by the binary risk with $n-1$ observations and proves the equalities by taking limits.
+
+For the other assertion take three candidates at the anchor with a uniform prior. If one input separates all three, use that input alone with intensity one. An empty list forces conditional error at least $2/3$. Otherwise take two inputs isolating different candidates, possible since all three are distinct and each nonconstant partition isolates one. Give the two inputs intensity one each. When one is absent from training, the two targets agreeing at the other remain indistinguishable and disagree at this test. They have prior mass $2/3$ together. Thus each input contributes at least $1/(3\eu)$. Theorem~\ref{local} gives $d\le c+1/(2\eu)$, hence $c/d\ge4/7$.
+\end{proof}
+
+\secpage{The partial-assignment experiment}\label{partial}
+For $\BB^r$, identify a target with its hidden word $a\in\{0,1\}^r$. An input is a subset $S\subseteq[r]$, namely the coordinates with the revealing input. Its label gives $a|_S$ and zeros elsewhere. The learner has to return all the tested bits correctly. Any realizable input law is of this form with a fixed word, since the class is finite.
+
+The anchor at $S=\varnothing$ gives no information. For it, write $\lambda_S$ for the rate at each nonempty $S$, and set
+\[
+        L=\sum_{S\ne\varnothing}\lambda_S,\qquad
+        t_i=\sum_{S\ni i}\lambda_S.
+\]
+There are independent counts $\Pois(\lambda_S)$ for the different input types. Their sum $K$ has law $\Pois(L)$. The expected loss is integrated against these rates. The learner can always give any known tested bits their correct values. It may make arbitrary randomized guesses for the unknown bits when $K>0$. At $K=0$ it must fix a deterministic answer for every test subset in advance. The answers for different subsets need not come from one word.
+
+\head{Other anchors.}
+If the anchor reveals at least one bit, at most $r-1$ bits are unknown. Randomized fair guessing of unseen bits and a union bound give cost at most
+\[
+                 \frac12\sum_{i\text{ unknown at anchor}}
+                             t_i\eu^{-t_i}\le\frac{r-1}{2\eu}.
+\]
+Enforcing deterministic answers at $K=0$ adds at most $1/(2\eu)$ by page~\pageref{default}. Thus anchors other than the empty subset never raise the cost above the randomized leading constant $r/(2\eu)$.
+
+\head{The two calculations.}
+For two bits we determine the exact penalty by equalizing five risks and proving a matching lower bound. For three, four and five bits we exhibit rules with no penalty in the worst case, using a different rule on tests of size two. Since every $r\ge3$ is a sum of integers in $\{3,4,5\}$, the ordinary union bound over these blocks will finish the proof.
+
+\secpage{Two tasks and the empty-list table}\label{two}
+For $r=2$ let $x,y,z$ denote the rates of observing just the first bit, just the second bit and both, respectively. In this part $z$ is a rate. By independently renaming the bits we may assume that on the empty list the two singleton tests are answered by zero.
+
+\begin{proposition}\label{tworesult}
+For the experiment with the empty subset as anchor the exact deterministic-default value is $\PAIR$ defined on page~\pageref{eqs}, with
+\[
+                  0.3916233242495588 < \PAIR < 0.3916233242495590 .
+\]
+In particular $d(\BB^2)=\PAIR>1/\eu$.
+\end{proposition}
+
+\head{The joint default has to be $11$.}
+If it has a zero in the first position, take $y=0$, the first hidden bit one and the other bit uniform. Both tests are missed on the empty list. When only copies of the first bit have appeared the joint test still costs at least half. Thus the average risk is at least
+\[
+              \eu^{-(x+z)}\left[x+\frac z2(1+\eu^x)\right].
+\]
+At $x=7/10,z=1/2$ this exceeds $0.43$. If the other position of the default is zero use the swapped experiment. This is above our claimed value. From now on use the joint default $11$.
+
+\head{Symmetric rules.}
+The normalized defaults are invariant under exchanging the tasks. Average any rule with its swapped rule. This is allowed on nonempty lists, leaves the defaults fixed and cannot increase worst-case risk. We may assume known bits are always correct.
+
+If both bits have been observed there is no further decision. Otherwise a nonempty ambiguous list consists of $i\ge1$ copies of the same singleton, revealing a bit $b\in\{0,1\}$. The learner chooses the other bit to be one with probability $p_{b,i}$ on a singleton test asking for it and $q_{b,i}$ on the joint test. There are no consistency restrictions between these probabilities.
+
+\secpage{A rule using only the first three counts}\label{twoformula}
+Use the exponential generating functions
+\[
+        P_b(t)=\sum_{i\ge1}p_{b,i}\frac{t^i}{i!},
+        \qquad Q_b(t)=\sum_{i\ge1}q_{b,i}\frac{t^i}{i!}.
+\]
+For hidden word $a b$ the risk is
+\begin{equation}\label{tworisk}
+              W_{ab}(x,y,z)=\eu^{-(x+y+z)}(A_{ab}+zB_{ab}).
+\end{equation}
+The two terms in the numerator follow by conditioning on which bit is known.
+\[
+ \begin{array}{c|l}
+        ab&A_{ab}\\ \hline
+        00 & xP_0(y)+yP_0(x)\\
+        10 & x(\eu^y-P_0(y))+yP_1(x)\\
+        11 & x(\eu^y-P_1(y))+y(\eu^x-P_1(x))
+ \end{array}
+\]
+\[
+ \begin{array}{c|l}
+        ab&B_{ab}\\ \hline
+        00 & 1+Q_0(x)+Q_0(y)\\
+        10 & Q_1(x)+\eu^y-Q_0(y)\\
+        11 & \eu^x-1-Q_1(x)+\eu^y-1-Q_1(y)
+ \end{array}
+\]
+Use the swapped $10$ formula for $01$. In particular the constant term of $B_{11}$ vanishes because the joint default guesses $11$.
+
+\head{Proposed rule.}
+With $p,q,g,j$ in $(0,1)$ as specified next, take
+\begin{align}
+  P_0(t)&=t+p t^2/2,& P_1(t)&=t+q t^2/2,\label{rulepq}\\
+  Q_0(t)&=t+t^2/4,& Q_1(t)&=\eu^t-1-b(t),\label{ruleq}\\
+  b(t)&=(1-g)t+t^2/2+(1-j)t^3/6.\notag
+\end{align}
+Thus $q_{1,i}$ equals $g,0,j$ at counts $1,2,3$ and one thereafter. The prescribed probabilities on other decisions are immediate from the polynomials. We will verify that the worst risk for this rule matches a lower bound valid against all rules.
+
+\secpage{The exact constant at two tasks}\label{eqs}
+Define a vector of fourteen unknowns in the following order,
+\[
+                 (p,q,g,j,\PAIR,u,v,w,r,s,l,m,k,h).
+\]
+Here $r$ in the vector denotes a rate, with the number of tasks fixed at two. Use the rule~\eqref{rulepq}--\eqref{ruleq}. Define
+\[
+            G_{ab}(x,y,z)=\PAIR\eu^{x+y+z}-A_{ab}(x,y)-zB_{ab}(x,y).
+\]
+The following table defines fourteen equations. On each row set $G_{ab}=0$ and its partial derivatives in the indicated free coordinates equal to zero.
+\begin{center}
+\begin{tabular}{@{}ccll@{}}
+\toprule
+Row & Word & $(x,y,z)$ & Derivatives\\\midrule
+0 & $00$ & $(u,u,0)$ & $x$\\
+1 & $10$ & $(v,w,0)$ & $x,y$\\
+2 & $11$ & $(r,r,s)$ & $x,z$\\
+3 & $10$ & $(l,0,m)$ & $x,z$\\
+4 & $11$ & $(k,0,h)$ & $x,z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The omitted $y$ derivative on each symmetric diagonal follows by symmetry. Use the root certified on page~\pageref{contract}. For orientation its entries are approximately
+\[
+ \begin{array}{rrrrr}
+   .82888978 & .77266836 & .22381278 & .33498213 & .39162332\\
+   1.16257814 & 1.10543119 & .39030049 & .60249163 & .03017997\\
+   .61089160 & .47156732 & 1.21304674 & .35308757 &
+ \end{array}
+\]
+in row order. The exact constant is the fifth coordinate of this root. Write
+\[
+                      b_2=\eu\PAIR/2 .
+\]
+The interval certificate gives $0.5322712829541502<b_2<0.5322712829541503$. The defining equations concern a candidate saddle point. The next steps justify the upper and lower bounds separately.
+
+\secpage{A prior giving the matching lower bound}\label{dual}
+Take the five rows on page~\pageref{eqs}. A weighted sum of their risks with weights proportional to $\rho_i\eu^{x_i+y_i+z_i}$ evaluates the weighted sum of the numerators $A+zB$ with weights $\rho_i$, divided by a fixed positive normalization. Choose the positive coefficients by
+\[
+ \begin{aligned}
+     \rho_1&=1,& \rho_0 u^3&=v w^2/2,& \rho_2 r^3&=v^2w/2,\\
+     U&=2s r\rho_2,& V&=U\frac{l^2-r^2}{k^2-l^2},\\
+     \rho_4 h k&=V,& \rho_3 m l&=U+V .
+ \end{aligned}
+\]
+We have $u>w$, $v>r$, $0<r<l<k$ as verified on page~\pageref{contract}. For nonsymmetric learners also mix equally over each row and its exchange, or use the symmetrization on page~\pageref{two}.
+
+The coefficient of $p_{0,i}$ in the weighted numerators, multiplied by $i!$, is $2\rho_0 u^{i+1}-v w^i$. It vanishes at $i=2$, is negative at one and positive at every larger count. Similarly the coefficient for $p_{1,i}$ is $w v^i-2\rho_2 r^{i+1}$ after the same scaling. These signs make~\eqref{rulepq} optimal.
+
+No $q_{0,i}$ affects the prior. The scaled coefficient for $q_{1,i}$ is
+\[
+                   -2s\rho_2 r^i + m\rho_3 l^i-h\rho_4 k^i .
+\]
+After division by $l^i$ it is strictly concave as a function of real $i$, being a constant minus two positive exponentials with distinct nonzero exponents. By the choice of $U,V$ it vanishes at one and three. Hence it is positive at two and negative at every integer above three. These are exactly the signs giving~\eqref{ruleq}. The optimization is termwise valid by absolute convergence.
+
+All five risks of our rule equal $\PAIR$. Thus no other rule with these defaults has worst risk below $\PAIR$. The other defaults have already been excluded.
+
+\secpage{Certifying a root of the equations}\label{contract}
+We give details of the two finite verifications in \texttt{search/pac\_two.py}. The script and the checks on pages~\pageref{global}--\pageref{counts} constitute the computational part of Proposition~\ref{tworesult}. Only integers and rational arithmetic are used for sign decisions.
+
+\head{Intervals.}
+Store endpoints as integers in units $10^{-40}$. Round outward at every product and division. To enclose $\exp(t)$ at a grid point with $0\le t\le16$, evaluate its Taylor polynomial through order 40 at $t/32$, add the interval $[0,10^{-40}]$, then square five times. The omitted tail at $t/32\le1/2$ is at most $2/41!<10^{-40}$. Negative arguments use reciprocals and intervals use monotonicity at both endpoints. All divisions by variable intervals have strictly positive denominators.
+
+\head{Root isolation.}
+Write $f$ for the equations from the table, with signs reversed so that the value equation uses $A+zB-\PAIR\eu^{x+y+z}$. Use the eight-place decimals on page~\pageref{eqs} as starting coordinates. The script takes three approximate Newton updates to choose a grid center $a$. This is only a way of specifying a center. The proof uses the following direct checks on the closed maximum-norm box $X$ of radius $\delta=10^{-20}$ around it.
+
+Take the inverse of the midpoint Jacobian at $a$ by rational elimination and enclose it entrywise on the grid, denoting the inverse by $M$. Evaluate the Jacobian throughout $X$ by the interval chain rule. Check
+\[
+        \|M f(a)\|_\infty<\delta/2,\qquad
+        \sup_{x\in X}\|I-M f'(x)\|_\infty<1/2
+\]
+using maximum absolute row sums for the second bound. Thus $x\mapsto x-M f(x)$ is a strict contraction of $X$ into itself. Its unique fixed point gives the unique root there. Invertibility of $M$ follows also from the second bound.
+
+The program verifies positivity, probability ranges, the inequalities needed by the prior on page~\pageref{dual} and the bounds on $\PAIR$ and $b_2$ over this entire box.
+
+\secpage{Certifying the global upper bound}\label{global}
+Fix one of the three word types $00,10,11$. We must prove $W_{ab}\le\PAIR$ for all rates. A union bound on the two unseen bits gives
+\[
+       W_{ab}\le(x+z)\eu^{-x-z}+(y+z)\eu^{-y-z}.
+\]
+Thus $x\ge6$ or $y\ge6$ gives at most $6\eu^{-6}+\eu^{-1}<\PAIR$. For fixed $x,y$, put $A=A_{ab}(x,y)$ and $B=B_{ab}(x,y)$. Both are nonnegative. Maximize over $z$ by taking
+\[
+        z_*=\begin{cases}
+           0 & B\le A,\\
+           1-A/B & B>A.
+        \end{cases}
+\]
+If both coefficients vanish the risk is zero. In particular any value exceeding $\PAIR$ would have a global maximizing point with $x,y\in[0,6)$ and $0\le z\le1$.
+
+\head{Subdivision in the two rates.}
+On each box in $[0,6]^2$ evaluate the formulas over the certified parameter intervals. Use symmetry on $00,11$ to discard boxes with $x<y$ throughout. The maximum over $z$ of $(A+zB)\eu^{-z}$ is nondecreasing in both coefficients. At their interval upper bounds $A_+,B_+$ it equals
+\[
+       \begin{cases}
+           A_+ & B_+\le A_+,\\
+           B_+\exp(A_+/B_+-1) & B_+>A_+ .
+       \end{cases}
+\]
+Discard a box if this bound is strictly below the interval lower bound on $\PAIR\exp(x+y)$.
+
+Otherwise enclose $z_*$ directly, using $[0,1]$ if a needed denominator lacks a positive lower bound. At a maximizer the sign of the partial derivative in $x$ is the sign of
+\[
+                      A_x-A+z_*(B_x-B).
+\]
+If this is strictly positive, discard the box. If strictly negative only the face $x=0$ can contain a maximizer. Restrict to that face when available. Use the same tests for $y$. These are partial derivatives in the original three-variable problem, so no regularity of the maximizing selection $z_*$ is needed.
+
+\secpage{The last boxes around each maximum}\label{counts}
+The remaining test uses convexity on a face containing a certified root point. We use a row of the table on page~\pageref{eqs}, including the exchange of row 4, only when every coordinate fixed at zero there is known to be zero for the candidate maximizer. Enlarge the candidate box, including its $z_*$ interval, to the smallest box also containing the interval row point. On this larger box check positive definiteness of the Hessian of
+\[
+                      G=\PAIR\eu^{x+y+z}-A-zB
+\]
+in its free coordinates. It suffices to check positive leading principal minors using interval arithmetic. Writing $T=\PAIR\eu^{x+y+z}$, the full matrix is
+\[
+ \begin{pmatrix}
+  T-A_{xx}-zB_{xx}&T-A_{xy}&T-B_x\\
+  T-A_{xy}&T-A_{yy}-zB_{yy}&T-B_y\\
+  T-B_x&T-B_y&T
+ \end{pmatrix},
+\]
+since $B_{xy}=0$. At the certified point $G$ is zero and its free gradient vanishes. Convexity on the box implies $G\ge0$ there, excluding a larger value.
+
+If no test finishes a box, bisect the wider of $x,y$ and recurse. The program fails explicitly at its depth limit. The successful counts are
+\begin{center}\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+Word & Splits & Value & Derivative & Symmetry & Convexity & Depth\\\midrule
+$00$ & 2,728 & 82 & 2,158 & 460 & 29 & 29\\
+$10$ & 2,953 & 1,862 & 1,064 & 0 & 28 & 20\\
+$11$ & 92,001 & 17,508 & 73,848 & 252 & 394 & 36\\\bottomrule
+\end{tabular}
+\end{center}
+A restriction to a face has one child and does not count as a split. The four terminal columns sum to the number of splits plus one in each row. This proves the claimed upper bound and completes Proposition~\ref{tworesult}.
+
+\head{Why the constant is above one half after normalization.}
+A deterministic answer on the empty list must serve the singleton and joint tests. The best joint default goes against both singleton guesses. The five laws in the prior make even this table incur a positive penalty.
+
+\secpage{Three or more copies}\label{blocks}
+We now use the partial-assignment experiment of page~\pageref{partial} with $r=3,4,5$. Recall the individual rates $t_i$, the total rate $L$ and the count $K$ of observed nonempty inputs. Write $a_i$ for a hidden bit and $\sigma_i=2a_i-1$.
+
+\begin{proposition}\label{blockresult}
+For each of $r=3,4,5$ there is a rule deterministic on the empty list with cost at most $r/(2\eu)$ for every hidden word and every vector of input rates.
+\end{proposition}
+
+\head{Reference cost.}
+A fair guess of each unknown bit gives an expected number of incorrect tested bits of $\sum_i t_i\eu^{-t_i}/2$. Tuple loss can be strictly lower. We measure twice the loss, multiplied by $\eu^L$. In these units the gap between the reference cost and the asserted upper bound is
+\begin{equation}\label{available}
+   \sum_i G(t_i,L-t_i),\qquad G(t,y)=\eu^y(\eu^{t-1}-t).
+\end{equation}
+This notation for $G$ concerns the remainder of the proof only.
+
+\head{Our rule.}
+Always supply the known bits correctly. At $K=0$ use the word of all zeros on every test. At $K>0$ do the following.
+\begin{itemize}
+\item On a singleton test, if the bit is unknown, guess zero with probability $(1+f_K)/2$ according to page~\pageref{singguess}.
+\item On a two-bit test, guess all unknown bits independently and fairly, with just one exception. If $K=1$ and exactly one of the two tested bits is known, guess the other bit to be one with probability $(1+A)/2$ when the known bit is zero, and $(1+B)/2$ when the known bit is one.
+\item On tests of size at least three, guess all unknown bits independently and fairly.
+\end{itemize}
+Use $(A,B)=(9/14,1/7)$ at three tasks and $(3/5,1/5)$ at four or five. The exception on a two-bit test is important for hidden words containing both symbols.
+
+\secpage{The charge for singleton tests}\label{singguess}
+The singleton rule depends only on the number of observations. Set $f_0=1$, consistent with the empty-list default. At $r=3$ take
+\[
+     (f_0,f_1,f_2,f_3,f_4)=(1,-1,1/6,1,-1),\qquad f_k=0\ (k>4).
+\]
+At $r=4,5$ take
+\[
+      f_1=-2/(r-1),\quad f_2=2/(r-1)^2,\quad f_k=0\ (k>2).
+\]
+In each case all choices give valid probabilities. Put
+\begin{equation}\label{singg}
+  g(y)=\sum_{k\ge0}f_k\frac{y^k}{k!}
+     =\begin{cases}
+       (1-y/2)^2(1-y^2/6) & r=3,\\
+       (1-y/(r-1))^2 & r=4,5 .
+      \end{cases}
+\end{equation}
+
+On a test asking only for bit $i$, if unseen after $k$ observations, its error exceeds the fair reference by $\sigma_i f_k/2$. The probability of seeing $k$ observations, none involving this bit, is
+\[
+                   \eu^{-L}(L-t_i)^k/k!.
+\]
+Thus the added charge in the scaled units of~\eqref{available}, per unit rate of this singleton, equals exactly $\sigma_i g(L-t_i)$.
+
+\head{Tests of size at least three.}
+On the empty list a test of size $k$ costs at most one compared with reference $k/2$. It therefore saves at least $k-2$ in our scaled units per unit rate. On nonempty lists, fair guessing and the union bound incur no additional charge. We can use $k-2$ as a guaranteed saving for the entire test type.
+
+\head{Why the singleton and tuple decisions differ.}
+At the independent-axis rates $t_i=1$ and $L=r$ the reference gap is zero. The double root of $g$ at $r-1$ controls the singleton cost there. An argument adding the largest singleton biases and then subtracting overlaps as if every hidden bit were one would lose track of the signs on mixed words. We use a separate direct estimate on each tested pair.
+
+\secpage{A separate estimate for each tested pair}\label{pairsave}
+For a pair test $\{i,j\}$ abbreviate $x=t_i$, $y=t_j$ and write $c$ for the sum of rates of input types containing both. The rate missing both is $L-x-y+c$. Let $\rho$ be a lower bound on the saving relative to the reference, in scaled units per unit rate of this pair. It may be negative.
+
+On a nonempty history missing both tested bits, two independent fair guesses cost $3/4$, compared with reference one. The saving is therefore at least
+\[
+             \tfrac12\big(\eu^{L-x-y+c}-1\big)\ge\tfrac12(L-x-y+c).
+\]
+On the empty list the saving is two for $00$ and zero otherwise. On a single observation revealing just the first of the two bits, the scaled probability factor after removing $\eu^{-L}$ is $x-c$. The other such factor is $y-c$. Using the rule of page~\pageref{blocks}, the additional savings from the empty list and the single observations are
+\[
+ \begin{array}{c|l}
+        a_i a_j & \text{additional saving}\\\hline
+        11 & B(x+y-2c)\\
+        00 & 2-A(x+y-2c)\\
+        10 & A(y-c)-B(x-c).
+ \end{array}
+\]
+The remaining histories cannot increase cost. Exchange the bits for $01$.
+
+In the sum of these bounds the coefficient of $c$ is nonnegative. Substitute $c\ge\beta(x+y-L)$, valid for any $0\le\beta\le1$. In word order $11,00,10$, use $\beta=2/5,3/5,0$ for $r=3$ and $\beta=0,3/10,0$ for $r=4,5$. We obtain the following convenient lower bounds.
+\begin{equation}\label{rhotable}
+\begin{array}{c|cc}
+     & \rho \ (r=3)&\rho\ (r=4,5)\\\hline
+ 11 &(29L-19(x+y))/70 & L/2-3(x+y)/10\\
+ 00 &(28-8L-x-y)/14 &2-L/100-59(x+y)/100\\
+ 10 &(7L+2y-9x)/14 &L/2+y/10-7x/10 .
+\end{array}
+\end{equation}
+Only the individual rates and $L$ appear. This will allow a reduction to four nonzero input types when $r=3$.
+
+\secpage{A sufficient inequality for all the rates}\label{poly}
+For a subset $S$ of size two use $\rho_S$ from~\eqref{rhotable}. For $|S|\ge3$ put $\rho_S=|S|-2$. Set $y_i=L-t_i$. It suffices to prove
+\begin{equation}\label{mainineq}
+  \sum_i G(t_i,y_i)
+        -\sum_i \lambda_{\{i\}}\sigma_i g(y_i)
+        +\sum_{|S|\ge2}\lambda_S \rho_S\ge0 .
+\end{equation}
+The entire rule uses the observed bits and the count, independently of the values of the rates in the proof.
+
+We will use the polynomial lower bound
+\begin{align}
+ G(t,y)&\ge G_0(t,y)\notag\\
+   &=\left(\frac{(t-1)^2(t+2)}6+
+              \frac{(t-1)^4(t+4)}{120}\right)
+                         \left(1+y+\frac{y^2}2+\frac{y^3}6\right).
+                   \label{polyG}
+\end{align}
+This follows by expanding $\eu^{t-1}$ through order five and $\eu^y$ through order three. Both remainders are nonnegative for $t,y\ge0$, and so are the truncated factors after subtracting $t$ in the first one.
+
+\head{Four and five tasks.}
+Here $g$ is nonnegative, so take $\sigma_i=1$ in the upper estimate on singleton costs. Initially suppose all $t_i>0$. Put
+\[
+     a=r-1,\qquad \mu=\frac{3(r-L)}{2a},\qquad
+           W_i=\frac{G(t_i,L-t_i)-\mu L/r}{t_i}.
+\]
+The identity
+\begin{equation}\label{splitW}
+      \sum_i G(t_i,L-t_i)
+             =\sum_{S\ne\varnothing}\lambda_S
+                        \left(\mu+\sum_{i\in S}W_i\right)
+\end{equation}
+follows by collecting the terms at a given bit. No sign restriction on $\mu$ is required. We can now check~\eqref{mainineq} one subset at a time. The case of vanishing $t_i$ will follow by continuity, or by adding small positive singleton rates first.
+
+\secpage{The singleton inequality at four and five tasks}\label{singproof}
+We claim $W_i+\mu\ge g(L-t_i)$ for $r=4,5$. Abbreviate $t=t_i$, $y=L-t$, $z=t-1$ and $u=y/a-1$. We need
+\[
+         G(t,y)\ge t g(y)-\mu(t-L/r).
+\]
+Write $\alpha=3(a-1)/(2r)$ and $\gamma=(a/2-1)/r>0$. The right side expands as
+\[
+  R=\frac{3z^2}{2r}+\alpha zu+(z-\gamma)u^2
+       \le z^2\left(\frac3{2r}+\frac{(\alpha+u)^2}{4\gamma}\right)
+\]
+by completing the square in the terms $(\alpha+u)zu-\gamma u^2$. By~\eqref{polyG} or the third-order Taylor expansion alone, $G(t,y)\ge z^2\eu^y/3$, and for $z\ge0$ we have $G(t,y)\ge z^2\eu^y/2$.
+
+At $r=5$ the bracket is $5/16-y/16+5y^2/64$, at most $(1+y+y^2/2)/3$. At $r=4$ it is $1/2-y/3+2y^2/9$. For $y\ge1/3$ this is at most $(1+y+y^2/2+y^3/6)/3$. Indeed the difference is
+\[
+             -1/6+2y/3-y^2/18+y^3/18 .
+\]
+It is positive at $1/3$ and has positive derivative on the nonnegative axis.
+
+It remains to consider $r=4,\ y\le1/3$. Write $w=-u\in[8/9,1]$. If $z<0$, then
+\[
+ \frac R{z^2}=\frac38+\frac{(3/4)w-w^2}{|z|}-\frac{w^2}{8z^2}
+                   \le\frac38-\frac{8}{81}<\frac13 ,
+\]
+using $|z|\le1$. If $z\ge0$, then $w^2-(3/4)w\le w^2/4$, so
+\[
+              R\le3z^2/8+(z/4-1/8)w^2\le z^2/2 .
+\]
+For a positive coefficient of $w^2$ the last step uses $(z-1)^2\ge0$. This proves the claim in all cases.
+
+\secpage{The remaining checks at four and five tasks}\label{larger}
+For a pair, split the saving $\rho$ in the last column of~\eqref{rhotable} into two charges, one for each bit. Use the following charge at an individual rate $t$.
+\[
+ \begin{array}{c|l}
+    \text{word and position} & J(t,L)\\\hline
+    00,\ \text{either}& 1-L/200-59t/100\\
+    11,\ \text{either}& L/4-3t/10\\
+    \text{mixed, bit one}&9L/20-7t/10\\
+    \text{mixed, bit zero}&L/20+t/10
+ \end{array}
+\]
+The sum reproduces the pair saving. It therefore suffices to check $W_i+\mu/2+J(t_i,L)\ge0$. For a test of size $k\ge3$ use $W_i+(\mu+k-2)/k\ge0$ at each bit. Adding over the test and using~\eqref{splitW} will give the required nonnegative contribution.
+
+Here are all the polynomial inequalities used for these tests. For $r=4,5$ put $L=t+y$ and $\mu=3(r-L)/(2(r-1))$. For $t,y\ge0$ the certificate on page~\pageref{bern} verifies
+\begin{align}
+  G_0(t,y)-\mu L/r+t\big(\mu/2+J(t,L)\big)&\ge0,\label{paircert}\\
+  G_0(t,y)-\mu L/r+t(\mu+k-2)/k&\ge0
+                       \quad(3\le k\le r).\label{largercert}
+\end{align}
+There are six polynomials at four tasks and seven at five tasks. Each variable has degree at most five. These checks directly imply the desired estimates after multiplication by $t_i$, by~\eqref{polyG}.
+
+Together with page~\pageref{singproof}, this proves~\eqref{mainineq} at four and five tasks for all positive individual rates. Its left side is continuous in the original rates, proving it on the boundary as well. This step uses no continuity of an optimal learner. The learner in the estimate is fixed.
+
+\secpage{Reducing three tasks to four variables}\label{four}
+At three tasks keep the true signs $\sigma_i$. We claim that even with $G_0$ in place of $G$,
+\begin{equation}\label{threepoly}
+       \sum_i G_0(t_i,L-t_i)
+       -\sum_i \lambda_{\{i\}}\sigma_i g(L-t_i)
+       +\sum_{|S|\ge2}\lambda_S \rho_S\ge0 .
+\end{equation}
+Use the first column of~\eqref{rhotable}, and $\rho_{\{1,2,3\}}=1$.
+
+\head{Why four variables suffice.}
+There are seven input types, one for each nonempty subset of three bits. Fix $L$ and the three individual rates. The expression is then affine in the seven nonnegative rates $\lambda_S$ under four equality constraints. The feasible region is compact since the total is fixed. A minimum occurs with at most four positive rates. Indeed if more were positive their constraint columns would admit a linear dependence. One can move in a nonincreasing direction until a rate becomes zero.
+
+It thus suffices to take each set of four distinct input types and allow arbitrary nonnegative rates on it, including zeros. In those four variables every $t_i$ and $L-t_i$ is a sum on disjoint subfamilies. The degree of any one variable in $G_0(t_i,L-t_i)$ is at most five. The charges and savings have the same degree bound. The assertion is polynomial on the entire nonnegative orthant.
+
+\head{Permutations.}
+Permute coordinates to put the ones of the hidden word first. For each number of ones from zero through three, enumerate the four-element supports in the seven nonempty masks, identifying supports related by a permutation preserving the given word. This leaves 62 cases. No symmetry between the two labels of a hidden bit is used.
+
+The equality case of independent singleton inputs with unit rates can be approached arbitrarily closely. Around this case we use the explicit estimate on the next page. All remaining boxes will be certified by the signs of polynomial coefficients.
+
+\secpage{A neighborhood of the equality case}\label{near}
+Let $r=3$ and put $b=\sum_i t_i-L=\sum_S(|S|-1)\lambda_S$. We prove~\eqref{threepoly} directly when
+\[
+              |t_i-1|\le1/25\quad(i=1,2,3),\qquad 0\le b\le1/25.
+\]
+Write $z_i=t_i-1$. Then
+\[
+       y_i=L-t_i=2+\sum_{j\ne i}z_j-b,\qquad
+                  1.88\le y_i\le2.08 .
+\]
+It follows from~\eqref{polyG} that $G_0(t_i,y_i)\ge2z_i^2$, even keeping only the first term of the first factor and the terms through order two in the second.
+
+For a pair, each entry in the first column of~\eqref{rhotable} is at least $1/20$, using $2.84\le L\le3.12$ and $0.96\le t_i\le1.04$. The saving on a triple is one. Hence all terms from tests of size at least two contribute at least $b/20$ together.
+
+On the other hand, $|1-y_i^2/6|\le1/2$. By~\eqref{singg} and $\lambda_{\{i\}}\le t_i$, the absolute cost of singleton terms is bounded above by
+\[
+ \begin{aligned}
+     \frac{1.04}{8}\sum_i\left(\sum_{j\ne i}z_j-b\right)^2
+            &\le\frac{1.04}{8}\left(6b^2+8\sum_i z_i^2\right)\\
+            &\le b/20+2\sum_i z_i^2 .
+ \end{aligned}
+\]
+The first inequality uses $(s-t)^2\le2s^2+2t^2$ and the same bound on a sum of two terms. The last uses $b\le1/25$. This proves the claimed nonnegativity in this neighborhood.
+
+All constants here are terminating decimals or explicit fractions. The certificate uses rational endpoint tests before invoking this local argument on an entire box. In particular it never classifies a box as safe just because the computed discrepancy is small.
+
+\secpage{Polynomial certificates on the orthant}\label{bern}
+Use the following calculation for~\eqref{paircert},~\eqref{largercert} and~\eqref{threepoly}, with $m=2$ or $4$ variables. In a polynomial $P$ of individual degrees at most five, substitute $s_i=v_i/(1-v_i)$ in each coordinate and multiply by $\prod_i(1-v_i)^5$. Nonnegativity on the unit cube suffices for nonnegativity on the original orthant.
+
+If $c_J$ is the coefficient of $\prod_i s_i^{j_i}$, the corresponding coefficient in the tensor Bernstein basis of degree five is
+\[
+                  c_J\big/\prod_i\binom5{j_i}.
+\]
+This follows directly from the substitution. Nonnegative coefficients suffice because all basis functions are nonnegative on the cube.
+
+\head{Subdivision.}
+If the sign test fails, first check whether the entire box for~\eqref{threepoly} satisfies page~\pageref{near}. Use exact rational endpoint bounds on the monotone substitution and the sums defining $t_i$ and $b$. Otherwise bisect at the midpoint in one coordinate, cycling through the $m$ coordinates.
+
+In the chosen variable with coefficients $a_0,\ldots,a_5$, the left child's coefficients, multiplied by $32$, are
+\[
+                   2^{5-i}\sum_{j=0}^i\binom ij a_j,\qquad 0\le i\le5.
+\]
+This is the midpoint subdivision identity, obtained by substituting $v/2$ and expanding in the same basis. For the right child reverse both coefficient orders. The common factors are positive, so after clearing the initial denominators all subdivision is integral.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Tasks & Polynomials & Splits & Sign test & Local estimate\\\midrule
+3 & 62 & 3,347 & 3,339 & 70\\
+4 & 6 & 40 & 46 & 0\\
+5 & 7 & 47 & 54 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+The last two columns count terminal boxes from \texttt{search/pac\_blocks.py}. Their sum equals the number of polynomials plus the number of splits. This completes the proof of Proposition~\ref{blockresult}.
+
+\secpage{Putting the sharp constants together}\label{finish}
+Proposition~\ref{blockresult} and the bound for all other anchors on page~\pageref{partial} give $d(\BB^r)\le r/(2\eu)$ at $r=3,4,5$. Theorem~\ref{addition} gives equality. Every larger integer is a sum of integers from this set, by subtracting three until the remainder lies between three and five. Apply an optimal learner separately on each block and use the union bound. Column dependence causes no problem, since the law on each block is realizable. Thus
+\[
+        d(\BB^r)=
+           \begin{cases}
+            1/\eu & r=1,\\
+            \PAIR & r=2,\\
+            r/(2\eu)&r\ge3 .
+           \end{cases}
+\]
+At two copies we used Proposition~\ref{tworesult}. The one-copy value was computed on page~\pageref{default}.
+
+By Proposition~\ref{squeeze}, whenever one example leaves at most two hypotheses and $d(\HH)>0$, the same constants apply. Otherwise~\eqref{compare} and that proposition give a ratio at least $4/7$. Since $b_2<4/7$ and $1/2<4/7$, the binary example attains the smallest possible ratio for every fixed $r\ge2$ in Theorem~\ref{headline}. This completes the proof.
+
+\head{Can the union bound also be sharp?}
+Yes. On two inputs let $\HH$ consist of all targets giving a common label on the first input and their own distinct labels on the second, with countably infinitely many targets. In the first-input experiment, any rule can incur error arbitrarily close to one on the empty list by taking a sufficiently unlikely second label. At intensity one this gives $c(\HH)\ge1/\eu$. Memorization gives $d(\HH)\le1/\eu$. Hence $c=d$ and~\eqref{compare} gives ratio one at every fixed power.
+
+\head{The role of the original question.}
+The distribution-free rate remains of the size found by Wang. The constant improvement comes from the gap between deterministic and randomized first answers when a large part of the law gives no information. For $\BB$, already three tasks remove this gap in the leading minimax value. For the infinite-label example the gap was zero for one task.
+
+\secpage{Verification and scope}\label{verify}
+\head{Reproduction.}
+Run from the direct sums project directory using Python 3 with assertions enabled.
+\begin{verbatim}
+python3 -B search/pac_two.py
+python3 -B search/pac_blocks.py
+\end{verbatim}
+Both scripts use only the standard library. The two-task program checks a contraction on a rational box, then proves a uniform upper bound by subdivision and derivative tests. The polynomial program constructs all its inputs from the displayed formulas, checks the degree and denominator conditions, and subdivides each transformed orthant. The programs fail if the required inequalities cannot be verified within the depth limits. Their final logs are in \texttt{research/pac-two-proof.log} and \texttt{research/pac-blocks-tests.log}.
+
+\head{What the proofs use.}
+The limiting constants, Poisson formula, randomized additivity, the result for growing powers, the universal comparison~\eqref{compare} and the reduction to two hypotheses are mathematical arguments independent of the two programs. The exact fixed-power minima use both arguments and finite computer-assisted proofs. In particular the five laws in the two-task lower bound are justified by the isolated solution of the equations, and its global optimality uses the second part of the interval calculation. The checks are not a formalization of the full theorems in a proof assistant.
+
+\head{Assumptions.}
+The order of the examples is available, a deterministic learner can output inconsistent answers at different test inputs, and the same fresh row distribution is used for testing. If a proper learner must return a single target, the two-task default table is unavailable. The fixed-$r$ ratios assume positive finite $d(\HH)$. The regime $r$ comparable to $n$ concerns a different saturation calculation. Additivity here is for the leading constant in the expected realizable error with private randomization.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024. Unnumbered realizable PAC question on page 2.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint, Theorem 2.1 and Appendix A.1.
+\end{thebibliography}
+\endgroup
+\end{document}
+

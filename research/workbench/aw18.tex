@@ -1,0 +1,31 @@
+\secpage{What remains a finite extremal question}
+The classification replaces the search over all decoders by questions about sets of words. Those finite extremal questions can still be difficult. As one illustration, require a binary class to have full width $2^j$ for $j\le3$ and width $14$ at $j=4$. The largest possible width at $r\ge4$ is
+\[
+                  1+r+\binom r2+\operatorname{ex}(r,K_4^{(3)}).
+\]
+Here the final term is the largest number of triples with no four vertices spanning all four triples.
+
+Indeed any four-element face would force width sixteen. If there are four triples on four vertices their subsets give fifteen faces. Hence at most the indicated number of triples can occur. Conversely use all faces of sizes zero, one and two, and any family of triples with this forbidden configuration. Every four-position projection then has at most fourteen faces. These data are feasible since on four vertices one can use exactly three triples. Section~\ref{extension} gives the assertion.
+
+\head{Infinite widths.}
+If a marginal has infinite width, any product using it has infinite width by projection. Such a marginal can be supplied independently by a disjoint union of examples of arbitrarily large finite widths. The classification applies unchanged on positions with finite marginal widths.
+
+\head{Verification.}
+The Lean proofs \texttt{ds.compression\_profile} and \texttt{ds.hidden\_count} check necessity for every finite product and the counting theorem, respectively. The realization, including the coloring results of~\cite{corners}, has a written proof. See \texttt{lean/README.md}. Separately, \texttt{search/all\_widths.py} tests all relations on up to four marks, all large matchings on seven marks, all $20\,736$ first-track assignments on page 3 and all $7\,580$ nonempty binary downsets of length five.
+
+\begingroup\footnotesize\raggedright
+\begin{thebibliography}{9}
+\bibitem{digraph} Y.~Anbalagan, H.~Huang, S.~Lovett, S.~Norin, A.~Vetta and H.~Wu.
+\href{https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2015.78}{Large Supports are Required for Well-Supported Nash Equilibria}.
+APPROX/RANDOM, 2015. Theorem 11.
+\bibitem{ramsey} D.~M.~Evans, J.~Hubi\v{c}ka and J.~Ne\v{s}et\v{r}il.
+\href{https://arxiv.org/abs/1705.02379}{Ramsey properties and extending partial automorphisms for classes of finite structures}. Theorem 1.1.
+\bibitem{list} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24b.html}{List Sample Compression and Uniform Convergence}. COLT, 2024. Appendix C.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. Preprint, December 2026.
+\bibitem{corners} \emph{Width three for independent factors and the full compression spectrum}. Companion draft, \texttt{width\_three.pdf}.
+\bibitem{powers} \emph{Powers of a compression class and the information in pair widths}. Companion draft, \texttt{compression\_powers.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,11 @@
+Both dimensions 2, family sizes 35 37 and 256 unions
+Two-factor charge at 12: 1053322893563/5747541668 > 158
+Strict entropy inequality at 394/47 verified
+Length 7 verified 127 missing-pattern conditions
+Length 8 verified 255 missing-pattern conditions
+Length 9 verified 511 missing-pattern conditions
+(0, 570) leaf counts and depths [(1, 0), (2, 1), (2, 1)]
+(570, 628) leaf counts and depths [(1, 0), (1, 0), (1, 0)]
+(628, 673) leaf counts and depths [(1, 0), (1, 0), (1, 0)]
+(673, 1000) leaf counts and depths [(2, 1), (1, 0), (1, 0)]
+All checks passed.

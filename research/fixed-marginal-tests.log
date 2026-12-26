@@ -1,0 +1,7 @@
+30875 finite quantile distributions and budgets
+26208 ordered training strings grouped by permutations
+q 2 n 5 r 2 worst error count 64 of 4096
+q 4 n 5 r 2 worst error count 96 of 4096
+46 schedules, 996628 input histories, 1300 target vectors
+243 finite allocation problems on three inputs
+All checks passed.

@@ -1,0 +1,18 @@
+\newpage
+\section*{Independent cycles on an ordinary line}\label{pg:cline}
+
+Let $a\ge3$. Consider a table $H$ of dimension at most $a$ with at least $2a-1$ moves at every row. Suppose its projection $S$ onto all inputs except $p,q$ has dimension at most $a-1$, and each word $x\in S$ carries a simple cycle $C_x$ of private pairs at $p,q$. Write $c_x$ for the binary edge indicator of $C_x$ and $r$ for the dimension of their span.
+
+\begin{theorem}
+Give each cycle arbitrary nonnegative weights of total one. There is a line $L$ of $t$ words in $S$, $2\le t<r$, whose vectors are independent and for which the total weight $f(L)$ of edges appearing at just one word of the line satisfies
+\[
+                            f(L)<\frac{r-t}{r-1}.
+\]
+\end{theorem}
+
+Put $b=a-2$, $N=|S|$, and let $R_b$ be the rank of functions of at most $b$ inputs. Write $A$ for the sum of the numbers of moves beyond $2b+1$ on $S$, and $s$ for the sum of $(|L|-2)_+$ on its lines. Counting inputs in a basis gives $A+s\le N-2R_b-2$. Also $\sum_{|L|\ge2} f(L)\le A$ by averaging the moves lost with the private pair fixed.
+
+Functions $c_x(e)g(x)$ with $g$ on at most $b$ inputs span all functions on $S$ by the cycle map. Thus $N\le rR_b$, forcing $r>2$. Counting only inputs in the $g$ factors of a basis starting with $r$ constant factors gives $\sum_L(|L|-r_L)\le b(N-r)$, with $r_L$ the vector rank on a line. If no required line exists, then $(r-2)(t-r_L)+(r-1)f(L)\ge r-t$ on every nonsingleton line. Summing gives $\sum_L(|L|-r_L)> bN$, a contradiction.
+
+\paragraph{Consequences.}
+For cycles of lengths four or six with uniform weights, a pair of distinct cycles gives $f\ge2/3$ by the symmetric difference. Three independent cycles have at least two edges used once, as otherwise their sum is supported on just one cycle. Thus $r\ge5$. In particular the private graphs cannot all be six-cycles on the same two triples of labels. In that case $r\le4$ and the ordinary projection has dimension at most $a-1$ by the common private labels. See \texttt{cycle\_lines.pdf} for more general coefficients, arbitrary subdivisions, a change of field and a 24-word example.

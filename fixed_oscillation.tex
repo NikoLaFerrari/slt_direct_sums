@@ -1,0 +1,809 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Oscillation at a fixed input law},
+pdfsubject={Which improvements on the union bound can recur?}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Oscillation at a fixed input law}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Oscillation at a fixed input law\par}
+\vspace{2mm}
+{\large\color{navy}Which improvements on the union bound can recur?\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cl}{\operatorname{Lim}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\goals}{\mathcal C}
+Let $D_r(n)$ be the deterministic realizable risk of $r$ copies of a task with independent inputs from the same fixed distribution. Question 1 at COLT 2024~\cite{colt} asks if we can improve on $rD_1(n)$. On a finite alphabet, for each fixed $r\ge2$ the ratio has a limit whenever $D_1(n)>0$ for all $n$~\cite{fixed}. This limit can be any number from $1/2$ to one.
+
+\begin{theorem}\label{construct}
+Given $1/2<\ell<h\le1$, there exist one countable discrete input space with a single law $D$, one countable label space and nested classes $\mathcal F\subset\mathcal G$, finite and countably infinite respectively, with the following properties.
+\begin{itemize}
+\item Their deterministic one-task risks are identical at \emph{every} $n\ge1$.
+\item For every fixed $r\ge2$ the ratio $D_r(n)/(rD_1(n))$ tends to $\ell$ on $\mathcal F$. On $\mathcal G$ its set of subsequential limits is exactly $[\ell,h]$.
+\item Every labeled example is consistent with at most four targets of $\mathcal G$. Three suffice when $h/\ell<3/2$.
+\end{itemize}
+\end{theorem}
+
+Two remaining candidates always give convergence in this model. More generally, if some fixed sample size leaves a uniformly bounded expected number of candidates, the possible limit sets are precisely the closed intervals contained in $(1/2,1]$ and the singleton $\{1/2\}$. This includes single points. The proof also gives control of the ratios along a prescribed sparse sequence of sample sizes.
+
+\secpage{Setup and the single-task quantity}\label{setup}
+Use a standard Borel input space with probability law $D$ and countable discrete labels. The class $\HH$ is nonempty and countable, with measurable targets distinct up to almost sure equality. The examples are ordered and independent. For $r$ tasks the test and training input law in a row is $D^{\otimes r}$. Targets can differ and one error in the label tuple spoils the prediction. A learner may be improper. We minimize worst-target expected error over jointly Borel rules. Denote by $e_n$ the one-task risk allowing private randomness and by $D_r(n)$ the deterministic product risk. We study
+\[
+             \theta_n=\frac{e_n}{D_1(n)},\qquad
+             T_r(x)=1-(1-x)^r .
+\]
+Throughout the statements on ratios assume positive one-task risk for every $n\ge1$.
+
+\head{Why the ratio matters.}
+For this setting, the companion paper~\cite{fixed} proves
+\[
+       \tfrac12\le\theta_n\le1,\qquad
+       T_r(e_n)\le D_r(n)\le(1+\kappa_n^{\,r-1})T_r(e_n)
+                  \quad(r\ge2).
+\]
+Here $\kappa_n$ is the expected reciprocal number of distinct orders of a sample of $n$ inputs. It is exponentially small except for a point mass, which would give zero risk. The lower bound uses the randomized minimax product argument of Wang~\cite{wang}. Thus, if $D_1(n)\to0$, then for fixed $r\ge2$
+\[
+                  \frac{D_r(n)}{rD_1(n)}=\theta_n+o(1).
+\]
+This holds also along any sequence $r=r_n\ge2$ such that $r_nD_1(n)\to0$. For larger products we will use $T_r$ directly.
+
+The examples below have the particularly simple identical marginal curve
+\[
+                             D_1(n)=2q p^n
+\]
+for constants $p,q>0$. Its consecutive ratios are all equal to $p$.
+
+\secpage{A converse and the role of three candidates}\label{conv}
+For distinct targets set $s_{fg}=D\{f=g\}$, and write $p=\sup_{f\ne g}s_{fg}$. For a finite set $C$ of two or more targets let $s_C$ be the mass on which all its members agree. In this part $p$ denotes the supremum for the class under consideration. We assume that for some fixed positive integer $k$,
+\begin{equation}\label{amb}
+                   M=\sup_{f\in\HH}\sum_{g\ne f}s_{fg}^{\,k}<\infty .
+\end{equation}
+This is precisely a uniform bound on the expected number of other targets consistent with $k$ examples from $f$. It holds in particular if every labeled example leaves a list of bounded size.
+
+\begin{theorem}\label{limit}
+Under~\eqref{amb} the one-task risk tends to zero and the set of subsequential limits of $\theta_n$ is a closed interval. If this interval contains $1/2$, it is $\{1/2\}$. Moreover if
+\[
+                          \sup_{|C|=3}s_C < p ,
+\]
+where the empty supremum is zero, $\theta_n$ converges. In particular it converges when each labeled observation has at most two compatible targets.
+\end{theorem}
+
+\head{Basic estimates.}
+We have $p>0$, since if every pair disagrees almost surely, one observation identifies the target almost surely by countability. Following the first consistent target in a fixed enumeration gives, for $n>k$,
+\[
+       D_1(n)\le\sup_f\sum_{g\ne f}s_{fg}^n(1-s_{fg})
+                          \le\frac{M}{n-k+1} .
+\]
+When $p=1$, some pair agrees on a mass strictly between the heaviest atom of $D$ and one. The pair gives a lower bound $(1-s_{fg})s_{fg}^n/2$ for $e_n$. The relative comparison in~\cite{fixed}, Theorem on large classes, gives $\theta_n\to1$ in this case. More directly, $D_1(n)-e_n\le\kappa_n$ and $\kappa_n^{1/n}$ tends to the heaviest atom mass. We may thus take $0<p<1$ in what follows.
+
+\secpage{Decisions on the consistent set}\label{decisions}
+Write $V_n$ for the set of targets consistent with the training data. Under~\eqref{amb} it is finite almost surely for $n\ge k$. On a singleton predict the unique target. Given $V_n=C$ with $|C|\ge2$, the conditional law of the history is the same under every member of $C$. Indeed the event in input space is identical for all of them and they supply the same labels there.
+
+Consequently $e_n$ is the infimum of
+\begin{equation}\label{payoff}
+           \sup_f \sum_{\substack{C\ni f\\|C|\ge2}}
+                        \PP_f(V_n=C)\,L_C(f)
+\end{equation}
+over one randomized test rule for each $C$, where $L_C(f)\in[0,1]$ denotes its risk on $f$. Average an arbitrary rule over the conditional history to get this description. Conversely any such collection can be implemented, since there are countably many finite sets and all consistency tests are measurable.
+
+\head{The deterministic restriction.}
+If an atom $x$ of mass $p$ has at least two targets at some label, let $C$ be the entire group at that label. They disagree pairwise almost surely outside $x$, since agreement mass cannot exceed $p$. The only history giving this group as $V_n$, up to null sets, is training entirely at $x$. Require a deterministic test rule on every such group and let $J_n$ denote the infimum of~\eqref{payoff} under these extra conditions. This choice space is fixed across all $n\ge k$.
+
+We have $J_n\le D_1(n)$. Conversely take any feasible collection. Use it exactly on those groups and on other ambiguous histories round its probabilities using the number of distinct input orders. If there are $K$ equally likely orders, quantiles at $j/(K+1)$ for $1\le j\le K$ give error at most $1+1/K$ times the randomized error, separately at each true label~\cite{fixed}. A nonconstant sample of size $n$ has $K\ge n$.
+
+\secpage{Small changes in the normalized probabilities}\label{small}
+For the remaining constant histories the repeated input is an atom of mass strictly below $p$. Their total probability is at most $q_0^{n-1}$ for some $q_0<p$, since there are only finitely many atoms of mass above $p/2$. Here and below a probability of zero is allowed for absent events. We conclude that
+\[
+           J_n\le D_1(n)\le(1+1/n)J_n+O(q_0^{n-1}).
+\]
+For subsequent estimates on $e_n$ and $J_n$, the pair lower bound and a union bound give
+\begin{equation}\label{range}
+          (1-p)/2\le e_n/p^n\le D_1(n)/p^n\le M p^{-k}.
+\end{equation}
+
+For $f$ fixed and $C\ni f$ ambiguous put $w_{n,f}(C)=p^{-n}\PP_f(V_n=C)$. We claim that
+\begin{equation}\label{variation}
+            \sup_f\sum_C|w_{n+1,f}(C)-w_{n,f}(C)|\longrightarrow0 .
+\end{equation}
+Indeed, from $C$ the probability of staying at $C$ is $s_C$. The probability of moving to a strictly smaller ambiguous set is at most $(|C|-1)(p-s_C)$, by the union bound over members other than $f$ that survive without the entire group surviving. So in the sum of absolute differences a set of size $d$ contributes at most
+\[
+                \frac{w_{n,f}(C)}p\,\min\{2,d(p-s_C)\}.
+\]
+Here outgoing mass to other ambiguous sets and the deficit at $C$ have each been counted once. Sets of size greater than $L$ contribute at most $2M p^{-k-1}/L$, since $\E_f(|V_n|-1)\le M p^{n-k}$.
+
+For fixed $2\le d\le L$,
+\[
+ \sum_{\substack{C\ni f\\ |C|=d}} s_C^{\,k(d-1)}
+                 \le \left(\sum_{g\ne f}s_{fg}^{\,k}\right)^{d-1}
+                 \le M^{d-1}.
+\]
+Each term on the left is bounded by the product over the other members of $C$.
+
+\secpage{Intervals and convergence}\label{interval}
+Since $w_{n,f}(C)\le(s_C/p)^n$, the total contribution of size $d$ to~\eqref{variation} is bounded by
+\[
+  \frac{d M^{d-1}}{p^{n+1}}
+     \max_{0\le s\le p}(p-s)s^{n-k(d-1)}=O_{d,M,k,p}(1/n)
+\]
+for large $n$. First take $n$ to infinity for fixed $L$ and then let $L$ grow. This proves~\eqref{variation}.
+
+The supremum in~\eqref{payoff} changes by at most the quantity in~\eqref{variation} after normalization by $p^n$ at each sample size, uniformly in the chosen rules. Taking infima preserves this control. Thus $e_n/p^n$ and $J_n/p^n$ have consecutive differences tending to zero. The same holds for $D_1(n)/p^n$ by page~\pageref{small} and for $\theta_n$ by~\eqref{range}. A bounded real sequence with this property has every point between its lower and upper limits as a subsequential limit, by considering crossings of any intermediate value. This proves the interval assertion.
+
+\head{If triples have a gap.}
+Suppose $q_3=\sup_{|C|=3}s_C<p$. For $n>2k$ and fixed $f$,
+\[
+  \sum_{\substack{C\ni f\\|C|=3}}\PP_f\{C\subseteq V_n\}
+              \le M^2 q_3^{n-2k}.
+\]
+It follows that in~\eqref{payoff} one can omit larger sets than pairs and replace each pair probability by $s_{fg}^n$ with an error $o(p^n)$ uniformly in $f$ and in the decisions. Indeed the lost probability is at most the displayed bound, and the sum of the excess pair probabilities is at most twice that bound, by counting triples through $f$.
+
+After division by $p^n$ the new pair weights $(s_{fg}/p)^n$ are nonincreasing. The infima of the suprema for both decision spaces are therefore nonincreasing and bounded. Their limits,~\eqref{range} and the deterministic comparison give convergence of $\theta_n$.
+
+\secpage{Why the endpoint one half is special}\label{strict}
+Suppose $D$ is not supported on at most two points. For any shared atom $x$ of mass $p$, the conditional test law outside $x$ admits a measurable partition into two parts each of mass at least $\delta>0$. Take the same lower bound $\delta$ for the finitely many such atoms. In their absence the earlier rounding already gives $\theta_n\to1$.
+
+Fix a training history entirely at such an atom with a common label. All the compatible targets disagree almost surely outside $x$. We may force the correct label at $x$. The conditional success probabilities $t_f$ outside $x$ of any randomized rule on these targets sum to at most one. Choose $0<\eps<\min(\delta/2,1/8)$.
+
+\begin{itemize}
+\item If at most one share exceeds $1/2-\eps$, follow that target everywhere, or any compatible target if there is none. For each of the others the increase factor in conditional loss is at most $1/(1/2+\eps)$.
+\item If two shares exceed $1/2-\eps$, they are both at most $1/2+\eps$. Follow the corresponding targets on the two parts of the partition. Their loss increase factors are at most $(1-\delta)/(1/2-\eps)$. The other shares are at most $2\eps$, with factors bounded by $1/(1-2\eps)$.
+\end{itemize}
+
+All three bounds are strictly below two. On other histories use the rounding from page~\pageref{decisions}. Hence for some $c<2$ and all large $n$,
+\[
+                      D_1(n)\le c e_n+O(q_0^{n-1}).
+\]
+Since $e_n\ge(1-p)p^n/2$, the lower limit of $\theta_n$ exceeds $1/2$. This strict inequality only needs the pair bound and countably many targets, even without~\eqref{amb}.
+
+When $D$ is supported on at most two points the finite-support result of~\cite{fixed} gives convergence. This proves Theorem~\ref{limit}. For a prescribed singleton limit $\ell\in[1/2,1]$ use two targets agreeing on one atom of mass $p\in(0,1)$ and differing everywhere else. Give the complement two conditional masses $1/(2\ell)$ and $1-1/(2\ell)$, omitting a zero part. Its two deterministic shares optimally give $\theta_n=\ell$ for all $n$.
+
+\secpage{Constructing a prescribed interval}\label{parameters}
+Fix $1/2<\ell<h\le1$. The construction will use a finite class $\mathcal F$ with the desired deterministic curve and then add finite classes whose randomized risks become larger on different ranges of sample sizes. The labels of different classes are disjoint, so the first observation determines the class. In such a union at any $n\ge1$ each minimax value is the supremum of the corresponding component values. For the upper bound combine arbitrarily close approximations to optimal rules, using the same tolerance on every component. Countability ensures measurability.
+
+\head{Constants.}
+Choose $d=3$ if $h/\ell<3/2$, and $d=4$ otherwise. Write $B=d/2$. For a sufficiently large integer $k\ge2$ set
+\[
+ N=4k+1,\qquad R=\frac{N+1}{N},\qquad u=\frac{R}{2\ell},
+                   \qquad P=2u h.
+\]
+We require $u<1$ and $P<B$. This is possible because $2\ell>1$ and $h/\ell<B$. In particular
+\[
+                 1<R<P\le2u,\qquad u>R/2 .
+\]
+Choose $0<p<(1-u)/100$, and put $q=u(1-p)$ and $V=(1-u)(1-p)$. The use of $k$ here as a cycle parameter is independent of~\eqref{amb}.
+
+\head{The input space.}
+There are three distinguished points each of mass $p$, one point of mass $q$, and a collection of separate blocks of total mass $V-2p$. Provide $3(1+\binom d2)$ blocks each of mass $p$ and a final block with the rest of the mass, positive by the choice of $p$. Each block of mass $w$ consists of points $(i,j)$, $i,j\ge1$, of masses $w2^{-i-j}$.
+
+We can select any fraction of a block by the binary digits of that fraction, using only $i$. Conditional on all these selections the second index in that block still has probabilities $2^{-j}$. It can implement any desired binary choice with no private randomness.
+
+\secpage{A finite class setting the marginal curve}\label{anchor}
+Use a graph with one cycle of length $2k+1$, one of length $2k$, and a bridge joining a vertex $v$ of the longer cycle to $w$ of the shorter cycle. Its $N$ vertices index the targets. Color its $N+1$ edges properly with three colors. Alternate the first two colors around the shorter cycle. Give the bridge and one edge of the longer cycle away from $v$ the third color, alternating the first two colors along the remaining path.
+
+For each color use one of the three mass-$p$ points. At that input the two ends of each edge of this color have the same label, with separate labels for the different edges. Give all unpaired vertices distinct unused labels. Everywhere else, in particular on the mass-$q$ point, every vertex has its own label. This defines $\mathcal F$.
+
+\begin{proposition}\label{base}
+For every $n\ge1$,
+\[
+        e_n(\mathcal F)=R(1-p)p^n,\qquad D_1(n\mid\mathcal F)=2q p^n .
+\]
+\end{proposition}
+
+\begin{proof}[Randomized value]
+Ambiguity about a vertex is possible only when the entire training sample lies on the input of an incident edge, of probability $p^n$ for each such edge. The observed label specifies which edge. On the complement of that input, of mass $1-p$, its two endpoints disagree. Summing the risks over the $N$ vertices gives at least $(N+1)(1-p)p^n$.
+
+Call a choice of one endpoint to miss on each edge an assignment of misses. For each vertex $x$ there is an assignment with one miss at every vertex and a second one at $x$. Direct each cycle cyclically, giving a miss to the head of each edge. Assign the bridge miss to the cycle of $x$. Move this extra miss along a path to $x$ by reversing a suitable sequence of edges, each reversal moving a miss from its current vertex to its neighbor.
+
+Average these $N$ assignments uniformly. For the observed edge follow the endpoint that is to be correct, predicting their common label at its input. The mean number of misses at each vertex is $R$. This attains the lower bound.
+\end{proof}
+
+\secpage{The deterministic cost of the same graph}\label{graphproof}
+\begin{proof}[Deterministic value in Proposition~\ref{base}]
+For each edge the ambiguous training history is unique. At the point of mass $q$ at least one of its endpoints is missed. With $N+1$ edges, some vertex is missed at least twice there. This gives the lower bound $2q p^n$.
+
+On that large point, use an assignment with a second miss at $v$ and a single miss elsewhere. At the training input of an edge use its common label. The remaining test mass for each edge is $V=1-p-q$. We will give $v$ no additional loss and distribute this residual cost equally among all the other vertices.
+
+For the longer cycle direct the edges cyclically and move the one miss at $v$ to any of the other $2k$ vertices. Average these $2k$ assignments. For the shorter cycle start with one miss at each vertex and the bridge miss at $w$. Again move the extra miss to a uniformly chosen vertex of that cycle. In both averages every vertex other than $v$ gets $1+1/(2k)$ misses, with $v$ receiving none.
+
+These averages require only a prescribed split of the mass $V$ for each edge separately. It consists of two atoms of mass $p$ and the blocks of total mass $V-2p$. Any portion in $[0,V-2p]$ can be assigned using the blocks. Adding both atoms gives $[2p,V]$ too, and these intervals overlap. Thus each required split is implemented deterministically at the test input.
+
+The loss for each vertex other than $v$, after division by $p^n$, is at most
+\[
+                  q+\left(1+\frac1{2k}\right)V\le 2q ,
+\]
+since $u\ge(2k+1)/(4k+1)=R/2$. This proves the deterministic value.
+\end{proof}
+
+We have obtained $\theta_n(\mathcal F)=R/(2u)=\ell$ for every $n$. The only inputs used to create ties between targets in this class were the three distinguished atoms. The next classes will use the blocks instead.
+
+\secpage{A finite class with two nearby agreement masses}\label{pulse}
+Choose
+\[
+           0<x<1/2,\qquad 0<\alpha<1-1/B,\qquad
+           c=p(1-x),\quad s=p(1-\alpha x),\quad w=s-c.
+\]
+Construct three groups $C_i$, indexed cyclically modulo three. There are three central targets $a_1,a_2,a_3$. The group $C_i$ consists of $a_i,a_{i+1}$ and $d-2$ new targets belonging only to this group. Call the latter leaves. There are $3(d-1)$ targets in total.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+\foreach \x/\lab in {0/3,6.4/4}{
+ \begin{scope}[shift={(\x,0)}]
+ \coordinate (A) at (0,1.35);
+ \coordinate (B) at (-1.23,-.76);
+ \coordinate (C) at (1.23,-.76);
+ \foreach \s/\t/\angle in {A/B/150,B/C/270,C/A/30}{
+   \path (\s) -- (\t) coordinate[midway] (M);
+   \draw[teal,line width=1.4pt] (\s)--(\t);
+   \ifnum\lab=3
+      \path (M) ++(\angle:.82) coordinate (U);
+      \draw[copper] (\s)--(U)--(\t);
+      \fill[copper] (U) circle (2.3pt);
+   \else
+      \path (M) ++({\angle-26}:.94) coordinate (U);
+      \path (M) ++({\angle+26}:.94) coordinate (W);
+      \draw[copper] (\s)--(U)--(\t)--(W)--(\s) (U)--(W);
+      \fill[copper] (U) circle (2.3pt);
+      \fill[copper] (W) circle (2.3pt);
+   \fi
+ }
+ \foreach \pt in {A,B,C} \fill[navy] (\pt) circle (3.2pt);
+ \node[navy] at (0,0) {$d=\lab$};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+Each side of the central triangle gives one group with its adjacent leaves. Each pair in a group is shown by an edge. No pair lies in two groups.
+
+Use a separate block of mass $p$ for each group and for each of its $\binom d2$ pairs. On a fraction $c/p$ of the group block give all its members a common label. On a fraction $w/p$ of a pair block give just that pair a common label. Use only the first index of each block for these selections. All labels not required to agree at an input distinguish their targets there. At any input there is at most one nonsingleton label class in this component.
+
+Every pair in one group agrees on mass $s$, and other pairs never agree. A group is jointly correct on its common region of mass $c$. Denote this finite class by $\HH_{x,\alpha}$.
+
+\secpage{Exact risk of the added class}\label{local}
+\begin{proposition}\label{localrisk}
+For every $n\ge1$, both the randomized and deterministic single-task risks of $\HH_{x,\alpha}$ are equal to
+\[
+               W_n=B(1-s)s^n-(B-1)(1-c)c^n .
+\]
+\end{proposition}
+
+\begin{proof}[Lower bound]
+Give the $3(d-1)$ targets equal prior mass. Ambiguous histories are of two kinds. First, all observations may be in one group's common region, of probability $c^n$ under each member. For that group the sum of the $d$ conditional errors is at least
+\[
+                   (d-1)(1-c)-\binom d2 w .
+\]
+Indeed, at the common region all can be correct. Elsewhere at most one can be correct, except on its pair regions where two can be correct. Other groups intersect this one in at most one target.
+
+Second, an ambiguous pair may remain from a group. For each of its two members this has probability $s^n-c^n$. All the training inputs lie in its pairwise agreement set and at least one lies in its pair region. The sum of the two test errors is at least $1-s$.
+
+These histories are disjoint for any target. Summing over the three groups and their pairs and dividing by the number of targets gives the lower bound
+\[
+ \begin{aligned}
+   &\frac{c^n}{d-1}\left((d-1)(1-c)-\binom d2 w\right)
+          +\frac{\binom d2}{d-1}(s^n-c^n)(1-s)\\
+   &\hspace{12mm}=c^n(1-c-Bw)+B(s^n-c^n)(1-s)=W_n .
+ \end{aligned}
+\]
+\end{proof}
+
+All decisions attaining the maximum number of correct candidates at each test are optimal for this prior. To obtain minimax equality we also have to balance their risks between the two kinds of targets.
+
+\secpage{Balancing central targets and leaves}\label{upperlocal}
+\begin{proof}[Upper bound in Proposition~\ref{localrisk}]
+On singleton histories follow the identified target. With a whole group remaining give the common answer on its common region and the pair answer on each of its pair regions. Elsewhere follow a uniformly chosen one of its two central targets.
+
+With a pair remaining, follow a uniformly chosen member if the pair consists of two central targets or two leaves. On a mixed pair, miss the central target, whenever they differ, with probability
+\[
+             z=\frac14-\frac{(d-2)w c^n}{4(1-s)(s^n-c^n)}.
+\]
+This lies in $[0,1/4]$ since $s^n-c^n\ge w c^{n-1}$, $d\le4$ and $p<1/100$.
+
+All these choices can be deterministic. In any ambiguous history the first observation lies in a selected block region. Its second index has masses $2^{-j}$ conditionally on the record types determining the consistent set. Use its binary partition for the prescribed probability.
+
+The whole-group decision has conditional loss $1-c-(d-1)w$ at a leaf. In its mixed pairs the leaf is missed with probability $1-z$ on disagreement. It also has $d-3$ pairs with other leaves. Thus the total loss at any leaf is
+\[
+\begin{aligned}
+       &c^n(1-c-(d-1)w)\\
+       &\quad +(s^n-c^n)(1-s)\big(2(1-z)+(d-3)/2\big)\\
+       &=c^n(1-c-Bw)+B(s^n-c^n)(1-s)=W_n .
+\end{aligned}
+\]
+The rule is optimal for the uniform prior on every history, so its average loss is $W_n$. The three central targets have equal risks by cyclic symmetry of all the region masses and decision probabilities. Their common loss is therefore also $W_n$.
+\end{proof}
+
+The proof concerns exact equality for every sample size. It uses the second indices only on histories ambiguous within one added component. The earlier finite class has no ambiguous history on any block.
+
+\secpage{Choosing when the extra risk appears}\label{shape}
+Divide $W_n$ by $(1-p)p^n$, and write $\eta=p/(1-p)$. The result is
+\[
+  w_n(x,\alpha)=B(1+\eta\alpha x)(1-\alpha x)^n
+                    -(B-1)(1+\eta x)(1-x)^n.
+\]
+Uniformly in $n$ and the allowed parameters,
+\begin{equation}\label{shapeeq}
+      |w_n(x,\alpha)-f_\alpha(nx)|\le 5x,\qquad
+      f_\alpha(y)=B e^{-\alpha y}-(B-1)e^{-y}.
+\end{equation}
+Indeed, for $0<v<1/2$,
+\[
+  0\le e^{-nv}-(1-v)^n
+     \le e^{-nv} nv^2/(1-v)\le v/(e(1-v)).
+\]
+Use $B\le2$ and $\eta<1/99$.
+
+The limiting profile starts at one, increases to its unique maximum and then tends to zero. Write $M(\alpha)$ for this maximum. It occurs at
+\[
+                   z(\alpha)=\frac{\log((B-1)/(B\alpha))}{1-\alpha}>0 .
+\]
+As $\alpha$ increases from zero to $1-1/B$, $M(\alpha)$ decreases continuously from $B$ to one. Strict decrease follows by testing the second maximizer in the first function. The endpoint limits follow from the formula, or by fixing large $y$ as $\alpha\downarrow0$.
+
+\head{Controlling the finite-$n$ error.}
+Recall $1<R<P<B$. For $M(\alpha)$ in $[(1+R)/2,P]$ the allowed $\alpha$ form a compact subinterval of $(0,1-1/B)$. In particular
+\[
+              0<z_-\le z(\alpha)\le z_+<\infty .
+\]
+Choose $C>5z_+$. The slack $C/n_j$ below will keep the exact finite-sample risks within the desired bound, including at sample sizes far from $n_j$.
+
+\secpage{Identical deterministic curves at every sample size}\label{union}
+Choose a sequence of positive integers $n_{j+1}=n_j^4$ with $n_1$ sufficiently large. It suffices to have $C/n_1<(R-1)/2$ and $z_+/n_1<1/2$. For any sequence $b_j\in[\ell,h]$, choose
+\[
+      M(\alpha_j)=2u b_j-C/n_j,\qquad x_j=z(\alpha_j)/n_j .
+\]
+These choices lie in the compact range on the previous page. Form
+\[
+            \mathcal G=\mathcal F\ \cup\ \bigcup_{j\ge1}\HH_{x_j,\alpha_j},
+\]
+giving all components disjoint label sets. Each uses the very same blocks of $D$ with its own selected fractions. A labeled observation specifies the component and leaves at most $d$ candidates.
+
+For every $n\ge1$ and every $j$,~\eqref{shapeeq} gives
+\[
+            w_n(x_j,\alpha_j)
+                   \le M(\alpha_j)+5x_j\le2u b_j\le2u .
+\]
+Taking the supremum of the exact component risks proves
+\begin{align}
+  D_1(n\mid\mathcal G)&=D_1(n\mid\mathcal F)=2q p^n,\label{same}\\
+  \theta_n(\mathcal G)
+        &=\frac{1}{2u}\max\big\{R,\sup_j w_n(x_j,\alpha_j)\big\}
+            \ \in[\ell,h].\label{maxrule}
+\end{align}
+The class $\mathcal F$ has $\theta_n=\ell$.
+
+Thus all choices of the sequence have exactly the same deterministic one-task risk at every positive integer. The label alphabet can be the same countably infinite set throughout, by fixing names for the components and the finitely many labels used in each. The finite class keeps its labels in every union.
+
+\secpage{Reading the prescribed sequence}\label{read}
+At time $n_j$ the $j$th term in~\eqref{maxrule} is $2u b_j+O(1/n_j)$ by construction. The terms with $i>j$ tend uniformly to one there, since $n_j x_i\le z_+ n_j/n_{j+1}\to0$ and~\eqref{shapeeq} applies. The terms with $i<j$ tend uniformly to zero. Indeed
+\[
+  w_{n_j}(x_i,\alpha_i)\le
+       B(1+\eta)\exp(-\alpha_i n_j x_i)
+       \le B(1+\eta)\exp(-\alpha_{\min} z_- n_j/n_{j-1})
+\]
+with $\alpha_{\min}>0$ from compactness. Recall $R>1$. Consequently
+\[
+                        \boxed{\quad\theta_{n_j}(\mathcal G)=b_j+o(1).\quad}
+\]
+The estimates are uniform over all the choices of the sequence.
+
+At $m_j=\lfloor\sqrt{n_j n_{j+1}}\rfloor$ the same argument gives a uniform limit zero for the terms with $i\le j$ and one for the terms with $i>j$. Thus $\theta_{m_j}(\mathcal G)=\ell$ for all large $j$. Taking $b_j=h$ for every $j$ and applying the interval assertion of Theorem~\ref{limit} proves Theorem~\ref{construct}.
+
+\head{A stronger form of nonuniqueness.}
+The integers $n_j$ were fixed independently of the values $b_j$. Taking just $b_j\in\{\ell,h\}$ and identifying sequences that differ at finitely many places leaves continuum many choices. Any two distinct choices in this quotient give product ratios separated by $h-\ell+o(1)$ in absolute value along infinitely many common sample sizes, for each fixed $r\ge2$.
+
+The prescribed behavior is compatible with monotonicity of the risks themselves. It is the coefficient relative to the exponentially decreasing marginal curve that varies.
+
+\secpage{What happens when the number of copies grows?}\label{grow}
+For the family just constructed let $r_n\ge2$ be any sequence of integers. Define $u_n=r_n p^n$ with $p$ from the construction. Equations~\eqref{same} and~\eqref{maxrule}, together with the comparison on page~\pageref{setup}, imply
+\[
+    D_{r_n}(n\mid\mathcal G)
+        =(1+o(1))\left[1-\left(1-2q\theta_n(\mathcal G)p^n\right)^{r_n}\right].
+\]
+The relative estimate holds uniformly over $r_n$ and the family of sequences. There are three useful cases.
+
+\begin{itemize}
+\item If $u_n\to0$, division by $r_nD_1(n)$ gives $\theta_n+o(1)$.
+\item If $u_n\to\tau\in(0,\infty)$, the risk is
+\[
+                       1-\exp(-2q\tau\theta_n)+o(1).
+\]
+Its set of limits is the image of the limit set of $\theta_n$ under this continuous strictly increasing function.
+\item If $u_n\to\infty$, the product risk tends to one since $\theta_n\ge\ell>0$.
+\end{itemize}
+
+In particular the nonuniqueness in Question 1 occurs even at products with a nonvanishing error probability. Along the fixed sample sizes on page~\pageref{read} the second case gives $1-\exp(-2q\tau b_j)+o(1)$ at $n_j$. The finite class gives $1-\exp(-2q\tau\ell)+o(1)$.
+
+\head{Range of the conclusions.}
+The interval theorem assumes~\eqref{amb}. The examples actually have a uniform bound after a single example. The bound of three is minimal for any nonconvergent example in the countable setting. We have not needed to decide the full set of possible intervals under a bound of exactly three. The construction with four covers all the intervals allowed under~\eqref{amb}.
+
+\secpage{An explicit example}\label{explicit}
+Take the following constants, with $j=1,2,\ldots$,
+\[
+  k=2,\qquad d=4,\qquad u=5/6,\qquad p=1/1024,\qquad
+  \alpha=1/16,\qquad x_j=2^{-8\cdot 2^{j-1}} .
+\]
+Then $R=10/9$, $q=(5/6)(1-p)$ and the finite class has nine targets. The limiting profile on page~\pageref{shape} is $2e^{-y/16}-e^{-y}$, with maximum $(15/8)2^{-1/5}$. Since this maximum plus $5/256$ is below $5/3=2u$, every added class stays below the deterministic curve $2q p^n$. This inequality can be checked by taking fifth powers.
+
+The first three increases in the normalized randomized risk are shown below. The teal curve joins values of the exact formula~\eqref{maxrule} on an integer grid. The dashed line marks the finite class.
+\begin{center}
+\begin{tikzpicture}[x=0.3cm,y=9.3cm,font=\footnotesize]
+  \foreach \y/\lab in {.70/{0.70},.8/{0.80},.9/{0.90},1/{1.00}}{
+    \draw[navy!16] (0,\y)--(40,\y);
+    \node[navy,anchor=east] at (-.3,\y) {$\lab$};
+  }
+  \foreach \i in {0,8,16,24,32,40}{
+    \draw[navy!25] (\i,.632)--(\i,.645);
+    \node[navy,anchor=north] at (\i,.627) {$2^{\i}$};
+  }
+  \draw[navy!50] (0,1.015)--(0,.64)--(40,.64);
+  \draw[teal,line width=1.2pt,line join=round] plot coordinates {
+   (0.00000,0.666667)
+ (4.00000,0.666667)
+ (5.12928,0.666667)
+ (5.16993,0.668351)
+ (5.24793,0.671834)
+ (5.32193,0.675285)
+ (5.35755,0.676999)
+ (5.42626,0.680404)
+ (5.49185,0.683778)
+ (5.55459,0.687121)
+ (5.61471,0.690434)
+ (5.70044,0.695348)
+ (5.75489,0.698586)
+ (5.80735,0.701795)
+ (5.88264,0.706553)
+ (5.93074,0.709690)
+ (6.00000,0.714340)
+ (6.06609,0.718927)
+ (6.12928,0.723451)
+ (6.18982,0.727913)
+ (6.24793,0.732313)
+ (6.30378,0.736652)
+ (6.37504,0.742344)
+ (6.44294,0.747931)
+ (6.50779,0.753415)
+ (6.56986,0.758797)
+ (6.62936,0.764078)
+ (6.68650,0.769261)
+ (6.75489,0.775603)
+ (6.80735,0.780570)
+ (6.87036,0.786646)
+ (6.94251,0.793748)
+ (7.00000,0.799512)
+ (7.06609,0.806248)
+ (7.12928,0.812790)
+ (7.18982,0.819143)
+ (7.24793,0.825312)
+ (7.31288,0.832282)
+ (7.37504,0.839014)
+ (7.43463,0.845513)
+ (7.49985,0.852666)
+ (7.56224,0.859533)
+ (7.62205,0.866124)
+ (7.68650,0.873219)
+ (7.74819,0.879987)
+ (7.81378,0.887138)
+ (7.87652,0.893914)
+ (7.93664,0.900331)
+ (8.00000,0.906991)
+ (8.06070,0.913250)
+ (8.12412,0.919642)
+ (8.18982,0.926077)
+ (8.24793,0.931587)
+ (8.31288,0.937519)
+ (8.37504,0.942946)
+ (8.43879,0.948229)
+ (8.49985,0.952996)
+ (8.56224,0.957544)
+ (8.62571,0.961809)
+ (8.68650,0.965525)
+ (8.75154,0.969076)
+ (8.81378,0.972036)
+ (8.87652,0.974561)
+ (8.93664,0.976527)
+ (9.00000,0.978096)
+ (9.06340,0.979129)
+ (9.12412,0.979595)
+ (9.18735,0.979520)
+ (9.25030,0.978861)
+ (9.31288,0.977614)
+ (9.37504,0.975781)
+ (9.43671,0.973369)
+ (9.49985,0.970279)
+ (9.56224,0.966606)
+ (9.62571,0.962236)
+ (9.68825,0.957304)
+ (9.74987,0.951840)
+ (9.81218,0.945711)
+ (9.87498,0.938924)
+ (9.93811,0.931494)
+ (10.00000,0.923629)
+ (10.06205,0.915178)
+ (10.12541,0.905974)
+ (10.18735,0.896431)
+ (10.25030,0.886194)
+ (10.31288,0.875491)
+ (10.37504,0.864359)
+ (10.43775,0.852633)
+ (10.49985,0.840548)
+ (10.56224,0.827942)
+ (10.62480,0.814854)
+ (10.68738,0.801321)
+ (10.74987,0.787383)
+ (10.81218,0.773076)
+ (10.87498,0.758253)
+ (10.93737,0.743140)
+ (11.00000,0.727594)
+ (11.06272,0.711661)
+ (11.12477,0.695552)
+ (11.18735,0.678969)
+ (11.24971,0.666667)
+ (12.00000,0.666667)
+ (13.12493,0.666667)
+ (13.18751,0.668981)
+ (13.25000,0.671782)
+ (13.31246,0.674683)
+ (13.37504,0.677695)
+ (13.43749,0.680809)
+ (13.49997,0.684034)
+ (13.56248,0.687374)
+ (13.62502,0.690831)
+ (13.68749,0.694401)
+ (13.74997,0.698094)
+ (13.81248,0.701910)
+ (13.87498,0.705851)
+ (13.93747,0.709918)
+ (14.00000,0.714116)
+ (14.06247,0.718440)
+ (14.12501,0.722902)
+ (14.18751,0.727493)
+ (14.25000,0.732218)
+ (14.31253,0.737079)
+ (14.37497,0.742069)
+ (14.43749,0.747199)
+ (14.49997,0.752460)
+ (14.56248,0.757856)
+ (14.62502,0.763388)
+ (14.68749,0.769041)
+ (14.74997,0.774824)
+ (14.81248,0.780733)
+ (14.87498,0.786762)
+ (14.93751,0.792909)
+ (15.00000,0.799163)
+ (15.06251,0.805523)
+ (15.12501,0.811981)
+ (15.18751,0.818528)
+ (15.25000,0.825156)
+ (15.31249,0.831856)
+ (15.37501,0.838620)
+ (15.43749,0.845431)
+ (15.50000,0.852282)
+ (15.56251,0.859157)
+ (15.62500,0.866039)
+ (15.68751,0.872917)
+ (15.75000,0.879769)
+ (15.81250,0.886581)
+ (15.87501,0.893332)
+ (15.93749,0.900000)
+ (16.00000,0.906570)
+ (16.06251,0.913015)
+ (16.12501,0.919312)
+ (16.18751,0.925438)
+ (16.25000,0.931368)
+ (16.31249,0.937076)
+ (16.37501,0.942540)
+ (16.43749,0.947728)
+ (16.50000,0.952618)
+ (16.56250,0.957180)
+ (16.62500,0.961390)
+ (16.68750,0.965221)
+ (16.75000,0.968646)
+ (16.81250,0.971640)
+ (16.87501,0.974178)
+ (16.93750,0.976238)
+ (17.00000,0.977796)
+ (17.06250,0.978833)
+ (17.12500,0.979328)
+ (17.18750,0.979264)
+ (17.25000,0.978626)
+ (17.31250,0.977401)
+ (17.37500,0.975577)
+ (17.43750,0.973144)
+ (17.50000,0.970097)
+ (17.56250,0.966432)
+ (17.62500,0.962146)
+ (17.68750,0.957240)
+ (17.75000,0.951717)
+ (17.81250,0.945581)
+ (17.87500,0.938839)
+ (17.93750,0.931499)
+ (18.00000,0.923572)
+ (18.06250,0.915068)
+ (18.12500,0.906001)
+ (18.18750,0.896383)
+ (18.25000,0.886228)
+ (18.31250,0.875551)
+ (18.37500,0.864366)
+ (18.43750,0.852688)
+ (18.50000,0.840530)
+ (18.56250,0.827907)
+ (18.62500,0.814834)
+ (18.68750,0.801321)
+ (18.75000,0.787384)
+ (18.81250,0.773034)
+ (18.87500,0.758285)
+ (18.93750,0.743148)
+ (19.00000,0.727635)
+ (19.06250,0.711761)
+ (19.12500,0.695536)
+ (19.18750,0.678975)
+ (19.25000,0.666667)
+ (20.00000,0.666667)
+ (24.00000,0.666667)
+ (28.00000,0.666667)
+ (29.12500,0.666667)
+ (29.18750,0.668980)
+ (29.25000,0.671781)
+ (29.31250,0.674684)
+ (29.37500,0.677692)
+ (29.43750,0.680808)
+ (29.50000,0.684035)
+ (29.56250,0.687374)
+ (29.62500,0.690829)
+ (29.68750,0.694402)
+ (29.75000,0.698095)
+ (29.81250,0.701911)
+ (29.87500,0.705851)
+ (29.93750,0.709919)
+ (30.00000,0.714115)
+ (30.06250,0.718442)
+ (30.12500,0.722900)
+ (30.18750,0.727491)
+ (30.25000,0.732216)
+ (30.31250,0.737076)
+ (30.37500,0.742070)
+ (30.43750,0.747199)
+ (30.50000,0.752461)
+ (30.56250,0.757857)
+ (30.62500,0.763384)
+ (30.68750,0.769041)
+ (30.75000,0.774826)
+ (30.81250,0.780734)
+ (30.87500,0.786762)
+ (30.93750,0.792907)
+ (31.00000,0.799161)
+ (31.06250,0.805521)
+ (31.12500,0.811978)
+ (31.18750,0.818526)
+ (31.25000,0.825154)
+ (31.31250,0.831855)
+ (31.37500,0.838618)
+ (31.43750,0.845431)
+ (31.50000,0.852281)
+ (31.56250,0.859155)
+ (31.62500,0.866038)
+ (31.68750,0.872914)
+ (31.75000,0.879767)
+ (31.81250,0.886579)
+ (31.87500,0.893330)
+ (31.93750,0.900000)
+ (32.00000,0.906568)
+ (32.06250,0.913012)
+ (32.12500,0.919309)
+ (32.18750,0.925435)
+ (32.25000,0.931366)
+ (32.31250,0.937075)
+ (32.37500,0.942538)
+ (32.43750,0.947727)
+ (32.50000,0.952616)
+ (32.56250,0.957179)
+ (32.62500,0.961389)
+ (32.68750,0.965219)
+ (32.75000,0.968644)
+ (32.81250,0.971638)
+ (32.87500,0.974177)
+ (32.93750,0.976237)
+ (33.00000,0.977795)
+ (33.06250,0.978832)
+ (33.12500,0.979327)
+ (33.18750,0.979263)
+ (33.25000,0.978625)
+ (33.31250,0.977400)
+ (33.37500,0.975576)
+ (33.43750,0.973143)
+ (33.50000,0.970097)
+ (33.56250,0.966432)
+ (33.62500,0.962146)
+ (33.68750,0.957240)
+ (33.75000,0.951717)
+ (33.81250,0.945581)
+ (33.87500,0.938838)
+ (33.93750,0.931499)
+ (34.00000,0.923572)
+ (34.06250,0.915068)
+ (34.12500,0.906001)
+ (34.18750,0.896383)
+ (34.25000,0.886228)
+ (34.31250,0.875551)
+ (34.37500,0.864366)
+ (34.43750,0.852688)
+ (34.50000,0.840530)
+ (34.56250,0.827907)
+ (34.62500,0.814833)
+ (34.68750,0.801321)
+ (34.75000,0.787384)
+ (34.81250,0.773035)
+ (34.87500,0.758285)
+ (34.93750,0.743148)
+ (35.00000,0.727636)
+ (35.06250,0.711761)
+ (35.12500,0.695536)
+ (35.18750,0.678975)
+ (35.25000,0.666667)
+ (36.00000,0.666667)
+ (40.00000,0.666667)
+  };
+  \draw[copper,densely dashed, line width=.78pt] (0,.666667)--(40,.666667);
+  \node[navy,anchor=south west] at (0,1.018) {$\theta_n$};
+  \node[navy,anchor=north] at (20,.578) {Sample size $n$ on a logarithmic scale};
+\end{tikzpicture}
+\end{center}
+The later components cannot affect the displayed range, since $nx_j\le2^{-24}$ there for $j\ge4$ and $w_n\le 1+2nx_j+5x_j<R$. Here one can use the derivative bound on $f_\alpha$. As $x_{j+1}/x_j\to0$, the same argument as on page~\pageref{read} gives the full limit interval
+\[
+           \left[\frac23,\ \frac98\,2^{-1/5}\right]
+                      \simeq [0.667,0.979].
+\]
+Both classes have the same deterministic marginal risk for all sample sizes. The interval also describes the improvement ratio at every fixed power $r\ge2$.
+\secpage{Proof dependencies and checks}\label{checks}
+\head{Relation to the direct-sum question.}
+The relation between one randomized task and a deterministic product uses the fixed-marginal result in~\cite{fixed}. The construction and the converse for the ratios $e_n/D_1(n)$ do not require a multi-task minimax theorem. The factor of two from deterministic rounding alone does not force the sequence of ratios to converge. An unbounded alphabet and infinite support make a difference even when single observations leave very small lists of candidates.
+
+\head{Reproduction.}
+Run the following command at the project root.
+\begin{verbatim}
+python3 -B search/fixed_oscillation.py
+\end{verbatim}
+The program checks colorings and assignments of misses for several cycle sizes. It computes the consistent sets and the risks of the decisions on the added classes by direct enumeration of finite input types. It separately checks the equalizing probabilities, the prior lower bound, and the geometric estimates on a grid. The tests use exact rational calculations for risks. Limits and the general constructions are proved in the text.
+
+\head{A remaining scope question.}
+Does the interval conclusion in Theorem~\ref{limit} require a bound on the expected number of compatible rivals? The uniform control of the large version sets on page~\pageref{small} is where that bound enters. The strict improvement on the factor of two in the presence of a splittable test complement has a separate proof.
+
+\begingroup\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, PMLR 247. Question 1.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint. Theorem 2.2 and Appendix A.
+\bibitem{fixed} Companion paper. \emph{Deterministic learning at a fixed input distribution}. December 2026. File \texttt{fixed\_marginal.pdf}, in particular pp.~1--7 and 12--14.
+\end{thebibliography}
+\endgroup
+\end{document}
+

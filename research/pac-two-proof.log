@@ -1,0 +1,5 @@
+C [0.3916233242495588876433752735750824051966, 0.3916233242495588876633752735750824051966] ratio [0.5322712829541502411747988430924321492501, 0.5322712829541502412019816613770226016083]
+Word 00 {'split': 2728, 'value': 82, 'derivative': 2158, 'symmetry': 460, 'convex': 29} maximum depth 29
+Word 10 {'split': 2953, 'value': 1862, 'derivative': 1064, 'reduce': 21, 'convex': 28} maximum depth 20
+Word 11 {'split': 92001, 'value': 17508, 'symmetry': 252, 'derivative': 73848, 'reduce': 28, 'convex': 394} maximum depth 36
+All two-copy interval checks passed.

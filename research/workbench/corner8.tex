@@ -1,0 +1,17 @@
+\secpage{A host for all configurations}\label{host}
+A record here consists of a left position, a right position and their two marks. To decide the size $p_0$ in Lemma~\ref{simultaneous}, enumerate all of the following specifications.
+\begin{itemize}
+\item Choose an ordered sequence of at most $d$ records. For each of its two positions specify the block, site and label. Repetitions are allowed.
+\item Specify a state in $[2^d]$ and one block for a query.
+\end{itemize}
+If there are $R$ specifications, $p_0=2^{mnR}$ suffices to describe a table of lists. The count involves no symbols. Now choose the structures of Lemma~\ref{simultaneous} for this bound.
+
+Form one finite ordered structure $J$ by concatenating \emph{all} the resulting templates, one per configuration. Give pairs from different templates any fixed default pair data. The public signature is finite and relational. No unary mark is included. Each position of $J$ still has its intended mark for use when assigning concepts.
+
+\head{Ramsey host.}
+There is a finite ordered host $E$ with the following property. For each public induced type of at most $2d+2$ points, color its occurrences in $E$ with any prescribed finite number of colors. Then some induced copy of $J$ has all occurrences of each type in a single color. This is the ordered relational Ramsey theorem of Ne\v{s}et\v{r}il and R\"odl~\cite[Theorem 1.1]{ramsey}. Iterate the binary statement for the finite color bounds and the finitely many types and pass back through the extensions in reverse order. We use color bounds large enough to hold all decoder outputs on that type, as specified next.
+
+An induced copy of $J$ inherits the marks via the order. For each template in it and each track include the concept supported on that track of that template with the indicated labels. We include all restrictions. There is one class per track, and every combination of left and right concepts is permitted. Points without legal unary data can be discarded. Give unused or malformed pairs default predictions and colors. All the indicated template copies retain their data.
+
+\head{Decoder colors.}
+A proposed decoder of width less than $|\ok|$ colors each occurrence by all its lists for all layouts of at most $d$ records and one query on those points, specifying positions by order index. Include all record labels, repetitions, orderings and states. This takes finitely many colors, bounded before the host was chosen. Undefined or irrelevant layouts can receive fixed default answers.

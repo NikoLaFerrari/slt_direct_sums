@@ -1,0 +1,9 @@
+Size probabilities and level scores 608
+Nested expectations and clipped mean comparisons 1793 164
+Within-group and across-group comparisons 3615 25000
+m 2 lambda 0.044212622 bits 0.063785330 z 0.26335869 R(0) 0.48149100
+m 3 lambda 0.062260480 bits 0.089822885 z 0.19384322 R(0) 0.48525262
+m 4 lambda 0.071920518 bits 0.103759375 z 0.16307578 R(0) 0.48751100
+m 10 lambda 0.088095323 bits 0.127094686 z 0.10430514 R(0) 0.49282360
+m 25 lambda 0.088015169 bits 0.126979047 z 0.07141499 R(0) 0.49600079
+m 100 lambda 0.072239674 bits 0.104219819 z 0.04217527 R(0) 0.49841179

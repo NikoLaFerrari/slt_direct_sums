@@ -1,0 +1,6 @@
+Lean (version 3.51.1, commit cce7990ea86a, Release)
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+theorem ds.palette_step : Π {X Y F G A B I J K : Type}, inhabited I -> (Π {f : F -> X -> A}, Π {g : G -> Y -> B}, ds.listed K -> ds.palettes.hard f I (option K -> K) -> ds.palettes.hard g (option (option J)) ((K -> Prop) × K) -> ds.palettes.hard (λ u : F × G, λ z : X × Y, prod.mk (f (prod.fst u) (prod.fst z)) (g (prod.snd u) (prod.snd z))) ((I ⊕ I) ⊕ J) K)
+checked 295 declarations

@@ -1,0 +1,23 @@
+\secpage{The full interval and powers}\label{range}
+\head{The part below the sum.}
+For each $j$ take all binary functions on exactly $d_j$ inputs. On $s$ of the factors give the class one additional constant input. The product dimension is
+\[
+                       \max\{K+1,S+s\},\qquad 0\le s\le r.
+\]
+We can take all the binary inputs on factors with a constant anchor and all but one on the rest, giving $S+s$ private positions. A larger witness than $K+1$ must repeat an input on every side without a constant. Each position requires a nonconstant input that occurs only once on some side, since a repeated input could not change independently. Thus at most $d_j-1$ positions can use such a side, and at most $d_j$ can use a side with a constant.
+
+\head{The part above the sum.}
+When every class has a constant input, adjoining a total of $s$ new independent binary inputs across the factors increases the product dimension by exactly $s$. One direction follows by pairing each new input with opposite constants. Conversely, delete all positions using some new input just once on its side. At most $s$ positions are lost. At all remaining positions replace every new input with a constant. Each original move there survives, since it could never change a repeated input, even if its other occurrence has now been deleted. Thus the original classes witness the remaining positions.
+
+Keep $k_{j_*}=K$ unchanged and lower the other widths to integers between zero and $k_j$ with any prescribed sum $u$ from $0$ to $S-K$. Use the construction at those widths and restore each lost unit by a new independent binary input. The same projection and extension argument restores the marginal dimensions. The product dimension becomes
+\[
+                     r+2(K+u)-K+(S-K-u)=r+S+u .
+\]
+This covers the rest of the interval.
+
+\head{Identical factors.}
+For $d_j=d$ take the same system and the same numbers of tags and slots in every factor. We may instead allow countably many tags and slots in each block. The marginal proof still applies verbatim to every finite projection. For the $r$th power use only $r$ tags and $r-1$ slots per block in the witness. Restricting to these numbers for a fixed largest $r$ covers all smaller powers too. This proves Theorem~\ref{main} subject to Proposition~\ref{exist}.
+
+If a marginal dimension is zero its nonempty class has a single function. Such factors can be omitted. An infinite marginal dimension gives an infinite product dimension.
+
+

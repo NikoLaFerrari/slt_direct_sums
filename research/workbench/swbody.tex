@@ -1,0 +1,117 @@
+{\color{navy}\LARGE\bfseries Moving a label between two input slots\par}
+\vspace{2mm}
+A value can occupy either of two slots, with a tag recording which slot is in use. At value zero the slots are indistinguishable, so a change of tag can exchange them. We give an exact test for building an eight-input DS product witness with two such pairs of slots. It involves only a four-input projection and a family of colored bipartite graphs.
+
+\head{Definitions.}
+All tables are finite and nonempty. A row has a \emph{move} at an input if another row differs at that input alone. A \emph{pseudocube} has all moves at every row. The largest number of inputs on which the projection contains a pseudocube is the ordinary Daniely--Shalev-Shwartz dimension $\DS$. At each paired input the product predicts the ordered pair of marginal predictions.
+
+A table \emph{peels} if repeatedly deleting a row without some move leaves the empty set. This holds exactly when it contains no pseudocube. A deletion cannot remove a row of any pseudocube that is still present.
+
+\head{The results.}
+\begin{itemize}
+\item Page~\pageref{one} gives a 32-row class of dimension two whose product with itself has a 512-row witness on five inputs, using an additional constant input. Pages~\pageref{rank}--\pageref{unique} explain the structure of its 16-row starting table.
+\item Pages~\pageref{switch}--\pageref{test} give necessary and sufficient conditions within the construction at dimension three. A successful table $T$ in this test would give a product witness with $4|T|^2$ rows on eight inputs.
+\item Pages~\pageref{local}--\pageref{small} give restrictions on the colored graphs and a 27-row partial construction. This example passes the test on four inputs before adding colors. No assignment of colors can complete it.
+\end{itemize}
+The maximum at dimensions three and three remains seven or eight here.
+
+\head{Context.}
+See \href{https://proceedings.mlr.press/v247/hanneke24c.html}{Hanneke et al., COLT 2024, Question 6} and \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{Wang, Theorems 6.1 and 6.2}. Wang already proves the maximum five at dimensions two and two. Our first example supplies a building block for the eight-input question.
+
+\secpage{One pair of slots}\label{one}
+Use three inputs $a,x,z$ with labels $0,1,2$ and let $P$ consist of the following sixteen rows, written without separators.
+\[
+\begin{array}{llllll}
+000&002&011&012&020&021\\
+101&102&110&112&120&121\\
+210&211&220&221&&
+\end{array}
+\]
+Every row can change $x$ and $z$. If $x\ne0$, it can also change $a$. The only rows missing an $a$ move are $000$ and $101$. In passes through $a,x,z$ in order, deleting all current singletons in each direction, the sizes are
+\[
+                        16,\ 14,\ 12,\ 8,\ 6,\ 0.
+\]
+Thus $P$ peels. The projection on $x,z$ contains a pseudocube, so $\DS(P)=2$.
+
+\head{Make a class $H_1$.}
+For each row of $P$ choose $i=0$ or $1$ independently and set
+\[
+    A=(i,a),\qquad X_i=x,\quad X_{1-i}=0,\qquad Z=z .
+\]
+This gives 32 rows. Allow a constant input for pairing. A pseudocube cannot use both $X_0$ and $X_1$, since their label graph has no cycle. If it uses $A,X_i,Z$, every row needs an $X_i$ move at fixed $A$, which forces the indicated choice of $i$. The remaining table is $P$. Thus $\DS(H_1)=2$.
+
+\head{Pairing.}
+Pair $A,X_0,X_1$ with themselves. Pair $Z$ on each side with the constant on the opposite side. Keep the $2\cdot16^2=512$ pairs with opposite slot choices. Each slot moves in the side using it. Each $Z$ moves in its own side. At $A$, if either side has a local $a$ move, take it. Otherwise both $x$ values are zero, so flip both slot choices. This changes only the paired tag and proves the pseudocube property.
+
+The five joint alphabet sizes in this order are $18,5,5,3,3$. These pairs form the full core, since equal slot choices leave a slot unable to move.
+
+\secpage{What a single pair of slots requires}\label{rank}
+Consider any table $P$ of triples $a,x,z$ such that
+\begin{enumerate}
+\item $x,z$ can always change and $a$ can change whenever $x\ne0$,
+\item $P$ peels.
+\end{enumerate}
+We use $z$ as a color of the edge $(a,x)$ in the bipartite graph $G$ of the first two labels. Call $x=0$ the root and every other $x$ positive. Let $G_z$ consist of the edges carrying color $z$. Ignore isolated vertices. Each edge has at least two colors and in each color only the root can have degree one.
+
+\begin{lemma}\label{cycles}
+The graph $G$ is connected and contains the root. The cycle spaces of all $G_z$ form a direct sum in the cycle space of $G$. In particular, if $k$ colors occur, then
+\[
+       3\ \le\ k\ \le\ \sum_z \rho(G_z)\ \le\ \rho(G),
+       \qquad
+       \rho(G)=|E(G)|-|V(G)|+1.
+\]
+\end{lemma}
+\begin{proof}
+A component avoiding the root gives a pseudocube by taking all rows on its edges. Each nonempty color graph has a cycle, since a finite forest with an edge has at least two leaves.
+
+A vector in the binary cycle space is a set of edges of even degree at every vertex. Its dimension is edges minus vertices plus the number of components, by completing a spanning forest one edge at a time. Suppose we could pick one such vector in each $G_z$, with sum zero and at least one nonzero vector. Take their edges with their respective colors. Every nonempty line in $a$ or $x$ has even size, and the zero sum gives the same in $z$. This contradicts peeling. There must be at least two colors for $z$ to move. With exactly two every edge occurs in both, contradicting the direct sum.
+\end{proof}
+
+The same proof applies to any nonempty collection of edges attached to the rest of $G$ through just one vertex, with no root in its interior. That attachment vertex can serve as root for the restriction. In particular every such collection has cycle rank at least three.
+
+\secpage{The smallest starting table}\label{unique}
+\begin{theorem}\label{smallest}
+Under the hypotheses on page~\pageref{rank}, $P$ has at least sixteen rows. Equality gives exactly the example on page~\pageref{one}, up to relabeling preserving the root.
+\end{theorem}
+\begin{proof}
+There must be at least three $x$ labels. If there are two, every $(a,z)$ occurs with both by the $x$ moves, so the $a$ moves at the nonzero value also work at zero.
+
+There must also be at least three $a$ labels. With just two, every nonzero $x$ at any $z$ occurs with both. Draw the graph on nonzero $x$ and colors, retaining these pairs. A cycle gives a pseudocube with both $a$ values. In a forest every nonzero $x$ has degree at least two by its $z$ moves. Thus two leaves in a component must be colors. At either leaf the $x$ moves force the root with both $a$ values. The path between the leaves closes through the root to give a cycle with both $a$ values, again impossible. One $a$ label is impossible at nonzero $x$.
+
+Now Lemma~\ref{cycles} gives $|E(G)|\ge |V(G)|+2\ge8$, with at least two colors per edge. Equality forces three vertices per side, eight edges, three colors, each edge used twice, and each color graph of cycle rank one. Each color graph is connected, since every component has a cycle. It consists of a cycle with at most a single path attached from the root, since there can be no other leaf.
+
+Each color has root degree at most two. If the root had three neighbors overall, all colors would have degree two there, so no peeling could start. Thus the missing edge meets the root. Call its other endpoint $a=2$. The root degrees across colors are $1,1,2$, as $0,2,2$ would also prevent peeling. Name the colors of degree one $0,1$ so color $i$ meets $a=i$ at the root.
+
+For $a=0,1$ the three incident edges each carry two colors. Either all three colors occur twice at this vertex or two occur three times. The latter is impossible, since degree three requires a root leaf in that color and this vertex meets only one of the two root leaves. Thus at $a=0,1$ each color occurs twice.
+
+\clearpage
+\head{Completing the equality case.}
+At $a=2$ the two positive $x$ labels use the same two colors. At either positive $x$ the three tags each give two colors. As above, the color degrees are $2,2,2$ or $3,3,0$ in some order. The two colors with a root leaf each need a vertex of degree three. Only a positive $x$ can supply it. Hence one positive label, say $x=2$, has color degrees $3,3,0$ in order. The edges at $a=2$ therefore use colors $0,1$.
+
+At $a=0,1$, the edge at $x=2$ also uses $0,1$ and the root edge uses $a,2$. Since each color appears twice, the edge at $x=1$ must use $1-a,2$. These are exactly the rows on page~\pageref{one}.
+\end{proof}
+
+\head{A sharp graph example.}
+The picture shows the three colored graphs. All share the same label sets, with $a$ on the left and $x$ on the right. A dashed circle marks the root.
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=8mm]
+\foreach \z in {0,1,2}{
+\begin{scope}[shift={({6*\z},0)}]
+ \ifnum\z=0\def\edges{0/0,0/2,1/1,1/2,2/1,2/2}\fi
+ \ifnum\z=1\def\edges{0/1,0/2,1/0,1/2,2/1,2/2}\fi
+ \ifnum\z=2\def\edges{0/0,0/1,1/0,1/1}\fi
+ \foreach \i/\j in \edges{
+  \draw[teal,line width=0.85pt] (0,{2-\i})--(2.5,{2-\j});}
+ \foreach \i in {0,1,2}{
+  \fill[navy] (0,\i) circle (2.5pt);
+  \fill[teal] (2.5,\i) circle (2.5pt);
+  \node[left,navy] at (0,\i) {\small\the\numexpr2-\i\relax};
+  \node[right,teal] at (2.5,\i) {\small\the\numexpr2-\i\relax};}
+ \draw[navy,dashed] (2.5,2) circle (4.4pt);
+ \node at (1.25,2.85) {$z=\z$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+
+We will now apply this one-pair analysis to a class on two pairs of slots. In particular, a fixed edge on one side will see a whole colored graph of the kind just studied. The requirement concerns the number of independent cycles in its projection even when the color alphabet is unbounded.
+

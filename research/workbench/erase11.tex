@@ -1,0 +1,34 @@
+\secpage{Simultaneous widths for finite-alphabet total classes}\label{joint}
+Consider $s$ types with the following prescribed data.
+\begin{itemize}
+\item Choose $2\le k_i\le h_i\le a_i$ for the marginal widths $K,\beta,B$, respectively.
+\item Prescribe $P(n)=p(n)$ on all products by
+\[
+             p(n)=\max_{u\in\U}u^n,\qquad
+             u^n=\prod_i u_i^{n_i},
+\]
+where $\U$ is a nonempty finite set of integer vectors $k\le u\le a$.
+\item For distinct types prescribe $B(F_i\otimes F_j)=v_{ij}$ with
+\[
+          \max\{a_i h_j,h_i a_j,p(e_i+e_j)\}
+                    \le v_{ij}\le a_i a_j.
+\]
+\item For any desired squares prescribe
+\[
+          \max\{a_i h_i,p(2e_i),3a_i-2\}
+                    \le v_{ii}\le a_i^2 .
+\]
+\end{itemize}
+
+\begin{theorem}\label{mixed}
+All these prescriptions can be met simultaneously by countable total classes on $a_i$ labels, each obtained by independent erasure. The displayed conditions are necessary in that model. For general total classes on finite alphabets they are necessary except possibly for the term $3a_i-2$ for squares.
+\end{theorem}
+
+\begin{proof}[Necessity]
+Use the product facts of Section~\ref{defs}, the ordinary bound by the Cartesian product of lists, and the characterization of local cover widths in~\cite[pages 11--13]{caps}. The term for repeated tracks follows from Corollary~\ref{power}.
+\end{proof}
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+Take $h=k$ in vector notation, $\U=\{k\}$, with two distinct types and no square prescription. For one class take just one type and prescribe the square. A total class on finitely many labels with $K=1$ has $B=1$ by finite graph dimension and classical compression, as recalled in~\cite[Appendix C.2]{wang}. A factor of width one leaves the width of its partner unchanged by projection and multiplication of lists.
+\end{proof}
+

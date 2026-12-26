@@ -1,0 +1,10 @@
+n=7 k=2 b=2 rows=29 unions=128 projections=56
+n=9 k=2 b=3 rows=130 unions=512 projections=210
+n=6 k=3 b=1 rows=7 unions=64 projections=21
+n=8 k=3 b=2 rows=37 unions=256 projections=84
+n=11 k=3 b=3 rows=232 unions=2048 projections=495
+n=15 k=3 b=5 rows=4944 unions=32768 projections=8008
+n=10 k=4 b=2 rows=56 unions=1024 projections=165
+exhaustive through n=5, including n=0
+tables, target prefixes, balancing checks 33867 1065509 101601
+all checks passed

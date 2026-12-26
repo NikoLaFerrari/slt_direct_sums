@@ -1,0 +1,22 @@
+\newpage
+\section*{Two private inputs and three paths}\label{pg:paths}
+
+\begin{theorem}
+Let a finite table of dimension at most three have at least five moves at every row, including moves at $p,q$. In the bipartite graph of the labels at $p,q$ every connected component has cycle rank at least three. In particular this holds on a side of an eight-input product witness with two private inputs opposite constants.
+\end{theorem}
+
+Write $X$ for the remaining inputs. Every layer at an edge of the graph has at least three moves per row on $X$, hence dimension at least two. The private moves imply minimum degree two and identical layers on both edges at any degree-two vertex. A cycle with at most one branching vertex gives a cycle times a two-input witness. Thus at cycle rank at most two it remains to exclude three internally disjoint paths joining the same two endpoints.
+
+\paragraph{A linear lemma.}
+Over the reals write $L_j(S)$ for the span of functions of at most $j$ inputs, $R_j$ for its dimension and $Z_j=L_j^\perp$. If two tables of dimension at most $r$ cover $S$, the space $Z_{2r}(S)$ has a basis with disjoint supports and dimension at most $R_r(S)/2^{2r}$. Indeed, on the union $U$ of its supports take a relation $z$ with no zero entry. Products of two elements of $L=L_r(U)$ span $L_{2r}(U)$, so $zL\subseteq L^\perp$. The cover gives $|U|\le2\dim L$, hence equality. Thus $Z_{2r}(U)/z$, with pointwise division, consists of the functions $h$ with $hL\subseteq L$. It is a unital algebra, spanned by the indicators of its classes of indistinguishable points. Each part supports a relation and has at least $2^{2r+1}$ rows by the dimension bound.
+
+\paragraph{Applying the lemma.}
+Let $S_t$ be the common layer on path $t$ and $S$ their union. Every word occurs at least twice. With the path index treated as an input, that input and any two others cannot give a pseudocube. Replacing the index by all edges of its path would give four inputs. Consequently the intersections $S_t\cap S_u$ for $u\ne t$ have dimension at most one. Also the spaces $Z_1(S_t)$ are in direct sum in $Z_1(S)$, since functions of $X$ and of the path index with one other input span by reducing triples. Write $\ell=R_1$ and $\tau=\dim Z_2$. Counting moves in each layer gives
+\[
+  \ell(S)+3\le\sum_t\tau(S_t)
+         \le \tfrac14\sum_t\ell(S_t)\le\tfrac34\ell(S).
+\]
+Here each path layer is covered by its intersections with the other two. This contradiction proves the theorem.
+
+The note \texttt{private\_paths.pdf} gives the details and a 47-row four-input table of dimension two with exactly three moves per row and two forest projections on pairs. It proves that two such pairs are best possible.
+

@@ -1,0 +1,22 @@
+\secpage{One block at higher rank}\label{newblock}
+Here are the two nonempty possibilities for a participant of rank $k\ge2$.
+\begin{itemize}
+\item A tag alone has one of the $k$ labels in $C$. These are distinct from the $k$ blank labels.
+\item With tag $p$ and slot $q$, choose an edge $xz$ of the modified graph with $x$ outside the core. Put $(p,x)$ in the slot. On the tag write $z$ if $z\in C$, and $(z,q)$ otherwise.
+\end{itemize}
+Different label types are disjoint. The first case will be called a singleton.
+
+\begin{lemma}
+This block has dimension one at rank $k$.
+\end{lemma}
+\begin{proof}
+A tag already has $2k$ values, including the blank ones. Two tags cannot support a witness, since a used tag would force the other to have at most $k$ values. The same holds for two slots.
+
+In the projection to a tag $p$ and slot $q$, delete noncore slot labels naming a different tag. They meet only the $k$ blank labels. Next delete the blank labels at $p$ and all tags indexed by a different slot. These meet only the $k$ core labels. The remaining graph is contained in the modified graph on page~\pageref{many}. Indeed a tag labeled by $z\in C$ can be paired with any core label, including when a different slot was used. The order of deletion there excludes a witness.
+\end{proof}
+
+\head{Assembling the marginals.}
+Use blocks $i=1,\ldots,\max_j b_j$, with $j$ participating in block $i$ if $b_j\ge i$. Each higher-rank factor takes the independent product on disjoint inputs of its participating blocks. Each ordinary factor of positive dimension uses the class of~\cite[Sections 3--4]{many} with $b_j$ blocks, one common color and the indicated numbers of tags and slots. It has ordinary dimension $b_j+1$. Its unused values are single blanks. A singleton uses a graph edge meeting the root. A tag with a slot uses an edge with a nonroot endpoint recorded on the slot together with its tag name. As in that construction the tag records the slot index only when its edge misses the root.
+
+Add a private position for each ordinary color. Whenever a factor is absent at a position, supply a fresh independent $k_j$-valued input there. These additional inputs have dimension zero at rank $k_j$. Constant inputs can be added if needed for nonempty domains.
+

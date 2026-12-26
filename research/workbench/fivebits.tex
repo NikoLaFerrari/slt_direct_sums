@@ -1,0 +1,75 @@
+\newpage
+\section*{Five bits and two ternary tags with private labels}\label{pg:fivebits}
+
+\begin{theorem}
+A nonempty finite trace of minimum activity five on five binary inputs and three tags has DS dimension at least four under the following assumptions. The first tag uses at least three labels. Each of the last two tags uses three labels, and has two specified labels at which every row can move in that direction.
+\end{theorem}
+We allow any finite alphabet on the first tag. In a product witness, a marginal label used by a single joint symbol requires a move on that marginal. The theorem therefore applies whenever two of the three tags have type $T$ or $P$.
+
+\textbf{Projection onto five bits.}
+Suppose instead the dimension is at most three. Use $S_{abc}$ and $U_a$ from page~\pageref{pg:fourbits} with five bits, and put $U=\bigcup_a U_a$. Write $\tau(V)$ for the number of triples of bits shattered by $V$. We have
+\[
+  \sum_a \tau(U_a)\le 10,\qquad
+  \min_a\tau(U_a)\le 3.
+\]
+The word graph of $U$ has minimum degree three by \wang{Appendix~E.2}. Indeed, a word of degree two would force both of its bit neighbors at every tag tuple carrying it, as well as all three tag moves. Those tuples together with either bit neighbor would witness four positions.
+
+\textbf{Possible sets at one first-tag value.}
+Repeat the tests of page~\pageref{pg:fourbits}. For each bit pair $J$, every degree-two word of $U_a$ must occur in a layer failing to shatter $J$. For each bit triple, the analogous condition holds at every word of degree at most three. To test avoidance of a pattern, delete that pattern from $U_a$, then repeatedly remove words of degree below two. This gives the largest possible subset of minimum degree two avoiding the pattern, since no such subset loses a word at a deletion step. Take the union of the surviving sets over all patterns of the pair or triple in question.
+
+Up to bit permutations and flips, the numbers of sets passing the tests are as follows. The last column also serves in the simultaneous check on page~\pageref{pg:fiveend}.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$\tau(U_a)$ &0&1&2&3&4\\
+\midrule
+Sets of minimum degree two after the tests &2&22&130&623&1,218\\
+\bottomrule
+\end{tabular}
+\end{center}
+For enumeration, translate any word and two neighbors to the integers $0,1,2$ in bit notation. Split on the last bit. Each word needs at least one neighbor in its half. A word with just one such neighbor requires its twin in the other half. Form all pairs of halves obeying these rules, and discard sets shattering four bits or more than four triples. The least mask in each orbit uses bit $w$ to record the presence of word $w$. Thus the mask is $\sum_{w\in U_a}2^w$, with bit positions numbered from zero.
+
+\newpage
+\section*{Checking a layer system at a single tag value}\label{pg:fiveplane}
+
+Choose $a$ minimizing $\tau(U_a)$. There are 777 possible masks for $U_a$. For each, the first formula uses membership variables for the words in the nine layers $S_{abc}$, indexed by $b,c\in\{0,1,2\}$. Require their union to equal $U_a$. Some of the nine layers may be empty. A row still needs at least four moves, counting the two remaining tags and the bits. In particular its layer has minimum degree at least two. Require a tag move whenever the corresponding label is $0$ or $1$.
+
+For each triple of bits, at most one row union $\bigcup_c S_{abc}$ shatters it, and likewise for column unions. For every bit pair require a forest of layers shattering the pair. All these conditions are necessary by the arguments on page~\pageref{pg:fourbits}. For faster verification, when a union or layer misses a pattern, exclude all words outside the largest subset of minimum degree two avoiding it. A lexicographically greatest incidence vector under exchange of the ternary tags and their respective private labels satisfies all the symmetry comparisons in the formula.
+
+\textbf{Result of the local test.}
+There are checked refutations for 774 masks. It is sufficient to retain the following three possibilities. No assertion of realizability is needed for them.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Mask&Words&Shattered triples&Shattered pairs\\
+\midrule
+996223&15&2&7\\
+18852799&18&2&10\\
+16383&14&3&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Extending a minimum of two.}
+Every first-tag label costs at least two of the ten triples, so its alphabet size $q$ is $3$, $4$ or $5$. Fix the first label's union to either of the first two masks. For each of these six cases require five moves at every row in the full trace and the same two private labels on the last two tags. Require all tag labels to occur, impose the triple and forest tests for every choice of tags, and require $U$ to have minimum degree three and to shatter no four bits. Each first-tag label costs at most $10-2(q-1)$ triples.
+
+For a pair of bits, the tag tuples at which that pair is shattered have dimension at most one. A two-tag witness on their projection could be multiplied by the binary square. There are consequently at most $1+(q-1)+2+2=q+4$ such tuples by the indicator spanning argument. For one bit, the tuples at which it takes both values cannot contain a three-tag pseudocube. The formula forbids nonempty even subsets when $q=3$ and uses deletion orders for $q=4,5$. We may interchange the last two tags, their respective private labels and the unfixed first-tag labels. All six extension formulas have checked refutations.
+
+\newpage
+\section*{The last branch with three shattered triples}\label{pg:fiveend}
+
+If the minimum is three, there are exactly three first-tag labels. At least two of their unions have cost three, and both are then copies of mask $16383$. This is a four-dimensional face with one edge removed. Normalize the first copy and generate all images of the second under permutations and flips of the five bits. The two sets must shatter disjoint triples and their union cannot shatter four bits. This leaves 76 choices for the second copy.
+
+For the third label use another copy of $16383$ or any image of one of the 1,218 masks of cost four. Require its shattered triples to be disjoint from the other two lists. There are $2{,}421{,}824$ ordered candidates at this point. Require the total union to have minimum degree three and to shatter no four bits.
+
+\textbf{A word occurring at only one first-tag value.}
+In a candidate $(U_0,U_1,U_2)$ write
+\[
+                 P_a=U_a\setminus\bigcup_{d\ne a}U_d .
+\]
+A word of $P_a$ cannot move on the first tag. In any individual layer containing it, it must therefore have bit degree at least three. In the peeling test on page~\pageref{pg:fivebits}, keep the threshold of two elsewhere and raise it to three on $P_a$. Reject if any word fails the test even before deleting a pattern.
+
+A word of $P_a$ with degree three in $U_a$ must move on both remaining tags in every layer containing it. The graph of these layers contains a cycle, so for each pair of bits at least one layer carrying that word must fail to shatter the pair. Likewise, a word of $P_a$ with degree at most four must move on at least one remaining tag, so it must have a layer avoiding each triple. For words outside $P_a$ keep the previous tests. In all three planes, use the raised peeling thresholds also when testing pattern avoidance. No candidate survives, completing the proof. \hfill$\square$
+
+\textbf{Verification.}
+The C++ program \texttt{search/five\_bit\_planes.cpp} enumerates the masks and checks the last branch. Feed its output to \texttt{search/five\_bit\_search.py} with the path to \texttt{drat-trim}. The script checks that the proof manifest covers exactly the enumerated local cases other than the three displayed masks, together with the six extension cases. It regenerates the formulas and checks the archived derivations. The 780 formulas have $1{,}370{,}616$ variables and $8{,}459{,}212$ clauses in total.

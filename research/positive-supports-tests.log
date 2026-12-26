@@ -1,0 +1,10 @@
+66062 nonempty mark relations and 244 passing relations
+33866 oriented ternary bounds through six positions
+5722 orientations of complete multipartite graphs
+sum / sharp maximum at k=2 and t=400 is 2.00000
+sum / sharp maximum at k=3 and t=400 is 3.00000
+sum / sharp maximum at k=8 and t=400 is 7.99996
+sum / sharp maximum at k=20 and t=400 is 19.99973
+227239 binary allocations through ten positions
+2816 track maps in the examples at power four
+All checks passed.

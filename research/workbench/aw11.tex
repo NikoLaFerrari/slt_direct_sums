@@ -1,0 +1,23 @@
+\secpage{The ordered templates}\label{templates}
+Choose a second digraph on a finite set of blocks with directed girth exceeding $2M+rd+2$, in which any set of at most $rd$ blocks has a common out-neighbor. This is obtained by reversing the arcs in~\cite[Theorem 11]{digraph}.
+
+For each configuration form an ordered template with one position
+\[
+                            (b,i,j,\omega)
+\]
+for each block, site, track and mark. Order in these four stages using fixed orders on their ranges. The position has observed label $\omega_j$. Publish the order, block, site, track and symbol $X_{ij}(\omega)$. Neither $\omega$ nor $\omega_j$ is a public unary predicate.
+
+On each pair in one track publish the smaller of the two directed block distances when in $[M]$, and one otherwise, including within a block. Also record both ordered predictions on distinct positions $x,y$ of this track,
+\[
+                 \lambda(x,y)=
+                 \begin{cases}
+                    1 &\text{if the block of }x\text{ points to that of }y,\\
+                    \text{observed label at }y&\text{otherwise.}
+                 \end{cases}
+\]
+Cross-track relations are constant.
+
+\head{Choosing $p_0$.}
+A layout specifies a sequence of at most $d$ records, each with one position on every track. Specify each such position by block, site and mark. Include repetitions, order, a state in $[2^d]$ and one block for the query. If the number of these specifications is $R$, take $p_0=2^{R\prod_j q_j}$. This bounds the number of tables of lists of observed label words. The marks in a layout identify positions for the analysis. Only their observed letters will be given to the decoder.
+
+Choose all ingredients by Lemma~\ref{choice}. Form one structure $J$ by concatenating the templates for \emph{all} configurations, with arbitrary fixed default pair data between templates. This is a finite ordered relational structure. It is essential that one copy contain every configuration, because the choice of configuration will depend on the decoder's answers.

@@ -1,0 +1,11 @@
+\secpage{Additional properties and the binary case}\label{properties}
+The finite stages can use the sparse selection of~\cite[Sections 11--12]{corners}. The count of positions in a record is now $r$, so the exponent $e$ in the decoder count is $r(d+1)$. Choose the additional girth threshold $T$ so that $\eta(T+1/2-e)>1$ for the stage tolerance $\eta$. All stage parameters are fixed before lifting to clones. A transversal contains a failing grid by Section~\ref{obstruction}. Thus independent selection of each lift with probability $N^{e+1/2-B}$, for $N$ clones per point and $B$ positions in a template, preserves the lower bound for suitable realizations.
+
+As in that argument, on every set of $t$ points up to a fixed cutoff, at most $\eta t$ selected lifts meet the set in more than $T$ points. Smaller intersections are covered by the constant one rule and one sink rule per input and possible nondefault mark, computing the errors only on nondefault marks. Above the cutoff $t$ random single-label assignments suffice to cover all patterns of support at most $B$ on a track with at least two labels. The one-label case is immediate. Taking $\eta\to0$ gives linear local covers. The impossibility of two opposite errors implies Natarajan dimension at most one by the same two-point argument as in~\cite{corners}. Totalization by private labels preserves all product widths~\cite[Lemma C.1]{wang}. This completes Theorem~\ref{realize}.
+
+\begin{proof}[Sufficiency in Theorem~\ref{binary}]
+For one type take the diagrams of all words on $t$ binary tracks with at most one two, for every $1\le t\le M$. These diagrams are determined by their pair projections and each $r$-track projection has size $1+r$. Theorem~\ref{realize} gives the required widths. The class has VC dimension one since width two requires an input with two possible labels.
+\end{proof}
+
+\head{A large collection of exact binary profiles.}
+For a finite graph $G$, take the words whose twos form a clique. This is a diagram. A projection counts the cliques of the corresponding induced subgraph. Hence for any collection of nonempty finite graphs, there is a binary class for which $b_r$ equals the largest number of cliques in an induced subgraph on at most $r$ vertices from the collection. This gives many sequences beyond the case $b_2\le3$.

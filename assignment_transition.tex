@@ -1,0 +1,1116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={The realizable transition for partial assignments},
+pdfsubject={The limiting curve, its optimal laws and finite sample size}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}The realizable transition for partial assignments}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 25 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries The realizable transition for a product\\[2pt]of partial assignments\par}
+\vspace{2mm}
+{\large\color{navy}The limiting curve, its optimal laws and the error at finite sample size\par}
+\vspace{4mm}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rnd}{\mathrm{rnd}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+A word has $r$ unknown entries. Each of $n$ training examples asks for a random subset of the entries and supplies their values. At test time one must guess every entry on another such subset. Which law of the subsets makes success least likely?
+
+This is the realizable PAC problem preceding Question 1 in Hanneke, Moran and Waknine~\cite{colt} for the product of a simple two-input class. At two names it gives the smallest possible nonzero proportional limit of realizable risk. At more names it is also a benchmark in Question 3. We allow two through countably many names, with $1/\infty=0$.
+
+\begin{theorem}\label{top}
+Let $m$ be the number of names and write $b=1-1/m$. For $s>0$ define
+\[
+ f_0(s)=1,\qquad f_k(s)=(1-b e^{-k/s})^k
+             \quad (k=1,2,\ldots),\qquad f_k(0)=1.
+\]
+Let $H_b$ be the largest convex function below all these curves on $[0,\infty)$. As $n\to\infty$ with $r/n\to t\in(0,\infty)$ the optimal worst-case probability of success tends to
+\[
+                         \boxed{\quad H_b(t).\quad}
+\]
+The limit is the same with or without private randomness. At most two consecutive subset sizes suffice to attain the limit. In intervals specified by common tangents, a mixture of two different observation frequencies is necessary.
+\end{theorem}
+
+We give a formula requiring only the two adjacent curves, a relative bound at finite $n$, an oscillating correction to the large-ratio exponential, and a characterization of the asymptotically hardest input laws.
+
+\secpage{A two-input class and its powers}\label{model}
+The class $\BB_m$ consists of functions with values $(0,j)$ at two inputs, one function for each $j$ in a set $I$ of $m$ names containing zero. An input to the product corresponds to a subset $T\subseteq[r]$, recording which coordinates ask for the second input. With a target $v\in I^r$ the label gives $v|_T$ and zeros elsewhere. In any realizable law the positive-mass labels agree with one such word. Indeed a disagreement at any coordinate would already be witnessed on at most two records.
+
+Take an arbitrary law $\mu$ of subsets of $[r]$. Use independent draws $S_1,\ldots,S_n,T$ from $\mu$ for training and testing. The learner sees the ordered labeled training examples and then $T$. Predictions may be improper. Set $a=1/m$ and use $0^0=1$. Define
+\begin{equation}\label{coverage}
+    F_{n,r,m}=\min_\mu\E a^{|T\setminus (S_1\cup\cdots\cup S_n)|}.
+\end{equation}
+This includes $n=0$, with empty union. The minimum exists by compactness.
+
+\head{Exact interpretation.}
+With private randomness~\eqref{coverage} is precisely the optimal worst-case success probability. Copy known entries and guess each new one uniformly, or arbitrarily at $m=\infty$. Conversely a uniform word independent of the inputs gives the same upper bound on average success for finite $m$. At infinity use a uniform prior on $L$ names at the given input law and take $L$ to infinity. The same argument applies to a Poisson sample.
+
+Equivalently, mark the entries of the test subset independently with probability $b=1-a$. Success in~\eqref{coverage} is the probability that every marked entry was covered at least once. This representation will let us count which training examples matter.
+
+\head{Ordered deterministic learners.}
+Write $F^{\rm det}_{n,r,m}$ for their optimal worst-case success. Proposition 5 of the companion paper on proportional growth~\cite{growth} gives
+\[
+        0\le F_{n,r,m}-F^{\rm det}_{n,r,m}
+                  \le (C/n)\exp[-c n(1-F_{n,r,m})]
+\]
+for absolute $c,C>0$. The ordering convention matters here.
+\secpage{Why this gives a sharp comparison}\label{minimal}
+Consider the distribution-free realizable PAC risk $R_n$ for any nonempty class $\HH$ of total functions on countable discrete spaces. Realizability means consistency almost surely for every finite sample. If every pair of distinct hypotheses disagrees everywhere, the risk is zero at all positive sample sizes, also in every product.
+
+Otherwise choose two distinct hypotheses agreeing at one input and differing at another. Their restriction gives $\BB_2$ after renaming labels. For any power one may use just these inputs and labels, so
+\[
+             \liminf_{\substack{n\to\infty\\r/n\to t}} R_n(\HH^r)
+                              \ge 1-H_{1/2}(t).
+\]
+The lower bound holds with private randomness and is attained by $\BB_2$. In fact it holds with equality if every observation leaves at most two candidates. In each column use the first record to form the candidate list. Duplicate any sole candidate. Each subsequent input either asks for the distinguishing bit or gives no information. Simulating the two-input learner on the remaining $n-1$ observations gives the reverse limiting inequality. This argument works because each finite set of remaining records is consistent together with the first record, hence with one of the two candidates in each column.
+
+\head{Small ratios at finite sample size.}
+For a general subset law put $p_i=\Prb\{i\in T\}$. By the union bound on unseen marked entries,
+\[
+  1-F_{n,r,m}\le b \max_{\mu}\sum_i p_i(1-p_i)^n
+                    \le b r\,\frac{n^n}{(n+1)^{n+1}}.
+\]
+There is equality for $n\ge1$ and $r\le n+1$. Put mass $1/(n+1)$ on each singleton and all remaining mass on the empty set. Thus the initial line $H_b(t)=1-bt/e$ on $[0,1]$ is already visible without a limiting optimization.
+
+At fixed $r$ the deterministic constant can be different. The present comparison concerns a strictly positive limiting ratio. See~\cite{leading} for the sharp deterministic constants at fixed powers.
+
+\secpage{Replacing joint observations by rates}\label{rates}
+For the moment draw $N\sim\Pois(n)$ training subsets in place of exactly $n$, with $n>0$. Keep $\mu$ fixed. The counts for the different subset types are independent Poisson variables of means $n\mu(S)$. Let $x_i=np_i$ be the mean number of observations containing entry $i$ and use only tests of positive probability.
+
+Given $T$ the coverage score is a product of the factors $1-b\ind\{i\text{ is unseen}\}$ for $i\in T$. These are nonnegative increasing functions of the count vector. Hence the conditional mean of the score is at least
+\[
+                   G_T=\prod_{i\in T}(1-b e^{-x_i}).
+\]
+Indeed two increasing functions of one variable have nonnegative covariance by averaging the product of their differences on two independent copies. Induct on the independent variables using conditional covariance. Iterate the resulting inequality over the factors.
+
+\head{The constraint on the rates.}
+Charge each occurrence of $i$ in the test an amount $1/x_i$. Write $C_T$ for the sum of these charges. Every entry of positive frequency contributes exactly $1/n$ in expectation, so
+\begin{equation}\label{budget}
+     C_T=\sum_{i\in T}1/x_i,\qquad
+     \E C_T=\frac{\#\{i:p_i>0\}}n\le t,\qquad t=r/n.
+\end{equation}
+This elementary identity applies to any joint law of the entries within one row.
+
+\head{The key minimization.}
+For $\alpha>0$ we will minimize $G_T+\alpha C_T$ over all lists of rates. The possibility of deleting a rate forces each optimal rate into an interval where the first derivative determines it uniquely. In particular every nonempty optimal list consists of copies of one value.
+
+At that point the arbitrary list is replaced by a single integer $k$ and a total charge $s$. Its score is $f_k(s)$. Taking an average over tests allows the convex combinations in Theorem~\ref{top}.
+
+\secpage{Dropping one entry forces equal rates}\label{deletion}
+Put
+\[
+  p(x)=1-b e^{-x},\qquad h(x)=\frac{b}{e^x-b},\qquad g(x)=x^2h(x).
+\]
+Here $p(x)$ is a function of a rate, distinct from the notation $p_i$ for an inclusion probability. For $\alpha>0$ set
+\[
+     D_\alpha=\inf_{k\ge0,\ s\ge0}\big(f_k(s)+\alpha s\big).
+\]
+
+\begin{lemma}\label{dual}
+For every finite list of positive rates $x_1,\ldots,x_l$,
+\[
+                     \prod_i p(x_i)+\alpha\sum_i1/x_i\ge D_\alpha.
+\]
+At equality every nonempty list has equal rates, each at most one.
+\end{lemma}
+\begin{proof}
+Fix the maximum length $l$. Use variables $v_i=1/x_i$ and allow $v_i=0$, with corresponding factor one. The objective is continuous, has value one at zero, and exceeds one if any $v_i>1/\alpha$. Thus it has a minimum.
+
+Let $G$ denote the product there. At a positive $v_i$, differentiation in that variable gives $\alpha=Gg(x_i)$. Deleting the entry by setting $v_i=0$ increases the product by $Gh(x_i)$ and saves $\alpha/x_i$ in charges. Optimality yields
+\[
+               0\le Gh(x_i)-\alpha/x_i=Gh(x_i)(1-x_i).
+\]
+Therefore $x_i\le1$. On $(0,1]$ the derivative of $g$ has the sign of $2(1-b e^{-x})-x$, which is positive since $1-e^{-x}\ge(1-e^{-1})x$. The stationarity condition forces equal rates.
+
+If there are $k>0$ remaining entries of total charge $s$, the product is $f_k(s)$. If all have been deleted, the value is one. This proves the inequality, and any original list attaining equality must itself minimize over lists of at most the same length.
+\end{proof}
+In particular conditioning on a single test did not require a bound on the number of entries or any symmetry of their inclusion probabilities.
+
+\secpage{The points of contact with the exponential}\label{knots}
+Write
+\[
+ d(x)=-\log p(x),\qquad q(x)=x d(x),\qquad
+       \kappa_b=\max_{x>0}q(x).
+\]
+Use natural logarithms. The unique maximizer $w=w_b$ lies in $[\log 2,1)$. Indeed
+\[
+              q'=d-xh,\qquad
+              q''=h\left(\frac{x}{1-b e^{-x}}-2\right).
+\]
+Thus $q''<0$ on $(0,1]$ and $q'<0$ on $[1,\infty)$ by $d=\log(1+h)<h$. At $x=\log 2$, $h\le1$ and $\log(1+h)\ge h\log2$, with equality at $b=1$. At this endpoint $w=\log 2$ and $\kappa_1=(\log2)^2$.
+
+Since $f_k(s)=\exp[-s q(k/s)]$ for $k\ge1,s>0$, all the curves are bounded below by the convex function $e^{-\kappa_b s}$. The $k$th curve touches it at
+\[
+                       t_k=k/w,\quad k=1,2,\ldots .
+\]
+There are no other positive points of contact of the original curves with that exponential. The lower convex envelope exists as the supremum of convex minorants. It equals the exponential at these points and at $t_0=0$.
+
+\head{Only two curves can be lowest.}
+Between $t_k$ and $t_{k+1}$, $k\ge1$, the monotonicity on either side of $w$ leaves only $f_k$ and $f_{k+1}$ as candidates for the lowest curve. The quantities $q(k/s)$ and $q((k+1)/s)$ move strictly in opposite directions and cross just once. The lower curve switches there from $f_k$ to $f_{k+1}$.
+
+Each curve on this interval is strictly convex, since for $x=j/s$,
+\[
+ f'_j(s)=-f_j(s)g(x),\qquad
+ f''_j(s)=\frac{f_j(s)g(x)}j\left((j-1)g(x)+2x-x^2\right),
+\]
+and $0<x\le2w<2$ for the two candidates.
+
+\secpage{The convex envelope in one interval}\label{tangent}
+On $[0,t_1]$ the lowest curve away from zero is $f_1$. Its tangent at one is $1-bs/e$. This lies below $f_1$ because $x e^{-x}\le1/e$, with $x=1/s$. Use that straight line on $[0,1]$, followed by $f_1$ up to $t_1$.
+
+On $[t_k,t_{k+1}]$, $k\ge1$, let $z_k$ be the crossing on the previous page. There are unique $u_k,v_k$ with
+\[
+ t_k<u_k<z_k<v_k<t_{k+1},\qquad
+ f'_k(u_k)=\frac{f_{k+1}(v_k)-f_k(u_k)}{v_k-u_k}=f'_{k+1}(v_k).
+\]
+Use $f_k$ to $u_k$, the common tangent to $v_k$ and then $f_{k+1}$.
+
+\begin{proof}
+For a negative slope $p$ between the derivatives of the exponential at the two ends of the interval, minimize $f_j(s)-ps$ on the interval for $j=k,k+1$. The minimizers are unique and continuous by strict convexity. At the left endpoint slope the first curve gives a strictly lower minimum by comparison to the exponential. At the right endpoint slope the second gives a strictly lower minimum.
+
+When the minima agree, the first minimizer must be before $z_k$ and the second after it. Otherwise one curve undercuts the other at a minimizer, or both are minimized at the crossing. The latter is impossible since the slopes at the crossing differ, by strict inequalities for the derivatives of $q$ there. Both minimizers are interior by the strict slope bounds.
+
+The derivative in $p$ of each minimum is minus its minimizing location, by comparing the two minima at adjacent slopes using each other's locations. Thus at any zero of the difference of the minima its derivative is strictly positive. There can be only one such zero.
+\end{proof}
+The pieces just constructed join with equal derivatives at every $t_k$ and form a convex minorant. Any convex minorant lies below each segment by the bounds at its endpoints, and below each retained arc. This proves the formula for $H_b$.
+\secpage{Lower bounds from supporting lines}\label{lower}
+For $t>0$ write
+\[
+             \alpha=-H_b'(t)>0,\qquad D_b(t)=H_b(t)+\alpha t.
+\]
+The supporting line $D_b(t)-\alpha s$ lies below every original curve. At a retained arc it touches the corresponding curve at $t$. On a linear piece it touches the two curves at the endpoints. Hence $D_b(t)=D_\alpha$ in Lemma~\ref{dual}, and
+\begin{equation}\label{pvalue}
+         G_T\ge D_b(t)-\alpha C_T,\qquad
+         \E G_T\ge H_b(t).
+\end{equation}
+This proves the Poisson lower bound on success. It also specifies all the equality cases in the individual test inequality. A nonempty rate list attaining equality has a size $k$ and total charge $s$ at a contact of the supporting line with $f_k$. Its rates are all $k/s$. The empty list can occur only on the initial line.
+
+\head{Useful uniform estimates.}
+Every nonempty contact has $k/s\le1$ by the deletion argument. Also $k/s\ge w/2\ge(\log2)/2$ on the relevant intervals. The function $g$ is increasing on $(0,1]$, so for such rates
+\[
+      1/18 \le g(k/s) \le 1/(e-1)<1.
+\]
+The lower bound uses $k/s\ge1/3$, $b\ge1/2$ and $e^{1/3}<3/2$. Consequently for all $t>0$,
+\begin{equation}\label{bounds}
+                   1/18\le -H_b'(t)/H_b(t)\le 1 .
+\end{equation}
+On a segment the ratio is between its endpoint values, including $b/e$ at zero. In particular a nonnegative supporting-line value requires $C_T\le t+18$.
+
+\head{The role of convexification.}
+The per-test charge constraint holds only after averaging. An interval of linearity allows two different test sizes to meet it with equality. We construct laws implementing the two contacts on disjoint groups of tasks.
+
+\secpage{How to attain the two contacts}\label{attain}
+Choose the contacts for $t$ from page~\pageref{tangent}. Write the weights, sizes and total charges as $(\theta_j,k_j,s_j)$ with at most two terms. Use $(0,0)$ for the empty choice of size and charge. Thus
+\[
+  \sum_j\theta_j=1,\qquad
+  \sum_j\theta_j s_j=t,\qquad
+  \sum_j\theta_j f_{k_j}(s_j)=H_b(t).
+\]
+Ignore zero weights. For ratios $r/n\to t$, give group $j$ a fraction tending to $\theta_j s_j/t$ of the $r$ coordinates. Select the group of each row independently with probabilities $\theta_j$ and ask for a uniform $k_j$-subset of its coordinates. At size zero simply use the empty row.
+
+Condition on a test in a group with $k=k_j>0$. Each of its entries has probability asymptotic to $k/(n s_j)$ of occurring in one training row. Each pair of them has probability $O(n^{-2})$ of occurring together. Hence for a fixed subset of $\ell$ test entries the chance all are absent from the sample tends to $\exp(-\ell k/s_j)$. This follows by taking the $n$th power of the one-row avoidance probability. It also holds with a Poisson sample of mean $n$.
+
+Expanding the product of the coverage factors by inclusion and exclusion yields limiting success $(1-b e^{-k/s_j})^k$ for this group. Averaging proves the desired upper bound on the minimum success. This argument uses a fixed $t$ and a fixed number of names. The estimates below give a uniform finite version.
+
+\head{Transferring the lower bound.}
+One can obtain Theorem~\ref{top} already by using a Poisson sample of mean $n-n^{2/3}$ for the lower bound, increasing to $n$ observations except on a vanishing tail, and using continuity of $H_b$. Together with page~\pageref{model} this proves the deterministic version. For a relative approximation we need more precision than that tail comparison.
+
+\secpage{Relative accuracy at finite sample size}\label{finite}
+Write $t=r/n$ at the actual sample size and $F=F_{n,r,m}$. All bounds in the rest of the paper are uniform in $m$, including infinity, except for the description of sequences of nearly minimizing laws where $m$ is fixed.
+
+\begin{theorem}\label{finitebound}
+For all $n,r\ge1$,
+\begin{equation}\label{low}
+               F\ge H_b(t)\big(1-12(t+18)^2/n\big).
+\end{equation}
+For $n\ge8(t+1)^2$,
+\begin{equation}\label{high}
+               F\le H_b(t)\big(1+1000(t+1)^2/n\big).
+\end{equation}
+In particular the absolute error is $O(1/n)$ on every bounded interval of ratios, and the relative error tends to zero if $t=o(\sqrt n)$.
+\end{theorem}
+
+The constants in this pair of estimates are convenient bounds. The important feature is that the error is relative even when $H_b(t)$ is very small.
+
+\head{The two comparisons.}
+For the lower bound, fix the test subset. The second difference in success when the sample size increases can be positive only when two new rows are both essential to coverage. We average these second differences with the exact Poisson weights. Given success, the occurrence of two essential rows can be bounded using only the one-entry rates.
+
+For the upper bound, on a uniform level the coverage indicators of distinct entries have a favorable correlation for the adversary. Mixing two levels makes the number of examples in a group random, creating a cost. We bound it using the tangent to the logarithm of the success estimate. Very small groups can instead be omitted at a cost of the same order.
+
+\head{Why the finite result matters.}
+It permits comparison of success at nearby sample sizes and makes an arithmetic correction at large $t$ visible. This correction, of relative order $1/t$ in part of the range, is lost in an estimate up to constant factors.
+
+\secpage{Two essential observations}\label{piv}
+Fix $T$ of positive probability. Mark its entries independently with probability $b$. Write $g_j$ for the chance all marked entries are covered by $j$ training observations. Use the same marks in all comparisons. On success call a row pivotal if deleting it would cause failure. Let $\tau$ count these rows, and set it to zero on failure.
+
+\begin{lemma}\label{pivotal}
+For $N\sim\Pois(n)$ put $f=\E g_N$. With $\tau$ computed at sample size $N$,
+\[
+                     f-g_n\le \frac1n\E[\tau(\tau-1)] .
+\]
+\end{lemma}
+\begin{proof}
+Write $\Delta g_j=g_{j+1}-g_j$. Couple two added rows to the same $j$ initial observations. The second difference is the mean of the indicator of success with both rows minus the two indicators with one new row, plus the indicator without either. A positive contribution requires success with both and failure upon removal of either. By exchangeability
+\[
+            \Delta^2 g_j\le
+                \frac{\E[\tau(\tau-1)\mid N=j+2]}{(j+2)(j+1)}.
+\]
+
+Sum the discrete Taylor identity around $n$ and use $\E(N-n)=0$. This gives
+\[
+ f-g_n=\sum_{j\ge0} w_j\Delta^2 g_j,\qquad
+ w_j=\begin{cases}
+           \E(j+1-N)_+&j<n,\\
+           \E(N-j-1)_+&j\ge n .
+      \end{cases}
+\]
+Indeed for a prescribed count, sum the first differences from $n$ to that count, subtract $(N-n)\Delta g_n$ and telescope a second time. The expected sum of the coefficients is $n/2$, so convergence presents no problem.
+
+Each $w_j\le n\Prb\{N=j\}$. For $j<n$ bound the integrand by $(n-N)\ind\{N\le j\}$, and for $j\ge n$ use $(N-n)\ind\{N>j\}$. Both expectations equal $n\Prb\{N=j\}$ by shifting the Poisson sum. Apply the preceding upper bound on the second differences and shift by two to finish.
+\end{proof}
+
+\secpage{Bounding the second moment relative to success}\label{relative}
+Still at Poisson mean $n$, suppose two distinct ordered rows are pivotal. Each has a marked witness entry covered by that row alone. Choosing one such entry per row gives distinct entries $i,j$, and precisely two rows touch their union. Distinct pivotal rows have disjoint sets of possible witnesses. Thus on success
+\[
+          \tau(\tau-1)\le \sum_{i,j\in T,\ i\ne j}
+               \ind\{N_{i\cup j}=2\},
+\]
+where $N_{i\cup j}$ counts rows containing at least one of the two entries. Its mean $u$ satisfies $u\ge\max(x_i,x_j)$.
+
+Given this count $\ell$, rows touching the pair are independent conditional draws and all avoiding rows have their original independent Poisson law. The conditional probability of success is therefore nondecreasing in $\ell$, by adding further touching rows. Thus
+\begin{align*}
+ \Prb\{\text{success},\ N_{i\cup j}=2\}
+ &\le f\,\frac{\Prb\{N_{i\cup j}=2\}}{\Prb\{N_{i\cup j}\ge2\}}\\
+ &= f\,\frac{u^2}{2(e^u-1-u)}
+  \ \le\ \frac{12 f}{u^2}\ \le\ \frac{12 f}{x_i x_j}.
+\end{align*}
+The penultimate inequality retains the fourth degree term in the exponential series. Summing and applying Lemma~\ref{pivotal} gives
+\[
+                      g_n\ge (1-12 C_T^2/n) f.
+\]
+
+\head{Averaging over the tests.}
+If the factor in~\eqref{low} is negative, the assertion is immediate. Otherwise on tests with $D_b(t)-\alpha C_T\ge0$ use $C_T\le t+18$ from page~\pageref{lower} and $f\ge G_T$. On other tests use $g_n\ge0$. In both cases
+\[
+           g_n\ge(1-12(t+18)^2/n)(D_b(t)-\alpha C_T).
+\]
+Average, use~\eqref{budget}, and take the minimum over $\mu$. This proves~\eqref{low}.
+
+\secpage{A finite law on a uniform level}\label{levels}
+Suppose every row draws exactly $k$ entries uniformly in a group of $R$ entries, independently over rows. Conditional on $j$ training rows and a test of $k$ entries, the expected coverage score is bounded above by
+\begin{equation}\label{level}
+                     \big(1-b(1-k/R)^j\big)^k .
+\end{equation}
+To see this condition on the indicators for the first test entry across all $j$ training rows. Its own coverage factor is increasing in these indicators. The conditional expectation of the product of the other factors is decreasing. Indeed in a row containing this entry we get one fewer draw without replacement from the remaining $R-1$ entries. Couple these choices by taking prefixes of a common uniform ordering. The indicators being conditioned on are independent. The covariance argument of page~\pageref{rates} with opposite monotonicities separates the first factor for an upper bound. Repeat on the remaining factors. The cases $k=R$ and $j=0$ also follow directly.
+
+\head{A random number of training rows in the group.}
+For a contact with parameters $(\theta,k,s)$ let $M=n\theta$, $R=\lfloor Ms\rfloor$ and let $J\sim\operatorname{Bin}(n,\theta)$. For now take $M\ge4k^2$ and $k>0$. Put
+\[
+        x=k/s,\qquad y=-M\log(1-k/R).
+\]
+Since $s\ge k$ we have $R>k$, and the inequalities $z\le-\log(1-z)\le z/(1-z)$ yield
+\[
+              1\le y/x\le \frac{Ms}{R-k}
+                 \le\frac1{1-2/M}\le1+4/M .
+\]
+The right side of~\eqref{level} has logarithm $L(j)=k\log(1-b e^{-yj/M})$, concave for $j>0$. Its tangent at $M$ has slope
+\[
+                   \beta=(k/M)y h(y)\le k/M.
+\]
+Use the tangent also at zero by continuity of the exponential of $L$. Moreover $L(M)\le \log f_k(s)+4k/M$, by $h(x)\le 1/x$.
+
+\secpage{Building the mixture at the prescribed power}\label{mixture}
+For $0\le\beta\le1$ the binomial exponential moment satisfies
+\[
+  \E e^{\beta(J-M)}
+          \le \exp\big(M(e^\beta-1-\beta)\big)\le e^{M\beta^2}.
+\]
+Thus the expected score in the group is at most
+\[
+               f_k(s)\exp((4k+k^2)/M)
+                    \le f_k(s)(1+20 k^2/M).
+\]
+Here $(4k+k^2)/M\le5/4$ and $e^x\le1+4x$ on $[0,5/4]$.
+
+Assume $t\ge1$ and write $K=t+1$. Every relevant size is at most $K$. If all positive weights satisfy $n\theta_j\ge4K^2$, put each group on $\lfloor n\theta_j s_j\rfloor$ coordinates, which fit by the charge identity. Select independently according to the given weights on every row. The total excess of this score above $H_b(t)$ is at most
+\[
+          \sum_j 20 k_j^2 f_{k_j}(s_j)/n\le 40 e^2 K^2 H_b(t)/n.
+\]
+Indeed each $s_j$ is at distance at most $1/w<2$ from $t$, and~\eqref{bounds} applies on the segment.
+
+\head{A very small second group.}
+If one weight $\theta$ has $n\theta<4K^2$, then $\theta<1/2$ by the hypothesis of~\eqref{high}. Use the other size $k$ alone, drawing uniformly from all $r$ entries. Its contact $s$ satisfies $|s-t|\le 2\theta$. Since $g(x)\le1$ for all $x>0$ by $e^x-1\ge x+x^2/2+x^3/6\ge x^2$, both log derivatives have magnitude at most one. Hence $f_k(t)/H_b(t)\le e^{4\theta}$.
+
+Here $x=k/t\le2$. With $y=-n\log(1-x/n)$, $y/x\le 1+4/n$. By~\eqref{level} the score is at most $H_b(t)e^{4\theta+4k/n}$. The exponent is at most $20K^2/n\le5/2$. This gives~\eqref{high} since $e^z\le1+5z$ on $[0,5/2]$.
+
+\secpage{A correction from integer test sizes}\label{periodic}
+For completeness, at $0<t<1$ the exact formula on page~\pageref{minimal} proves~\eqref{high}. Use $(1+1/n)^{-(n+1)}\ge e^{-1-1/n}$ and $H_b(t)\ge 1-1/e$. This completes Theorem~\ref{finitebound}.
+
+\begin{theorem}\label{period}
+Let $\gamma_b=-q''(w)/2>0$. Uniformly for $1/2\le b\le1$ as $t\to\infty$,
+\begin{equation}\label{periodicvalue}
+ H_b(t)=e^{-\kappa_b t}
+   \left(1+\frac{\gamma_b}{t}\dist(wt,\mathbb Z)^2+O(t^{-2})\right).
+\end{equation}
+The same formula holds for $F_{n,r,m}$ with error $O(t^{-2}+t^2/n)$ inside the parentheses if $r/n=t\to\infty$ with $t=o(\sqrt n)$.
+\end{theorem}
+
+Thus when $t=o(n^{1/3})$ and $t\to\infty$ the error is $o(1/t)$ relative to the main exponential. The correction vanishes at the points $wt\in\mathbb Z$ for the limiting function and is largest halfway between. At bounded $t$, the exact envelope is needed in place of its expansion.
+
+\begin{proof}
+Work on one interval $[t_k,t_{k+1}]$ containing $t$. Write $y$ for a variable in the same interval. For $j=k,k+1$, Taylor expansion of $q$ at $w$ gives
+\[
+ f_j(y)=e^{-\kappa_b y}
+       \left(1+\gamma_b (j-wy)^2/y+O(y^{-2})\right).
+\]
+Indeed $q'(w)=0$ and $|j-wy|\le1$. The third derivatives are uniformly bounded on a fixed neighborhood of the possible maximizers, a compact subinterval of $(0,\infty)$. Taking the smaller value replaces the square by $\dist(wy,\mathbb Z)^2$. This already gives the upper bound. It remains to show that convexification costs only $O(t^{-2})$ in the relative estimate.
+
+\clearpage
+Divide the last minimum by $e^{-\kappa_b t}$ and put $z=y-t$. We have $|z|\le 1/\log2$. A fixed $c>0$ satisfies
+\[
+                   e^{-\kappa_b z}\ge1-\kappa_b z+c z^2
+\]
+on this whole range, since $\kappa_b$ stays between two positive constants. The square of distance to the integers is Lipschitz. Thus
+\[
+  e^{-\kappa_b z}\frac{\gamma_b}{y}\dist(wy,\mathbb Z)^2
+    \ge \frac{\gamma_b}{t}\dist(wt,\mathbb Z)^2-\frac{C|z|}{t}
+\]
+for a fixed $C$. Absorb $C|z|/t$ in $cz^2+O(t^{-2})$. The resulting affine lower bound in $z$ holds on the whole interval. Average at the two contacts with mean $y=t$, or use the bound directly on a retained arc. This proves~\eqref{periodicvalue}. The finite version follows from Theorem~\ref{finitebound}.
+\end{proof}
+
+\section{What nearly hardest laws must do}\label{stability}
+Fix $b$ and suppose $r/n\to t\in(0,\infty)$ while $n\to\infty$. The input law $\mu_n$ may vary arbitrarily. Define $x_i=np_i$ and for a random test $T$ form the list
+\[
+      V(T)=\big(1/x_i:i\in T\big)^\downarrow
+\]
+sorted in nonincreasing order and padded by zeros. Use the $\ell^1$ distance, the sum of absolute coordinate differences. On positive-probability tests no division by zero occurs.
+
+A contact $(k,s)$ on the supporting line of $H_b$ at $t$ gives the list $v(k,s)$ consisting of $k$ copies of $s/k$ and then zeros. Use the zero list at $(0,0)$. Write $\Pi_t$ for the probability law on these lists with weights chosen to give mean total charge $t$. There is one list on a strictly convex arc. On a linear segment use its two endpoints and the unique weights with that mean, allowing weight zero. At an endpoint this convention again yields a point mass.
+\secpage{A characterization of optimizing sequences}\label{optimal}
+For $i\ne j$ let $x_{ij}=n\Prb\{i,j\in T\}$. Use maximum zero for an empty set.
+
+\begin{theorem}\label{stable}
+The expected coverage score at the laws $\mu_n$ tends to $H_b(t)$ if and only if both conditions below hold.
+\begin{enumerate}
+\item The random lists $V(T)$ converge in distribution in $\ell^1$ to $\Pi_t$.
+\item For every fixed $M<\infty$,
+\[
+       \max\{x_{ij}:i,j\in T,\ i\ne j,\ x_i,x_j\le M\}
+                          \longrightarrow 0
+               \quad\text{in probability}.
+\]
+\end{enumerate}
+Under these conditions $\E C_T\to t$. For each positive contact $(k_j,s_j)$ of weight $\theta_j$, the fraction of all entries with rates near $k_j/s_j$ tends to $\theta_j s_j/t$, using any fixed sufficiently small disjoint neighborhoods of the different rates.
+\end{theorem}
+
+The condition on pairs is about a random test. Many pairs outside that test can occur together. Also the raw size of the test need not be close to one of the designated sizes. Very frequent extra entries may have vanishing total charge. The conclusion describes the effective entries, including the relative frequencies required in the two groups of the construction.
+
+\begin{proof}
+We can work throughout with a Poisson sample of mean $n$. Indeed the increase in unconditional expected score from $l$ to $l+1$ observations is at most
+\[
+           \sum_i p_i^2(1-p_i)^l\le4r/(l+2)^2.
+\]
+Only a test entry first covered by the extra row can improve the score. Couple the two sample sizes on one sequence. For $N\sim\Pois(n)$ use $\E|N-n|\le\sqrt n$ on counts at least $n/2$, and a vanishing probability for the lower tail. The difference tends to zero uniformly over the laws since $r=O(n)$.
+
+\clearpage
+Write $G(v)=\prod_i p(1/v_i)$ with the factor at zero defined as one. This is continuous on the nonnegative part of $\ell^1$, since each factor is in $[0,1]$ and is Lipschitz with a common constant by boundedness of $x^2e^{-x}$. Recall $\alpha=-H_b'(t)$ and put
+\[
+               J(v)=G(v)+\alpha\|v\|_1-D_b(t).
+\]
+On each finite list $J$ is nonnegative by Lemma~\ref{dual}, and vanishes exactly at the contact lists after sorting. Let $f_T$ be the Poisson conditional score. Then
+\[
+ \E f_T-H_b(t)
+    =\E(f_T-G_T)+\E J(V(T))+\alpha(t-\E C_T).
+\]
+The first two terms are nonnegative. The last is bounded below by $\alpha(t-r/n)=o(1)$. Thus for a nearly minimizing sequence all three tend to zero.
+
+\head{Controlling the length of the list.}
+Choose $\eta>0$ small enough that $b e^{-1/v}\le \alpha v/2$ for $0<v\le\eta$. Deleting all entries of size at most $\eta$ increases the product by at most the sum of those factor deficits. It saves $\alpha$ times the sum of the removed entries in the linear term. Thus
+\[
+                 \sum_{i:v_i\le\eta} v_i\le 2J(v)/\alpha.
+\]
+Also $\alpha\|v\|_1\le D_b(t)+J(v)$. For any deterministic sequence with $J(v)\to0$, after the deletion the number and size of remaining entries are bounded. Every convergent subsequence of the shortened lists has a contact list as limit. Thus distance of the original lists to the finite contact set tends to zero.
+
+It follows that the distance of $V(T)$ to that set tends to zero in probability. The norm bound and $\E J(V(T))\to0$ give uniform integrability of the norms. Since their means tend to $t$, the limiting weights on the contacts are uniquely determined. This proves the first condition.
+
+\clearpage
+\head{Why the pair condition is necessary.}
+For two specified test entries the covariance of their coverage factors under Poisson sampling is
+\[
+                  b^2 e^{-x_i-x_j}(e^{x_{ij}}-1).
+\]
+Use positive association to separate this pair from all remaining entries in the test. The gap $f_T-G_T$ is at least the displayed covariance times the product of the other mean factors. This last product is at least $G_T\ge e^{-\kappa_b C_T}$, by $q(x)\le\kappa_b$. Since $C_T$ is bounded in probability, the vanishing mean gap forces the second condition for each $M$.
+
+\head{Sufficiency.}
+The first condition and $\E C_T\le r/n$ imply $\E C_T\to t$ by truncating the norm from below in the expectation, and give $\E G_T\to H_b(t)$ by continuity. Temporarily ignore all entries with $x_i>M$ in the test. The mean score changes by at most
+\[
+       \E\sum_{i\in T:x_i>M}e^{-x_i}
+                       \le (\sup_{x>M}x e^{-x})\,\E C_T
+\]
+for the Poisson experiment, and the same bound holds for the product of the mean factors.
+
+At fixed $M$ at most $M C_T$ entries remain. The conditional probability that any training row touches a pair of these entries is at most the sum of their joint rates $x_{ij}$. Truncated at one, this bound tends to zero in probability by the two assumptions. Remove from the process all row types touching a pair. The remaining coverage counts of the retained entries are independent, with rates no larger than their original ones. Therefore the conditional score before removing the rows is at most the product of the original mean factors plus this probability. Pass to expectations and let $M$ increase.
+
+Finally for a bounded continuous function $\phi$ on the positive rates,
+\[
+   \frac1n\sum_{i:p_i>0}\phi(x_i)
+         =\E\sum_{i\in T}x_i^{-1}\phi(x_i)
+        \longrightarrow \sum_{j:k_j>0}\theta_j s_j\phi(k_j/s_j).
+\]
+The sum on lists is continuous by truncation of the tail near any fixed list, with absolute value bounded by $\|\phi\|_\infty C_T$. The norm convergence in mean in the sense of expectations gives uniform integrability. This proves the stated fractions since the number of unused entries is $o(r)$.
+\end{proof}
+
+\secpage{How large is the benefit of mixing?}\label{plot}
+For two names, the first two positive contacts of a common tangent are approximately $1.23450$ and $2.04595$. They enclose much of the interval between the first two positive contacts with the exponential. To show the size of the difference, the vertical scale below is $1000$ times the relative excess of success over $e^{-\kappa_{1/2}t}$.
+
+\begin{center}
+\begin{tikzpicture}[x=8.4cm,y=.255cm,font=\small]
+\fill[teal!6] (1.234495,0) rectangle (2.045952,20);
+\foreach \y in {0,5,10,15,20}{
+ \draw[navy!20] (1,\y)--(2.4,\y);
+ \node[left,navy] at (1,\y) {\y};
+}
+\foreach \x in {1,1.2,1.4,1.6,1.8,2,2.2,2.4}{
+ \draw[navy] (\x,0)--(\x,-.4);
+ \node[below,navy] at (\x,-.4) {\x};
+}
+\draw[navy] (1,20)--(1,0)--(2.4,0);
+\draw[teal!65,densely dotted] (1.234495,0)--(1.234495,20)
+ (2.045952,0)--(2.045952,20);
+\draw[copper,thick,dashed] plot coordinates {
+  (1.00000000,1.27864932)
+  (1.00500000,1.17643049)
+  (1.01000000,1.07857950)
+  (1.01500000,0.98508265)
+  (1.02000000,0.89592605)
+  (1.02500000,0.81109563)
+  (1.03000000,0.73057712)
+  (1.03500000,0.65435609)
+  (1.04000000,0.58241795)
+  (1.04500000,0.51474798)
+  (1.05000000,0.45133129)
+  (1.05500000,0.39215289)
+  (1.06000000,0.33719766)
+  (1.06500000,0.28645035)
+  (1.07000000,0.23989563)
+  (1.07500000,0.19751807)
+  (1.08000000,0.15930213)
+  (1.08500000,0.12523222)
+  (1.09000000,0.09529264)
+  (1.09500000,0.06946767)
+  (1.10000000,0.04774148)
+  (1.10500000,0.03009821)
+  (1.11000000,0.01652195)
+  (1.11500000,0.00699674)
+  (1.12000000,0.00150660)
+  (1.12500000,0.00003549)
+  (1.13000000,0.00256736)
+  (1.13500000,0.00908614)
+  (1.14000000,0.01957573)
+  (1.14500000,0.03402003)
+  (1.15000000,0.05240294)
+  (1.15500000,0.07470832)
+  (1.16000000,0.10092007)
+  (1.16500000,0.13102207)
+  (1.17000000,0.16499822)
+  (1.17500000,0.20283242)
+  (1.18000000,0.24450859)
+  (1.18500000,0.29001067)
+  (1.19000000,0.33932263)
+  (1.19500000,0.39242844)
+  (1.20000000,0.44931212)
+  (1.20500000,0.50995771)
+  (1.21000000,0.57434929)
+  (1.21500000,0.64247095)
+  (1.22000000,0.71430686)
+  (1.22500000,0.78984120)
+  (1.23000000,0.86905819)
+  (1.23449545,0.94341238)
+  (1.23500000,0.95194212)
+  (1.24000000,1.03847730)
+  (1.24500000,1.12864811)
+  (1.25000000,1.22243896)
+  (1.25500000,1.31983432)
+  (1.26000000,1.42081873)
+  (1.26500000,1.52537676)
+  (1.27000000,1.63349305)
+  (1.27500000,1.74515231)
+  (1.28000000,1.86033928)
+  (1.28500000,1.97903879)
+  (1.29000000,2.10123571)
+  (1.29500000,2.22691501)
+  (1.30000000,2.35606167)
+  (1.30500000,2.48866079)
+  (1.31000000,2.62469751)
+  (1.31500000,2.76415703)
+  (1.32000000,2.90702464)
+  (1.32500000,3.05328570)
+  (1.33000000,3.20292561)
+  (1.33500000,3.35592988)
+  (1.34000000,3.51228406)
+  (1.34500000,3.67197380)
+  (1.35000000,3.83498482)
+  (1.35500000,4.00130288)
+  (1.36000000,4.17091386)
+  (1.36500000,4.34380369)
+  (1.37000000,4.51995839)
+  (1.37500000,4.69936403)
+  (1.38000000,4.88200678)
+  (1.38500000,5.06787288)
+  (1.39000000,5.25694865)
+  (1.39500000,5.44922048)
+  (1.40000000,5.64467485)
+  (1.40500000,5.84329831)
+  (1.41000000,6.04507748)
+  (1.41500000,6.24999907)
+  (1.42000000,6.45804986)
+  (1.42500000,6.66921673)
+  (1.43000000,6.88348661)
+  (1.43500000,7.10084653)
+  (1.44000000,7.32128358)
+  (1.44500000,7.54478495)
+  (1.45000000,7.77133789)
+  (1.45500000,8.00092973)
+  (1.46000000,8.23354791)
+  (1.46500000,8.46917991)
+  (1.47000000,8.70781330)
+  (1.47500000,8.94943574)
+  (1.48000000,9.19403496)
+  (1.48500000,9.44159877)
+  (1.49000000,9.69211506)
+  (1.49500000,9.94557180)
+  (1.50000000,10.20195702)
+  (1.50500000,10.46125887)
+  (1.51000000,10.72346552)
+  (1.51500000,10.98856527)
+  (1.52000000,11.25654648)
+  (1.52500000,11.52739756)
+  (1.53000000,11.80110705)
+  (1.53500000,12.07766351)
+  (1.54000000,12.35705563)
+  (1.54500000,12.63927214)
+  (1.55000000,12.92430185)
+  (1.55500000,13.21213366)
+  (1.56000000,13.50275654)
+  (1.56500000,13.79615953)
+  (1.57000000,14.09233175)
+  (1.57500000,14.39126239)
+  (1.58000000,14.69294073)
+  (1.58500000,14.99735610)
+  (1.59000000,15.30449793)
+  (1.59500000,15.61435570)
+  (1.60000000,15.92691897)
+  (1.60500000,16.24217738)
+  (1.61000000,16.56012065)
+  (1.61500000,16.88073854)
+  (1.61893675,17.13505251)
+  (1.62000000,17.07558751)
+  (1.62500000,16.79736692)
+  (1.63000000,16.52148601)
+  (1.63500000,16.24794616)
+  (1.64000000,15.97674860)
+  (1.64500000,15.70789444)
+  (1.65000000,15.44138464)
+  (1.65500000,15.17722004)
+  (1.66000000,14.91540134)
+  (1.66500000,14.65592911)
+  (1.67000000,14.39880380)
+  (1.67500000,14.14402574)
+  (1.68000000,13.89159512)
+  (1.68500000,13.64151204)
+  (1.69000000,13.39377648)
+  (1.69500000,13.14838828)
+  (1.70000000,12.90534721)
+  (1.70500000,12.66465291)
+  (1.71000000,12.42630491)
+  (1.71500000,12.19030265)
+  (1.72000000,11.95664548)
+  (1.72500000,11.72533262)
+  (1.73000000,11.49636322)
+  (1.73500000,11.26973633)
+  (1.74000000,11.04545091)
+  (1.74500000,10.82350582)
+  (1.75000000,10.60389984)
+  (1.75500000,10.38663167)
+  (1.76000000,10.17169993)
+  (1.76500000,9.95910313)
+  (1.77000000,9.74883973)
+  (1.77500000,9.54090811)
+  (1.78000000,9.33530655)
+  (1.78500000,9.13203329)
+  (1.79000000,8.93108648)
+  (1.79500000,8.73246418)
+  (1.80000000,8.53616443)
+  (1.80500000,8.34218515)
+  (1.81000000,8.15052423)
+  (1.81500000,7.96117948)
+  (1.82000000,7.77414865)
+  (1.82500000,7.58942944)
+  (1.83000000,7.40701948)
+  (1.83500000,7.22691634)
+  (1.84000000,7.04911754)
+  (1.84500000,6.87362054)
+  (1.85000000,6.70042275)
+  (1.85500000,6.52952153)
+  (1.86000000,6.36091418)
+  (1.86500000,6.19459797)
+  (1.87000000,6.03057010)
+  (1.87500000,5.86882773)
+  (1.88000000,5.70936797)
+  (1.88500000,5.55218791)
+  (1.89000000,5.39728457)
+  (1.89500000,5.24465493)
+  (1.90000000,5.09429594)
+  (1.90500000,4.94620452)
+  (1.91000000,4.80037751)
+  (1.91500000,4.65681177)
+  (1.92000000,4.51550407)
+  (1.92500000,4.37645117)
+  (1.93000000,4.23964981)
+  (1.93500000,4.10509667)
+  (1.94000000,3.97278842)
+  (1.94500000,3.84272166)
+  (1.95000000,3.71489302)
+  (1.95500000,3.58929904)
+  (1.96000000,3.46593627)
+  (1.96500000,3.34480122)
+  (1.97000000,3.22589038)
+  (1.97500000,3.10920020)
+  (1.98000000,2.99472712)
+  (1.98500000,2.88246754)
+  (1.99000000,2.77241785)
+  (1.99500000,2.66457442)
+  (2.00000000,2.55893359)
+  (2.00500000,2.45549167)
+  (2.01000000,2.35424497)
+  (2.01500000,2.25518977)
+  (2.02000000,2.15832233)
+  (2.02500000,2.06363889)
+  (2.03000000,1.97113569)
+  (2.03500000,1.88080892)
+  (2.04000000,1.79265479)
+  (2.04500000,1.70666948)
+  (2.04595229,1.69053838)
+  (2.05000000,1.62284914)
+  (2.05500000,1.54118993)
+  (2.06000000,1.46168798)
+  (2.06500000,1.38433942)
+  (2.07000000,1.30914035)
+  (2.07500000,1.23608689)
+  (2.08000000,1.16517511)
+  (2.08500000,1.09640110)
+  (2.09000000,1.02976092)
+  (2.09500000,0.96525063)
+  (2.10000000,0.90286629)
+  (2.10500000,0.84260392)
+  (2.11000000,0.78445957)
+  (2.11500000,0.72842927)
+  (2.12000000,0.67450902)
+  (2.12500000,0.62269485)
+  (2.13000000,0.57298276)
+  (2.13500000,0.52536875)
+  (2.14000000,0.47984882)
+  (2.14500000,0.43641895)
+  (2.15000000,0.39507515)
+  (2.15500000,0.35581338)
+  (2.16000000,0.31862964)
+  (2.16500000,0.28351989)
+  (2.17000000,0.25048011)
+  (2.17500000,0.21950628)
+  (2.18000000,0.19059437)
+  (2.18500000,0.16374034)
+  (2.19000000,0.13894016)
+  (2.19500000,0.11618980)
+  (2.20000000,0.09548523)
+  (2.20500000,0.07682242)
+  (2.21000000,0.06019732)
+  (2.21500000,0.04560592)
+  (2.22000000,0.03304417)
+  (2.22500000,0.02250805)
+  (2.23000000,0.01399353)
+  (2.23500000,0.00749659)
+  (2.24000000,0.00301320)
+  (2.24500000,0.00053933)
+  (2.25000000,0.00007097)
+  (2.25500000,0.00160411)
+  (2.26000000,0.00513472)
+  (2.26500000,0.01065880)
+  (2.27000000,0.01817235)
+  (2.27500000,0.02767136)
+  (2.28000000,0.03915184)
+  (2.28500000,0.05260979)
+  (2.29000000,0.06804123)
+  (2.29500000,0.08544216)
+  (2.30000000,0.10480862)
+  (2.30500000,0.12613663)
+  (2.31000000,0.14942223)
+  (2.31500000,0.17466144)
+  (2.32000000,0.20185033)
+  (2.32500000,0.23098493)
+  (2.33000000,0.26206131)
+  (2.33500000,0.29507553)
+  (2.34000000,0.33002366)
+  (2.34500000,0.36690178)
+  (2.35000000,0.40570598)
+  (2.35500000,0.44643234)
+  (2.36000000,0.48907696)
+  (2.36500000,0.53363596)
+  (2.37000000,0.58010545)
+  (2.37500000,0.62848156)
+  (2.38000000,0.67876040)
+  (2.38500000,0.73093813)
+  (2.39000000,0.78501089)
+  (2.39500000,0.84097483)
+  (2.40000000,0.89882613)
+};
+\draw[teal,very thick] plot coordinates {
+(1.00000000,1.27864932)
+  (1.00500000,1.17643049)
+  (1.01000000,1.07857950)
+  (1.01500000,0.98508265)
+  (1.02000000,0.89592605)
+  (1.02500000,0.81109563)
+  (1.03000000,0.73057712)
+  (1.03500000,0.65435609)
+  (1.04000000,0.58241795)
+  (1.04500000,0.51474798)
+  (1.05000000,0.45133129)
+  (1.05500000,0.39215289)
+  (1.06000000,0.33719766)
+  (1.06500000,0.28645035)
+  (1.07000000,0.23989563)
+  (1.07500000,0.19751807)
+  (1.08000000,0.15930213)
+  (1.08500000,0.12523222)
+  (1.09000000,0.09529264)
+  (1.09500000,0.06946767)
+  (1.10000000,0.04774148)
+  (1.10500000,0.03009821)
+  (1.11000000,0.01652195)
+  (1.11500000,0.00699674)
+  (1.12000000,0.00150660)
+  (1.12500000,0.00003549)
+  (1.13000000,0.00256736)
+  (1.13500000,0.00908614)
+  (1.14000000,0.01957573)
+  (1.14500000,0.03402003)
+  (1.15000000,0.05240294)
+  (1.15500000,0.07470832)
+  (1.16000000,0.10092007)
+  (1.16500000,0.13102207)
+  (1.17000000,0.16499822)
+  (1.17500000,0.20283242)
+  (1.18000000,0.24450859)
+  (1.18500000,0.29001067)
+  (1.19000000,0.33932263)
+  (1.19500000,0.39242844)
+  (1.20000000,0.44931212)
+  (1.20500000,0.50995771)
+  (1.21000000,0.57434929)
+  (1.21500000,0.64247095)
+  (1.22000000,0.71430686)
+  (1.22500000,0.78984120)
+  (1.23000000,0.86905819)
+  (1.23449545,0.94341238)
+  (1.23500000,0.95191907)
+  (1.24000000,1.03573684)
+  (1.24500000,1.11867810)
+  (1.25000000,1.20074098)
+  (1.25500000,1.28192360)
+  (1.26000000,1.36222406)
+  (1.26500000,1.44164049)
+  (1.27000000,1.52017097)
+  (1.27500000,1.59781362)
+  (1.28000000,1.67456654)
+  (1.28500000,1.75042782)
+  (1.29000000,1.82539557)
+  (1.29500000,1.89946787)
+  (1.30000000,1.97264281)
+  (1.30500000,2.04491847)
+  (1.31000000,2.11629295)
+  (1.31500000,2.18676432)
+  (1.32000000,2.25633066)
+  (1.32500000,2.32499004)
+  (1.33000000,2.39274053)
+  (1.33500000,2.45958020)
+  (1.34000000,2.52550712)
+  (1.34500000,2.59051935)
+  (1.35000000,2.65461494)
+  (1.35500000,2.71779196)
+  (1.36000000,2.78004846)
+  (1.36500000,2.84138248)
+  (1.37000000,2.90179207)
+  (1.37500000,2.96127528)
+  (1.38000000,3.01983015)
+  (1.38500000,3.07745472)
+  (1.39000000,3.13414701)
+  (1.39500000,3.18990507)
+  (1.40000000,3.24472692)
+  (1.40500000,3.29861059)
+  (1.41000000,3.35155410)
+  (1.41500000,3.40355546)
+  (1.42000000,3.45461270)
+  (1.42500000,3.50472384)
+  (1.43000000,3.55388687)
+  (1.43500000,3.60209980)
+  (1.44000000,3.64936065)
+  (1.44500000,3.69566741)
+  (1.45000000,3.74101808)
+  (1.45500000,3.78541066)
+  (1.46000000,3.82884313)
+  (1.46500000,3.87131348)
+  (1.47000000,3.91281971)
+  (1.47500000,3.95335979)
+  (1.48000000,3.99293171)
+  (1.48500000,4.03153343)
+  (1.49000000,4.06916293)
+  (1.49500000,4.10581819)
+  (1.50000000,4.14149716)
+  (1.50500000,4.17619782)
+  (1.51000000,4.20991812)
+  (1.51500000,4.24265602)
+  (1.52000000,4.27440947)
+  (1.52500000,4.30517643)
+  (1.53000000,4.33495484)
+  (1.53500000,4.36374265)
+  (1.54000000,4.39153780)
+  (1.54500000,4.41833823)
+  (1.55000000,4.44414187)
+  (1.55500000,4.46894666)
+  (1.56000000,4.49275052)
+  (1.56500000,4.51555138)
+  (1.57000000,4.53734716)
+  (1.57500000,4.55813578)
+  (1.58000000,4.57791517)
+  (1.58500000,4.59668322)
+  (1.59000000,4.61443785)
+  (1.59500000,4.63117697)
+  (1.60000000,4.64689847)
+  (1.60500000,4.66160027)
+  (1.61000000,4.67528025)
+  (1.61500000,4.68793631)
+  (1.61893675,4.69717922)
+  (1.62000000,4.69956634)
+  (1.62500000,4.71016823)
+  (1.63000000,4.71973986)
+  (1.63500000,4.72827911)
+  (1.64000000,4.73578386)
+  (1.64500000,4.74225198)
+  (1.65000000,4.74768134)
+  (1.65500000,4.75206981)
+  (1.66000000,4.75541526)
+  (1.66500000,4.75771554)
+  (1.67000000,4.75896852)
+  (1.67500000,4.75917204)
+  (1.68000000,4.75832396)
+  (1.68500000,4.75642213)
+  (1.69000000,4.75346438)
+  (1.69500000,4.74944857)
+  (1.70000000,4.74437253)
+  (1.70500000,4.73823409)
+  (1.71000000,4.73103108)
+  (1.71500000,4.72276134)
+  (1.72000000,4.71342268)
+  (1.72500000,4.70301293)
+  (1.73000000,4.69152991)
+  (1.73500000,4.67897143)
+  (1.74000000,4.66533530)
+  (1.74500000,4.65061932)
+  (1.75000000,4.63482131)
+  (1.75500000,4.61793907)
+  (1.76000000,4.59997039)
+  (1.76500000,4.58091306)
+  (1.77000000,4.56076488)
+  (1.77500000,4.53952364)
+  (1.78000000,4.51718711)
+  (1.78500000,4.49375309)
+  (1.79000000,4.46921934)
+  (1.79500000,4.44358364)
+  (1.80000000,4.41684377)
+  (1.80500000,4.38899748)
+  (1.81000000,4.36004255)
+  (1.81500000,4.32997672)
+  (1.82000000,4.29879777)
+  (1.82500000,4.26650344)
+  (1.83000000,4.23309149)
+  (1.83500000,4.19855965)
+  (1.84000000,4.16290568)
+  (1.84500000,4.12612731)
+  (1.85000000,4.08822228)
+  (1.85500000,4.04918832)
+  (1.86000000,4.00902316)
+  (1.86500000,3.96772453)
+  (1.87000000,3.92529015)
+  (1.87500000,3.88171773)
+  (1.88000000,3.83700500)
+  (1.88500000,3.79114967)
+  (1.89000000,3.74414944)
+  (1.89500000,3.69600201)
+  (1.90000000,3.64670510)
+  (1.90500000,3.59625640)
+  (1.91000000,3.54465360)
+  (1.91500000,3.49189440)
+  (1.92000000,3.43797647)
+  (1.92500000,3.38289751)
+  (1.93000000,3.32665520)
+  (1.93500000,3.26924721)
+  (1.94000000,3.21067122)
+  (1.94500000,3.15092489)
+  (1.95000000,3.09000589)
+  (1.95500000,3.02791189)
+  (1.96000000,2.96464055)
+  (1.96500000,2.90018951)
+  (1.97000000,2.83455643)
+  (1.97500000,2.76773897)
+  (1.98000000,2.69973476)
+  (1.98500000,2.63054144)
+  (1.99000000,2.56015666)
+  (1.99500000,2.48857805)
+  (2.00000000,2.41580323)
+  (2.00500000,2.34182984)
+  (2.01000000,2.26665550)
+  (2.01500000,2.19027783)
+  (2.02000000,2.11269444)
+  (2.02500000,2.03390295)
+  (2.03000000,1.95390097)
+  (2.03500000,1.87268609)
+  (2.04000000,1.79025593)
+  (2.04500000,1.70660808)
+  (2.04595229,1.69053838)
+  (2.05000000,1.62284914)
+  (2.05500000,1.54118993)
+  (2.06000000,1.46168798)
+  (2.06500000,1.38433942)
+  (2.07000000,1.30914035)
+  (2.07500000,1.23608689)
+  (2.08000000,1.16517511)
+  (2.08500000,1.09640110)
+  (2.09000000,1.02976092)
+  (2.09500000,0.96525063)
+  (2.10000000,0.90286629)
+  (2.10500000,0.84260392)
+  (2.11000000,0.78445957)
+  (2.11500000,0.72842927)
+  (2.12000000,0.67450902)
+  (2.12500000,0.62269485)
+  (2.13000000,0.57298276)
+  (2.13500000,0.52536875)
+  (2.14000000,0.47984882)
+  (2.14500000,0.43641895)
+  (2.15000000,0.39507515)
+  (2.15500000,0.35581338)
+  (2.16000000,0.31862964)
+  (2.16500000,0.28351989)
+  (2.17000000,0.25048011)
+  (2.17500000,0.21950628)
+  (2.18000000,0.19059437)
+  (2.18500000,0.16374034)
+  (2.19000000,0.13894016)
+  (2.19500000,0.11618980)
+  (2.20000000,0.09548523)
+  (2.20500000,0.07682242)
+  (2.21000000,0.06019732)
+  (2.21500000,0.04560592)
+  (2.22000000,0.03304417)
+  (2.22500000,0.02250805)
+  (2.23000000,0.01399353)
+  (2.23500000,0.00749659)
+  (2.24000000,0.00301320)
+  (2.24500000,0.00053933)
+  (2.25000000,0.00007097)
+  (2.25500000,0.00160411)
+  (2.26000000,0.00513472)
+  (2.26500000,0.01065880)
+  (2.27000000,0.01817235)
+  (2.27500000,0.02767136)
+  (2.28000000,0.03915184)
+  (2.28500000,0.05260979)
+  (2.29000000,0.06804123)
+  (2.29500000,0.08544216)
+  (2.30000000,0.10480862)
+  (2.30500000,0.12613663)
+  (2.31000000,0.14942223)
+  (2.31500000,0.17466144)
+  (2.32000000,0.20185033)
+  (2.32500000,0.23098493)
+  (2.33000000,0.26206131)
+  (2.33500000,0.29507553)
+  (2.34000000,0.33002366)
+  (2.34500000,0.36690178)
+  (2.35000000,0.40570598)
+  (2.35500000,0.44643234)
+  (2.36000000,0.48907696)
+  (2.36500000,0.53363596)
+  (2.37000000,0.58010545)
+  (2.37500000,0.62848156)
+  (2.38000000,0.67876040)
+  (2.38500000,0.73093813)
+  (2.39000000,0.78501089)
+  (2.39500000,0.84097483)
+  (2.40000000,0.89882613)
+};
+\fill[teal] (1.234495,.943) circle (1.7pt) (2.045952,1.691) circle(1.7pt);
+\node[teal] at (1.64,6.6) {Optimal mixture};
+\node[copper] at (1.62,18.55) {Best single size};
+\node[navy] at (1.7,-3.3) {Tasks per training example $t$};
+\end{tikzpicture}
+\end{center}
+
+\head{Reading the plot at $t=1.5$.}
+Choose a singleton test with probability about $0.6728$, using the first $55.37\%$ of the coordinates. Otherwise choose a pair from the second group. Use uniform subsets within the designated groups. The rates of an entry are approximately $0.8100$ and $0.9775$ respectively. The resulting success tends to $0.738832$. The exponential lower bound is $0.735785$. Using only a uniform singleton level or only a uniform pair level gives a strictly higher success probability.
+
+The same two rate groups are necessary in the sense of Theorem~\ref{stable}. For instance, sampling both sizes within a single common pool of coordinates would give them all the same marginal rate. It cannot attain the limit here.
+
+The boundaries and coordinates in this figure use floating-point evaluation. The contact equations on page~\pageref{tangent} define them exactly.
+\secpage{Verification and use in the agnostic question}\label{verify}
+\head{Calculations.}
+The Python programs in the direct sums project use only the standard library. Run with assertions enabled.
+\begin{verbatim}
+python3 -B search/assignment_limit.py
+python3 -B search/assignment_checks.py
+\end{verbatim}
+The first program evaluates $w$, the tangent equations and the resulting curve. It checks the numerical values of the mixture, the slopes and the exponential comparison over a grid, including the first ten tangent intervals for six choices of $b$. The numerical results illustrate the formulas. The second program checks finite coverage identities and inequalities with exact rational arithmetic, including the pivotal-row calculations. The general theorems have written proofs.
+
+\head{Connection with Question 3.}
+The agnostic problem allows arbitrary assignments on different occurrences of the same input. Its benchmark is the best fixed word. Restricting to realizable laws shows that agnostic minimax excess risk is at least $1-F_{n,r,m}$. In the accompanying analysis of conflicting assignments we prove equality for randomized learners when $r\ge20n$. At proportional growth both conventions give an exact agnostic limit $1-H_b(t)$ whenever $H_b(t)-tH_b'(t)\le1/2$. The companion proofs specify the range where those conclusions are established. The coverage formula alone supplies only the lower bound on agnostic risk.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024. The distribution-free realizable question on page 2 and Question 3.
+\bibitem{leading} \emph{Leading constants for realizable PAC direct sums}. Companion draft.
+\bibitem{growth} \emph{Learning curves when tasks and sample size grow together}. Companion draft. Proposition 5 and the reduction to two candidates.
+\bibitem{prior} \emph{Agnostic excess risk near one}. Earlier companion draft. The coverage benchmark, the uniform-level inequality and the leading exponential in a growing-ratio range.
+\bibitem{noise} \emph{Conflicting assignments in agnostic direct sums}. Companion draft. The matching rule and the two exact comparisons.
+\end{thebibliography}
+\endgroup
+\end{document}

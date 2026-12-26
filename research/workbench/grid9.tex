@@ -1,0 +1,21 @@
+\secpage{How to complete a middle target}\label{complete}
+In the middle regime take one core in each of the $g$ selected branches. For a chain choose levels $z_1,\ldots,z_g$ in $[-H,H]$ summing to zero. Write $\xi_i=\xi(z_i)$ in this case and $\xi_i=1$ otherwise. Since $\sum_i\xi_i=g$, any fixed choice gives a core union uniformly distributed over all subsets of the group.
+
+\head{Stars.}
+Require the core union to be $S\setminus D$ for a set $D\subset S$ of size $g$. Require each point of $D$ to be available as a leaf in exactly one selected branch, and these branches to be distinct. The corresponding leaves complete the target. Conditional on the specified core union, leaf availability at the missing points is independent across points and selected factors, with probability $a=1/(g(1-p))$ in $[1/g,2/g]$. The required probability is
+\[
+                        g!a^g(1-a)^{g(g-1)}\ge c^g
+\]
+for some absolute $c>0$. Here $g!\ge(g/e)^g$ suffices. The different choices of $D$ give disjoint events.
+
+\head{Chains.}
+For each balanced choice of levels require the core union to be $S$. Also require that the next level in \emph{each} selected branch includes at least one position outside $S$. The events for different vectors are disjoint. The chosen level in each branch must be the last one whose core is contained in $S$.
+
+At each negative position, conditional on the specified core union, the chance of entering a selected chain at its next level is
+\[
+        \frac{p(z_i+1)-p(z_i)}{1-p(z_i)}
+                 =1-2^{-\eta/(gH)} .
+\]
+These trials are independent over the negative positions and factors. There are at least $L/8$ such positions and $L/(gH)\to1$. Thus the extra condition holds with probability at least $c^g$, decreasing $c$ if necessary.
+
+The number $D_H$ of balanced vectors is at least $(2H+1)^g/(2gH+1)$. Indeed the number at any given sum is symmetric and nonincreasing away from zero. This follows by successively convolving with the indicator of $[-H,H]$. Shifting the summation window one step to the right of center adds a term no larger than the one removed. The central value therefore dominates the average.

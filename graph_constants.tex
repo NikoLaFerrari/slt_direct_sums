@@ -1,0 +1,492 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Graph dimension of products},
+pdfsubject={Bounds on the leading constant}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Graph dimension of products}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Graph dimension of products\\[2pt]Bounds on the leading constant\par}
+\vspace{4mm}
+\newcommand{\GD}{\operatorname{Gdim}}
+\newcommand{\VC}{\operatorname{VC}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\FA}{\mathcal A}
+\newcommand{\FB}{\mathcal B}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Ind}{\mathbf 1}
+\newcommand{\gc}{\gamma}
+\newcommand{\hbin}{h}
+\newcommand{\dlt}{\delta}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal C}
+Let $M(a,b)$ be the largest graph dimension of a product of two classes of graph dimensions $a,b$. This is a quantitative version of the graph part of COLT 2024 Question 6~\cite{colt}. Wang~\cite{wang} proves the linear order in the sum of the dimensions. A companion note~\cite{pair} gives the exact answer $M(1,b)=2b+1$. Here we study two large factors.
+
+\begin{theorem}\label{top}
+The following limit exists and satisfies
+\[
+  \boxed{\quad \frac{28}5\ \le\ \gc:=\lim_{d\to\infty}\frac{M(d,d)}d
+                \ <\ \frac{394}{47}\ <\ 8.383 .\quad}
+\]
+The lower bound holds for the square of a single binary class allowed to vary with $d$. In small dimensions,
+\[
+                     8\le M(2,2)\le 11 .
+\]
+\end{theorem}
+
+\head{How can an average give a shattered set?}
+For a typical random target, retain a large subset at low VC cost. Repeat on blocks. A small fixed number of permutations suffice to cover \emph{every} target. To bound the VC dimension of this union of families, assign disjoint blocks to witness a missing pattern in each permutation. The number of permutations may depend on the desired accuracy but stays fixed as the dimension tends to infinity.
+
+Intervals on a line already give $\gc\ge 3\sqrt3$. Short tables of costs improve this to $5.6$. The upper bound counts how many distinct unions one fixed pattern can generate. We give all finite data and an exact verification procedure. The arguments about limits, concentration and shattering are written proofs.
+
+\head{What is still open?}
+The coefficient $\gc$ is undetermined. The interval for $M(2,2)$ also leaves four possible integers. The different order of growth of the two margins is treated separately from the numerical bounds above.
+
+\secpage{A finite formulation}\label{reduce}
+
+An error family for a class $F\subseteq Y^X$ on a labeled list of length $m$ is
+\[
+       \FA=\{\{i:f(x_i)\ne y_i\}:f\in F\}\subseteq\Pow([m]).
+\]
+Here $[m]=\{1,\ldots,m\}$. A set of positions is shattered if its trace contains every subset. The VC dimension of a set family is the largest size of a shattered set. Graph dimension is the supremum of these dimensions over labeled lists. It is the usual VC dimension for a binary class. Repeated inputs cannot both be in a shattered set.
+
+A product predicts $(f(x),g(z))$ at $(x,z)$. Its error family is
+\[
+           \FA\vee\FB=\{U\cup V:U\in\FA,\ V\in\FB\}.
+\]
+Thus $M(a,b)$ is the largest $m$ admitting two families on $[m]$ of VC dimensions at most $a,b$ with $\FA\vee\FB=\Pow([m])$. Indeed the binary indicators queried on the diagonal with reference $(0,0)$ realize any such pair. Extra independent binary coordinates can increase marginal dimensions to equality. The empty set occurs in both families.
+
+\head{Identical factors.}
+For equal budgets one can realize the union problem by a square. Use disjoint copies of the ground set. A hypothesis is either a set from the first family on the first copy or a set from the second on the second copy. No shattered set meets both copies since a two-point pattern with two ones would then be needed. On either copy the empty pattern is already present. Query matching positions across the copies. Add independent coordinates if required to reach the prescribed marginal dimension.
+
+\head{Sizes and limits.}
+Write $g(n,d)=\sum_{j=0}^d\binom nj$, with the convention that terms with $j>n$ vanish. The Sauer bound gives $2^m\le g(m,a)g(m,b)$, hence $M(a,b)=O(a+b)$. For instance both factors are at most $(em/D)^D$ for $D=\max(a,b)\le m$.
+
+Juxtaposing independent constructions adds their lengths and both budgets. In particular $M(d,d)$ is superadditive in $d$. Repetition of any fixed block, followed by padding the budgets, shows
+\[
+                \gc=\sup_{d\ge1} M(d,d)/d .
+\]
+
+\secpage{Charging a union to its two witnesses}\label{charge}
+
+Choose one representation $T=X_T\cup Y_T$ in $\FA\vee\FB$ for each of the $2^m$ targets. For fixed $X\in\FA$ the different targets assigned to $X$ have distinct traces of $Y_T$ on $[m]\setminus X$. There are at most $g(m-|X|,b)$ such traces.
+
+\begin{proposition}\label{price}
+Every feasible triple $m,a,b$ satisfies
+\[
+ \sum_{k=0}^m\binom mk\min_{0\le i\le k}
+ \left(\frac1{g(m-i,b)}+\frac1{g(m-k+i,a)}\right)
+              \ \le\ g(m,a)+g(m,b).
+\]
+\end{proposition}
+\begin{proof}
+Charge the reciprocal of the trace bound to $X_T$, and similarly the reciprocal of the other bound to $Y_T$. Each row in either family pays at most one. For $|T|=k$, the two sizes satisfy $|X_T|+|Y_T|\ge k$. Both charges are nondecreasing in the corresponding size, so their sum is at least the displayed minimum.
+\end{proof}
+
+\head{Two factors of dimension two.}
+At $m=12$, $g(12,2)=79$ and the left hand side in Proposition~\ref{price} is
+\[
+                   \frac{1053322893563}{5747541668}>183.
+\]
+This excludes twelve positions. Restricting any longer example to twelve positions would preserve feasibility. Ordinary counting alone compares $4096$ with $79^2$ and gives no exclusion at twelve.
+
+\head{One target size at a time.}
+If $a=b=d$, then for a target of size $k$ at least one of the selected rows has size at least $\lceil k/2\rceil$. Counting on that side and summing the two possibilities gives
+\[
+             \binom mk\le 2g(m,d)g(m-\lceil k/2\rceil,d).
+\]
+The restriction in the second factor is of order $m$ even near the middle of the cube. This gives the leading-constant improvement on the next page.
+
+\secpage{An entropy inequality}\label{entropy}
+Write $h(u)=-u\log_2u-(1-u)\log_2(1-u)$ and extend continuously at zero and one. For $0\le j\le n$,
+\[
+   \frac{2^{nh(j/n)}}{n+1}\le\binom nj\le 2^{nh(j/n)} .
+\]
+Indeed $j$ is a mode of a binomial law with parameter $j/n$. For $j\le n/2$ the sum $g(n,j)$ lies between $\binom nj$ and $(n+1)\binom nj$.
+
+Put $m=M(d,d)$ and $k=\lfloor tm\rfloor$. For $0<t<1$, when $\gc>4$ both sums on the preceding page have their last index below half their length for all large $d$. Taking base-two logarithms, dividing by $m$ and taking the limit gives
+\[
+       h(t)\le h(1/\gc)+(1-t/2)h\big(1/((1-t/2)\gc)\big).
+\]
+The right side decreases strictly as $\gc$ increases in this range.
+
+\head{A rational exclusion.}
+Take $t=206/394$. Substituting $\gc=394/47$ would require
+\[
+            h(206/394)\le h(47/394)+(291/394)h(47/291).
+\]
+After multiplication by $394$ and cancellation, the strict opposite inequality is exactly
+\[
+              47^{94}\,347^{347}\,244^{244}
+                  >206^{206}\,188^{188}\,291^{291}.
+\]
+This is a direct integer comparison. Consequently $\gc<394/47$, including trivially the case $\gc\le4$.
+
+\head{What the estimate leaves unused.}
+We only used that one row supplies at least half the target. Near equality a choice of two unusually large rows would be expensive. Also the traces left to the second row on the complement of the first must have specific weights. The trace count here takes no account of these weights. The argument does not imply that either numerical upper bound is sharp.
+
+\secpage{Eight positions with two dimensions on each side}\label{eight}
+
+Here are two binary classes on $[8]$. Represent a set $U$ by the integer $\sum_{i\in U}2^{i-1}$, so, for example, $13$ denotes $\{1,3,4\}$.
+
+\head{The first family.}
+{\small\begin{verbatim}
+0, 1, 2, 3, 4, 5, 6, 8, 10, 11, 16, 24, 26, 27,
+32, 36, 37, 48, 64, 68, 80, 84, 88, 112, 120, 128,
+130, 160, 162, 164, 192, 194, 195, 208, 216
+\end{verbatim}}
+\head{The second family.}
+{\small\begin{verbatim}
+0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 13, 16, 17, 18,
+25, 32, 33, 35, 36, 40, 64, 65, 73, 80, 82, 96,
+100, 128, 132, 133, 136, 138, 144, 148, 164, 180, 228
+\end{verbatim}}
+
+\head{A short exhaustive verification.}
+For each of the two lists $D$, calculate for each of the $\binom83=56$ three-bit masks $S$ the number of distinct bitwise intersections of $S$ with members of $D$. It is always at most seven. Both lists realize all four patterns on the first two bits. Finally the $35\cdot 37$ pairwise unions realize all $256$ masks. Here is pseudocode using ordinary bitwise operations.
+{\small\begin{verbatim}
+for D in (first, second):
+    assert len({x & 3 for x in D}) == 4
+    for s in range(256):
+        if s.bit_count() == 3:
+            assert len({x & s for x in D}) < 8
+assert {x | y for x in first for y in second} == set(range(256))
+\end{verbatim}}
+
+This proves the finite lower bound in Theorem~\ref{top}. The calculation is small enough to repeat directly from this page. The companion program carries out the same checks with a different enumeration of the masks.
+
+\head{Scope.}
+The second list attains the Sauer bound $1+8+\binom82=37$. Neither the existence of nine positions nor their impossibility follows from checking these two families. Juxtaposition gives a ratio of four from this example. The asymptotic construction below gains by allowing the cost of representing a target to vary from block to block.
+
+\secpage{Local costs and a sufficient condition}\label{cost}
+
+Let a block have $L$ positions. A cost $c:\Pow([L])\to\{0,\ldots,L\}$ is \emph{admissible} if $c(\varnothing)=0$ and the following holds for every nonempty $S\subseteq[L]$.
+\[
+      \text{Some }P\subseteq S\text{ satisfies }
+        c(Y)\ge |S| \quad\text{whenever }Y\cap S=P .
+\]
+Equivalently each sublevel family $\{Y:c(Y)\le j\}$ has VC dimension at most $j$. For any list of disjoint blocks carrying admissible costs the sum is admissible. Prescribe a forcing pattern independently on the queried positions in each block. This observation allows hard caps on sums of local costs.
+
+\head{Two means.}
+A rule selects $Y(T)\subseteq T$ on a block. For a random subset $T$ obtained by retaining each position independently with probability $p$, associate to this cost and rule the point
+\[
+        C(p)=\frac{\EE_p c(Y(T))}{L},\qquad
+        U(p)=\frac{\EE_p|T\setminus Y(T)|}{L}.
+\]
+Both functions are continuous. We allow convex combinations of points from different rules and lengths. Weights correspond to fractions of \emph{positions} in the respective blocks.
+
+\begin{theorem}\label{avg}
+Fix $\alpha,\beta\in[0,1]$. Suppose that for each $p\in[0,1]$ the closed convex hull of available points contains a pair with $C\le\beta$, $U\le\alpha$. Then for every $\eta>0$ and all sufficiently large multiples $m$ of a fixed integer $H$, one has
+\[
+       M\big(\lceil(\alpha+\eta)m\rceil,
+              \lceil(\beta+\eta)m\rceil\big)\ \ge\ m .
+\]
+Here $H$ can depend on the costs, rules and $\eta$. The first family can be taken to consist of all sets up to its size budget.
+\end{theorem}
+
+For $\alpha=\beta=\delta>0$ this gives $\gc\ge1/\delta$. The points available to one value of $p$ need not work at other values. This flexibility will let different short tables handle different portions of the unit interval.
+
+\secpage{Imposing a hard cap on larger blocks}\label{cap}
+We prove Theorem~\ref{avg}. It suffices to take $\eta=5\eps$ for arbitrarily small $\eps>0$.
+
+\head{Step 1. Choose finitely many mixtures.}
+For each $p$ choose a finite mixture with both means strictly below the respective budgets plus $\eps/2$. This uses the closure in the hypothesis. Approximate the weights by fractions of positions in a finite concatenation of blocks. Indeed, for weight $w$ and length $L$ use $\lfloor Nw/L\rfloor$ copies and let $N$ grow. By continuity the resulting means are below the budgets plus $\eps$ on a neighborhood of $p$. Compactness gives a finite list of concatenations whose neighborhoods cover $[0,1]$.
+
+\head{Step 2. Bound the total cost.}
+Repeat each concatenation to a common length $H$, an arbitrarily large common multiple of the lengths. In each such group of $H$ positions permit just the unions of local rows with total cost at most
+\[
+                         B=\lfloor(\beta+2\eps)H\rfloor .
+\]
+The constrained family has VC dimension at most $B$, by admissibility of the sum. It includes the empty set.
+
+For a Bernoulli target with parameter in the specified neighborhood, apply the local rules. If the total cost exceeds $B$, replace the entire group by the empty set. The unmodified expected cost is at most $(\beta+\eps)H$. The variance is $O(H)$ by independence and the fixed finite list of block lengths, uniformly in $p$. By Chebyshev's inequality the chance of replacement is at most $\eps$ for sufficiently large $H$. Replacement adds at most $H$ uncovered positions. Thus in every applicable neighborhood the expected fraction left uncovered is at most $\alpha+2\eps$.
+
+\head{Why the cost is capped locally.}
+A single cap on all $m$ positions would also give a small VC dimension for one order of the positions. To use several orders at once we will need separate missing patterns on disjoint groups. For this purpose $H$ stays fixed while $m$ grows.
+
+\secpage{From one random target to every target}\label{cover}
+
+\head{Step 3. Use a constant number of permutations.}
+For each of the finitely many choices on page~\pageref{cap}, put independent copies of its constrained family on $m/H$ consecutive groups. The resulting product permits arbitrary combinations across groups. Fix a parameter $p$ in its neighborhood. The numbers left uncovered in the groups by the rule with replacement are independent and lie in $[0,H]$. Thus the probability that more than $(\alpha+3\eps)m$ positions remain uncovered is at most
+\[
+                   \exp(-2\eps^2 m/H)
+\]
+by the bounded variable inequality of Hoeffding.
+
+Now fix a target $T$ of size $k$, take $p=k/m$ and choose a neighborhood containing $p$. Conditional on size $k$, a Bernoulli target with this parameter has the law of a uniformly permuted $T$. Since $k$ is a mode, conditioning loses a factor of at most $m+1$, also at the endpoints. Hence a random permutation fails for this fixed target with probability at most
+\[
+                 (m+1)\exp(-2\eps^2 m/H)\le e^{-\rho m}
+\]
+for large $m$, with $\rho=\eps^2/H$. Failure means the specified rule leaves more than the allowed number of uncovered positions.
+
+Take $J$ independent permutations for each member of the finite list, with $J\rho>\ln 2$. For any fixed $T$, failure in all its applicable permutations has probability at most $e^{-J\rho m}$. A union bound over $2^m$ targets shows that some choice works for all $T$.
+
+\head{The two families.}
+Let $\FB$ be the union of all the resulting permuted product families, and let $\FA$ contain all sets of size at most $\lceil(\alpha+5\eps)m\rceil$. For every target $T$ some member of $\FB$ lies in $T$ and leaves a set in $\FA$. Therefore $\FA\vee\FB$ is the full cube.
+
+The number $K$ of permuted families is independent of $m$. That alone would give a weak VC bound for their union. The next step uses their group structure.
+
+\secpage{Controlling the union of the permuted families}\label{vcunion}
+
+\begin{lemma}\label{block}
+Let $K$ families on $m$ positions each admit a partition into groups of size $H$, with VC dimension at most $B$ on each group. The partitions may all differ. Then the union has VC dimension at most
+\[
+                         (m/H)B+(K-1)H^2 .
+\]
+\end{lemma}
+\begin{proof}
+Suppose $S$ exceeds this size. In any one partition more than $(K-1)H$ groups contain strictly more than $B$ positions of $S$. Otherwise there would be at most $(m/H)B$ positions plus at most $H$ additional positions for each such group.
+
+Choose one of these groups for each family in turn, requiring all chosen groups to be disjoint. The earlier groups together have at most $(K-1)H$ positions and can therefore meet at most that many groups of the current partition. The choice is always possible.
+
+For each family its trace on the intersection of its chosen group with $S$ misses some pattern. Prescribe these patterns simultaneously, and extend arbitrarily to the rest of $S$. The result is absent from every family. Thus $S$ cannot be shattered by the union.
+\end{proof}
+
+\head{Completion of Theorem~\ref{avg}.}
+In the notation of the preceding pages we have
+\[
+             \VC(\FB)\le(\beta+2\eps)m+(K-1)H^2
+                         \le(\beta+5\eps)m
+\]
+for all sufficiently large multiples of $H$. This proves the claimed assertion for both dimensions.
+
+\head{Randomized rules.}
+At fixed length a randomized choice of a subset of each target gives a convex combination of deterministic rules. For instance sample in advance the answer for each possible target independently according to its rule. This does not add randomness to either final family. Thus Theorem~\ref{avg} can equally use expected costs under random choices of the retained subset.
+
+\secpage{Retaining long runs on a line}\label{runs}
+Here is an analytic lower bound requiring no tables. Use an ordered block of length $L$. A run of a subset is a maximal interval of consecutive ones. Put
+\[
+           c(Y)=\min\{L,\ 2\cdot\text{number of runs of }Y\}.
+\]
+On $j$ ordered positions prescribe alternating bits starting with one. Every extension has at least $\lceil j/2\rceil$ runs, proving admissibility.
+
+\head{Threshold rules.}
+For a positive integer $k$ retain all runs of length at least $k$. Taking the limit as $L$ grows gives the available means
+\[
+          C_k=2(1-p)p^k,\qquad
+          U_k=p-kp^k+(k-1)p^{k+1}.
+\]
+Indeed a run of length at least $k$ starts at an interior position with probability $(1-p)p^k$ when there is space. The cap at $L$ changes the cost by at most one. For $0<p<1$ the mean retained fraction tends to
+\[
+        \sum_{j=k}^\infty j(1-p)^2p^j=kp^k-(k-1)p^{k+1}.
+\]
+This follows either by summing interior runs or by subtracting the finite list of shorter lengths from the total. The endpoint formulas hold directly. The rule keeping nothing gives $(0,p)$.
+
+\head{How to use a cost budget $\delta$.}
+If $C_1\le\delta$ keep every run. Otherwise $0<p<1$. Choose $j$ with $C_{j+1}\le\delta<C_j$, and mix the two thresholds $j,j+1$ to spend exactly $\delta$. The saving in uncovered fraction per extra unit of cost is $j/2$, since the newly retained runs have length $j$. For any $j\ge1$ a direct substitution gives
+\[
+       U_j+(j/2)C_j=U_{j+1}+(j/2)C_{j+1}=p-p^{j+1}.
+\]
+The mixed uncovered fraction is therefore $p-p^{j+1}-j\delta/2$.
+
+\secpage{The analytic bound}\label{analytic}
+\begin{proposition}\label{analyticbound}
+Using only ordered intervals and Theorem~\ref{avg} gives
+\[
+                              \gc\ge 3\sqrt3 .
+\]
+\end{proposition}
+\begin{proof}
+By the preceding page, $U\le\delta$ at all $p$ provided
+\[
+          \delta\ \ge\ D_j:=
+             \frac{2j}{(j+2)(j+1)^{1+1/j}}
+                          \qquad(j=1,2,\ldots).
+\]
+Here the maximum of $p-p^{j+1}$ occurs at $p=(j+1)^{-1/j}$. For $j=2$ the condition is $\delta\ge1/(3\sqrt3)$. For $j\ge9$ one has $D_j<2/(j+2)\le2/11<1/(3\sqrt3)$. For the remaining indices one can compare the integers
+\[
+       (2j)^{2j}\,27^j < (j+2)^{2j}(j+1)^{2j+2}
+                   \qquad(j=1,3,4,5,6,7,8).
+\]
+Thus $\delta=1/(3\sqrt3)$ suffices. Apply Theorem~\ref{avg} with that value on both sides.
+\end{proof}
+
+\head{The bottleneck for these rules.}
+For any run threshold $k$ and $0<p<1$,
+\[
+                     U_k+C_k\ge p-p^3.
+\]
+Indeed on a run of length $\ell$ we either lose $\ell$ positions or pay two. The minimum over all choices is the total of $\min(\ell,2)$ per run, with limiting mean $p-p^3$. At $p=1/\sqrt3$ its half equals $1/(3\sqrt3)$. This lower bound on the larger mean also holds for mixtures. It explains the need for other costs to improve the coefficient in this construction.
+
+\head{The one rule retained below.}
+At threshold two the formulas simplify to $C=2p^2(1-p)$ and $U=p(1-p)^2$. Denote this limiting rule by $R_2$. It will be used at low densities together with a rule on eight positions.
+
+\secpage{Three tables and a mixture test}\label{mixtures}
+Take $\delta=5/28$. For $L=7,8,9$ use the costs on page~\pageref{digits}. For positive integers $u,v$ let the rule $(L,u,v)$ choose $Y\subseteq T$ minimizing
+\[
+                        u\,c(Y)+v\,|T\setminus Y|,
+\]
+breaking ties by smaller $c(Y)$. Further ties have identical costs and residual sizes. All tests below use the following list.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Interval for $p$ & First rule $X$ & Second rule $Y$\\\midrule
+$[0,0.570]$     & $(8,4,5)$ & $R_2$\\
+$[0.570,0.628]$ & $(8,5,4)$ & $(8,4,5)$\\
+$[0.628,0.673]$ & $(9,7,5)$ & $(8,5,4)$\\
+$[0.673,1]$     & $(7,7,4)$ & $(7,7,5)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Checking a whole segment of available points.}
+For the two rules in a row of this table put
+\[
+       (a,b)=(\delta-C_X,\delta-U_X),\qquad
+       (c,d)=(\delta-C_Y,\delta-U_Y).
+\]
+We will verify throughout the specified interval that
+\[
+                        a>0,\quad d>0,\quad ad-bc\ge0 .
+\]
+If $b\ge0$ use the first rule and if $c\ge0$ use the second. Otherwise take weight $-c/(a-c)$ on the first rule and $a/(a-c)$ on the second. The first mixed slack is zero and the second is $(ad-bc)/(a-c)\ge0$.
+
+Thus these three signs suffice for a feasible mixture at every density, including the endpoints. The required weights are allowed to depend on $p$. Compactness is used after introducing arbitrarily small slack in Theorem~\ref{avg}. No statement about a single pair of short blocks covering every target is necessary.
+
+\secpage{All local costs}\label{digits}
+
+For a block of length $L$ concatenate the digit lines below its heading. The cost of the empty set is the digit in position zero, the cost of $\{1\}$ is the next digit and so on, using the same integer masks as on page~\pageref{eight}. Each string has length $2^L$.
+
+{\small\begin{verbatim}
+Length 7
+0777777777127712777777737773221177777773777777737777773373332233
+7772777277727332777372727772723177777777737333727333333273322231
+
+Length 8
+0888888888888888888888838888888388888883888883838883883388838333
+8181828288888888888188818888888412888288888882848888888488848444
+8888888388888333888388838883333388838383228822838333833333332222
+8888828288883232888888828884843212888284128432428884844484444242
+
+Length 9
+0999999999999999999999999999999999999999999999999999999999999994
+9999999912999999999999991199999499939393999999949999999499949944
+9999999999999999999999999999999492929932999999349999999499949434
+9293993392339933999399933133943392929932999994349994944494444434
+9999999999999999999999999399999499939333939993939999999393999343
+1293199993999994999999999394999422221313999494449994944494444444
+9299999992999994999999949293944393939333939393339994933393434333
+9232993392939933999494439243443392229422924244329444944292424432
+\end{verbatim}}
+
+\head{Checking admissibility.}
+For each nonzero mask $s$ on $L$ bits, put $j$ equal to its number of ones. Form a set of traces by scanning the digit string once. At each index $y$ with digit below $j$ insert the bitwise intersection of $y$ with $s$. In all $127+255+511=893$ cases the resulting set has size strictly less than $2^j$. The zero digits at the start give the other required condition.
+
+\head{How to interpret high costs.}
+A digit $L$ permits that row at the full budget. On every nonempty target the empty subset is an available alternative. The high digits therefore need not be used by a particular minimizing rule. They are part of the domain of the cost function and are included when checking the traces.
+
+\secpage{Turning the tests into integer arithmetic}\label{coeff}
+
+For a rule $(L,u,v)$ and $k=0,\ldots,L$, let $A_k,D_k$ be the sums of $c(Y(T))$ and $|T\setminus Y(T)|$, respectively, over the $\binom Lk$ targets of size $k$. Each pair of sums is computed by listing all subsets of each target and minimizing the pair
+\[
+           \big(u\,c(Y)+v\,|T\setminus Y|,\ c(Y)\big)
+\]
+in lexicographic order. There are $3^L$ target and subset pairs in all.
+
+\head{Slack coefficients.}
+Use coefficient lists in the basis $p^k(1-p)^{L-k}$, with no binomial factor. The integer lists for $28L(\delta-C)$ and $28L(\delta-U)$ have entries
+\[
+         5L\binom Lk-28A_k,\qquad
+         5L\binom Lk-28D_k .
+\]
+For $R_2$ use degree three, replace the multiplier $L$ outside the binomial coefficient by one, and use $A=(0,0,2,0)$ and $D=(0,1,0,0)$. These formulas follow by expanding $(p+(1-p))^L$ for the constant part of each polynomial.
+
+\head{Products and intervals.}
+Multiplying lists means ordinary convolution. The two slacks of either rule were multiplied by the same positive constant, so the determinant has the required sign exactly when the difference of the two integer convolutions is nonnegative.
+
+For a polynomial with list $f_0,\ldots,f_n$ on $[\ell/s,h/s]$ form the ordinary polynomial
+\[
+   \sum_{j=0}^n f_j(\ell+hx)^j\big((s-\ell)+(s-h)x\big)^{n-j}.
+\]
+It is the original polynomial at $p=(\ell+hx)/(s(1+x))$, multiplied by $s^n(1+x)^n$. Nonnegative coefficients prove nonnegativity on the closed interval. Positive constant and degree-$n$ coefficients in addition prove strict positivity, including at the endpoints. All operations here are integer sums, products and comparisons.
+
+\secpage{The exact certificate and the conclusion}\label{cert}
+
+The following table gives a subdivision for each sign check on page~\pageref{mixtures}. A one means check the indicated interval once. A two means check its two equal halves separately. All endpoints are expressed in thousandths before subdivision.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$1000p$ & $a>0$ & $d>0$ & $ad-bc\ge0$\\\midrule
+$[0,570]$ &1&2&2\\
+$[570,628]$ &1&1&1\\
+$[628,673]$ &1&1&1\\
+$[673,1000]$ &2&1&1\\\bottomrule
+\end{tabular}
+\end{center}
+
+In each of the fifteen checks the transformed coefficients are nonnegative, with both endpoint coefficients positive for each strict comparison. Here is the full logic for using the integer lists from page~\pageref{coeff}.
+
+{\small\begin{verbatim}
+for interval, X, Y in table:
+    a, b = slack_lists(X)
+    c, d = slack_lists(Y)
+    f = convolution(a, d) - convolution(b, c)
+    for row, strict in [(a, True), (d, True), (f, False)]:
+        for piece in specified_subdivision(interval, row):
+            z = transformed_coefficients(row, piece)
+            assert min(z) >= 0
+            if strict:
+                assert z[0] > 0 and z[-1] > 0
+\end{verbatim}}
+
+\head{Completing Theorem~\ref{top}.}
+The signs prove that both means can be held at most $5/28$ for each density. The averaging argument gives $\gc\ge28/5$. The upper bound follows from page~\pageref{entropy}. The finite claims follow from the charge inequality and the eight-position witness.
+
+All finite tests in this proof are available in a single short Python file. In particular no floating point estimates of polynomial roots or of entropy are used to certify a sign.
+
+\secpage{Reproduction and scope}\label{checks}
+
+\head{Exact finite checks.}
+From the project directory run
+\begin{verbatim}
+python3 -B search/graph_constants.py
+\end{verbatim}
+The program requires only the Python standard library. The recorded output is in \texttt{research/graph-constants-tests.log}. Its assertions check the eight-position witness, the charge at twelve, the strict entropy comparison, all three cost tables and the full four-interval sign certificate. The search that produced the tables is unnecessary for verification.
+
+\head{Written arguments.}
+The proof of the averaging theorem uses only finite products, compactness of $[0,1]$, concentration of independent bounded variables and a union bound. It gives existence at sufficiently large dimensions with arbitrarily small losses in the coefficient. It gives no practical estimate for the first dimension at which one can exceed a particular smaller ratio. The asymptotic construction and upper bound in this note have no formal verification.
+
+\head{Relation to the original question.}
+The graph part of Question 6 asks about inequalities for products. The linear order is already known. The numerical results here concern the best constants for the extremal problem over two factors, with a matching realization by squares at equal budgets. Neither an exact description of every individual pair nor a sharp leading constant is claimed.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024. Question 6.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint, Theorem 4.1.
+\bibitem{pair} \emph{Graph dimension with one factor fixed}. Companion research draft, \texttt{graph\_pairs.pdf}.
+\bibitem{sauer} N.~Sauer. On the density of families of sets. J. Combinatorial Theory A 13 (1972), 145--147.
+\bibitem{hoeffding} W.~Hoeffding. Probability inequalities for sums of bounded random variables. J. Amer. Statist. Assoc. 58 (1963), 13--30.
+\end{thebibliography}
+\endgroup
+\end{document}
+

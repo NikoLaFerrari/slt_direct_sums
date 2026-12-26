@@ -1,0 +1,17 @@
+\secpage{Completion of the proof}\label{end}
+Thin the events $E_\tau$ by retaining each independently with probability $(\ln r)^8/\mu$. This is at most one by page~\pageref{trim}. The resulting events have total probability $(\ln r)^8$. They have equal probabilities and a fraction at most $g/n$ of all tuples meet a given tuple in a factor, including itself. Hence the neighborhood sum in the avoidance bound is at most $(g/n)(\ln r)^8=o(1)$.
+
+By~\eqref{sumdep}, the sum of intersections over distinct neighboring pairs after thinning is at most $r^{-\gamma}(\ln r)^{16}=o(1)$. Absence of all original successes implies absence after thinning. Thus the original failure probability is at most
+\[
+               \exp\big(-(\ln r)^8+o(1)\big)
+                   \le \exp\big(-(\ln r)^6\big).
+\]
+This proves Lemma~\ref{onegroup}, and finishes the construction.
+
+\head{The two theorems.}
+Proposition~\ref{random} with the realizations on page~\pageref{branches} gives the lower bounds for the two infinite-width cases of Theorem~\ref{classify}. Pages~\pageref{general}--\pageref{info} give all remaining claims there.
+
+Use the star example from page~\pageref{class} to attain the upper estimate of Theorem~\ref{max} at $d=1$. For general $d$ take independent copies of this class on $d$ disjoint parts of one input domain. The VC dimensions add, by projection for the upper bound and independent choice for the lower bound. On the $r$th power use the construction separately on each part, querying that same part in all $r$ factors. The resulting labelings can be realized independently across parts. Together with the counting upper bound this proves Theorem~\ref{max}.
+
+\head{The binomial estimate used on page~\pageref{trim}.}
+For a sum $X$ of $s$ independent zero-one variables, $\Pr(X-\mathbb E X\ge s\varepsilon)\le \exp(-2s\varepsilon^2)$. Indeed for one such variable the centered log moment generating function starts with value and derivative zero, and its second derivative is a Bernoulli variance at most $1/4$. Thus $\mathbb E\exp(t(X-\mathbb E X))\le\exp(st^2/8)$. Apply Markov's inequality at $t=4\varepsilon$.

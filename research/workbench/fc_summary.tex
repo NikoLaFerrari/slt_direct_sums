@@ -1,0 +1,19 @@
+\newpage
+\section*{Three corners without four}\label{pg:fc}
+The companion manuscript \texttt{three\_corners.pdf} gives a finite proof of the graph result behind the compression constructions. For each $\delta>0$ there are graphs $A,H$ with independence ratios less than $\delta$ and a four-coloring of their grid that avoids monochromatic products of edges. For any fixed $p$, choose $2p\delta<1$. Every $p$-coloring of the same grid then gives three equal corners of some product of edges.
+
+\paragraph{Agreement on an edge.}
+Let $\mathcal L_1,\ldots,\mathcal L_m$ be hypergraphs with a common vertex set $V$, edge sizes at least two and degrees bounded by $\Delta$ in each hypergraph. Let $F,E_1,\ldots,E_m\subseteq\{-1,1\}^V$. Suppose every string of $F$ agrees with every string of $E_t$ at all vertices of some edge of $\mathcal L_t$. Write $\alpha$ for the density of $F$ and $\beta$ for the average density of the $E_t$.
+
+For each $0<\eta<1$ there is $K=K(\eta,\Delta)$ such that the following holds. On each $U\subseteq V$ of size at most $K$, suppose one can choose a vertex cover $C_t$ for each hypergraph induced on $U$, with every vertex in at most $\epsilon m$ covers. Then
+\[
+           (\alpha-\eta)_+^2\le
+           \big(\alpha^2+\epsilon\alpha(1-\alpha)\big)(1-\beta+\eta).
+\]
+In graphs of girth greater than $K$ take the child endpoints in each induced forest. If covers exist on all of $V$ the bound holds with $\eta=0$.
+
+\paragraph{Method.}
+Each edge gets random bits with parity opposite to that of the all-ones vector. Select a vertex if all incident bits are one and an additional coin succeeds. The selected set contains no edge. Its selection decisions on every independent set are mutually independent. Resampling gives a function that vanishes on the negatives of the strings of $E_t$. A Gaussian rotation and interpolation on short arcs detect these zeros with a bounded number of coordinates. A reverse inequality on the sign cube and Parseval's identity give the estimate.
+
+\paragraph{Checks.}
+The written proof uses only finite graphs and finite-dimensional random variables. The tests in \texttt{search/three\_corners.py} include every hypergraph on four vertices with edges of size at least two, and over ten million instances of the agreement bound on forests.

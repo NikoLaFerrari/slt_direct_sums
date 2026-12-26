@@ -1,0 +1,24 @@
+\secpage{Keeping the power dimensions while raising the marginal}\label{transfer}
+Suppose $G$ has dimension $b\ge1$ and a constant input. We can raise its dimension by one while preserving all powers of order at least two.
+
+\begin{proposition}\label{promotion}
+There is a class $F$ of dimension $b+1$, with $A(F)=b$, such that
+\[
+                 \DS(F^{\otimes r})=\max\{b+1,\DS(G^{\otimes r})\}
+                     \quad\text{for all }r\ge1 .
+\]
+Finite $G$ with finite domain and alphabet gives finite $F$ with these properties.
+\end{proposition}
+\begin{proof}
+Use domain $X_G\times[b+1]$ and two types of functions with disjoint label sets. The first type is $g(x)$ for $g\in G$, ignoring the index. The second is $u_i$ for an arbitrary binary vector $u$ of length $b+1$, ignoring $x$. A slice fixes the type. The second type then has at most $b$ free bits, and the first has dimension at most $b$. Both the dimension and the anchored dimension have the stated lower bounds, so pinning one entry proves equality.
+
+Take a joint pseudocube of size $m>b+1$, where size here counts positions. In a connected component under moves the type at each factor is fixed, since a move preserves at least one other entry. Such a component is still a pseudocube. Suppose $s$ factors have the first type. Each other factor repeats an index and hence can change at no more than $b$ positions. Remove all such positions for these $r-s$ factors. The remaining moves come from the first type alone. Thus, writing $Q_s=\DS(G^{\otimes s})$ and $Q_0=0$,
+\[
+                     m\le Q_s+(r-s)b\le Q_r .
+\]
+The last step uses the constant input of $G$. The opposite inequality follows by using the first type everywhere, and a single factor can always give $b+1$.
+\end{proof}
+
+\head{Sharp limiting rates.}
+For a prescribed $d\ge2$ and $b\in\{d-1,d\}$, both endpoints $b$ and $2b-1$ of Proposition~\ref{rate} occur. For $b=d$ take all binary functions on $d$ inputs with an extra constant input, or the simultaneous maximizer from~\cite{many}. For $b=d-1$ apply Proposition~\ref{promotion} to the same examples at dimension $b$. Thus the asymptotic upper bound in terms of the dimension of a slice is sharp in both cases. If $b\ge2$ a finite class falls strictly short of $2b-1$ by applying Theorem~\ref{finite} to the $r$ slices in an anchored product.
+

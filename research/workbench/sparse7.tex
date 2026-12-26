@@ -1,0 +1,13 @@
+\secpage{Combining the blocks and all powers}
+We prove Theorem~\ref{general}. Enumerate pairs $(i,r)$ of a row and a nonzero multiplicity vector, with unboundedly many visits to each pair. At stage $j\ge1$ take one finite block as above with budget $d=j$, $\delta=1/j$ and one track per occurrence in $r$. Each occurrence of factor $k$ has alphabet size $a_{ik}$, with labels starting at zero. Use fresh inputs for every track, including separate occurrences of the same factor. Choose $M$ so large that all tuples of at most $j$ partial concepts from strictly earlier finite blocks, with their factor and track names, can be indexed by $[M]$. This is a finite choice at every stage.
+
+Put into $H_k$ all concepts on tracks belonging to factor $k$, each undefined off its own track. Also give factor $k$ a separate countably infinite set of inputs. There use the zero map and all maps with a single nonzero entry among $q_k-1$ possible nonzero labels, undefined elsewhere. These extra maps always compress with one record or a default state. They need no index in the choice of $M$.
+
+\head{Local behavior.}
+Distinct tracks have disjoint domains, and every concept lives on one track. Consequently the minimum cover size on any restriction is the maximum over its individual pieces. To see the upper bound, pad each separate cover by repetitions to a common length and combine the maps of each index. The extra set needs exactly $1+(q_k-1)n$ maps on $n$ inputs since all these total traces are distinct.
+
+For each $\epsilon>0$, all sufficiently late stages have covers of size at most $1+(q_k-1+\epsilon)n$ on sets of at most $n$ points by Lemma~\ref{local}. The finitely many earlier blocks need a bounded number of maps. For $q_k=1$ all labels are zero. This proves the claimed asymptotics. Lemma~\ref{local} and the extra set give the dimension statement, as two points from distinct pieces never co-occur. On a product restriction take the Cartesian product of the covers of its projections to obtain the asserted polynomial bound.
+
+\head{Lower bound on compression.}
+Fix $r$ and a proposed decoder. For any chosen row $i$ there is a visit to $(i,r)$ with a record and state budget large enough for it. Restrict its inputs to the specified track in each coordinate and discard any extraneous output labels. The grid supplied by Lemmas~\ref{obstruction} and~\ref{sparse} then forces width at least $\prod_k a_{ik}^{r_k}$. This works for every row, and uses the independent product throughout.
+

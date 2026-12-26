@@ -1,0 +1,232 @@
+[
+  {
+    "kinds": "TTT",
+    "mask": 16718619,
+    "budget": 21,
+    "variables": 3378,
+    "clauses": 17716,
+    "proof": "TTT-16718619-21.drat",
+    "cnf_sha256": "7f90d08182a5b2e585fe6ff55aef5377869bef83cfa6079d0bbcbb81c70d80dc",
+    "drat_sha256": "e912a572519517574e1a5a58c434932eaccdeac3cdd4628945f17b5bace96d9a"
+  },
+  {
+    "kinds": "TTQ",
+    "mask": 16718619,
+    "budget": 20,
+    "variables": 10242,
+    "clauses": 38537,
+    "proof": "TTQ-16718619-20.drat",
+    "cnf_sha256": "ca3a804af6aa97398dbcc7ce1b0809fe903e331f48927083faee8d59771713cb",
+    "drat_sha256": "d5554c0089b1358fd2a826c18dc73f0eee121a6969b0c1e5432566df5f8c0840"
+  },
+  {
+    "kinds": "TTT",
+    "mask": 4144923,
+    "budget": 20,
+    "variables": 3375,
+    "clauses": 17654,
+    "proof": "TTT-4144923-20.drat",
+    "cnf_sha256": "1e2020f0563495e7a0d668a204f66eb3b7f34b0dd41aa3b546ea06c8b698bdd0",
+    "drat_sha256": "e2e17dc4373f9df2ac87d5461a6b31515de4106e0c405aff59fa8d149ee7afbd"
+  },
+  {
+    "kinds": "TTQ",
+    "mask": 4144923,
+    "budget": 19,
+    "variables": 10235,
+    "clauses": 38443,
+    "proof": "TTQ-4144923-19.drat",
+    "cnf_sha256": "cde2272eb213a6801b5d7f5eb7acc143c0b00c65f23dd4f453782926c6da7d75",
+    "drat_sha256": "e16f86a1526532f44f0a0000dd5cf2b81ff1bc48fa640ee009232b296b062f30"
+  },
+  {
+    "kinds": "TTT",
+    "mask": 8355611,
+    "budget": 21,
+    "variables": 3378,
+    "clauses": 17716,
+    "proof": "TTT-8355611-21.drat",
+    "cnf_sha256": "5daa231145065eea993ccb586599067cf280ac36cfba699e35aa5b91a77f2f49",
+    "drat_sha256": "3aa12bbe67964b40482dcdfc62c388f1a9b678abcec5a42649e8a36922bff630"
+  },
+  {
+    "kinds": "TTT",
+    "mask": 4144925,
+    "budget": 20,
+    "variables": 3375,
+    "clauses": 17654,
+    "proof": "TTT-4144925-20.drat",
+    "cnf_sha256": "827088bfbe9228b61eef900a43555ee68c42edb9d8878de9a131a5024df6d129",
+    "drat_sha256": "d3015fe413169bdf52edb4c37e5f344c119f928639221472d331ac105c53027f"
+  },
+  {
+    "kinds": "TTQ",
+    "mask": 4144925,
+    "budget": 19,
+    "variables": 10235,
+    "clauses": 38443,
+    "proof": "TTQ-4144925-19.drat",
+    "cnf_sha256": "e29395951aea3f6fd2befe86d7938cce314e5c4bbc10fd1e6a6953f9874275c4",
+    "drat_sha256": "80834074dc2fde4c55d9b6bebe21e354c3a159abc34094272948d61703065fca"
+  },
+  {
+    "kinds": "TTT",
+    "mask": 8355627,
+    "budget": 21,
+    "variables": 3378,
+    "clauses": 17716,
+    "proof": "TTT-8355627-21.drat",
+    "cnf_sha256": "5d309057a1c929fd9679912af05d0b1e6a24d88867ae7bf1d70053273bf54aa1",
+    "drat_sha256": "4251b66d7a9ed34a0cb927d3232cbe95dd19b3ab93257e8c1c922f020b83bd7d"
+  },
+  {
+    "kinds": "TTT",
+    "mask": 8355630,
+    "budget": 21,
+    "variables": 3378,
+    "clauses": 17716,
+    "proof": "TTT-8355630-21.drat",
+    "cnf_sha256": "fec131e59387a1213055b076ffc82a51436190f5a894b1d6ecafa5e1100e6584",
+    "drat_sha256": "1730fed4fb055508d4a384cc231a260e24b81ffc017f9b46d100f7e6518ba972"
+  },
+  {
+    "kinds": "TTQ",
+    "mask": 1785663,
+    "budget": 19,
+    "variables": 10235,
+    "clauses": 38443,
+    "proof": "TTQ-1785663-19.drat",
+    "cnf_sha256": "cd02ef5bcae7b56a48e0c0eb64f6124bd398b469cfc1443a063075bdcd821d86",
+    "drat_sha256": "c726dc36ec15677dae861485f13a043ac939472438d4831b14a40afd22fd3c2f"
+  },
+  {
+    "kinds": "TTT",
+    "mask": 8345407,
+    "budget": 21,
+    "variables": 3378,
+    "clauses": 17716,
+    "proof": "TTT-8345407-21.drat",
+    "cnf_sha256": "af64bf907f65cf9ae165baf61947566413576366f1de5b27f5b8e56d0f8cc71b",
+    "drat_sha256": "eabc4b2d83d3b8d96ca37841acb6a19a75155f69f98e01d650757df7300633d8"
+  },
+  {
+    "kinds": "TTT",
+    "mask": 8346943,
+    "budget": 21,
+    "variables": 3378,
+    "clauses": 17716,
+    "proof": "TTT-8346943-21.drat",
+    "cnf_sha256": "ee4da2d8a879361cfc7a7958b631d11e5bed8ad45607d8bffcf97ca8e81a61c5",
+    "drat_sha256": "9b4ecc29bfdf02675fdd56ffbbe38f2288f10c6a75bb0f7f921c6c20c1cdc62b"
+  },
+  {
+    "kinds": "TTT",
+    "mask": 8347455,
+    "budget": 19,
+    "variables": 3371,
+    "clauses": 17590,
+    "proof": "TTT-8347455-19.drat",
+    "cnf_sha256": "97997adca80b6e5265527134601175f87896e94532f91a08f86fa53a11473b28",
+    "drat_sha256": "9a97934c75b61d6eb0ee71d0d9ef2909a9037b5fee86bd559d9c76d464dd8797"
+  },
+  {
+    "kinds": "TTT",
+    "mask": 4161367,
+    "budget": 21,
+    "variables": 3378,
+    "clauses": 17716,
+    "proof": "TTT-4161367-21.drat",
+    "cnf_sha256": "5cb58651dfd4b5cda30a54c382c25e15bbecd8c54a176e577e482b070dbe3cae",
+    "drat_sha256": "ad9661c56c95bbed0ef72a6dc560c8700c84699f7226f2c26349e0508dac9cfd"
+  },
+  {
+    "kinds": "TTT",
+    "mask": 4161372,
+    "budget": 23,
+    "variables": 3384,
+    "clauses": 17837,
+    "proof": "TTT-4161372-23.drat",
+    "cnf_sha256": "893d93b8bbfd0be608a249cf02c3b045dbac5228bbd5b33cdee39ef3a865c1aa",
+    "drat_sha256": "2b47dd9f7f5e55e0c58ed35ceea6568b1e2257589e052c63e7c75248b6028593"
+  },
+  {
+    "kinds": "TTT",
+    "mask": 4161373,
+    "budget": 21,
+    "variables": 3378,
+    "clauses": 17716,
+    "proof": "TTT-4161373-21.drat",
+    "cnf_sha256": "24b2c1f44867b617a6267cd5e208e973043da565b2120c4fc9eadc4756cffee0",
+    "drat_sha256": "d0ed7c22f3d7004a4b43694b63e0766e7b90b751b1d3bc720099a304718238ed"
+  },
+  {
+    "kinds": "TTQ",
+    "mask": 1793887,
+    "budget": 19,
+    "variables": 10235,
+    "clauses": 38443,
+    "proof": "TTQ-1793887-19.drat",
+    "cnf_sha256": "18fdc4d7e24186fd491e2f4953523938f356ee8cbbd578fc98e98a5f3d32c41c",
+    "drat_sha256": "7404d176490d59991dabc7a5d72499d9001bd75154e09d35f7ffeb67fae8e701"
+  },
+  {
+    "kinds": "TTT",
+    "mask": 4159327,
+    "budget": 21,
+    "variables": 3378,
+    "clauses": 17716,
+    "proof": "TTT-4159327-21.drat",
+    "cnf_sha256": "cbc95b50aee35586709547f801a233be602e7f5f719e216fcb0c821defd393b2",
+    "drat_sha256": "d5f64053c78fac00bb866b234cf73730648db53f84c73422ff73cb192081507a"
+  },
+  {
+    "kinds": "TTT",
+    "mask": 4161375,
+    "budget": 19,
+    "variables": 3371,
+    "clauses": 17590,
+    "proof": "TTT-4161375-19.drat",
+    "cnf_sha256": "da6ae8bad221180026e7e8e25ea05e62a9d74dc258a0386be47c062fab17d7b9",
+    "drat_sha256": "d45b8ac6ce3f60318766d66ab42d5f2f98b89b58496db0eee493e05abaad3bea"
+  },
+  {
+    "kinds": "TTT",
+    "mask": 2064247,
+    "budget": 21,
+    "variables": 3378,
+    "clauses": 17716,
+    "proof": "TTT-2064247-21.drat",
+    "cnf_sha256": "eb3a736aa2c1b18dd77998429abfcd9f35d09cb07caef66864fc1a3a6f1653a6",
+    "drat_sha256": "cbadd2c13846ac132f474bec9013b319cde50bc26ef4c37fcc83f2cb81fa84a7"
+  },
+  {
+    "kinds": "TTT",
+    "mask": 1802111,
+    "budget": 21,
+    "variables": 3378,
+    "clauses": 17716,
+    "proof": "TTT-1802111-21.drat",
+    "cnf_sha256": "91fab4da9696bcc36f73e4f572dc77c8430cc8b6d914bc91e42aa2e0bda7bd14",
+    "drat_sha256": "81b99bcf3f8a5486350a6c23de4d6ae74a50252876b1e28afe9bbfa8760a2457"
+  },
+  {
+    "kinds": "TTT",
+    "mask": 2080699,
+    "budget": 21,
+    "variables": 3378,
+    "clauses": 17716,
+    "proof": "TTT-2080699-21.drat",
+    "cnf_sha256": "1f47dade7032717fcf77ca544f69b66293ee9935f3d17dd52399720b87969906",
+    "drat_sha256": "dfea367b3c7593fb86ae3145319633e8a4b6a426a70e089b8419672ba9fc50e2"
+  },
+  {
+    "kinds": "TTT",
+    "mask": 1826783,
+    "budget": 21,
+    "variables": 3378,
+    "clauses": 17716,
+    "proof": "TTT-1826783-21.drat",
+    "cnf_sha256": "cb683d4fa3234332b3215fd60905e733475b5ac2eef94c0057125ce3c4836e71",
+    "drat_sha256": "18869f851296adbca4bef04b3e0f3b62b6fe7a8850d69e523b4163f8d292b681"
+  }
+]

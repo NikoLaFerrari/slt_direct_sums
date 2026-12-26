@@ -1,0 +1,97 @@
+\newpage
+\section*{Two constants in one factor}\label{pg:sixcycle}
+\begin{theorem}
+Suppose six positions have type $D$ and the remaining two positions are constant in one marginal $F$. If the other marginal $G$ uses $q_1,q_2$ labels there and $(q_1-1)(q_2-1)\le9$, the two marginal dimensions cannot both be at most three.
+\end{theorem}
+
+Call the last two positions the tags. A row of $F$ has at least five moves. A row with exactly five, called critical, has one inactive position $j$ among the six. It must carry a star at $j$, since signs require moves. Write $R$ for the other stars and $s=|R|$.
+
+\textbf{Partner graphs.}
+Fix a critical row. Its partners in the joint witness have stars at all its signs and signs at all its stars. At a fixed sign pattern $y$ on $R$, the partner set on $j$ and the tags is
+\[
+             \{0,1\}\times A_y,\qquad A_y\subseteq [q_1]\times[q_2].
+\]
+Indeed all three moves have to keep the $F$ row fixed. Each nonempty bipartite graph $A_y$ has minimum degree two after dropping isolated vertices.
+
+All $2^s$ graphs are nonempty. Otherwise choose adjacent patterns $y,y'$ with $A_y$ nonempty and $A_{y'}$ empty, differing at $i$. To move at $i$ the partner must then change to $*$. On $j$, the tags and $i$ this gives both copies of $\{0,1\}\times A_y$ at $y_i$ and $*$, a witness on four positions.
+
+For adjacent patterns, put $A=A_y$, $B=A_{y'}$. The same moves force the entire symmetric difference $A\triangle B$ at $*$, with both signs at $j$. If both cycle spaces have dimension one, each graph is a cycle. The three layers $A,B,A\triangle B$ then have even sums on every line. With both signs of $j$ this again gives a four-position witness. Thus the sum of the cycle dimensions over $y$ is at least
+\[
+       \lambda(s)=
+       \begin{cases}1 &s=0,\\ 3\cdot 2^{s-1}&s\ge1,\end{cases}
+\]
+by pairing patterns differing in one fixed position.
+
+\newpage
+\section*{A bound for each inactive position}\label{pg:sixmarks}
+For each $j$ mark each distinct $R$ arising from critical rows with this inactive position. Choose one such row per mark. We claim
+\[
+           \sum_{R\text{ marked at }j}\lambda(|R|)
+                 \le(q_1-1)(q_2-1).
+\]
+In fact the cycle spaces of all their graphs, one per $(R,y)$, are in direct sum in the cycle space of the complete bipartite graph. To see this, suppose some choice of even edge sets has zero sum over $\mathbb F_2$. Lift each set to both signs of $j$ in its own partner context. Different $(R,y)$ give distinct contexts on the other five positions. The resulting array on $G$ pairs to zero with every function of at most three positions. If one tag or $j$ is missing, use evenness there. If all three are present, use the zero sum. By page~\pageref{pg:rows} these functions span, so every edge set was empty. This proves the claim.
+
+Thus no set of size three is marked. There is at most one two-element mark. Denote the numbers of empty, two-element and singleton marks at $j$ by $a,b,m$, respectively. We have
+\[
+             a,b\in\{0,1\},\qquad a+6b+3m\le9,\qquad a+2b+m\le3.
+\]
+Write $Y_{abm}$ for the number of positions with these data. Then $\sum Y_{abm}=6$. Let $M_k$ count distinct supports of size $k$ carrying a critical row, where a support is the set of signs in $F$. Then
+\[
+ M_5=\sum aY_{abm},\quad M_4\le\sum mY_{abm},\quad
+ M_3\le\sum bY_{abm}.
+\]
+There are no other critical supports.
+
+\textbf{Counting rows in $F$.}
+At support size $k$ let $N_k$ count rows, $C_k$ critical rows, $X_k=N_k-C_k$ the others and $U_k=(6-k)N_k-C_k$ active stars. Write $I_k$ for edges flipping a sign and $L_k$ for full three-point lines with signs at size $k$. Counting the sign ends of lines gives
+\[
+                  kN_k+L_k=2I_k+U_{k-1}.
+\]
+Here $L_0=I_0=U_{-1}=0$. A full line contributes twice to $2I_k$ and once to $U_{k-1}$, explaining the correction.
+
+\newpage
+\section*{Three stars and one star}\label{pg:sixstar}
+\textbf{Three stars.} We have $X_3\le L_4+4X_4$. Consider a row counted by $X_3$. All three stars are active. Charge it to a full line if possible. Otherwise each star has a unique sign neighbor. Draw $i\to j$ if the neighbor at $i$ can move at another star $j$. This relation is symmetric. Name the two unique alternatives 0 at each position. The move gives $(0,0)$ or $(0,1)$. In the second case the required move at the first sign forces $(1,1)$, since $(*,1)$ is absent. Now the second sign forces $(1,0)$ since $(1,*)$ is absent. Either way the reverse move exists.
+
+Every vertex of this three-vertex graph has a neighbor, since a row with four signs still needs a fifth move. Some vertex therefore has two neighbors. Its sign neighbor has all six moves and is counted by $X_4$. It can be reached from at most four source rows.
+
+\textbf{Bases.}
+Use the global counts $g_{ad}$ of flags and signs and the local counts $h_{kd}$ of signs as on pages~\pageref{pg:signbases}--\pageref{pg:signslices}, with no bits. Both bases have degree at most three. In addition $g_{10}=g_{01}=6$. Indeed no label at any position can be isolated in the graph of label changes. Its slice would have all five remaining moves everywhere. The graph on three labels is therefore connected. Taking differences on its edges at each position gives independence of all the linear terms together with the constant. We use
+\[
+\begin{aligned}
+ \sum_k N_k&=\sum_{a,d}g_{ad},&
+ \sum_k(I_k+U_k)&\le\sum_{a,d}(a+d)g_{ad},\\
+ N_k&=\sum_d h_{kd},&
+ I_k&\le\sum_d d h_{kd},\\
+ \sum_k\sum_{d\ge c} h_{kd}&\le \sum_a\sum_{d\ge c}g_{ad},&
+ C_k&\le M_k\sum_{d<c}\binom kd+\sum_{d\ge c}h_{kd}.
+\end{aligned}
+\]
+The quotient bound uses $1\le c\le3$. The last bound counts terms at the critical supports, using $3\le k\le5$ and $1\le c\le4$. The divisor bounds use factors $7-a-d$ for $g$ and $k+1-d$ for $h$.
+
+\newpage
+\section*{Lifting the singleton marks}\label{pg:sixend}
+For each $j$ let $V_j$ be the set of sign rows in $F$ with the only star at $j$. Partition the other five positions into the $m$ singleton marks at $j$ and the $5-m$ unmarked positions. Within each group $(a,b,m)$ split the local bases of $V_j$ by their degrees $r,f$ in the two parts. Let $H^{abm}_{rf}$ be the counts summed over that group and $T_{abm}=\sum_{r,f} H^{abm}_{rf}$. We have
+\[
+  h_{5d}=\sum_{a,b,m}\sum_{r+f=d}H^{abm}_{rf},\qquad
+  C_5\le\sum aT_{abm}.
+\]
+Within a group, omit the superscripts. For positive indices use the corresponding divisor bounds
+\[
+ rH_{rf}\le(m+1-r)H_{r-1,f},\qquad
+ fH_{rf}\le(6-m-f)H_{r,f-1}.
+\]
+We have $H_{00}\le Y_{abm}$ with equality if $a$ or $m$ is positive. An empty mark gives a row in $V_j$ directly. A singleton mark $\{i\}$ comes from a critical row with stars $j,i$ and a move at $i$, again giving a row in $V_j$.
+
+\textbf{The lift.}
+Each critical row with two stars is recovered from one such lift and the marked position $i$. This gives the first of the bounds
+\[
+\begin{aligned}
+ C_4&\le\sum mT_{abm},\\
+ C_4+2I_5&\le L_5+\sum_{a,b,m}\Big(mT_{abm}+2\sum_{r,f}fH^{abm}_{rf}\Big).
+\end{aligned}
+\]
+Indeed fix $j,i$ and count possible lifts in $V_j$. A pair of rows differing only at $i$ contributes no source unless the star also occurs on that line. In that case the pair contributes one source and the line counts in $L_5$. Deduct two per such pair, allowing the full lines back once. The flips in the unmarked positions total at most $\sum fH$ by the local basis bound, which proves the second inequality.
+
+\textbf{Verification.}
+\texttt{search/six\_disjoint.py} expands these counts and checks the integer weights in \texttt{six\_disjoint\_certificate.json}. The sum of 61 of the 195 inequalities gives $327438$ plus a nonnegative linear combination of counts at most zero, a contradiction.\hfill$\square$

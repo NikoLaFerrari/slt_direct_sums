@@ -1,0 +1,501 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Agnostic excess risk near one},
+pdfsubject={The harder product in the equal-curve problem}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Agnostic excess risk near one}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Agnostic excess risk near one\par}
+\vspace{2mm}
+{\large\color{navy}The harder product in the equal-curve problem\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\dg}{\mathcal D}
+In Question 3 of Hanneke, Moran and Waknine~\cite{colt}, a task is repeated $r$ times and all answers must be right. How large can agnostic excess risk become? An estimate up to universal factors of the risk itself has little precision when the risk tends to one. Here we estimate the \emph{distance from one}.
+
+Take a task with $m$ names for the target. At one input all names give the same label. At another the label identifies the name. Allow $2\le m\le\infty$, with $\infty$ meaning countably many. Let $E_{n,r,m}$ denote deterministic agnostic excess risk for the product of $r$ copies, with an ordered sample of size $n$. Put
+\[
+  t=\frac rn,\qquad b=1-\frac1m,\qquad
+  \kappa_b=\max_{w>0} -w\log(1-b e^{-w}).
+\]
+Use natural logarithms and $1/\infty=0$.
+
+\begin{theorem}\label{main}
+Uniformly in $m$ and $n\ge2$ as $t\to\infty$,
+\[
+                     1-E_{n,r,m}=\exp(-\Theta(t)).
+\]
+If also $t=o(n)$ the log of this quantity is $-\kappa_b t+O(1+t^2/n)$. If $t=o(\sqrt{n})$ we have the sharper equivalent
+\[
+          \boxed{\quad 1-E_{n,r,m}=(1+o(1)) e^{-\kappa_b t}.\quad}
+\]
+\end{theorem}
+At $m=\infty$ the constant is $(\log 2)^2$. A separate reduction determines the near-one asymptotic in terms of a finite optimization for \emph{all} $n\ge2$. For one example and each fixed finite $m$ we obtain the exponential base $(1+1/\sqrt m)/2$. The deterministic rules can be expensive. Their existence is the point here.
+\secpage{The experiment and the scope of the answer}\label{model}
+The input to the product is a subset $T\subseteq [r]$. Its label is a proposed assignment $y\in I^T$ of names, where $|I|=m$. This includes the unique empty assignment. A comparator is a word $v\in I^r$ and predicts $v|_T$. Let $Z=(T,y)$, let $P$ be any law of $Z$ and put
+\[
+ E_{n,r,m}=\inf_A\sup_P\left(\sup_{v\in I^r}P\{y=v|_T\}
+       -\Pp\{A(Z_1,\ldots,Z_n)(T)=y\}\right).
+\]
+The observations and the test are independent with law $P$. The learner is deterministic and may predict separately at different inputs.
+
+\head{Why this product?}
+In the countable deterministic model, two different growth rates of agnostic risk are possible for classes with the very same marginal curve~\cite{powers}. In every such pair one class identifies a name at every input and the other has both constant and identifying inputs, with the same $m\ge3$ names. For the latter product the experiment above gives exactly the risk, for every $n,r$. Coordinates at identifying inputs form $T$. Invalid labels in the original problem can be replaced by the empty assignment, whose contribution cancels from the excess. For the reverse comparison choose a representative input of each type.
+
+This paper concerns this second product, also allowing $m=2$. The estimates here stand independently of that classification. They use no general agnostic learning theorem. At $m=2$, the experiment is also a subproblem of every product in which two distinct concepts agree somewhere. Choose an agreement and a disagreement input, use just these concepts, and observe that extra comparators can only increase the best success.
+
+\head{How to read the result.}
+The ratio $t=r/n$ controls the exponent. Theorem~\ref{main} is most precise for $n\ll r\ll n^{3/2}$ with both ratios diverging. The reduction in Theorem~\ref{relative} also treats fixed $n\ge2$. In that case the exponential rate has a variational formula. Later pages treat $n=1$ separately.
+\secpage{The probability to be minimized}\label{ideal}
+Set $a=1/m$ with $a=0$ at infinity, using $0^0=1$. For a test $T$ and training inputs $S_1,\dots,S_n$ put
+\[
+  K(T,S_1,\dots,S_n)=a^{|T\setminus (S_1\cup\cdots\cup S_n)|},
+  \qquad
+  F_{n,r,m}=\min_\mu \E_{\mu^{n+1}} K.
+\]
+Here $\mu$ ranges over probability vectors on the finite set of all subsets of $[r]$. Write $F=F_{n,r,m}$ when the indices are fixed. We also use the definition at $n=0$, with empty union. The minimum exists.
+
+\head{An exact randomized benchmark.}
+For a realizable law use the observed assignments on the coordinates they cover. Guess uniformly on the remaining test coordinates when $m$ is finite. At infinity use any names there. Success is at least $\E K$. Conversely take a minimizing $\mu$ and choose a uniform hidden word independent of the inputs. A fresh name at each unobserved coordinate is still uniform, so no learner has average success above $F$. For countably many names restrict the prior to $L$ names and pass to infinity with $\mu$ fixed. Some deterministic word has success no greater than the average, or arbitrarily close to it. In particular
+\[
+                       1-E_{n,r,m}\le F.
+\]
+
+For any comparator of success $p$, its correct examples, conditional on correctness, have some common input law $\mu$. If all $n+1$ observations including the test are correct, the same completion rule works. Define the rule arbitrarily on inconsistent samples. Its success is at least $p^{n+1} F$. As a consequence, if $F\le1/(n+1)$ the \emph{randomized} agnostic excess equals $1-F$, since $p-p^{n+1}F$ is nondecreasing. This argument alone gives no such conclusion for $nF$ large.
+
+\begin{theorem}\label{relative}
+Uniformly over $m$ and $n\ge2$ as $t=r/n\to\infty$,
+\[
+                       1-E_{n,r,m}=(1+o(1))F_{n,r,m}.
+\]
+\end{theorem}
+Thus noise and the absence of private randomness together cost a vanishing fraction of optimal realizable success in this regime.
+
+\secpage{First bounds valid at every sample size}\label{coarse}
+\begin{lemma}\label{entropy}
+For every $n\ge1$,
+\[
+        2^{-r/n}\le F_{n,r,m}\le
+       \left(1-b\frac{n^n}{(n+1)^{n+1}}\right)^r
+                     \le \exp(-t/(4e)).
+\]
+When $m<\infty$ another lower bound is $m^{-r n^n/(n+1)^{n+1}}$.
+\end{lemma}
+\begin{proof}
+Write $U=\bigcup_{i=1}^n S_i$ and $q_A=\Pp\{U=A\}$. For a realized union $A$, the probability $s_A=\mu\{T:T\subseteq A\}$ satisfies $q_A\le s_A^n$, because each of the $n$ draws has to lie inside $A$. Consequently
+\[
+  \E K\ \ge\ \Pp\{T\subseteq U\}
+       =\sum_A q_A s_A\ge\sum_A q_A^{1+1/n}\ge 2^{-r/n}.
+\]
+There are only $2^r$ possible unions.
+
+For the upper bound take independent bits of probability $1/(n+1)$ in every row. Each coordinate contributes the indicated factor. Now use $b\ge1/2$, $n/(n+1)\ge1/2$ and $(1+1/n)^n\le e$.
+
+For arbitrary $\mu$, let $p_i=\mu\{T:i\in T\}$. The expected number of unseen test coordinates is $\sum_i p_i(1-p_i)^n\le r n^n/(n+1)^{n+1}$. Apply Jensen's inequality to the convex function $a^x$ for finite $m$.
+\end{proof}
+
+\head{A sharp distinction.}
+A hidden word that is difficult to predict simultaneously at many coordinates can leave very little chance of complete success. The lemma gives the correct exponential scale of the expected success in the randomized realizable experiment. The main work for the deterministic agnostic experiment is to preserve it with relative error tending to zero. A crude additive error could swamp this small probability.
+
+\secpage{A law on one level}\label{level}
+Let
+\[
+  d(x)=-\log(1-b e^{-x}),\qquad \kappa_b=\max_{x>0} x d(x).
+\]
+Throughout $1/2\le b\le1$. The functions $x d(x)$ vanish at zero and infinity uniformly, by comparison with the case $b=1$. At $x=1$ the minimum over $b$ is positive. Thus every maximizer $w$ lies in one fixed compact subinterval of $(0,\infty)$. For $b=1$ substitute $s=e^{-x}$. The function $\log s\log(1-s)$ is symmetric and increasing up to $1/2$. Indeed $(1-s)\log(1-s)-s\log s$ is concave on $[0,1/2]$ and zero at both endpoints. Hence $\kappa_1=(\log 2)^2$.
+
+\begin{lemma}\label{levelub}
+For every $1\le k\le r$,
+\[
+                     F\le\big(1-b(1-k/r)^n\big)^k .
+\]
+In particular as $n,t\to\infty$,
+\[
+                     F\le \exp\big(-\kappa_b t+O(t/n+1/t)\big).
+\]
+\end{lemma}
+\begin{proof}
+Take the law uniform on all $k$-subsets. Fix $T$ of size $k$. The factor for $i\in T$ is $1$ when covered, $a$ otherwise. To remove it from the expectation of the product, condition on the vector of its membership bits across the $n$ training rows. The factor is increasing in that vector. The conditional expectation of the remaining product is decreasing, since a row containing $i$ has one fewer place for other points. Couple the two row laws by using an initial segment of the same uniform ordering of the other points. The bits conditioned upon are independent, so the two functions have nonpositive covariance. Iterate. The elementary covariance fact is recalled on the next page.
+
+Choose $k$ nearest $tw$. Write $x=k/t$. Then $-n\log(1-k/r)=x+O(1/n)$. The function $d$ has bounded derivatives on a common neighborhood of the maximizers, and $(x d(x))'=0$ there at $w$. Thus $x d(x)=\kappa_b+O(1/t^2)$ and the bound follows.
+\end{proof}
+
+\secpage{Independent counts and the lower bound}\label{poisson}
+We will use positive association in a product law. Two bounded increasing functions of independent ordered variables have nonnegative covariance. For one variable use half the expected product of their differences on two independent copies. Then induct, using conditional covariance and the covariance of conditional expectations. With one function decreasing the sign reverses. For countably many independent counts of finite total mean, truncate after finitely many, set the rest to zero and pass to the limit by bounded convergence. This version will also be useful for selecting a consistent subset.
+
+\head{A random number of training rows.}
+Fix $\mu$ and write $p_i=\mu\{S:i\in S\}$. Draw $N\sim\Pois(L)$ rows, $L>0$. The counts of the row types are independent Poisson variables of means $L\mu(S)$, by the multinomial formula. Fix a test $T$ of positive mass, so $p_i>0$ for $i\in T$. Put
+\[
+     f_T(L)=\E K(T,S_1,\ldots,S_N),\quad
+     x_i=Lp_i,\quad D_T=\sum_{i\in T}d(x_i).
+\]
+By positive association of the coverage factors,
+\[
+              f_T(L)\ge e^{-D_T},\qquad
+              \E_{T\sim\mu}D_T=\frac{1}{L}\sum_{i=1}^r x_i d(x_i)
+                         \le\kappa_b r/L.
+\]
+Use the limiting value zero for $x d(x)$ at zero. Jensen's inequality now lower bounds randomized success with a Poisson sample.
+
+\head{Why the transfer requires care.}
+Simply subtracting $\Pp\{N>n\}$ from the Poisson estimate can cost the entire lower bound. We instead study the count distribution weighted by training success at the specified test. This allows an error \emph{relative} to that test's Poisson bound. The change in the count law has to be controlled for a large enough set of tests.
+
+\secpage{How success biases the count}\label{bias}
+Put $h(x)=x/(e^x-1)$ for $x>0$, $h(0)=1$, and $H_T(L)=\sum_{i\in T}h(Lp_i)$. This is a decreasing function of $L$.
+
+\begin{lemma}\label{influence}
+For each $T$ of positive mass,
+\[
+               0\le Lf_T'(L)/f_T(L)\le H_T(L).
+\]
+\end{lemma}
+\begin{proof}
+Denote the score by $K_N$ and the score after removing training row $j$ by $K_{-j}$. Differentiating the Poisson series gives
+\[
+       L f_T'(L)=\E\sum_{j=1}^N(K_N-K_{-j}).
+\]
+Indeed $\E[N K_N]-L\E K_N$ equals the right side by shifting the index. The series and its derivative converge locally uniformly.
+
+A decrease requires at least one test coordinate covered only by row $j$. Thus the right side is at most $\sum_{i\in T}\E[K_N\one_{\{N_i=1\}}]$, where $N_i$ counts rows containing $i$. Given $N_i=\ell$, those rows are independent conditional draws containing $i$, and all rows avoiding it have unchanged Poisson counts. The conditional expectation of the score is therefore nondecreasing in $\ell$. Since $N_i\sim\Pois(x_i)$, we get
+\[
+   \frac{\E[K_N\one_{\{N_i=1\}}]}{f_T(L)}
+                 \le\frac{\Pp\{N_i=1\}}{\Pp\{N_i\ge1\}}=h(x_i).
+\]
+Summing proves the lemma.
+\end{proof}
+
+\head{An exponential moment.}
+Under the law weighted by $K_N/f_T(L)$ the exponential moment at $s\ge0$ is
+\[
+          e^{L(e^s-1)}\frac{f_T(Le^s)}{f_T(L)}
+                  \le\exp\big(L(e^s-1)+s H_T(L)\big).
+\]
+This follows by integrating the lemma and using monotonicity of $H_T$.
+
+\secpage{Returning to a fixed sample size}\label{transfer}
+\begin{lemma}\label{poilower}
+There is an absolute $A$ such that if $t\ge1$ and $At/n\le\delta\le1/2$, then
+\[
+        F_{n,r,m}\ge(1-e^{-n\delta^2/16})
+                     \exp\!\left(-\frac{\kappa_b t}{1-\delta}\right).
+\]
+\end{lemma}
+\begin{proof}
+Set $L=n(1-\delta)$, $R=\kappa_b r/L$ and $J=R-\E_T D_T\ge0$. If $H_T(L)\le n\delta/2$, the exponential moment on page~\pageref{bias} with $s=\delta/4$ shows that the weighted probability of $N>n$ is at most $\epsilon=e^{-n\delta^2/16}$. Use $e^s-1\le s+s^2$. The expected score for a fixed test is nondecreasing in the number of rows. Therefore at $n$ rows it is at least
+\[
+                (1-\epsilon)e^{-D_T}
+          \ \ge\ (1-\epsilon)e^{-R}(1+R-D_T).
+\]
+
+This last inequality as a lower bound is automatic if $D_T\ge R+1$. We bound the probability of the remaining exceptional tests. Choose a large absolute $B$ such that $x d(x)\le\kappa_b/2$ for all $x>B$, uniformly in $b$. On $0<x\le B$ we have $h(x)\le C d(x)$. Thus for $D_T<R+1$ the part of $H_T$ from $x_i\le B$ is at most $C(R+1)\le n\delta/4$ if $A$ is large. For the other part,
+\[
+  \E_T\sum_{\substack{i\in T\\ x_i>B}}h(x_i)
+      =\frac1L\sum_{x_i>B}x_i h(x_i)
+      \le \frac{C'}L\sum_{i=1}^r(\kappa_b-x_i d(x_i))=C'J .
+\]
+Here $x h(x)$ is bounded. The exceptional probability is at most $4C'J/(n\delta)$ by Markov's inequality. Losing the tangent bound on those tests reduces the mean of $1+R-D_T$ by at most $(1+R)4C'J/(n\delta)\le J$ for $A$ sufficiently large. Its original mean was $1+J$. Now average and take the infimum over $\mu$.
+\end{proof}
+
+\secpage{The two asymptotic windows}\label{windows}
+In the whole range $t\to\infty$ the elementary bounds give
+\[
+  \frac{t}{4e}\le -\log F\le (\log 2)t .
+\]
+For $t=o(n)$ the bounds of Lemmas~\ref{levelub} and~\ref{poilower} give
+\begin{equation}\label{scale}
+                         -\log F=\kappa_b t+O(1+t^2/n).
+\end{equation}
+Indeed use $\delta=At/n+1/\sqrt n$ in the lower bound. The cost in the exponent is $O(t\delta)$, and $t/\sqrt n\le1+t^2/n$. The prefactor is bounded away from zero.
+
+For $t=o(\sqrt n)$ choose instead $\delta=n^{-1/4}/\sqrt t$. Then $\delta \sqrt n\to\infty$, $t\delta\to0$, and eventually $\delta\ge At/n$. Hence
+\begin{equation}\label{ratio}
+                    F=(1+o(1))\exp(-\kappa_b t).
+\end{equation}
+All the constants used here are uniform in $m$. In particular the statements apply to sequences of alphabets and to countably many names. These estimates prove Theorem~\ref{main} once Theorem~\ref{relative} is established.
+
+\head{A useful transfer in the latter window.}
+If $t\to\infty$, $t=o(\sqrt n)$ and $j/n=1+O(1/t^2)$ then $r/j=t+O(1/t)$ and $r/j=o(\sqrt j)$. Consequently $F_{j,r,m}=(1+o(1))F_{n,r,m}$. Another useful property is monotonicity of $F_{j,r,m}$ in $j$, by adding further training rows.
+
+\head{Plan of the agnostic proof.}
+For $n\le F^{-3/4}$, a nearly worst comparator must have success so high that all training labels are correct with probability approaching one. The issue is deterministic completion. For $n>F^{-3/4}$ we can use~\eqref{ratio}, but all the training labels need no longer be correct. The issue becomes how to use the good observations without knowing which they are.
+
+\secpage{A deterministic table for consistent samples}\label{table}
+We prove Theorem~\ref{relative} first for $2\le n\le F^{-3/4}$, as $t\to\infty$. Put $\epsilon=F^{1/32}$. On an ordered training sample consistent with a word, always copy the observed names at covered coordinates of $T$. When $a\le\epsilon F$ fill the rest arbitrarily. This loses at most $\epsilon F$ against $K$ on any test because the uncovered case has $K\le a$.
+
+Otherwise $m$ is finite and $\log m\le C t$ by Lemma~\ref{entropy}. Independently for each consistent ordered labeled sample and each test input $T$, fill the unknown names uniformly. We will fix this table once and for all. For a fixed comparator word $v$ and a law $\mu$ of input subsets define its score to be the success of the table under the realizable law with word $v$ and input law $\mu$. Thus its score is the weighted sum of independent indicators indexed by $(S_1,\ldots,S_n,T)$, with weights
+\[
+                  \mu(T)\prod_{i=1}^n\mu(S_i).
+\]
+Distinct ordered tuples give distinct entries of the table for this fixed word. The mean is at least $F$.
+
+\head{Reduction to a finite family of laws.}
+Let $K_0=\ce{(n+1)^2/(\epsilon F)}$. Use first just the empirical laws on $K_0$ observations, at most $2^{rK_0}$ laws. Suppose all such scores are at least $(1-2\epsilon)F$ for every word. For any law draw $K_0$ independent sets and then use its empirical law for $n+1$ draws. Unless some two indices coincide these sets have the original product law. The collision probability is at most $\binom{n+1}{2}/K_0\le \epsilon F$. Thus the same table has score at least $(1-3\epsilon)F$ on every law. This passage compares expectations and needs no estimate for a norm on the space of laws.
+
+\secpage{The table works simultaneously}\label{net}
+For fixed $\mu,v$ the score is at least $\sum_S\mu(S)^2$, from the first training set matching the test input. We may suppose this sum is below $F$.
+
+For $n=2,3$ discard from the sum all tuples touching an atom of mass greater than $L=F^{7/8}$. The discarded atoms have total mass at most $F^{1/8}$. Normalize the remaining law to see that the retained mean is at least
+\[
+                  (1-F^{1/8})^{n+1} F\ge(1-\epsilon)F
+\]
+for large $t$. For $n\ge4$ retain all atoms and put $L=\sqrt F$. In both cases each retained weight is at most $L^{n+1}$.
+
+The probability that the retained score falls below $(1-2\epsilon)F$ is at most
+\[
+                       \exp(-c\epsilon^2 F/L^{n+1}).
+\]
+Indeed for a sum of independent variables in $[0,M]$ of mean $u$ the lower tail at $(1-\eta)u$ is at most $\exp(-\eta^2u/(2M))$. Apply the exponential moment bound from the chord of $e^{-s x}$ on $[0,1]$ after dividing by $M$, then take $s=-\log(1-\eta)$.
+
+\head{Counting.}
+The logarithm of the number of cases is $O(rK_0+r\log m)=O(n^3t F^{-1-1/32})$. For $n=2,3$ the exponent in the failure estimate is at least $c F^{-25/16}$. For $n\ge4$ it is $c F^{-(n-1)/2+1/16}$. These dominate the count's logarithm uniformly, since $-\log F$ grows at least linearly in $t$, and for $n\ge4$ the smallest exponent margin occurs at $n=4$ once $t$ is large, even allowing the factor $n^3$. Thus a table with all required scores exists.
+
+As on page~\pageref{ideal}, with $F'=(1-3\epsilon)F$, excess is at most $p-p^{n+1}F'\le1-F'$. Indeed $(n+1)F'\le1$ eventually in the present range. This proves Theorem~\ref{relative} here.
+
+\secpage{A learner when many examples can be wrong}\label{select}
+Suppose now that $n>F^{-3/4}$. Lemma~\ref{entropy} implies that $n$ grows at least exponentially in $t$. In particular the equivalent~\eqref{ratio} applies. A loss $o(F)$ in success is allowed.
+
+Fix a comparator $v$, and let $p$ be its probability of correctness. A test or training record is called good if its label is the restriction of $v$, and bad otherwise. We can suppose $p\ge1-F$, since otherwise the comparator's advantage is at most $1-F$. These words are for the analysis. The learner never sees which records are good.
+
+\head{The randomized learner.}
+Take a Poisson sample of mean $L=n-n^{2/3}$. If the count exceeds $n$, replace the procedure by any prediction. Its probability is $\exp(-\Omega(n^{1/3}))=o(F)$ by the exponential moment of the Poisson law and $n>F^{-3/4}$. For now analyze the procedure without this truncation.
+
+Select a largest submultiset of the observations consistent with a single word. In ties prefer the lexicographically largest vector of counts of accepted records in a fixed enumeration of the observation space. This rule compares finitely many alternatives and adding one occurrence of the same record to two alternatives preserves their ranking. Copy every name specified by the selected submultiset and complete the test uniformly on the other coordinates, or arbitrarily at $m=\infty$.
+
+\head{Fixing the bad records.}
+Conditional on their multiset of size $k$, the good records still have independent Poisson counts with total mean $Lp$. Write $\mu$ for their conditional input law. For every internally consistent submultiset $B$ of the bad records let $H_B$ be the set of good inputs whose assignments conflict with at least one member of $B$. Put $h_B=\mu(H_B)$. Among choices using exactly $B$ of the bad records, the best accepts all good records outside $H_B$ and no others. Let $\widehat B$ denote the bad part of the learner's choice.
+
+\secpage{The rejected region is small}\label{reject}
+The number of good records inside $H_{\widehat B}$ is at most $k$. Otherwise accepting all good records alone would be a strict improvement.
+
+For fixed $B$ this count has law $\Pois(Lp h_B)$. When $Lp h_B\ge 2k$ and $Lp h_B>0$, the probability of at most $k$ is at most $e^{-Lp h_B/8}$ by the negative exponential moment. There are at most $2^k$ submultisets. Thus, conditional on the bad observations,
+\[
+     \Pp\{Lp h_{\widehat B}\ge u\}\le\min(1,2^k e^{-u/8})
+                   \qquad(u\ge2k,\ u>0).
+\]
+Integration gives $\E[Lp h_{\widehat B}\mid\text{bad records}]\le C(k+1)$. Now $k$ has mean $L(1-p)$, so
+\[
+          \E h_{\widehat B}\le C'(F+1/n).
+\]
+In particular $h_{\widehat B}\le t^{-2}$ with probability tending to one uniformly in the regimes of the proof.
+
+\head{The remaining difficulty.}
+The selected bad records depend on the good training data. Merely bounding their number would not justify treating the retained good observations as a fresh sample. We need an inequality in the direction that helps prediction.
+
+\begin{lemma}\label{monotone}
+Condition on all bad records and, for a fixed choice $B$, all good counts inside $H_B$. The event that $\widehat B=B$ is increasing in the good counts outside $H_B$.
+\end{lemma}
+\begin{proof}
+Suppose the choice was $B$ and add an outside good record. The candidate for $B$ gains one. Every competitor based on another bad submultiset gains at most one. When both gain one they add the same record, preserving the comparison in the specified tie rule. The candidates remain indexed by the same internally consistent bad submultisets. This proves the assertion, including the case of repeated examples.
+\end{proof}
+
+\secpage{Success after the selection}\label{positive}
+Fix the bad records and a candidate $B$ as in Lemma~\ref{monotone}. Restrict to good tests outside $H_B$. Average $K$ on such a test using only the good training observations outside $H_B$, giving a function $J_B$ of the outside counts. If $h_B=1$ define the contribution to be zero.
+
+On the event $\widehat B=B$, the actual conditional success on these tests is at least $J_B$. In fact all the outside good records have been accepted. The records in $B$ may supply further correct names on the test and cannot supply any incorrect ones, by the definition of $H_B$.
+
+The function $J_B$ is increasing in the outside counts. By the product covariance inequality on page~\pageref{poisson} and Lemma~\ref{monotone},
+\[
+    \E[\one_{\{\widehat B=B\}} J_B\mid\text{bad, inside}]
+      \ge \Pp\{\widehat B=B\mid\text{bad, inside}\}
+              \E[J_B\mid\text{bad, inside}].
+\]
+The expectation on the right uses the \emph{original} outside Poisson law. Its total count $M$ has mean $Lp(1-h_B)$, and given $M$ the training inputs and test are independent from the same restricted law. Multiply by $p(1-h_B)$, integrate over inside counts and sum over $B$. The resulting lower bound for success is
+\[
+  \E\left[p(1-h_{\widehat B})\,\Psi\big(Lp(1-h_{\widehat B})\big)\right],
+ \qquad
+  \Psi(u)=\E_{M\sim\Pois(u)} F_{M,r,m}.
+\]
+
+With probability $1-o(1)$ the argument of $\Psi$ is at least $n(1-2/t^2)$ for large $t$. At such a mean the Poisson count reaches $n(1-3/t^2)$ with probability $1-o(1)$, by the variance bound and exponential growth of $n$ in $t$. Monotonicity and page~\pageref{windows} give success at least $(1-o(1))F$. Truncation costs $o(F)$ as shown on page~\pageref{select}.
+
+\secpage{Removing the private randomness}\label{round}
+Here $n>F^{-3/4}$, and $1/n^2=o(F)$. Mix the learner just constructed with weight $\sqrt F$ on the rule that copies a uniformly selected observation at its own input, answering arbitrarily elsewhere. Average the mixture over the order of the sample. This defines a probability kernel given its multiset and the test input. Under any law the unconditional score of the new rule is at least $1-\sqrt F$ times the previous score.
+
+If the multiset has $J$ distinct orders, the actual order supplies a uniform index among them. For $J\ge\binom n2$ round the probability kernel to $J$ equally likely choices. Give each possible answer at least the floor of $J$ times its probability, assigning any leftover indices arbitrarily in a fixed enumeration. This costs at most $1/J$ on any particular test record. When $J<\binom n2$, copy the most frequent record at its input, with arbitrary answers elsewhere.
+
+\head{No large atom.}
+If the largest record probability is at most $1/2$, the probability of $J<\binom n2$ is exponentially small. Indeed this requires some record to occur at least $n-1$ times for $n\ge4$. Among multiplicities bounded by $n-2$, the largest product of factorials is $(n-2)!2!$, by shifting occurrences to a larger part. A union bound for at least $n-1$ equal records gives $n\sum_z P(z)^{n-1}\le n\,2^{2-n}$. Thus the whole loss from rounding is $o(F)$.
+
+\head{A large atom.}
+If some $z$ has mass above $1/2$, with probability tending to one uniformly it occurs at least $n/4$ times. For small $J$ it is then the record copied. For large $J$ the rounded mixture predicts its label at its input with probability at least $\sqrt F/4-1/\binom n2$, conditional on the multiset. The resulting success is at least a constant times $\sqrt F$, which suffices.
+
+This deterministic learner therefore bounds the advantage of every comparator by $1-(1-o(1))F$. Together with pages~\pageref{ideal} and~\pageref{net} this proves Theorem~\ref{relative}, and hence Theorem~\ref{main}.
+
+\secpage{One observation}\label{one}
+For $n=1$, put $\rho=(1+\sqrt a)/2$.
+
+\begin{theorem}\label{onecase}
+For each fixed finite $m\ge2$,
+\[
+           c\,\rho^r/r\le 1-E_{1,r,m}\le F_{1,r,m}
+                                  \le C_m\rho^r
+\]
+for all sufficiently large $r$, where $c>0$ is absolute. Thus
+\[
+                   \lim_{r\to\infty}(1-E_{1,r,m})^{1/r}
+                      =\frac{1+1/\sqrt m}{2}.
+\]
+For countably many names, $1-E_{1,r,\infty}=1/\binom r{\fl{r/2}}$ at $r\ge2$ by~\cite{powers}.
+\end{theorem}
+
+\head{A symmetric kernel.}
+For finite $m$ and any $\mu$ the mean of $a^{|T\setminus S|}$ is at least the mean of $a^{|S\triangle T|/2}$ by the arithmetic-geometric mean inequality. The latter kernel is the $r$-fold tensor power of the two by two matrix with diagonal entries one and off-diagonal entries $\sqrt a$. The matrix is positive semidefinite and has constant row sum. Subtract the uniform vector from $\mu$ in its quadratic form to see that the uniform vector minimizes the form, with value $\rho^r$.
+
+On a single level the two kernels have equal means. Put $k=\fl{r/2}$ and use the uniform law on this level. Normalize the symmetric kernel by its row sum $(1+\sqrt a)^r$. It now flips each bit independently with probability $u=\sqrt a/(1+\sqrt a)$. The ratio of the level score to $\rho^r$ is
+\[
+   \frac{\Pp\{\text{after the flips the weight is }k
+                \mid \text{initial weight }k\}}
+        {\Pp\{\Bin(r,1/2)=k\}} .
+\]
+The numerator is at most the largest atom of $\Bin(r-k,u)$ by conditioning on the flips of the other bits. The elementary binomial mode estimate from Stirling's formula bounds the ratio by $C_m$.
+
+\secpage{A deterministic lower bound with one observation}\label{onedet}
+Let $m$ be finite, $n=1$ and $h=c\rho^r/r$ for a sufficiently small absolute $c>0$. Use the independent table of completions of page~\pageref{table}, first with laws empirical on $K_0=\ce{4/h}$ draws. The diagonal contributes $\sum_S\mu(S)^2$. If this is at least $h$ there is nothing to prove for the law.
+
+Otherwise discard terms in which either set has mass greater than $4h$. These atoms have total mass at most $1/4$. The retained mean for each word is at least $9\rho^r/16$ by the symmetric kernel inequality applied to the normalized remaining law. The retained weights are at most $16h^2$. The lower-tail bound of page~\pageref{net} thus bounds the failure probability for score $h$ by
+\[
+                           \exp(-c_0\rho^r/h^2)
+\]
+for an absolute $c_0>0$ and all large $r$.
+
+There are at most $2^{rK_0}m^r$ cases. Since $\rho^r/h^2=r/(ch)$, a sufficiently small $c$ beats their logarithm in the union bound, for all large $r$ at each fixed $m$. The collision argument on page~\pageref{table} loses at most $1/K_0\le h/4$, so there is a deterministic table of score at least $3h/4$ for all laws and words. Applying the all-correct event argument on page~\pageref{ideal} proves the assertion, with a change of the constant.
+
+\head{The possible factor of $r$.}
+The benchmark $F_{1,r,m}$ itself is within constant factors of $\rho^r$ for fixed finite $m$. For large $r$ it is the exact distance from one in the randomized agnostic problem. The table argument for deterministic rules leaves a polynomial gap in this particular case. With $n\ge2$ the larger number of independently chosen entries of the table is enough to preserve relative accuracy.
+
+\secpage{A variational formula at fixed sample size}\label{block}
+Fix $n\ge1$ and $2\le m\le\infty$. On a block of $s$ coordinates choose any probability vector $B$ on the subsets. For $x$ of positive mass define
+\[
+  H_B(x)=\sum_{y_1,\dots,y_n}K(x,y_1,\dots,y_n)\prod_{i=1}^n B(y_i),
+    \qquad
+  \Phi_s(B)=\sum_{x:B(x)>0}B(x)H_B(x)^{-1/n}.
+\]
+Each $H_B(x)\ge B(x)>0$ on this support.
+
+\begin{theorem}\label{capacity}
+The following limit exists and satisfies
+\[
+ \boxed{\quad\alpha_{n,m}:=\lim_{r\to\infty}(1-E_{n,r,m})^{1/r}
+    =\lim_{r\to\infty}F_{n,r,m}^{\,1/r}
+    =\inf_{s\ge1,\,B}\Phi_s(B)^{-n/s}.\quad}
+\]
+\end{theorem}
+\begin{proof}
+The product of two input laws on disjoint blocks makes the expectations of $K$ multiply. Consequently $F_{n,r+s,m}\le F_{n,r,m} F_{n,s,m}$. Dividing into equal blocks with a remainder shows that the limit of the roots of $F$ is their infimum. Theorems~\ref{relative} and~\ref{onecase} give the first equality, also using $F\ge2^{-r}$ at $n=1,m=\infty$ and the middle level upper bound there.
+
+By Jensen,
+\[
+               \sum_x B(x)H_B(x)\ge\Phi_s(B)^{-n}.
+\]
+Thus the limit is at least the displayed infimum. The converse uses an input law with prescribed block counts, constructed next.
+\end{proof}
+
+\secpage{Making the block counts typical}\label{types}
+\begin{proof}[Proof of the converse in Theorem~\ref{capacity}]
+Fix $s,B$. Define a new law on its support by
+\[
+             P(x)= B(x)H_B(x)^{-1/n}/\Phi_s(B).
+\]
+Choose integer counts $kP_k(x)$ summing to $k$ so that $P_k\to P$, with the same support for large $k$. On $ks$ coordinates take each row to be a uniformly chosen sequence of $k$ blocks with these counts. This equals $k$ independent $B$-draws conditioned on the counts.
+
+Let $u_k$ be the probability of the conditioning event for one row. Fix any test sequence of the specified counts. Removing the count constraints in the numerator of the conditional expectation for the training rows gives
+\[
+              F_{n,ks,m}\le u_k^{-n}
+                         \prod_x H_B(x)^{kP_k(x)}.
+\]
+Indeed before conditioning the training blocks are independent. By the multinomial formula and Stirling's estimate,
+\[
+              -k^{-1}\log u_k\longrightarrow
+                 \sum_x P(x)\log\frac{P(x)}{B(x)}.
+\]
+Thus the limit of $k^{-1}\log F_{n,ks,m}$ is at most
+\[
+   \sum_x P(x)\left(n\log\frac{P(x)}{B(x)}
+                    +\log H_B(x)\right)
+               =-n\log\Phi_s(B).
+\]
+Taking $ks$-th roots proves the required upper bound, since $s,B$ were arbitrary.
+\end{proof}
+
+This converts a nonuniform distribution on blocks into a law whose support consists of sequences with the same empirical distribution. It provides explicit upper bounds on the base from every finite $B$. Finding an optimizer over block lengths is a separate issue.
+
+\secpage{What a single coordinate gives}\label{scalar}
+For $s=1$, put $B(0)=q$, $B(1)=1-q$. Then $H_B(0)=1$ and $H_B(1)=1-bq^n$. Theorem~\ref{capacity} shows
+\[
+ \alpha_{n,m}\le\beta_{n,m}:=
+ \left(\sup_{0<q<1}\left[q+\frac{1-q}{(1-bq^n)^{1/n}}\right]\right)^{-n}.
+\]
+For $n=1$ the supremum is $2/(1+\sqrt a)$, including a limiting value at $a=0$. This recovers the exact base from Theorem~\ref{onecase}.
+
+\head{Bounds for $n=2$.}
+For example, the following are rigorous one-sided estimates, using respectively the elementary lower bounds of page~\pageref{coarse} and the indicated rational $q$.
+\[
+ \begin{array}{c|c|c}
+   m & \text{lower bound on }\alpha_{2,m} &
+                 \text{upper bound on }\alpha_{2,m}\\ \hline
+   2 & 2^{-4/27} & \big(5/7+(2/7)\sqrt{98/73}\big)^{-2} \\
+   \infty & 2^{-1/2} & \big(5/6+1/\sqrt{11}\big)^{-2}
+ \end{array}
+\]
+
+\head{An unresolved inequality.}
+For $n\ge2$ an attractive sufficient condition for $\alpha_{n,m}=\beta_{n,m}$, also necessary by Theorem~\ref{capacity}, is
+\[
+                       \Phi_s(B)\le\beta_{n,m}^{-s/n}
+                       \quad\text{for all }s,B .
+\]
+The conditional probability of a bit given the other bits of a training row can depend on that entire row. Factoring $K$ across bits does not by itself separate those conditional probabilities. We leave the inequality open. Neither the large-sample equivalent nor the comparison to $F$ uses it.
+
+\secpage{Checks and provenance}\label{checks}
+\head{What is established.}
+For the partial-assignment experiment of Question 3 the reduction to $F$ holds uniformly for $n\ge2$ and $r/n\to\infty$. Its proof needs the sharp evaluation of $F$ only in a range where $n$ is at least exponential in $r/n$. A much wider range is covered by the Poisson estimate. The fixed-$n$ formula uses all finite block lengths. The one-sample exponential rate is explicit.
+
+\head{Independent finite calculations.}
+The script \texttt{search/agnostic\_saturation.py} compares direct summation, the law of the union and the level bound. It checks the behavior of the consistency rule when a compatible record is added and the small-block conditioning bound with rational arithmetic. It also checks the probability estimate behind the count bias. These are tests of the formulas and examples. The asymptotic statements have written proofs.
+
+\head{Related questions.}
+For $m=\infty$ the benchmark $F$ asks for the probability that a random set is contained in the union of $n$ others drawn independently from the same law. In the literature on almost disjunctive codes~\cite{almost}, one measures whether a union covers additional members of a prescribed family. Here there is one independent test draw, repetitions are allowed, and a learner has to handle arbitrary erroneous assignments.
+
+\begingroup\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, PMLR 247. Question 3.
+\bibitem{powers} Companion paper. \emph{Agnostic learning curves under powers}.
+December 2026. File \texttt{agnostic\_powers.pdf}, pp.~14--17.
+\bibitem{almost} A.~G.~Dyachkov, I.~V.~Vorobyev, N.~A.~Polyanskii and V.~Yu.~Shchukin.
+\href{https://arxiv.org/abs/1407.2482}{Almost Disjunctive List-Decoding Codes}. 2014.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,658 @@
+[
+  {
+    "instance": "support-TBBQ-239",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "UNSAT",
+    "variables": 408,
+    "clauses": 2585
+  },
+  {
+    "instance": "support-TBBQ-255",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "UNKNOWN",
+    "variables": 860,
+    "clauses": 5264
+  },
+  {
+    "instance": "support-TBBQ-511",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "SAT",
+    "variables": 1488,
+    "clauses": 8363
+  },
+  {
+    "instance": "support-TTBB-239",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "UNSAT",
+    "variables": 330,
+    "clauses": 1864
+  },
+  {
+    "instance": "support-TTBB-255",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "UNKNOWN",
+    "variables": 697,
+    "clauses": 3783
+  },
+  {
+    "instance": "support-TTBB-511",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "SAT",
+    "variables": 1212,
+    "clauses": 5962
+  },
+  {
+    "instance": "support-TTBQ-239",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "UNSAT",
+    "variables": 534,
+    "clauses": 4035
+  },
+  {
+    "instance": "support-TTBQ-255",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "UNKNOWN",
+    "variables": 1121,
+    "clauses": 8222
+  },
+  {
+    "instance": "support-TTBQ-511",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "SAT",
+    "variables": 1920,
+    "clauses": 13065
+  },
+  {
+    "instance": "support-TTTB-239",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "UNSAT",
+    "variables": 432,
+    "clauses": 2903
+  },
+  {
+    "instance": "support-TTTB-255",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "UNKNOWN",
+    "variables": 909,
+    "clauses": 5894
+  },
+  {
+    "instance": "support-TTTB-511",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "SAT",
+    "variables": 1566,
+    "clauses": 9281
+  },
+  {
+    "instance": "support-TTTQ-239",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "UNSAT",
+    "variables": 702,
+    "clauses": 6226
+  },
+  {
+    "instance": "support-TTTQ-255",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "SAT",
+    "variables": 1467,
+    "clauses": 12673
+  },
+  {
+    "instance": "support-TTTQ-511",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "SAT",
+    "variables": 2484,
+    "clauses": 20056
+  },
+  {
+    "instance": "support-TTTT-239",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "UNSAT",
+    "variables": 567,
+    "clauses": 4497
+  },
+  {
+    "instance": "support-TTTT-255",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "SAT",
+    "variables": 1188,
+    "clauses": 9126
+  },
+  {
+    "instance": "support-TTTT-511",
+    "method": "two-cycle necessary conditions",
+    "solver_limit": 22,
+    "status": "SAT",
+    "variables": 2025,
+    "clauses": 14331
+  },
+  {
+    "instance": "dense-TBBQ-255",
+    "method": "product and prism constraints",
+    "solver_limit": 50,
+    "status": "UNSAT",
+    "variables": 1716,
+    "clauses": 17367
+  },
+  {
+    "instance": "dense-TBBQ-511",
+    "method": "product and prism constraints",
+    "solver_limit": 50,
+    "status": "UNKNOWN",
+    "variables": 2388,
+    "clauses": 29834
+  },
+  {
+    "instance": "dense-TTBB-255",
+    "method": "product and prism constraints",
+    "solver_limit": 50,
+    "status": "UNSAT",
+    "variables": 1389,
+    "clauses": 9790
+  },
+  {
+    "instance": "dense-TTBB-511",
+    "method": "product and prism constraints",
+    "solver_limit": 50,
+    "status": "UNKNOWN",
+    "variables": 1941,
+    "clauses": 15517
+  },
+  {
+    "instance": "dense-TTBQ-255",
+    "method": "product and prism constraints",
+    "solver_limit": 50,
+    "status": "UNKNOWN",
+    "variables": 2229,
+    "clauses": 44867
+  },
+  {
+    "instance": "dense-TTBQ-511",
+    "method": "product and prism constraints",
+    "solver_limit": 50,
+    "status": "UNKNOWN",
+    "variables": 3081,
+    "clauses": 67158
+  },
+  {
+    "instance": "dense-TTTB-255",
+    "method": "product and prism constraints",
+    "solver_limit": 50,
+    "status": "UNSAT",
+    "variables": 1809,
+    "clauses": 21089
+  },
+  {
+    "instance": "dense-TTTB-511",
+    "method": "product and prism constraints",
+    "solver_limit": 50,
+    "status": "UNKNOWN",
+    "variables": 2511,
+    "clauses": 32018
+  },
+  {
+    "instance": "dense-TTTQ-255",
+    "method": "product and prism constraints",
+    "solver_limit": 50,
+    "status": "UNKNOWN",
+    "variables": 2889,
+    "clauses": 101134
+  },
+  {
+    "instance": "dense-TTTQ-511",
+    "method": "product and prism constraints",
+    "solver_limit": 50,
+    "status": "SAT",
+    "variables": 3969,
+    "clauses": 135841
+  },
+  {
+    "instance": "dense-TTTT-255",
+    "method": "product and prism constraints",
+    "solver_limit": 50,
+    "status": "UNSAT",
+    "variables": 2349,
+    "clauses": 45603
+  },
+  {
+    "instance": "dense-TTTT-511",
+    "method": "product and prism constraints",
+    "solver_limit": 50,
+    "status": "SAT",
+    "variables": 3240,
+    "clauses": 64065
+  },
+  {
+    "instance": "sym-TBBQ-511",
+    "method": "symmetry",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 32700,
+    "clauses": 120770
+  },
+  {
+    "instance": "sym-TTBB-511",
+    "method": "symmetry",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 24135,
+    "clauses": 82099
+  },
+  {
+    "instance": "sym-TTBQ-255",
+    "method": "symmetry",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 7125,
+    "clauses": 59555
+  },
+  {
+    "instance": "sym-TTBQ-511",
+    "method": "symmetry",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 48441,
+    "clauses": 203238
+  },
+  {
+    "instance": "sym-TTTB-511",
+    "method": "symmetry",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 36045,
+    "clauses": 132620
+  },
+  {
+    "instance": "sym-TTTQ-255",
+    "method": "symmetry",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 10881,
+    "clauses": 125110
+  },
+  {
+    "instance": "sym-TTTQ-511",
+    "method": "symmetry",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 72981,
+    "clauses": 342877
+  },
+  {
+    "instance": "sym-TTTT-255",
+    "method": "symmetry",
+    "solver_limit": 60,
+    "status": "UNSAT",
+    "variables": 8181,
+    "clauses": 63099
+  },
+  {
+    "instance": "sym-TTTT-511",
+    "method": "symmetry",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 54756,
+    "clauses": 218613
+  },
+  {
+    "instance": "peel-TBBQ-511",
+    "method": "four rounds of peeling",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 19872,
+    "clauses": 96602
+  },
+  {
+    "instance": "peel-TTBB-511",
+    "method": "four rounds of peeling",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 16041,
+    "clauses": 67174
+  },
+  {
+    "instance": "peel-TTBQ-255",
+    "method": "four rounds of peeling",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 25521,
+    "clauses": 132355
+  },
+  {
+    "instance": "peel-TTBQ-511",
+    "method": "four rounds of peeling",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 28413,
+    "clauses": 161583
+  },
+  {
+    "instance": "peel-TTTB-511",
+    "method": "four rounds of peeling",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 23091,
+    "clauses": 105923
+  },
+  {
+    "instance": "peel-TTTQ-255",
+    "method": "four rounds of peeling",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 36069,
+    "clauses": 223216
+  },
+  {
+    "instance": "peel-TTTQ-511",
+    "method": "four rounds of peeling",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 39669,
+    "clauses": 266446
+  },
+  {
+    "instance": "peel-TTTT-511",
+    "method": "four rounds of peeling",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 32460,
+    "clauses": 167400
+  },
+  {
+    "instance": "rank-TBBQ-511",
+    "method": "slice-rank bounds",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 28798,
+    "clauses": 120130
+  },
+  {
+    "instance": "rank-TTBB-511",
+    "method": "slice-rank bounds",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 22959,
+    "clauses": 82640
+  },
+  {
+    "instance": "rank-TTBQ-255",
+    "method": "slice-rank bounds",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 8120,
+    "clauses": 66054
+  },
+  {
+    "instance": "rank-TTBQ-511",
+    "method": "slice-rank bounds",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 36593,
+    "clauses": 187856
+  },
+  {
+    "instance": "rank-TTTB-511",
+    "method": "slice-rank bounds",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 29522,
+    "clauses": 123503
+  },
+  {
+    "instance": "rank-TTTQ-255",
+    "method": "slice-rank bounds",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 10558,
+    "clauses": 130946
+  },
+  {
+    "instance": "rank-TTTQ-511",
+    "method": "slice-rank bounds",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 45688,
+    "clauses": 294033
+  },
+  {
+    "instance": "rank-TTTT-511",
+    "method": "slice-rank bounds",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 37297,
+    "clauses": 185989
+  },
+  {
+    "instance": "quad-TBBQ-exceptional",
+    "method": "quaternary slice cases",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 6996,
+    "clauses": 128703
+  },
+  {
+    "instance": "quad-TBBQ-ordinary",
+    "method": "quaternary slice cases",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 6996,
+    "clauses": 131306
+  },
+  {
+    "instance": "quad-TTBQ-exceptional",
+    "method": "quaternary slice cases",
+    "solver_limit": 60,
+    "status": "UNSAT",
+    "variables": 10622,
+    "clauses": 216936
+  },
+  {
+    "instance": "quad-TTTQ-exceptional",
+    "method": "quaternary slice cases",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 16153,
+    "clauses": 362451
+  },
+  {
+    "instance": "final-TTBB-54",
+    "method": "connected-even and pivot budgets",
+    "solver_limit": 90,
+    "status": "UNKNOWN",
+    "variables": 6373,
+    "clauses": 98636
+  },
+  {
+    "instance": "final-TTTB-30",
+    "method": "connected-even and pivot budgets",
+    "solver_limit": 90,
+    "status": "UNKNOWN",
+    "variables": 10856,
+    "clauses": 79285
+  },
+  {
+    "instance": "final-TTTT-28",
+    "method": "connected-even and pivot budgets",
+    "solver_limit": 90,
+    "status": "UNKNOWN",
+    "variables": 18076,
+    "clauses": 156388
+  },
+  {
+    "instance": "lift-1-False",
+    "method": "TTBB exact, capped or template",
+    "solver_limit": 90,
+    "status": "UNSAT",
+    "variables": 7692,
+    "clauses": 31234
+  },
+  {
+    "instance": "lift-1-True",
+    "method": "TTBB exact, capped or template",
+    "solver_limit": 90,
+    "status": "UNSAT",
+    "variables": 7692,
+    "clauses": 31315
+  },
+  {
+    "instance": "lift-2-False",
+    "method": "TTBB exact, capped or template",
+    "solver_limit": 60,
+    "status": "UNSAT",
+    "variables": 7740,
+    "clauses": 31360
+  },
+  {
+    "instance": "lift-2-True",
+    "method": "TTBB exact, capped or template",
+    "solver_limit": 90,
+    "status": "UNSAT",
+    "variables": 7740,
+    "clauses": 31441
+  },
+  {
+    "instance": "lift-3-False",
+    "method": "TTBB exact, capped or template",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 7771,
+    "clauses": 31468
+  },
+  {
+    "instance": "lift-3-True",
+    "method": "TTBB exact, capped or template",
+    "solver_limit": 90,
+    "status": "UNSAT",
+    "variables": 7771,
+    "clauses": 31549
+  },
+  {
+    "instance": "lift-9-False",
+    "method": "TTBB exact, capped or template",
+    "solver_limit": 90,
+    "status": "UNSAT",
+    "variables": 7878,
+    "clauses": 32016
+  },
+  {
+    "instance": "lift-9-True",
+    "method": "TTBB exact, capped or template",
+    "solver_limit": 90,
+    "status": "UNSAT",
+    "variables": 7878,
+    "clauses": 32097
+  },
+  {
+    "instance": "exact-TTTB",
+    "method": "exact all-ternary projections",
+    "solver_limit": 180,
+    "status": "UNKNOWN",
+    "variables": 35058,
+    "clauses": 126805
+  },
+  {
+    "instance": "exact-TTTT",
+    "method": "exact all-ternary projections",
+    "solver_limit": 180,
+    "status": "UNKNOWN",
+    "variables": 120527,
+    "clauses": 509812
+  },
+  {
+    "instance": "density-TTTB",
+    "method": "exact plus density bound",
+    "solver_limit": 120,
+    "status": "UNKNOWN",
+    "variables": 41397,
+    "clauses": 172688
+  },
+  {
+    "instance": "density-TTTT",
+    "method": "exact plus density bound",
+    "solver_limit": 120,
+    "status": "UNKNOWN",
+    "variables": 129213,
+    "clauses": 578758
+  },
+  {
+    "instance": "anchor-0",
+    "method": "exact TTTB, normalized case",
+    "solver_limit": 50,
+    "status": "UNKNOWN",
+    "variables": 35058,
+    "clauses": 126815
+  },
+  {
+    "instance": "anchor-1",
+    "method": "exact TTTB, normalized case",
+    "solver_limit": 50,
+    "status": "UNKNOWN",
+    "variables": 35058,
+    "clauses": 126815
+  },
+  {
+    "instance": "anchor-2",
+    "method": "exact TTTB, normalized case",
+    "solver_limit": 50,
+    "status": "UNKNOWN",
+    "variables": 35058,
+    "clauses": 126815
+  },
+  {
+    "instance": "anchor-3",
+    "method": "exact TTTB, normalized case",
+    "solver_limit": 50,
+    "status": "UNKNOWN",
+    "variables": 35058,
+    "clauses": 126816
+  },
+  {
+    "instance": "anchor-4",
+    "method": "exact TTTB, normalized case",
+    "solver_limit": 50,
+    "status": "UNKNOWN",
+    "variables": 35058,
+    "clauses": 126816
+  },
+  {
+    "instance": "anchor-5",
+    "method": "exact TTTB, normalized case",
+    "solver_limit": 50,
+    "status": "UNKNOWN",
+    "variables": 35058,
+    "clauses": 126816
+  },
+  {
+    "instance": "line-TTTB",
+    "method": "exact plus ternary-line caps",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 41757,
+    "clauses": 247522
+  },
+  {
+    "instance": "line-TTTT",
+    "method": "exact plus ternary-line caps",
+    "solver_limit": 60,
+    "status": "UNKNOWN",
+    "variables": 134163,
+    "clauses": 755380
+  }
+]

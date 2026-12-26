@@ -1,0 +1,16 @@
+\secpage{The joint lines}\label{newjoint}
+\begin{proof}[Proof of Theorem~\ref{mtop}]
+Align each block across the participants. In a block with $u$ participants keep the joint rows in which $u$ or $u-1$ tags are used, with distinct owners and distinct tag positions. The occupied slots must be distinct as well. This selection is nonempty since we can use all singletons. On the ordinary factors this uses the simultaneous choice of edges at roots from~\cite{many}.
+
+An ordinary private color gives at least $2P$ values, since the color can move at fixed edges. Consider a slot. If occupied, its owner can use all neighbors of the current tag. At higher rank $k$ this means at least $2k-1$ choices. A core value gives a singleton with unchanged tag. At ordinary rank there are two endpoints, with the root again giving a singleton. If the slot is empty, at most $u-2$ slots are occupied, so some participant has a singleton and can provide the same alternatives. All other factors can vary their unused labels at this slot. The resulting line has size at least $(2-1/h)P$.
+
+For a tag with an occupied slot, the owner has $2k$ choices at the fixed noncore endpoint at higher rank, or at least two by the ordinary edge property. An unused tag can instead receive a singleton from the unique blank participant. A singleton tag can be erased if all tags are in use. Otherwise it can be transferred to the blank participant. In each of these three cases the old and new patterns are disjoint and each has at least $P$ choices of labels at that position. In an ordinary blank block the hidden edge can be changed to one meeting the root without changing any other entry. Thus all tag lines have size at least $2P$.
+
+There are $c+\sum_i(2u_i-1)=c+2\sum_jb_j-\max_j b_j$ positions, where $u_i$ is the number of participants in block $i$. This proves the claimed lower bound.
+
+If only $j_*$ has higher rank, fix a sparse row in each ordinary marginal in turn as in~\eqref{wang}, discarding at most $2a_j-1$ positions per positive dimension and zero at dimension zero. The surviving lines retain at least $s$ values in the last factor. Their number is at most $a_{j_*}$. This gives the matching upper bound when $b_{j_*}$ is largest.
+\end{proof}
+
+\head{A large example.}
+The script \texttt{search/rank\_transfer.py} checks three copies at $k=3$ and $a=1$. The 46,834,832,448 selected rows have minimum tag line size 54 and minimum slot line size 45. It groups the rows by tag and slot occupations and sums products of the exact marginal completion counts.
+

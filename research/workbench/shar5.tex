@@ -1,0 +1,33 @@
+\secpage{Verification and scope}\label{checks}
+The checker uses Python 3.10 or later, the standard library and two local files. Run it from the project directory with assertions enabled.
+\begin{verbatim}
+python search/shared_color.py
+python search/shared_color.py --test
+\end{verbatim}
+
+\head{First construction.}
+The checker builds the colored cells, applies the graph tests, expands all rows of $H_L$ and checks every relevant projection by deletion. At $L=1$ the optional test checks the first simultaneous deletion on all $1{,}616^2=2{,}611{,}456$ joint rows. For $1\le L\le20$ it compares the formula on page~\pageref{depth} with both direct deletion of the path rows and the grid recurrence. It also checks the effect of deleting each row of each copy of $R$ at $L=1$.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$L$ & Colored cells & Rows & Five moves & Rounds\\
+\midrule
+1 &101&1,616&256&3\\
+5 &165&2,640&1,280&11\\
+31&581&9,296&7,936&63\\
+111&1,861&29,776&28,416&223\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Second construction.}
+For $k=2$ there are 22,768 colored cells on $66^2$ pairs of edges. This gives 364,288 rows and $33{,}176{,}436{,}736$ joint rows with opposite slot choices. The joint count is computed as $4(4\cdot22{,}768)^2$ by the product argument. The checker works on the much smaller graph and marginal tables. The large joint set is not enumerated.
+
+\head{What is missing.}
+For dimension three on both sides one needs the color choices and both dimension tests simultaneously. The first construction keeps the dimension and confines all private failures to a fixed number of cells. It shows why checking a bounded number of deletion rounds cannot establish a full pseudocube. The second gains unlimited color choices while failing the test on $W$.
+
+\head{Background.}
+See \href{https://proceedings.mlr.press/v247/hanneke24c.html}{Hanneke et al., COLT 2024, Question 6} and \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{Wang, Theorems 6.1 and 6.2}. Both families use the two-switch criterion of \texttt{switch\_graphs.pdf}.
+\end{document}
+

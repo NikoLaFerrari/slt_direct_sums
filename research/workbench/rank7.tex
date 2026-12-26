@@ -1,0 +1,28 @@
+\secpage{The minimum and the interval through the sum}\label{low}
+Assume $s>k\ell$ and at least one of $k,\ell$ is greater than one. The minimum product dimension is
+\[
+  \begin{cases}
+      b,&k=1,\ q=\ell,\\
+      a,&\ell=1,\ q=k,\\
+      \min(a,b),&q>\max(k,\ell),\ s\le(k+1)(\ell+1),\\
+      0,&s>(k+1)(\ell+1).
+  \end{cases}
+\]
+Every integer from this minimum through $a+b$ is attainable. If either marginal dimension vanishes then $a+b$ is also the maximum. Indeed a dimension-zero factor at rank $k$ uses at most $k$ labels per input. The projection to the other factor then retains at least $\lceil s/k\rceil\ge\ell+1$ labels on each line. The argument for the other side is identical.
+
+\begin{proof}
+The first two lower bounds follow by keeping the other side fixed. For the third, align two marginal witnesses on $\min(a,b)$ positions. All pairs of their rows give at least $(k+1)(\ell+1)$ values on every line.
+
+For the constructions take independent inputs and one constant on each side. Of $a$ inputs on the first side give $u$ of them $s$ labels and the rest $k+1$. Of $b$ inputs on the second side give $v$ of them $s$ labels and the rest $\ell+1$. Count any input already having $s$ labels among the first groups. In particular take $v=b$ if $q=\ell$ and $u=a$ if $q=k$.
+
+The attainable dimension for these classes is exactly
+\[
+ u+v+
+ \begin{cases}
+    \min(a-u,b-v),&s\le(k+1)(\ell+1),\\
+    0,&s>(k+1)(\ell+1).
+ \end{cases}
+\]
+Use the inputs with $s$ labels against constants, and match the others if their product suffices. Conversely assign any position where an $s$-valued input changes to such an input. It occurs just once, so at most $u+v$ positions are assigned. Every remaining line needs a changing input on each side, since each remaining individual alphabet has fewer than $s$ labels. Both must occur just once and their alphabet product must reach $s$. This proves equality. Increasing $u$ and $v$ one at a time until all inputs have $s$ labels visits every intervening integer.
+\end{proof}
+

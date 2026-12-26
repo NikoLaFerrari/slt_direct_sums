@@ -1,0 +1,17 @@
+\secpage{Constructing the graphs for three corners}\label{constructgraph}
+We now prove Theorem~\ref{corners}. A second, finite proof appears in \texttt{three\_corners.pdf}. Both arguments are independent of the compression model. Throughout, graphs are finite, simple and undirected unless a limit is specified. The independence ratio is the maximum size of an independent set divided by the number of vertices.
+
+\begin{proposition}\label{ratio}
+For every $0<\delta<1/4$ there are graphs $A,H$ each of independence ratio less than $\delta$, and a four-coloring of $V(A)\times V(H)$ without a monochromatic product of two edges.
+\end{proposition}
+
+\begin{proof}[Deduction of Theorem~\ref{corners}]
+Choose $2p\delta<1$. If a $p$-coloring has no monochromatic three corners, then every cell has no same-color neighbor in its column or has no same-color neighbor in its row. Within one color the cells of the first kind occupy less than a $\delta$ fraction of each column by independence in $A$. The second kind have the analogous bound in every row by $H$. Summing over the colors leaves fewer cells than the whole grid, a contradiction.
+\end{proof}
+
+\head{Strategy for Proposition~\ref{ratio}.}
+First choose a graph $H$ with a finite family of bit assignments such that each edge rarely has equal endpoint bits. Each vertex of $A$ will give two bits per vertex of $H$, one from this family and one from an arbitrary bit string. We put an edge in $A$ whenever the two resulting rows do not give a four-corner coincidence on any edge of $H$.
+
+If a large independent set exists in $A$, it gives dense families of bit strings. Between two such families, every two strings must agree on both endpoints of some edge in a specified subgraph. We resample a random independent set of coordinates. This turns the agreement condition into many zeros of a function on the cube.
+
+The key is to retain these zeros in a limit of large graphs. The coordinates with substantial influence can be ordered first. The remaining coordinates can contribute random variation, but the resampling gives sufficient Fourier decay to show they cannot create a new atom at zero. In the limit only a forest remains on the ordered coordinates. Orienting that forest lets an entropy estimate rule out the required mass of zeros.

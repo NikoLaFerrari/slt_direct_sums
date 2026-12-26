@@ -1,0 +1,111 @@
+{\color{navy}\LARGE\bfseries Private inputs and parallel paths\par}
+\vspace{2mm}
+For two classes of ordinary DS dimension three, an eight-input product witness would settle the first case left open by Wang's bounds. A natural construction uses four shared inputs and two private inputs on each side. We prove that the private labels must be connected in a more complicated way than three paths with common endpoints. No bound on path length or alphabet size is needed.
+
+\head{Definitions.}
+A row of a finite table has a \emph{move} at an input if another row differs there alone. A finite nonempty set with all moves everywhere is a \emph{pseudocube}. The ordinary Daniely--Shalev-Shwartz dimension $\DS$ is the largest number of inputs on which the projection contains a pseudocube. A line fixes all inputs but one.
+
+\begin{theorem}\label{main}
+Let $H$ have dimension at most three on inputs $p,q$ and a finite list $X$. Suppose each row has at least five moves, including $p,q$. Draw a bipartite graph on the labels at $p,q$, with one edge for each occurring pair. Omit isolated vertices. Every connected component has cycle rank at least three. In a connected graph this rank is the number of edges minus the number of vertices plus one.
+\end{theorem}
+
+A component consisting of three internally disjoint paths joining the same two vertices has cycle rank two, regardless of how the paths wind through the two label sets. This is the essential case in the proof.
+
+\head{Method.}
+The paths give tables on $X$. Each of these tables is covered by two tables of dimension at most one. Pages~\pageref{cover}--\pageref{algebra} show that a cover of this kind forces the linear relations against all functions of at most two inputs to have a basis with disjoint supports. The required moves would need more independent relations than this allows.
+
+\head{Scope.}
+The two moves required everywhere are automatic for private inputs opposite constants in a product witness. They need not be present at arbitrary shared inputs. The general maximum remains seven or eight.
+
+\secpage{Reducing to a graph of three paths}\label{reduce}
+At a pair $(u,v)$ of inputs, a product predicts $(f(u),g(v))$. In a joint pseudocube on eight inputs, every participating first marginal row has at least five moves if the opposite class has dimension at most three. Otherwise fix this whole row. At each of its four or more inactive inputs, a joint move can only change the second row. Projection onto these inputs would give a pseudocube in the second class.
+
+In the proposed construction, one side has two private inputs $p,q$ opposite constants, four further inputs $X$ shared with the other side, and two constants opposite its private inputs. The moves at $p,q$ must always come from the side displaying them. Deleting the constants gives the setting of Theorem~\ref{main}. Repeated marginal inputs cause no increase in dimension since two repetitions cannot move independently.
+
+\head{The graph.}
+Write $S_e$ for the set of $X$ words at edge $e$. Each $S_e$ has at least three moves per row. At any vertex of the graph every word present on one incident edge occurs on at least two incident edges, by the private moves. Thus the graph has minimum degree two. In particular, at a vertex of degree two the two incident sets are equal.
+
+If a cycle contains at most one vertex of degree greater than two, all its sets $S_e$ are identical. A table with at least three moves per row has dimension at least two, by the count on page~\pageref{density}. A witness on two of its inputs times the cycle gives dimension at least four.
+
+For a connected component of cycle rank $k$ the sum of degrees minus two at the vertices is $2k-2$. Rank one gives a cycle. At rank two there is one vertex of degree four or two of degree three. In the first case walking from the exceptional vertex along degree-two vertices closes a forbidden cycle. In the second case the same happens unless all three paths from one exceptional vertex reach the other. We have reduced Theorem~\ref{main} to that case.
+
+\head{Context.}
+See \href{https://proceedings.mlr.press/v247/hanneke24c.html}{Hanneke et al., COLT 2024, Question 6} and \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{Wang, Theorems 6.1 and 6.2 and Appendix D}. The private-input graph restriction applies to either marginal separately.
+
+\secpage{Counting moves by the number of inputs}\label{density}
+All linear spaces in this note are over the real numbers. For a finite nonempty table $S$, write $L_j(S)$ for the span of functions each depending on at most $j$ inputs. Write $R_j(S)$ for its dimension. In particular $R_0(S)=1$. Use
+\[
+  \ell(S)=R_1(S),\qquad \tau(S)=|S|-R_2(S),\qquad
+  Z_j(S)=L_j(S)^\perp .
+\]
+Thus $\tau(S)=\dim Z_2(S)$. The inner product is the sum of the pointwise products.
+
+\begin{lemma}\label{span}
+If $\DS(S)\le a$, then $R_a(S)=|S|$. Writing $e(S)$ for the sum of $|L|-1$ over all nonempty lines in all directions,
+\[
+           e(S)\le a|S|-\sum_{j=0}^{a-1}R_j(S).
+\]
+\end{lemma}
+\begin{proof}
+On more than $a$ inputs, any array annihilating the functions omitting any one input sums to zero on every line. Its nonzero support would be a pseudocube. Thus these functions span, and applying induction to the deletion projections proves the first assertion.
+
+Extend a basis successively through the spaces $L_0,L_1,\ldots,L_a$ using functions of at most the indicated number of inputs. At any input $i$, the basis elements avoiding $i$ are independent on the projection off $i$. Thus at least $|S|-|\pi_{-i}S|$ elements use $i$. Summing this bound counts $e(S)$. The basis uses at most the stated total number of inputs.
+\end{proof}
+
+A moving line of size $s$ contributes $s$ incidences of moves, at most $2(s-1)$. Thus dimension at most one forces average activity less than two. If $\DS(S)\le3$ and every row has at least three moves, putting $n=|S|$ gives
+\[
+     \tfrac32 n \le e(S)\le 2n-\ell(S)-1+\tau(S),
+     \qquad
+     n-\ell(S)\ge \tfrac12 n+1-\tau(S).                     \tag{1}
+\]
+The term $\tau(S)$ is why it matters to control the relations at order two.
+
+\secpage{Tables covered by two smaller classes}\label{cover}
+
+\begin{theorem}\label{basis}
+Suppose two subtables of $S$, each of dimension at most $r$, cover $S$. The space $Z_{2r}(S)$ has a basis with pairwise disjoint nonempty supports. Every support $U$ in this basis has
+\[
+              |U|=2R_r(U),\qquad |U|\ge 2^{2r+1}.
+\]
+In particular $\dim Z_{2r}(S)\le R_r(S)/2^{2r}$.
+\end{theorem}
+
+For $r=1$ the conclusion gives $\tau(S)\le\ell(S)/4$. The two covering tables may have a nonempty intersection. No hypothesis on the number of inputs or on the labels is needed.
+
+\begin{proof}\renewcommand{\qedsymbol}{}
+For every subtable $U$ the cover and Lemma~\ref{span} give
+\[
+                              |U|\le 2R_r(U).                   \tag{2}
+\]
+Indeed each part of the cover restricted to $U$ has at most $R_r(U)$ rows, since functions of at most $r$ inputs span all functions there.
+
+If the relation space is zero there is nothing to prove. Choose a relation $z\in Z_{2r}(S)$ nonzero on the union $U$ of all supports in this space. This is possible since finitely many proper linear subspaces cannot cover a real vector space. From now on restrict to $U$. Every relation on $U$ extends by zero to $S$, so this restriction identifies the two relation spaces.
+
+Put $L=L_r(U)$. Multiplication by $z$ is injective on functions on $U$ and maps $L$ into $L^\perp$. Indeed a product of two elements of $L$ is a sum of functions of at most $2r$ inputs. Hence $2\dim L\le |U|$. By (2) we have equality, so
+\[
+                                zL=L^\perp.                    \tag{3}
+\]
+The same size equality applies to the support of any nonzero relation by the same reasoning. In particular the two covering parts must be disjoint on each such support, each containing exactly half its rows.
+\end{proof}
+
+\secpage{Why the supports split}\label{algebra}
+\begin{proof}[Continuation of the proof of Theorem~\ref{basis}]
+Keep $z,U,L$ as on the preceding page. Form the space
+\[
+              \mathcal A=\{w/z:w\in Z_{2r}(U)\},
+\]
+using pointwise division. For every $h\in\mathcal A$ we have $hL\subseteq L$ by (3), since $(zh)L\subseteq L^\perp$. Conversely if $hL\subseteq L$ then $(zh)L\subseteq L^\perp$. Products of two elements of $L$ span $L_{2r}(U)$, as one can split the inputs of a tuple indicator into two lists of size at most $r$. Therefore $zh$ is a relation.
+
+It follows that $\mathcal A$ is a unital algebra under pointwise multiplication. Partition $U$ by equality of all its functions. The algebra contains each part indicator. Indeed, for a chosen part and each other part take a function distinguishing the two. Rescale and translate it to be one on the chosen part and zero on that other part. Multiply these functions. This proves that the part indicators are a basis for $\mathcal A$.
+
+Multiplying the indicators by $z$ gives the required disjoint basis. Each part has at least $2^{2r+1}$ rows. Otherwise, by Lemma~\ref{span}, the nonzero relation supported there forces a pseudocube on at least $2r+1$ inputs, which already needs at least $2^{2r+1}$ rows. The last count follows by splitting a pseudocube at any one input and inducting on its size in inputs.
+
+Finally the number of parts is at most
+\[
+              |U|/2^{2r+1}=R_r(U)/2^{2r}\le R_r(S)/2^{2r}.
+\]
+\end{proof}
+
+\head{Sharpness.}
+The binary cube on $2r+1$ inputs has a cover by words of weight at most $r$ and words of weight at least $r+1$. Each class has dimension $r$, since a binary pseudocube is a full binary cube. Alternating signs by weight give a nonzero relation, and summation on the two-row lines determines it up to scale. Here $R_r=2^{2r}$ by (2) and (3), giving equality.
+

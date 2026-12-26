@@ -1,0 +1,8 @@
+Optimal three-bit coupling has 82 positive cells
+0.70995 < optimum cost < 0.70996, 0.759 < scalar allowance < 0.760
+Residual 4096 tables, A at most 812598752645311030663973/2000000000000000000000000
+Cost strictly exceeds 7639/10000
+Union 262144 tables, A at most 51565711820360070897037/125000000000000000000000
+Cost strictly exceeds 98/125
+Residual coefficient times 1000000000 lies between -33943 and -33942
+Union coefficient times 1000000000 lies between -33220398 and -33220397

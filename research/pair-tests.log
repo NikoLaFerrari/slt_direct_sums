@@ -1,0 +1,13 @@
+Machin, geometric tails, square roots, normal scale: passed.
+degree 2 peak upper bound x 10^9, rounded up 423991817
+degree 3 peak upper bound x 10^9, rounded up 421662066
+degree 4 peak upper bound x 10^9, rounded up 412987857
+degree 5 peak upper bound x 10^9, rounded up 402830834
+degree 6 peak upper bound x 10^9, rounded up 392660662
+degree 7 peak upper bound x 10^9, rounded up 382959542
+degree 8 peak upper bound x 10^9, rounded up 373870238
+degree 9 peak upper bound x 10^9, rounded up 365408901
+Two-configuration bound over 2500 intervals [0.42117487174956125540629949511907753749172281815416, 0.42117487174956125540629949511907753749172281815416]
+Pair test lower bound, midpoint panels 8544 [0.42178497325251820474445441565110887800311130636285, 0.42178497325251820474445441565110887800312150072829]
+One-step upper bound with all margins over 23 grid points [0.42193789271816359868568238553107601218356436463449, 0.42193789271816359868568238553107601218356436463449]
+All stated rational bounds passed.

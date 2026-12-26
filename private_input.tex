@@ -1,0 +1,371 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,xcolor}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Two tags and one private input},
+pdfsubject={DS constructions and obstructions to moving slots}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}DS dimension of a product}
+\fancyhead[R]{\small\color{navy}Two tags and one private input}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.37em}
+\setlength{\parindent}{0pt}
+\linespread{1.055}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH NOTE\hfill 22 December 2026}\par\vspace{2mm}
+{\color{navy}\LARGE\bfseries Two tags and one private input\par}
+\vspace{2mm}
+An eight-input product of two classes of DS dimension three would settle the first case left open by Wang's bounds. A possible construction assigns two of four slots to each side. Both sides use two common tags, and each side also has a private input opposite a constant. We construct two tables meeting the local requirements of this approach. We then prove restrictions on moving the assigned slots.
+
+\head{Definitions.}
+A row of a finite table has a \emph{move} at an input if another row differs there alone. A finite nonempty set of rows with all moves everywhere is a \emph{pseudocube}. The ordinary Daniely--Shalev-Shwartz dimension $\DS$ is the largest size of a projection containing a pseudocube. A product predicts the pair of labels at a pair of inputs.
+
+\begin{theorem}\label{construct}
+For each finite group of order $q\ge2$ and $n\in\{156,164\}$, there is a table $H_n$ of $nq^3$ rows on $X,Y,A,B,Z$, with $\DS(H_n)=3$. Each of $X,Y$ has a single distinguished zero label. At every row
+\begin{itemize}
+\item the two ordinary inputs $X,Y$ and the private input $Z$ have moves,
+\item if both ordinary labels are nonzero, the two tags $A,B$ also have moves.
+\end{itemize}
+Call these the \emph{local requirements}. For $q=2$ neither table has a proper nonempty subtable satisfying them.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}rrcrrr@{}}
+\toprule
+$q=2$ & Rows & Alphabet sizes in order & 5 moves & 4 moves & 3 moves\\
+\midrule
+$H_{156}$ &1,248& $13,11,12,12,14$ &1,104&112&32\\
+$H_{164}$ &1,312& $11,10,16,12,17$ &1,136&128&48\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Page~\pageref{aim} explains the move needed to reach eight. Pages~\pageref{boxes}--\pageref{rigid} prove Theorem~\ref{construct}. Pages~\pageref{slots}--\pageref{two} rule out the proposed placement model on both examples for every $q$, even when different records use different ways to repair the missing moves. The unrestricted maximum remains seven or eight.
+
+\secpage{How to pair four slots}\label{aim}
+Use four ordinary slots, tags $A,B$, and a private input $Z$ on a side. There is also a constant for pairing with the opposite private input. Each row has a specified assignment of the two roles $X,Y$ to distinct slots. Either assigned slot may carry a zero. The other two slots are zero.
+
+\head{A sufficient condition for the product.}
+Suppose every row has moves at $Z$ and at both assigned slots with the assignment unchanged. For each of $A,B$ require one of the following.
+\begin{enumerate}
+\item The tag can move with the assignment unchanged.
+\item One of the assigned slots is zero, and this role can be reassigned to either unused slot by a move at the tag alone. The other role keeps its slot.
+\end{enumerate}
+The assigned zero in option 2 can depend on the row and on the tag. Allow the same displayed row with several assignments, treating the assignments as separate records.
+
+\begin{lemma}\label{pair}
+Use two tables meeting these conditions. Pair the four slots and the two tags with their counterparts. Pair each $Z$ with the opposite constant. If any two records have complementary sets of assigned slots, the product contains a pseudocube on eight inputs.
+\end{lemma}
+\begin{proof}
+Use all pairs with complementary assignments. The side assigned a particular slot supplies its move. The two private moves are immediate. For a paired tag, use option 1 on either side if possible. Otherwise the two sides each identify an assigned zero. Exchange those slots, moving the tag on both sides by option 2. Assignments remain complementary. Taking the distinct displayed pairs preserves every move since a move changes a displayed label.
+\end{proof}
+
+The remaining difficulty is keeping dimension at most three on each side. For the assignments used below, a projection using three ordinary slots cannot contain a pseudocube. Indeed a row of maximum ordinary support in the pseudocube has a zero among those three. Moving this zero would increase its support, whereas there are at most two nonzero ordinary values in any row.
+
+\head{Context.}
+See \href{https://proceedings.mlr.press/v247/hanneke24c.html}{Hanneke et al., COLT 2024, Question 6} and \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{Wang, Theorems 6.1 and 6.2}. Wang's five-input construction at dimensions two and two motivates the use of zeros and tags. A version with fixed separate pairs of slots is discussed in \code{switch\_graphs.pdf}.
+
+\secpage{Two small tables of boxes}\label{boxes}
+Write a row in the order $w=(x,y,a,b,z)$. Use $x,y\in\{0,1,2,3\}$, $a,b\in\{0,1,2\}$ and $z\in\{0,2,3\}$. In the table below the code $ijk$ and bit $3a+b$ of an integer select the box
+\[
+           \{0,i\}\times\{0,j\}\times\{a\}\times\{b\}\times\{0,k\}.
+\]
+Bits are counted from zero at the right. Take the symmetric difference of all the selected boxes to form $F_n$. The columns use decimal integers.
+
+\begin{center}
+\begin{tabular}{@{}crr@{\qquad\qquad}crr@{}}
+\toprule
+$ijk$&$F_{156}$&$F_{164}$&$ijk$&$F_{156}$&$F_{164}$\\\midrule
+112&195&195 & 223&198&198\\
+113&371&371 & 232&216&216\\
+132&455&239 & 313&325&325\\
+133&325&361 & 322&443&443\\
+212&499&499 & 323&406&406\\
+213&6&6     & 332&27&63\\
+222&427&427 & 333&27&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every line in direction $X,Y$ or $Z$ has even size. This holds for a single box and survives symmetric difference. Thus all three moves are present everywhere. Counting the words gives $|F_n|=n$. The numbers with both ordinary labels positive are 98 and 106, respectively.
+
+\head{Missing tag moves at positive pairs.}
+For each tag, count the multiplicities of the tuples obtained by omitting it. A singleton means the move is absent. Among the words with both ordinary labels positive, here is the complete list. The last column specifies a direction in a group parameter, explained on page~\pageref{groups}.
+
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+$F_{156}$ & $F_{164}$ & Missing & Direction\\\midrule
+$13010,13210$ & $13003$ & $B$ & $1$\\
+$21013,21023,22023$ & $21013,21023,22023$ & $A$ & $2$\\
+$22203$ & & $A$ & $2$\\
+ & $22203$ & $A$ & $12$\\
+$32113$ & $32113$ & $B$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secpage{Adding a group parameter}\label{groups}
+Let $G$ have order $q\ge2$ and identity $e$. For each $w\in F_n$ take every $u\in G^3$. For label $c$ at input $i$ use the subgroup $D_{i,c}\le G^3$ below. An entry gives blocks of equal coordinates of $(e,d_1,d_2,d_3)$ for $d\in D_{i,c}$, indexing from zero. A dash means no restriction. At $B=0$ in the second table, $03,12$ imposes $d_3=e$ and $d_1=d_2$.
+
+\begin{center}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}clllll@{}}
+\toprule
+ & $X$ & $Y$ & $A$ & $B$ & $Z$\\
+Label order & $0,1,2,3$ & $0,1,2,3$ & $0,1,2$ & $0,1,2$ & $0,2,3$\\\midrule
+\multicolumn{6}{@{}l}{\emph{Subgroups for $F_{156}$}}\\
+ & $-,023,013,012$ & $-,013,01,023$ & $023,012,023$ & $013,013,013$ & $023,0123,01$\\
+\addlinespace
+\multicolumn{6}{@{}l}{\emph{Subgroups for $F_{164}$}}\\
+ & $-,023,03,012$ & $-,013,-,023$ & $023,012,0123$ & $(03,12),013,013$ & $0123,0123,-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Use the left coset labels
+\[
+                 h(w,u)_i=(w_i,uD_{i,w_i}).
+\]
+Call the resulting table $H_n$. For computation, on a block starting with $j$ display $u_k u_j^{-1}$ for every other index $k$ of the block, where $u_0=e$. Equal displays mean that entries on a block differ by simultaneous right multiplication. This gives exactly the desired cosets, including for noncommutative groups.
+
+The two tag subgroups intersect trivially in every case. Thus the tags together determine $u$, and there are $nq^3$ distinct rows. Both ordinary zeros are unchanged. Moves in $F_n$ remain moves by keeping $u$ fixed.
+
+\head{The missing moves.}
+For a digit string $J$ in the direction column, use $u\mapsto ud$ with the same arbitrary $g\ne e$ in the entries of $d$ indexed by $J$ and identity elsewhere. For each listed repair, the intersection of the subgroups off the missing tag consists exactly of these differences, allowing also $g=e$. No nonidentity member fixes the missing tag. This follows by imposing the indicated equalities in the table. It supplies all required moves.
+
+The projection on $X,Y,Z$ is a pseudocube, so $\DS(H_n)\ge3$.
+
+\secpage{Checking the dimension}\label{dim}
+In a projection on $S$, call input $i$ \emph{free} at a projected base word $v$ when
+\[
+            \bigcap_{j\in S\setminus\{i\}}D_{j,v_j}
+                        \not\subseteq D_{i,v_i}.                         \tag{1}
+\]
+A free input can move by varying the group parameter while fixing the base word. This test is independent of the order and structure of $G$. Impose the equalities in the intersection. If some equality on the right can fail, one of its two equivalence classes avoids index zero. Put the same nonidentity value there and the identity elsewhere. Thus eight binary assignments suffice.
+
+\head{Deletion rule.}
+Start with the distinct words projected from $F_n$ onto $S$. Retain a word if every input is free or has a move to another current word. Repeat simultaneously until stable. The survivors give exactly the base words underlying the largest pseudocube in the projection of $H_n$.
+
+Indeed all lifts of the survivors have every move. In reverse a move in a pseudocube either changes a base label or keeps the base word, in which case $u^{-1}u'$ witnesses (1) for the two parameters. Thus no base word of the pseudocube can be lost. This is the coset test of \code{three\_tags.pdf}.
+
+\head{Checks for Theorem~\ref{construct}.}
+For the five projections onto four inputs the sizes are as follows. A zero terminal size rules out a pseudocube on those inputs.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ccl@{}}
+\toprule
+$n$ & Omit & Successive sizes\\\midrule
+156&$X$&$77,74,70,64,59,53,48,44,39,32,25,18,11,5,1,0$\\
+&$Y$&$75,71,67,62,59,53,46,38,29,24,17,9,2,0$\\
+&$A$&$86,79,68,58,53,47,40,31,24,16,9,4,1,0$\\
+&$B$&$86,81,75,69,61,53,46,37,26,13,3,0$\\
+&$Z$&$78,76,74,71,70,67,62,59,54,49,43,36,25,11,2,0$\\
+\addlinespace
+164&$X$&$80,77,71,64,60,53,45,39,33,27,17,8,1,0$\\
+&$Y$&$77,72,66,62,60,57,49,43,35,29,20,11,4,0$\\
+&$A$&$89,84,78,72,66,63,59,55,50,45,40,34,26,18,10,3,0$\\
+&$B$&$89,83,78,72,62,54,48,42,31,20,9,1,0$\\
+&$Z$&$82,79,76,73,71,67,59,51,45,39,31,21,9,2,0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On all five inputs, count ordinary or free moves before deletion. The numbers with five, four and three are $138,14,4$ for the first base and $142,16,6$ for the second. Multiply by $q^3$ for the expanded counts.
+
+\secpage{What survives when rows are removed}\label{rigid}
+Take a nonempty subtable $L\subseteq H_n$ satisfying the local requirements on page~1. Write $h(F_n,U)=\{h(w,u):w\in F_n,\ u\in U\}$.
+
+\begin{lemma}\label{survival}
+One has $L=h(F_n,U)$ for some $U\subseteq G^3$. For each $u\in U$ and each direction listed for $F_n$ on page~\pageref{boxes}, a nonidentity difference in that direction takes $u$ to another member of $U$. These conditions also suffice for the local requirements.
+\end{lemma}
+\begin{proof}
+Fix $u$ occurring in $L$. Use the deletion rule on all five inputs of the base table, requiring just the moves on page~1. At every word $w$ occurring with $u$, a required move that is not free must go to another word occurring with the \emph{same} $u$.
+
+Indeed a neighboring parameter $u'$ would give a difference $u^{-1}u'$ in the intersection off the moving input. By failure of (1) this difference also belongs to the subgroup at the original moving label. Since the two tags determine $u$, the intersection over the entire word is trivial.
+
+Here is the finite check on the two small base tables. For each of the $n$ choices of $p$ run
+\begin{verbatim}
+R = base words except p
+repeat until stable:
+    for each input i form the counts after omitting i from R
+    delete every w in R having a required i with count 1
+        at the deletion of w and failing (1) at i
+\end{verbatim}
+All 156 runs for the first base and all 164 for the second finish empty. If some $p$ were missing at $u$, all words present at $u$ would have survived the corresponding run, a contradiction.
+
+Now apply each missing move from page~\pageref{boxes} at $u$. Its neighbor must keep the entire base word, so the exact intersection calculated on page~\pageref{groups} forces a difference in that direction. Conversely these differences and all ordinary base moves suffice.
+\end{proof}
+
+For $q=2$ each of the three individual bit changes is therefore available everywhere in $U$. This forces $U=G^3$, completing Theorem~\ref{construct}.
+
+\secpage{Putting the tables in slots}\label{slots}
+Fix either $H_n$. A finite set of parameters $t$ gives copies of the local construction. At each $t$ choose any nonempty $L_t\subseteq H_n$ satisfying the local requirements. The sets $L_t$ may differ. Assign roles $X,Y$ to distinct slots $p_X(t),p_Y(t)$ among four.
+
+\head{Labels in a copy.}
+For each row of $L_t$ put each nonzero ordinary label $c$ of role $R$ in its assigned slot as
+\[
+                         (R,c,f_{R,c}(t)).
+\]
+Use a single zero in every remaining slot. At $i=A,B,Z$ put $(c,f_{i,c}(t))$ for the local label $c$. Here $c$ includes all coset information in $H_n$. The functions $f_{i,c}$ are arbitrary. This assumption lets moves within a copy keep all unaffected labels. Write $K$ for the resulting table.
+
+A \emph{defect} at tag $D$ of a word $w\in F_n$ means that the tag move is absent in $H_n$ above $w$. It suffices to check this with ordinary moves and (1) on the full base. In particular at least one of $x,y$ is zero.
+
+\begin{theorem}\label{no}
+Assume that for each record above a defect with exactly one ordinary zero there is a move in $K$ at that tag. Then
+\begin{enumerate}
+\item for $H_{156}$, $\DS(K)\ge4$,
+\item for $H_{164}$ the same follows under both additional hypotheses below.
+\begin{itemize}
+\item Each such move can be chosen to change the slot of the zero role.
+\item The displayed triple of labels at $A,B,Z$ determines the unordered set of the two assigned slots.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+Only defects with one ordinary zero are used. The first assertion allows the move to leave both assignments fixed. The second assertion still permits auxiliary alphabets of arbitrary size. The stronger result on page~\pageref{two} then removes both extra hypotheses by a different argument.
+
+\head{A role and two tags.}
+The projections used in the proof have one physical slot together with $A,B,Z$. Their behavior differs from that of the corresponding projections before the copies are placed.
+
+\secpage{Moves forced at zero}\label{lower}
+Choose $R=X$ or $Y$. Project $F_n$ onto $R,A,B,Z$, with words $(r,a,b,z)$. In addition to the free inputs (1), mark some tag moves as available. For each defect at $A$ having $r\ne0$ and the other ordinary label zero, mark the following moves whenever the indicated words exist in the projection.
+\begin{description}
+\item[Level 0.] Mark $A$ at $(r,a,b,z)$.
+\item[Level 1.] Also mark $A$ at $(0,a,b,z)$.
+\item[Level 2.] At both ordinary values mark $A$ with \emph{every} value of $a$ at the same $b,z$.
+\end{description}
+Use the same rules with $A,B$ exchanged. Use the deletion rule of page~\pageref{dim} with marked moves counted like free moves.
+
+\begin{lemma}\label{marks}
+Under the initial hypothesis of Theorem~\ref{no}, a nonempty result at level 1 forces $\DS(K)\ge4$. Under both additional hypotheses this is true at level 2.
+\end{lemma}
+\begin{proof}\renewcommand{\qedsymbol}{}
+Choose a physical slot $P$ used by role $R$ in some copy. Keep all lifts of the surviving base words, at all $t$ with $p_R(t)=P$ and all $u\in U_t$ from Lemma~\ref{survival}. Project to $P,A,B,Z$. This is a nonempty set. Ordinary base moves keep $t,u$ unchanged, even if a different value of the omitted role is needed to realize the new projected word.
+
+A free move in (1) can only be at a tag, since $A,B$ together determine $u$. Its difference must fix the other tag. Each tag subgroup in the table on page~\pageref{groups} is trivial or a single direction from the repair list. Thus if the move is free, that whole direction fixes the other retained labels and every nonidentity choice changes the moving label. Lemma~\ref{survival} supplies such a move within the copy.
+
+For a marked $A$ move, use the originating defect in the same copy at the same $u$. This is possible by Lemma~\ref{survival}, including when our current projected word uses the lowered value $0$ or another value of $a$. Let the defect move go to copy $s$.
+\end{proof}
+\vspace{-1em}
+\emph{The proof continues on page~\pageref{outcome}.}
+
+\secpage{Transferring the move to other rows}\label{outcome}
+\emph{Proof of Lemma~\ref{marks}, continued.}
+The nonzero $R$ label in slot $P$ is preserved, so $p_R(s)=P$. All other slots are zero before and after the move. The other role still has zero. The local word in $H_n$ can therefore differ only at $A$. Since this was a defect, even its local $A$ label is unchanged. The two copies use the same local word, hence the same $u$. Only the additional information at $A$ changes.
+
+Consequently $s$ also contains the current projected word at $u$, whatever its hidden ordinary label. The actual $B,Z$ labels agree across the copies. The actual ordinary value agrees if it is positive by the defect move, and also if it is zero, since there is just one zero. For the original $a$ the additional information at $A$ still changes. This proves transfer at level 1.
+
+At level 2 take a defect move that displaces the other role. The assigned sets of slots differ. Since the displayed triple at $A,B,Z$ determines that set, and $B,Z$ agree, the $A$ display must change for every alternative $a$ under consideration. This proves transfer at level 2. A marked $B$ move is identical with the inputs interchanged. Every move stays over a surviving base word, which proves the lemma. \hfill$\square$
+
+\head{Results.}
+The entries count base words left at the end of the successive deletion tests, each run started afresh.
+\begin{center}
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+$n$ & Role kept & Initial & Level 0 & Level 1 & Level 2\\\midrule
+156&$X$&75&0&73&74\\
+156&$Y$&77&0&36&77\\
+164&$X$&77&0&0&75\\
+164&$Y$&80&0&0&75\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This proves Theorem~\ref{no}. For example the first level 1 run goes directly from 75 to 73 and stops. In contrast, the third level 1 run goes through
+\[
+           77,73,69,66,63,60,55,47,38,30,21,12,4,0.
+\]
+At level 2 that run goes through $77,76,75$ and stops. Thus testing only the original defect misses a real obstruction, and testing at zero with the original tag still does not detect every obstruction.
+
+\secpage{Combining witnesses from pairs of copies}\label{pairs}
+The test at level 2 assumes displacements and a rule for reading the occupied slots. We can remove both assumptions for the second example. The key is to analyze \emph{two} copies together and let a single move link different pairs.
+
+Let $T$ be a table on $k$ inputs. In each of finitely many copies, replace the labels at each input by an arbitrary injective map specific to that copy and input. Write $c(v)$ for the image of $v$ in copy $c$. Assume there is at least one copy.
+
+Choose a word $v_*$ and input $i_*$. In every copy require that $c(v_*)$ can move at $i_*$ to $c'(v_*)$ in some copy $c'$. Independently, choose a family of pairs of copies covering all copies. For each pair $c,d$, mark a symbol $(j,a)$ when its two images differ. Call the set of marks $M_{cd}$.
+
+\begin{lemma}\label{anchor}
+For each chosen pair, run deletion on $T$, allowing two additional kinds of moves.
+\begin{enumerate}
+\item At a word $v$ with exactly one marked symbol for $M_{cd}$, count a move at that symbol's input.
+\item At $v_*$ count a move at $i_*$.
+\end{enumerate}
+If every run has a nonempty result, the union of the copies contains a pseudocube on all $k$ inputs.
+\end{lemma}
+\begin{proof}
+For each pair keep the images in both copies of all words surviving its run. Ordinary moves stay in a copy. A move of the first kind goes between the copies at the very same word. If some run leaves out $v_*$, this pair alone therefore supplies a pseudocube. Otherwise every copy still has the image of $v_*$, since the pairs cover all copies. Thus the second kind of move is available in the union of all the kept images as well.
+\end{proof}
+
+All prescribed moves differ at the indicated input even if there are additional coincidences among images of distinct words. This argument needs neither a common group action on the copies nor a uniform set of marks across the pairs.
+
+\secpage{Just two missing moves suffice}\label{two}
+\begin{theorem}\label{stronger}
+In the placement model on page~\pageref{slots} for $H_{164}$, assume just that the $A$ move is available in $K$ at every record above each of
+\[
+                            01112,\qquad 03102 .
+\]
+Then $\DS(K)\ge4$. Each move may keep or change the assignment and may depend on the complete record.
+\end{theorem}
+\begin{proof}
+Both listed words are defects at $A$, with zero $X$ and positive $Y$. Fix a physical slot $P$ used by $Y$ and project to $P,A,B,Z$. Use the 80 words of $T=\proj_{Y,A,B,Z}F_{164}$. Each $(t,u)$ with $p_Y(t)=P$ and $u\in U_t$ gives an entire injectively relabeled copy of $T$, by Lemma~\ref{survival}.
+
+A move at either defect keeps $Y$ at $P$ and keeps $X$ zero. The local word in $H_{164}$ is unchanged because there was no local $A$ move. Thus the destination gives another copy in our family. In particular only the image at $A$ changes on the observed word.
+
+Use the moves from $01112$ to pair each copy with one such destination. The images of $Y=1,B=1,Z=2$ agree in the pair, as do the zeros at $Y$. The images of $A=1$ differ. Independently the move at $03102$ transfers to $v_*=0102$ in $T$, since replacing $Y=3$ by the common zero preserves agreement. This supplies $i_*=A$.
+
+The remaining symbols with unspecified agreement in a pair are
+\[
+       (Y,2),(Y,3),(A,0),(A,2),(B,0),(B,2),(Z,0),(Z,3).
+\]
+Run Lemma~\ref{anchor} for every subset of these eight symbols, including $(A,1)$ as a mark in all runs. All 256 results contain $0102$, with sizes between 24 and 77. These numbers follow by the deletion rule on page~\pageref{dim} with exactly the two additions in Lemma~\ref{anchor} in place of (1). The lemma proves the theorem.
+\end{proof}
+
+Without the move at $0102$, 28 of these runs empty out. The extra move links different pairs even if no single assignment of marks is common to all of them. The calculation puts no bound on the number of copies or their label alphabets.
+
+
+\secpage{Verification and scope}\label{repro}
+Run the following from the project directory with Python 3.10 or later, without the optimization flag \code{-O}. The checker uses only the standard library and local scripts.
+\begin{verbatim}
+python search/private_input.py
+python search/private_input.py --test
+\end{verbatim}
+The first command expands the boxes, checks the repairs and the two tag subgroups, and prints the projection histories. It also checks the 320 individual omissions of page~\pageref{rigid} and the three levels of moves for both choices of visible role. It tests all 256 agreement patterns on page~\pageref{two} using the common counting functions in \code{search/three\_tags.py}.
+
+The optional test builds all the actual labels and rows for the following six examples. It checks the activity at every row and calls \code{search/construct.py} for an independent dimension check.
+\begin{center}
+\small
+\begin{tabular}{@{}rcrcl@{}}
+\toprule
+$n$ & Group & Rows & $\DS$ & Alphabet sizes\\\midrule
+156 & $\mathbb Z_2$ & 1,248 & 3 & $13,11,12,12,14$\\
+ & $\mathbb Z_3$ & 4,212 & 3 & $28,22,27,27,39$\\
+ & $S_3$ & 33,696 & 3 & $109,79,108,108,258$\\
+\addlinespace
+164 & $\mathbb Z_2$ & 1,312 & 3 & $11,10,16,12,17$\\
+ & $\mathbb Z_3$ & 4,428 & 3 & $22,20,45,27,55$\\
+ & $S_3$ & 35,424 & 3 & $79,74,288,108,433$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the two binary parameter groups the test compares the compact and explicit computations on all 31 nonempty input subsets. It compares the marked tests against page~\pageref{outcome}. It also explicitly constructs each pair of copies on page~\pageref{two} and checks the same survivors by successive deletions in the order $Z,Y,B,A$, allowing just the move linking the pairs.
+
+\head{Scope.}
+Theorem~\ref{stronger} rules out even a mixture of local repairs and displacements for the specified second table and placement model. One possible change is to use different base tables in different copies. The proof would then require common projected words in the copies it connects. No argument here imposes such a structure on arbitrary product witnesses.
+\end{document}

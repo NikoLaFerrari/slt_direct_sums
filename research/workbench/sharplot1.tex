@@ -1,0 +1,14 @@
+\begin{center}
+\begin{tikzpicture}[x=4.8mm,y=-4.8mm]
+\foreach \r in {0,...,5}{
+ \foreach \s in {0,...,5}{
+  \pgfmathtruncatemacro{\dnum}{1+min(5-abs(\r-\s),10-\r-\s)}
+  \pgfmathtruncatemacro{\strength}{13*\dnum-7}
+  \fill[teal!\strength] (\s,\r) rectangle +(1,1);
+  \node[font=\small] at (\s+.5,\r+.5){\dnum};
+ }}
+\draw[white,thin] (0,0) grid[step=4.8mm] (6,6);
+\node[anchor=west,text width=9.4cm,align=left,font=\small] at (7,3)
+ {At $L=3$ each cell shows its deletion round after the first pass. Incidences increase from 0 to 5 across and down. The three corners labeled 1 are the starting points.};
+\end{tikzpicture}
+\end{center}

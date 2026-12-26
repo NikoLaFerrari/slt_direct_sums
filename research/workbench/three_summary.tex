@@ -1,0 +1,26 @@
+\newpage
+\section*{A three-tag construction and a test for extending it}\label{pg:three}
+
+\begin{theorem}
+For every finite group of order $q\ge2$ there is a table $H$ of dimension three on $X,Y,A,B,C$ with $192q^3$ rows. Both $X,Y$ have moves at every row. Each has a single distinguished zero label. All three tags $A,B,C$ have moves whenever both ordinary labels are nonzero.
+\end{theorem}
+
+Start with a table of 98 words missing one ordinary move and three required tag moves. Two copies can supply each other's ordinary move by identifying the four unchanged labels at a suitable pair of words, keeping the changed labels separate. The union has 192 words and six missing tag moves.
+
+To fill these, let $L$ be the third power of the chosen group. Choose a subgroup $D_{i,a}\le L$ for each input $i$ and base label $a$. Above every base word $w$, use all rows
+\[
+                        h(w,t)_i=(w_i,tD_{i,w_i}),\qquad t\in L.
+\]
+At a projection on $S$, the parameter supplies a move at $i$ if and only if
+\[
+           \bigcap_{j\in S\setminus\{i\}}D_{j,w_j}
+                  \not\subseteq D_{i,w_i}.
+\]
+Thus one can peel the distinct projected base words, counting the displayed test as an additional way to supply a move. Every surviving set expands to a surviving set, and every projected pseudocube maps to a surviving set of base words.
+
+In fact for a fixed base, prescribed moves, symbols to keep unchanged and a dimension upper bound, there is a complete search for such a construction over all finite groups. For each missing required move choose one multiplier $\delta$ witnessing the test. Give it an independent bit and display the bit precisely at the symbols $(i,a)$ with $\delta\notin D_{i,a}$. Each move supplied by a bit on any projection was already supplied by its multiplier, so the dimension cannot increase.
+
+For our explicit choice the parameter is determined by $A,C$. Suppose we added an arbitrary sixth input and used any nonempty subtable with at least five moves at every row. For fixed parameter and sixth label, the base words in that slice must still have at least four moves, counting the parameter test. Indeed, any move failing the test must keep the parameter by its recoverability. Eight base words forming a binary cube on $X,Y,A$ are compulsory in every such slice. Two sixth labels at the same parameter therefore force dimension four. Otherwise the sixth input cannot move, so all five original inputs would form a pseudocube.
+
+See \texttt{three\_tags.pdf} for the tables, the dimension check and the eight compulsory words. The construction is local. It leaves open how to supply the extra moves in a full eight-input witness.
+

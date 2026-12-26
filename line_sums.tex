@@ -1,0 +1,347 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,xcolor}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Line sums and three-input layers},
+pdfsubject={Rank bounds for pseudocubes and a test for DS constructions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}DS dimension of a product}
+\fancyhead[R]{\small\color{navy}Line sums and three-input layers}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.37em}
+\setlength{\parindent}{0pt}
+\linespread{1.055}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH NOTE\hfill 22 December 2026}\par\vspace{2mm}
+{\color{navy}\LARGE\bfseries Line sums and three-input layers\par}
+\vspace{2mm}
+How much information can functions of one input carry on a three-input pseudocube? A binary cube gives rank four on eight rows. The same fraction is an upper bound on every inclusion-minimal pseudocube. For a general connected one the fraction can be higher and tends, in the worst case, to $5/9$.
+
+\head{Definitions.}
+A table is a finite nonempty set of distinct words. A line fixes every input but one. A word has a \emph{move} at an input if its line there has another word. A \emph{pseudocube} has all moves at every word. Connectivity uses the graph of these moves. A minimal pseudocube has no proper nonempty subset that is a pseudocube on the same inputs.
+
+For a table $T$ on $d$ inputs with arbitrary alphabets, write $L_j(T)$ for the span of functions each depending on at most $j$ inputs. Work over any fixed field $\mathbb K$. Put $R_j=\dim L_j$, so $R_0=1$, and $R_d=|T|$.
+
+\begin{theorem}\label{main}
+Let $T$ be a pseudocube on three inputs with $N$ rows.
+\begin{enumerate}
+\item If $T$ is connected, then
+\[
+           R_1(T)\le\max\left\{N/2,\ (5N-8)/9\right\}.
+\]
+The second term is attained for every $N=9r+16$, $r\ge1$.
+\item If every row belongs to a minimal pseudocube in $T$, then $R_1(T)\le N/2$. Equality requires every nonempty line to have even size.
+\end{enumerate}
+\end{theorem}
+
+For connected $T$ using $v$ labels in total, counted separately at each input, $R_1=v-2$. Indeed, if three single-input functions sum to zero, each is constant on its label set by following moves. There are exactly two independent choices of constants summing to zero.
+
+\head{Application.}
+Pages~\pageref{layers}--\pageref{checks} give a test for constructing a witness in the DS direct-sum problem. The distinction between the two bounds matters when choosing its three-input layers.
+\secpage{How many independent line relations?}\label{lines}
+Let $T$ be an arbitrary table on $d\ge3$ inputs. Let $c$ be the number of connected components under moves. Write
+\[
+          s=\sum_L (|L|-2)_+,\qquad
+          \nu=\dim\{z\in\mathbb K^T:\ \sum_{w\in L}z(w)=0
+                                      \text{ for every line }L\}.
+\]
+The sum ranges over nonempty lines in all directions and $\mathbb K$ is the field of coefficients. Call a vector in this kernel a line relation.
+
+\begin{theorem}\label{bound}
+If every word of $T$ belongs to the support of a line relation, then
+\[
+                               2\nu\le s+2c.                      \tag{1}
+\]
+If equality holds then the words can be partitioned into connected pseudocubes with exactly two words on each of their nonempty lines. In particular every nonempty line in $T$ has even size.
+\end{theorem}
+
+\head{A fact about line sums.}
+If the line sums of an array vanish except possibly on two lines, they vanish everywhere. Indeed, for any two directions $i,j$, on each slice fixing all other inputs, the sum of sums in direction $i$ equals the sum of sums in direction $j$. If a direction has exactly one nonzero line sum, compare it with a direction where all sums are zero. Such a direction exists since $d\ge3$.
+
+If the two nonzero sums were in the same direction $i$, their two lines would differ in some fixed label at an input $k$. Choose $j$ different from $i,k$. The slice containing the first line separates it from the second. Comparing with direction $j$ again gives a contradiction.
+
+\head{A consequence.}
+Suppose $U$ is a union of supports of line relations and $D$ is a component of $U$. Let $z$ be another line relation. If a line meets both $D$ and the support of $z$ outside $U$, count each outside word there once for that line. A positive count over all these lines must be at least two. In fact, if it were one, the restriction of $z$ to $D$, extended by zero, would have exactly one nonzero line sum. Distinct components of $U$ cannot meet the same line.
+
+\secpage{Adding the supports one at a time}\label{build}
+\begin{proof}[Proof of Theorem~\ref{bound}]
+Start with $U=\varnothing$ and use $s(U),c(U),\nu(U)$ for the three quantities on its rows, initially all zero. As long as possible choose a line relation on $T$ with nonempty support outside $U$, minimizing this outside support by inclusion. Write $B$ for that support outside $U$. Replace $U$ by $U\cup B$.
+
+The nullity increases by exactly one. Two independent restrictions to $B$ of relations supported on $U\cup B$ could be combined to vanish at one more word of $B$ while remaining nonzero somewhere in $B$. The minimality condition excludes this. The relations vanishing on $B$ give exactly the old space.
+
+Suppose $B$ meets lines of $t$ old components. Every old nonempty line has at least two old words, since $U$ is a union of supports. Each new incidence on such a line increases $s$ by one. The consequence on page~\pageref{lines} gives
+\[
+                       \Delta s\ge2t,\qquad \Delta c\ge1-t .
+\]
+Thus $s+2c-2\nu$ never decreases. By hypothesis the last $U$ is $T$.
+
+\head{Equality.}
+At equality every step is tight. All new lines disjoint from the old words have size two, and each incident old component receives two new incidences. The restriction of our relation to this old component can have nonzero sums on at most two lines. By page~\pageref{lines} all its line sums vanish. The two incidences must therefore be on the same line, since each new coefficient is nonzero.
+
+It follows that the restriction to $B$ alone is a line relation. Also $B$ has exactly two words on each of its nonempty lines. It is connected, since restricting to any one component preserves zero line sums, and we chose $B$ minimal. This gives the asserted partition.
+\end{proof}
+
+\secpage{A consequence of equality}\label{tree}
+Call a pseudocube \emph{thin} if each of its nonempty lines has size two. In the equality case of Theorem~\ref{bound}, take its thin pieces $B$ in the order of the proof. Draw a bipartite graph whose vertices are the pieces and all nonempty lines of $T$, with edges for incidence. Each connected component gives a tree.
+
+Indeed each new piece meets at most one old line in each old component and all its other lines are new vertices. Thus adding the piece and its new lines cannot create a cycle. The components represented at each step are precisely those under moves since the pieces are connected.
+
+\begin{lemma}\label{leaf}
+Let $D$ be one of these components. Suppose a nonempty subset $A\subseteq D$ has at least two words on each of its nonempty lines with at most one exception. Then $A$ contains an entire thin piece.
+\end{lemma}
+\begin{proof}
+Root the tree at the exceptional line, using any line if none is exceptional. Choose a piece $B$ meeting $A$ as far from the root as possible. On every line of $B$ other than its parent line, all words of $A$ on that line must belong to $B$, by the choice of $B$. Therefore $A\cap B$ is closed under the moves of $B$ with the possible exception of one edge.
+
+The graph of a connected thin pseudocube stays connected upon removal of any edge. In fact the edges in the direction in question and any other direction form disjoint cycles, since every vertex has degree two in this graph. Thus $A\cap B=B$.
+\end{proof}
+
+This observation will account for components attached to the rest of the table by a single incidence. The next page treats a different issue, the relation between the number of moves and the ranks $R_j$.
+
+\secpage{Counting inputs in a function basis}\label{count}
+Write $N=|T|$ and $e(T)=\sum_L(|L|-1)$ over the nonempty lines. A basis of functions on $T$ may be built by starting with the constant and adding tuple indicators in order of increasing number of inputs. At each step take an indicator precisely if it is independent of those already taken.
+
+The basis elements avoiding input $i$ are independent on the projection off $i$. There are at most as many of them as there are lines in direction $i$. Summing the resulting lower bounds on the number using $i$ gives
+\[
+ e(T)\ \le\ \sum_{j=1}^d j(R_j-R_{j-1})
+                  = dN-\sum_{j=0}^{d-1}R_j .
+\]
+Here $R_{d-1}=N-\nu$, since the orthogonal complement of $L_{d-1}$ is the space of line relations. For a pseudocube $e(T)=(dN+s)/2$. Hence
+\[
+     P(T):=\sum_{j=1}^{d-2} R_j(T)-\frac{d-2}{2}\,N
+                            \ \le\ \nu-1-\frac{s}{2}.           \tag{2}
+\]
+On a connected pseudocube covered by supports of line relations, (1) now gives $P(T)\le0$, with equality requiring all lines even. The same conclusion holds if there are no nonzero relations, since in this case (2) is strict as a bound by zero.
+
+\head{Why the other case matters.}
+Let $U$ be the union of the supports of all line relations on $T$. Then $\nu(T)=\nu(U)$, with the nullity taken as zero on the empty table. In particular every relation is supported on $U$. The set $U$ need not exhaust the table, and it may have more components than $T$. Using the number of components of $T$ in (1) in place of that of $U$ would lead to the incorrect conclusion $P(T)\le0$ for every pseudocube.
+
+For a disjoint union of tables, $P$ of the union is at most the sum of their values. This follows by restriction of functions to the parts.
+
+\secpage{Bounding the excess over one half}\label{proof}
+Suppose $T$ is a connected pseudocube on $d\ge3$ inputs with $U$ nonempty and proper. Put $k=c(U)$ and $r=|T\setminus U|$. For each component $D$ of $U$ let $h_D$ count incidences of words outside $U$ with lines of $D$. Then
+\[
+       h_D\ge1,\qquad s(T)-s(U)\ge\sum_D h_D\ge k.
+\]
+Every such line already contains at least two words of $D$. Combining (1) on $U$ with (2) on $T$ gives $P(T)\le k/2-1$.
+
+We also have $P(T)\le (d-2)r/2$, by the result on each component of $U$ and the cost of adding $r$ rows. A pseudocube on $d$ inputs has at least $2^d$ rows, by fixing one input and inducting in each of at least two slices. Thus $r+2^d k\le N$. With $a=d-2$ the two bounds give
+\[
+        2(1+a2^d)P(T)\le ar+a2^d(k-2)
+                             \le a(N-2^{d+1}).                \tag{3}
+\]
+At $d=3$ this proves the first inequality of Theorem~\ref{main}.
+
+\head{When every word is in a minimal pseudocube.}
+Assume this covering condition. If $h_D=1$, the inequality $2\nu(D)\le s(D)+2$ must be strict. Otherwise take a minimal pseudocube $C$ containing the unique outside word on the contact line. It needs a move there and hence meets $D$. The set $A=C\cap D$ meets the hypotheses of Lemma~\ref{leaf}, since it can lack a move only on that line. It contains a whole thin piece, contradicting minimality of $C$.
+
+Thus $s(D)+2-2\nu(D)+h_D\ge2$ for every $D$. Summing yields $s(T)\ge2\nu(T)$, so $P(T)\le-1$ in this mixed case. Together with page~\pageref{count}, and summing over components of $T$, this proves the second assertion of Theorem~\ref{main} and its analogue for $P$ in every dimension $d\ge3$. A minimal pseudocube lies in one component, as required in the summation.
+
+\secpage{A sharp family in every dimension}\label{construct}
+Take any tree on $r\ge1$ vertices with its edges properly colored by $d$ inputs. One may use a path alternating two colors. Assign one word to the root and walk away from it, changing just the label of the edge color to a fresh one at each step. Two vertices differ in precisely the inputs used on the path between them. The graph of moves on the resulting $r$ words is exactly the tree.
+
+For each missing move at a word $w$, say in direction $i$, add a binary cube. At $i$ use two fresh labels. At each other input use the label of $w$ and one fresh label. Use separate fresh labels for each cube.
+
+Each cube contacts the tree on one line with two words of the cube and $w$. Distinct cubes have no adjacent words. For different directions of attachment they have disjoint labels in both these directions. In the same direction $i$, adjacency would require tree words equal off $i$, contrary to their missing moves. Thus the result is a connected pseudocube with
+\[
+           k=dr-2(r-1)=(d-2)r+2\quad\text{cubes},\qquad
+           N=r+2^d k\quad\text{words}.
+\]
+
+The rank $R_1$ on a connected table equals the number of labels minus $d-1$ by the argument on page one. The tree uses $r+d-1$ labels and each cube adds $d+1$. Thus $R_1=r+(d+1)k$. This equals the sum of the individual ranks for the cubes and the $r$ singleton tree words. Restrictions to these parts are therefore independent choices for functions in $L_1$. The same holds for $L_j$ for $j\ge1$, since products of at most $j$ such functions span it.
+
+On a binary cube $R_j=\sum_{i=0}^j\binom di$, by the square-free monomials in the bits, independent by evaluation in order of increasing support. Thus $R_j+R_{d-1-j}=2^d$ and $P=0$ on each cube. Altogether $P(T)=(d-2)r/2$, attaining (3). For $d=3$ we have $N=9r+16$ and $R_1=5r+8$. At $r=1$ the result has 25 words and rank 13.
+
+\secpage{Characterizing positive equality}\label{classify}
+In fact the preceding construction accounts for every case of equality in (3) with $P(T)>0$, up to renaming labels. Here $T$ is again connected.
+
+\begin{proof}
+Equality forces $k=(d-2)r+2$ and $|U|=2^d k$. Each component of $U$ is a binary cube. Indeed at each input there are at most two labels, by the slice lower bound used on page~\pageref{proof}. Every cube meets the remainder on just one line with just one outside word, and all other lines in the remainder have exactly two words, by equality in the bounds on $s(T)-s(U)$.
+
+Write $R=T\setminus U$. The $k$ contacts account for $k$ distinct missing moves in $R$. Contacts cannot share the same line since their cubes would then be adjacent. All other moves in $R$ are along two-word lines. Thus its graph has $(dr-k)/2=r-1$ edges and is connected since each cube attaches to a single word of $R$. It is a tree, properly colored by the changing inputs.
+
+The number of labels used on $R$ is at most $r+d-1$ by traversing the tree. Each attached cube can add at most $d+1$. Equality in the estimate $P(T)\le(d-2)r/2$ requires equality separately at each rank $R_j$, since each is bounded by the sum of the corresponding cube ranks plus $r$. In particular $R_1=r+(d+1)k$. The connected rank formula forces every new label allowed by the traversal and attachment counts to be fresh.
+\end{proof}
+
+\head{A uniform bound.}
+For a possibly disconnected three-input pseudocube, summing over components gives the strict inequality
+\[
+                            9R_1(T)<5|T|.                       \tag{4}
+\]
+The coefficient $5/9$ cannot be reduced. When equality holds in the half bound under the covering hypothesis of Theorem~\ref{main}, the proof on page~\pageref{proof} shows that all components are covered by line relations and attain equality in (1). In particular the thin pieces of page~\pageref{tree} then exist.
+
+\secpage{Testing three-input layers in a DS construction}\label{layers}
+The ordinary Daniely--Shalev-Shwartz dimension $\DS(H)$ is the largest size of a set of inputs on which the projection of $H$ contains a pseudocube.
+
+\begin{lemma}\label{span}
+If $\DS(H)\le a$, then $L_a(H)$ consists of all functions on $H$.
+\end{lemma}
+\begin{proof}
+Induct on the number of inputs, starting with at most $a$. Otherwise, the only array of weights summing to zero on every line is zero, since its nonzero support would be a pseudocube. Hence functions each avoiding one input span, and the induction hypothesis applies on each projection omitting an input.
+\end{proof}
+
+From here on work over $\F$. Let $H$ have dimension at most three, on inputs $X$ and three further inputs $Y$. For an $X$ word $x$ write $\xi_x$ for the column consisting of a one and all indicators of individual labels at individual inputs of $X$.
+
+Choose a nonempty set $E$ of $X$ words, and for each $e\in E$ a pseudocube $T_e$ on $Y$ with $\{e\}\times T_e\subseteq H$. Choose also a set $B$ of other $X$ words with independent columns $\xi_b$. The sets $T_b$ with $\{b\}\times T_b\subseteq H$ may be arbitrary. Write $E_y,B_y$ for the words of the two kinds present at $y$, using the chosen sets. Define
+\[
+           d_y=\dim\langle \xi_x:x\in E_y\cup B_y\rangle-|B_y|.
+\]
+Only $y$ with $E_y\ne\varnothing$ matter.
+
+\begin{theorem}\label{dim}
+With these choices,
+\[
+           \sum_y d_y\ \ge\ \sum_{e\in E}(|T_e|-R_1(T_e)).
+                                                                  \tag{5}
+\]
+Some $y$ has $9d_y>4|E_y|$. If every $T_e$ is covered by its minimal pseudocubes then some $y$ has $2d_y>|E_y|$.
+\end{theorem}
+
+\secpage{An injective linear map}\label{inject}
+\begin{proof}[Proof of Theorem~\ref{dim}]
+For each $e$ take an array $z_e$ on $T_e$ annihilating the functions of one input, extended by zero to other triples. Send this family to the following list, indexed by $y$,
+\[
+       \sum_{e\in E_y}\xi_e z_e(y)
+                     \pmod{\langle \xi_b:b\in B_y\rangle}.
+\]
+Suppose the image is zero. Then we can choose weights $z_b(y)$ for $b\in B_y$ such that $\sum_{x\in E\cup B}\xi_x z_x(y)=0$ at every $y$, again using zeros outside the chosen sets. Multiply by any function of one $Y$ input and sum over $y$. The contributions from $E$ vanish, so by independence of the $\xi_b$ each $z_b$ also annihilates all functions of one input.
+
+The full array on $H$ now annihilates any function depending on at most one $X$ input, by the column equations, and any function depending on at most one $Y$ input, by the conditions on individual arrays. These include all functions of at most three inputs. By Lemma~\ref{span} the array is zero. This proves injectivity and hence (5).
+
+Inequality (4) gives the first strict conclusion upon summing. Under the covering assumption we have $2R_1(T_e)\le |T_e|$ for each $e$. If $2d_y\le |E_y|$ everywhere, all inequalities are equalities. Then $|E_y|$ is even for every $y$, and all lines in each $T_e$ have even size by Theorem~\ref{main}.
+
+Give weight one to every row $(e,y)$ with $e\in E$ and $y\in T_e$ and zero to all other rows. It annihilates the functions of at most two $Y$ inputs even with $X$ fixed, by the even lines. It also annihilates all functions of $Y$, by evenness of $|E_y|$. This nonzero array contradicts Lemma~\ref{span}.
+\end{proof}
+
+One can also use the second conclusion when each layer is covered by supports of line relations or has no nonzero line relation, by page~\pageref{count}. The alternatives can be mixed among layers.
+
+\secpage{Positive pairs of slots}\label{slots}
+Give every input of $X$ a zero label. Suppose the $X$ word in every row of $H$ has at most two nonzero entries. Call the inputs of $X$ slots. Suppose some pair is occupied and every row with an occupied pair has moves at both occupied slots and all three $Y$ inputs. Continue to require $\DS(H)\le3$.
+
+Use all the occupied pairs as $E$, recording both slots and labels. Their actual layers on $Y$ are pseudocubes. Take for $B$ all occurring $X$ words with at most one nonzero entry. Their columns are independent by using the constant and indicators of nonzero labels only.
+
+At a triple $y$ draw a simple graph with edges $E_y$, using as vertices the incident nonzero labels, each with its slot specified. Call a vertex supported if its singleton occurs at $y$. Write $g_y$ for the number of edges with neither endpoint supported and $b_y$ for the number with both supported. Let $m_y$ count unsupported vertices.
+
+\begin{lemma}\label{graph}
+With $\delta_y=1$ if the all-zero word is absent at $y$ and $b_y+g_y>0$, and $\delta_y=0$ otherwise,
+\[
+           2m_y\le |E_y|-b_y+g_y,\qquad d_y\le m_y+\delta_y .
+\]
+\end{lemma}
+\begin{proof}
+An unsupported vertex has degree at least two. The other occupied slot must move without dropping to zero, as such a drop would support this vertex. Counting incidences at unsupported vertices proves the first inequality.
+
+In the reduced columns the all-zero word has column $o=(1,0,\dots,0)$. A singleton at $v$ gives $o+u_v$ for a unit vector $u_v$, and an edge $vw$ gives $o+u_v+u_w$. Modulo the singleton columns each edge is thus a sum of unit vectors at unsupported endpoints and possibly $o$. The latter term vanishes when the zero word is present or exactly one endpoint is supported. This proves the second inequality.
+\end{proof}
+
+\secpage{What a construction must supply}\label{apply}
+\begin{corollary}\label{task}
+At least one of the following must occur.
+\begin{enumerate}
+\item Some edge has neither endpoint supported at some triple.
+\item At a triple without the all-zero word, exactly one edge has both endpoints supported, all other edges have exactly one supported endpoint, and every unsupported vertex has degree two.
+\item Some pair layer has a connected component containing a word outside all its minimal pseudocubes. On this component $2R_1>N$, and the union of supports of line relations has at least three components.
+\end{enumerate}
+Moreover some triple satisfies $9(m_y+\delta_y)>4|E_y|$.
+\end{corollary}
+\begin{proof}\renewcommand{\qedsymbol}{}
+The last assertion follows directly from Theorem~\ref{dim} and Lemma~\ref{graph}. For the rest assume the first two alternatives fail. Then $2d_y\le |E_y|$ everywhere. Indeed the only way the previous bounds could exceed $|E_y|$ is $\delta_y=b_y=1$ with equality in the degree count. That would give the second alternative.
+
+Write $D=\bigcup_e T_e$, and let $A$ be the set of $y\in D$ with the all-zero word present and $b_y>0$. Put $h=R_1(D)$. We claim
+\[
+                        \sum_e P(T_e)\ge h/2.                    \tag{6}
+\]
+Here $P(T_e)=R_1(T_e)-|T_e|/2$. This will force at least one component with $P>0$. The last alternative follows by Theorem~\ref{main} and the bound $P\le k/2-1$ on page~\pageref{proof}.
+\end{proof}
+\emph{The argument for (6) follows on the next page.}
+
+\secpage{Dependencies among the local equations}\label{left}
+\begin{proof}[Proof of (6)]
+For every $y\in D\setminus A$ there is a linear functional $\lambda_y$ on the local quotient on page~\pageref{inject} taking value one on every edge column.
+\begin{itemize}
+\item If the all-zero word is absent, give value one to $o$ and to every unit vector $u_v$. This annihilates the singleton columns.
+\item If it is present, each edge has exactly one supported endpoint. Take the sum of the coordinates at unsupported vertices, assigning value zero to $o$.
+\end{itemize}
+Given a function $f\in L_1(D)$ vanishing on $A$, apply the sum of the functionals $f(y)\lambda_y$ over $D\setminus A$ to the map on page~\pageref{inject}. It vanishes on the image, since its value is
+\[
+                          \sum_e\sum_{y\in T_e} f(y)z_e(y)=0.
+\]
+These dependencies are independent as $f$ ranges over a basis of that space, since each $\lambda_y$ is nonzero and the target is a direct sum over $y$. This improves (5) by adding at least $\max(0,h-|A|)$ to the right side.
+
+On $A$ the degree and column bounds save at least $1/2$ compared to $|E_y|/2$. Thus
+\[
+   \sum_e P(T_e)
+         \ \ge\ |A|/2+\max(0,h-|A|)\ \ge\ h/2 .
+\]
+This proves (6) and finishes the corollary.
+\end{proof}
+
+If $|E_y|$ is even whenever the all-zero word is absent, the second alternative of Corollary~\ref{task} is impossible. Indeed that alternative gives exactly $2m_y+1$ edges. If in addition each $T_e$ is covered by its minimal pseudocubes, an edge with neither endpoint supported is therefore necessary.
+
+\secpage{The eight-input question}\label{eight}
+At a pair of inputs $(u,v)$ a product member predicts $(f(u),g(v))$. For two classes of dimension three, Wang's bounds leave a maximum of seven or eight for the dimension of this product. Suppose eight are achieved and consider the participating marginal rows on either side. Each has at least five moves. Otherwise fix this whole marginal row. On four inactive inputs the joint moves change only the opposite side, giving a pseudocube on those four inputs after projection. This contradicts dimension three.
+
+Thus Corollary~\ref{task} applies whenever a side uses any number of slots with at most two nonzero entries, three further inputs, and possibly some constants. At an occupied pair no other slot can move, so all five required moves are present. If no pair is occupied and a singleton occurs, that row has at most four moves. The remaining case of all slots zero is also impossible.
+
+\head{A local example.}
+The five-input tables $H_{156}$ and $H_{164}$ in \texttt{private\_input.pdf} use two ordinary slots and three further inputs. They satisfy the slot hypotheses on the occupied pairs. They do not have five moves at all their rows. For the parameter group of order two both tables exhibit the first alternative of Corollary~\ref{task}.
+
+\head{Scope.}
+The result tests a feature of candidate constructions. It does not impose this slot structure on arbitrary classes and leaves the general seven-versus-eight question open. The bound (5) treats arbitrary choices of the other inputs $X$ without requiring zero labels.
+
+\head{Background.}
+See \href{https://proceedings.mlr.press/v247/hanneke24c.html}{Hanneke et al., COLT 2024, Question 6} and \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{Wang, Theorems 6.1 and 6.2 and Appendix D}.
+
+
+\secpage{Verification}\label{checks}
+All inequalities above are proved for arbitrary finite sizes. To verify the examples, run the following in the project directory with Python 3.10 or later and assertions enabled.
+\begin{verbatim}
+python search/line_sums.py
+python search/line_sums.py --test
+\end{verbatim}
+
+\head{Trees.}
+The first command constructs the following examples and verifies their line kernels, rank sequences and counts. Here $r$ counts tree vertices. For the first four examples the checker compares binary ranks with exact rational ranks using \texttt{search/private\_paths.py}.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Inputs & $r$ & Rows & $R_1$ & $\nu$\\
+\midrule
+3&1&25&13&3\\
+3&2&34&18&4\\
+3&9&97&53&11\\
+4&1&65&21&4\\
+5&1&161&31&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Layers.}
+For each of the two tables on page~\pageref{eight}, the script checks the dimension by deletion and tests injectivity directly by elimination over $\F$. The table counts triples with a missing pair of singletons and gives the two sides of (5). In both examples there are 216 triples with an edge.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Table & $|E|$ & Triples with $g_y>0$ & Left & Right\\
+\midrule
+$H_{156}$ & 48 & 152 & 528 & 436\\
+$H_{164}$ & 42 & 152 & 576 & 478\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Optional checks.}
+The second command also tests 15 more colored trees, three thin pieces joined on two lines, and the examples in \texttt{choice\_cubes.pdf} with one, two and five blocks. It checks all 38 minimal pseudocubes in those three examples by single deletions and repeated removal of words missing a move.
+\end{document}

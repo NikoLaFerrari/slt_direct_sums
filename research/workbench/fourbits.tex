@@ -1,0 +1,35 @@
+\newpage
+\section*{Three nonbinary inputs require five active bits}\label{pg:fourbits}
+
+\begin{theorem}
+In either marginal of an eight-position witness at dimensions at most three, if exactly three positions use more than two labels, all five remaining positions use exactly two. In this case the opposite marginal is injective at no position.
+\end{theorem}
+
+By \wang{Theorem~7.1 and Appendix~E.2} there are at least three nonbinary positions, and three nonbinary positions with only three active binary positions are impossible. Fewer active inputs are excluded by page~\pageref{pg:erase}. The following argument rules out four active bits, and allows arbitrary finite alphabets on the three other inputs, called tags. In fact it uses only the marginal dimension bound and the five required moves at every row. The last assertion follows by erasing any position injective in the opposite marginal. This would leave either fewer than three nonbinary positions or only four active bits.
+
+\textbf{Layers and unions.}
+Write $S_{abc}\subseteq\{0,1\}^4$ for the bit words at tag tuple $(a,b,c)$. Every nonempty layer induces a graph of minimum degree two in the binary cube. Write $U_a=\bigcup_{b,c}S_{abc}$. The following three restrictions apply.
+\begin{enumerate}
+\item Every $U_a$ has minimum degree at least two and shatters no four bits. A given triple of bits can be shattered by at most one $U_a$, since otherwise those bits together with the first tag give a four-dimensional cube. Likewise, a triple can be shattered by at most one individual layer.
+\item For every bit pair $J$, the graph on the second and third tag alphabets with edges $(b,c)$ where $S_{abc}$ shatters $J$ is a forest. Any cycle would give a pseudocube on these two tags and $J$.
+\item Take a word $v$ of degree two in $U_a$. In every layer containing it, it must move on all three tags. The graph of $(b,c)$ carrying it has minimum nonisolated degree at least two, hence contains a cycle. For each bit pair $J$, some layer containing $v$ must therefore fail to shatter $J$. Similarly, if $v$ has degree at most three, at least two layers in this plane contain it, so for each bit triple at least one such layer fails to shatter it.
+\end{enumerate}
+There are four bit triples and at least three first-tag labels. Some $U_a$ therefore shatters at most one triple. Of the 65,535 nonempty sets, 8,120 meet the degree and dimension bounds, and 5,192 of these shatter at most one triple. For each of these, test condition 3, allowing \emph{every} subset of minimum degree two as a possible layer. Precisely eight sets survive, the full three-dimensional faces. The next page rules them out.
+
+\newpage
+\section*{Why one full three-dimensional face is impossible}\label{pg:face}
+
+Suppose that $U_a$ is a three-dimensional face. Drop its fixed bit. For each pair $J$ of free bits consider the forest of edges $(b,c)$ whose layer shatters $J$, holding $a$ fixed. The following fact from \wang{Appendix~E.2} is useful. If a minimum-degree-two subset of the three-cube misses $z$ but contains the neighbor $x$ agreeing with $z$ on $J$, it shatters $J$. Indeed, normalize to $z=111$, $x=110$ and $J$ the first two bits. The neighbors $100,010$ are forced. If no word starts with $00$, then $100$ needs $101$, which would itself have degree only one.
+
+\textbf{Leaves.}
+At a vertex $b$ where the incident layers together miss a word $z$ on the face, every incident edge of the $J$ forest contains the word $x$ just described. This word has degree two and requires a move on the third tag. Its new layer still misses $z$ and thus also shatters $J$. Hence $b$ cannot be a leaf. The same holds for $c$. On each side at most one vertex can cover the face, since two such labels would shatter the three bits and that tag. Every nonempty forest is consequently a single path between the same two exceptional vertices $b_0,c_0$. This also proves their existence, since every nonempty layer shatters at least one pair.
+
+\textbf{Incident layers.}
+At $b_0$ all incident layers have disjoint lists of shattered pairs, because $b_0$ is a leaf of each nonempty forest. Each word of degree two in an incident layer must occur in another incident layer. This forces the unique incident layer to be the full face.
+
+Here is the small check for this last step. Of the 255 nonempty subsets of the three-cube, 31 have minimum degree two. Each shatters a pair. The ones shattering just one pair are squares, and every other proper subset in the list has a degree-two word. With at least two layers having disjoint lists, at least one layer is thus a square. All four of its words must occur elsewhere. A single other layer cannot cover them, since that repeats the square's pair. Two other layers would both be squares in different directions, meeting the first square in lines that cover only three of its words. This proves the claim.
+
+The full layer gives the edge $b_0c_0$ in all three forests, so every path consists of that edge alone. This leaves no move on either of the last two tags and at most four moves in total, a contradiction. \hfill$\square$
+
+\textbf{Verification.}
+The script \texttt{search/check\_four\_bits.py} computes, for each set and each pair or triple, the union of all its degree-at-least-two subsets missing that shattering condition. It also checks the neighbor fact and all disjoint lists of up to three layers on the face.

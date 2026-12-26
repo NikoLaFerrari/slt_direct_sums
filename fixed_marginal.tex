@@ -1,0 +1,432 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Deterministic learning at a fixed input law},
+pdfsubject={Question 1. Sharp comparisons for fixed marginals}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Deterministic learning at a fixed input law}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Deterministic learning at a fixed\\[2pt]input distribution\par}
+\vspace{4mm}
+\newcommand{\risk}{\mathsf R}
+\newcommand{\Risk}{\mathsf D}
+\newcommand{\pow}[1]{T_{#1}}
+\newcommand{\Err}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+
+Question 1 of Hanneke, Moran and Waknine~\cite{colt} concerns $r$ independent instances of a realizable learning problem with a \emph{fixed} input law. The loss is one if any prediction is wrong. Can a joint learner improve on the sum of the $r$ marginal risks?
+
+Let $e$ be the one-task randomized minimax risk at sample size $n$ and $\Risk_r$ the deterministic minimax risk of the product. Write
+\[
+             \pow r(t)=1-(1-t)^r,\qquad
+             \kappa_n=\EE\!\left[\frac1{\#\{\text{orders of the training inputs}\}}\right].
+\]
+The count is of distinct sequences with the given multiset of $n$ inputs.
+
+\begin{theorem}\label{top}
+In the separable Borel setting of page~\pageref{model}, for every $n\ge1$ and $r\ge2$,
+\[
+           \boxed{\quad \pow r(e)\le\Risk_r
+                    \le (1+\kappa_n^{\,r-1})\,\pow r(e).\quad}
+\]
+This setting includes every class with a countable label space. For any fixed non-point-mass input law, the relative error tends to zero exponentially in $n$, uniformly in the class and in $r\ge2$ whenever the risk is positive.
+\end{theorem}
+
+Wang~\cite[Theorem 2.2, Proposition A.2 and Remark A.3]{wang} proves the exact randomized formula $\pow r(e)$ under the finite-prior minimax hypothesis and gives a deterministic comparison up to a factor of two. We use the ordered sample itself to remove that factor asymptotically in the product. The one-task deterministic risk can retain the entire factor of two.
+
+On a finite alphabet the answer in terms of the deterministic curve is on page~\pageref{answer}. A fixed factor $\theta\in[1/2,1]$ corrects the single-task risk. It must equal one above $|Y|^2$ distinct targets. This threshold is sharp.
+\secpage{The experiment and the scope of the answer}\label{model}
+
+Let $X,Y$ be nonempty standard Borel spaces and $D$ a probability law on $X$. Let $\HH$ be a nonempty family of Borel functions $X\to Y$. An adversary chooses $h_1,\ldots,h_r\in\HH$. The $n$ training rows and a test row are independent. In each row the $r$ inputs are independent draws from $D$, and input $x$ in column $i$ has label $h_i(x)$. The learner sees the ordered training rows with labels and the test inputs. Any error in the label vector is a loss of one.
+
+Write $\Risk_r=\Risk_r(n)$ for the infimum, over jointly Borel predictions, of the supremum of this loss in expectation over target tuples. Write $\risk_r=\risk_r(n)$ for the corresponding value for Borel probability kernels on the output labels. Thus $e=e_n=\risk_1$. Improper predictions are allowed. A point-mass input law gives zero risk at all $n\ge1$.
+
+\head{Separable setting.}
+We call the class separable when it has a countable dense subfamily for the disagreement pseudometric $D\{f\ne g\}$. Every finite class is separable. So is every Borel class with countable labels. Indeed the Borel sets are approximable in probability by sets in a countable generating algebra. Approximate a function on finitely many of its label cells by such sets, resolving overlaps in a fixed order. This gives a separable ambient space in the disagreement metric, hence also separability of its subspaces.
+
+\head{Which comparison?}
+Always $\Risk_r\le\pow r(\Risk_1)$ by running one deterministic rule in each column. In the separable setting, majority rounding gives $\Risk_1\le 2e$. The randomized formula therefore implies
+\[
+            \pow r(\Risk_1/2)\le\Risk_r\le \pow r(\Risk_1).
+\]
+There is no improvement of vanishing ratio over the saturated baseline in this setting. Theorem~\ref{top} identifies the leading term and permits sharp constant improvements. Other measurability conventions and nonseparable classes have different behavior~\cite{wang}. We preserve those distinctions below.
+
+\secpage{Rounding a predictive distribution}\label{round}
+
+\begin{lemma}\label{quant}
+For any probability law $Q$ on a standard Borel space and any integer $M\ge1$ one can choose $M$ predictions, with repetitions, whose uniform law $Q_M$ satisfies, simultaneously for every label $y$,
+\[
+                    1-Q_M\{y\}\le(1+1/M)(1-Q\{y\}).
+\]
+The choices can be made measurably for a Borel kernel $Q$.
+\end{lemma}
+\begin{proof}
+Embed the label space as a Borel subset of $[0,1]$ with a Borel inverse on its image. Take the quantiles of the image law at
+\[
+                         \frac1{M+1},\ldots,\frac{M}{M+1}.
+\]
+Map them back, using any fixed fallback on points outside the image. An atom of mass $p$ has a quantile interval of length $p$, open on the left and closed on the right, with at least $(M+1)p-1$ grid points. This includes the case of an interval ending at one. Thus $M Q_M\{y\}\ge(M+1)p-1$, which rearranges to the desired inequality. Each quantile is measurable since its comparison with a rational threshold is a test of the distribution function.
+\end{proof}
+
+\head{Why the relative estimate matters.}
+Some fixed-marginal risks are exponentially small. An additive estimate of size $1/M$ may exceed the risk itself. The lemma charges the rounding loss at each true label to the probability of an error there. At $M=1$ it gives the factor-two comparison on page~\pageref{model}.
+
+\head{An exact seed.}
+Choose a Borel linear order on the input space via an embedding into $[0,1]$. Sort the $n$ training inputs in each column, moving their labels along with them. Conditional on the sorted columns and the test inputs, each original order within a column is uniform among the distinct permutations. This follows by exchangeability. Equal inputs have equal labels. The orders of different columns are independent because both the law and the labeling act separately.
+
+Number the distinct orders lexicographically within each column. For a fixed number of rows all comparisons and counts are Borel. The vector of order indices is uniform on the product of their ranges.
+
+\secpage{How much randomness is available?}\label{orders}
+
+Write $K$ for the number of distinct orders of one column of inputs. If the distinct inputs occur with multiplicities $m_1,\ldots,m_t$, then
+\[
+                        K=\frac{n!}{m_1!\cdots m_t!}.
+\]
+Thus $1/n!\le\kappa_n=\EE(1/K)\le1$. With a nonatomic law $\kappa_n=1/n!$. If $p=\PP\{X_1=X_2\}$ for two independent inputs, then
+\[
+                  \kappa_n\le \left(\frac{1+p}{2}\right)^{\lfloor n/2\rfloor}.
+\]
+Indeed swapping the members within each of $\lfloor n/2\rfloor$ disjoint pairs of different inputs yields distinct orders. Each pair contributes an expected reciprocal factor $(1+p)/2$, by independence. This proves exponential decay unless $D$ is a point mass.
+
+\head{Exact exponential rate.}
+Let the atoms of $D$ have masses $p_1,p_2,\ldots$, and let $p_0$ denote the mass of its nonatomic part. With $\kappa_0=1$ the generating function is
+\[
+             \sum_{n\ge0}\kappa_n z^n
+                     =\exp(p_0z)\prod_{i\ge1}(1-p_i z)^{-1}.
+\]
+To see this, condition on the counts $m_i$ at the atoms and $m_0$ draws from the nonatomic part. Almost surely those $m_0$ inputs are all distinct. Multiplying the multinomial probability by $1/K$ gives
+\[
+                           \frac{p_0^{m_0}}{m_0!}\prod_{i\ge1}p_i^{m_i}.
+\]
+Sum over the counts. For a finite uniform domain of size $q$ we get $\kappa_n=q^{-n}\binom{n+q-1}{q-1}$.
+
+If $p_*=\sup_x D\{x\}$ then $\kappa_n^{1/n}\to p_*$. Indeed every real $z>0$ with $zp_*<1$ gives a finite generating function, by summability of the atomic masses. This bounds the limit superior by $1/z$. For a lower bound take all inputs equal to an atom of largest mass when an atom exists.
+
+\secpage{A sharper finite-sample bound}\label{main}
+
+\begin{theorem}\label{exactupper}
+For every class in the Borel model, separable or otherwise,
+\[
+   \Risk_r\le\pow r(e)+\kappa_n^r-(\kappa_n-e)_+^r,
+                  \qquad r\ge1.
+\]
+\end{theorem}
+\begin{proof}
+Choose a randomized single-task rule with worst risk at most $e+\epsilon$. Average the kernel over orders of the training sample. This leaves every target's risk unchanged and makes the kernel depend only on the sorted labeled column and test input. Apply these kernels in product.
+
+At a fixed target tuple let $L_i$ be the resulting conditional error probability in column $i$, and $K_i$ the number of orders of that column. The pairs $(K_i,L_i)$ are independent across columns. Put $M=\prod_i K_i$. The conditional label vector has error probability
+\[
+                             L=1-\prod_i(1-L_i).
+\]
+Use Lemma~\ref{quant} on the joint output kernel with $M$ predictions. Pick the one indexed by the training orders. This is a deterministic Borel rule. Conditional on the sorted columns and test inputs its risk is at most $L+L/M$.
+
+For $s=\min(1,e+\epsilon)$ we have $\EE L\le \pow r(s)$, and
+\begin{align*}
+ \EE(L/M)
+      &= \prod_i \EE(1/K_i)-\prod_i\EE\big[(1-L_i)/K_i\big]\\
+      &\le \kappa_n^r-(\kappa_n-s)_+^r.
+\end{align*}
+Here $\EE(L_i/K_i)\le\EE L_i\le s$. Let $\epsilon$ decrease to zero.
+\end{proof}
+
+By concavity of $\pow r$ and $\pow r(0)=0$,
+\[
+ \kappa_n^r-(\kappa_n-e)_+^r
+   =\kappa_n^r\pow r\big(\min(1,e/\kappa_n)\big)
+   \le \kappa_n^{r-1}\pow r(e).
+\]
+This proves the upper bound in Theorem~\ref{top}. The calculation uses dependence within a column and independence across columns. Replacing $\EE(L/M)$ by $\EE L\cdot\EE(1/M)$ would be unjustified.
+
+\secpage{The randomized lower bound}\label{bayes}
+
+\begin{proof}[Completion of Theorem~\ref{top}]
+For a finite prior $\pi$ on $\HH$ let $b_\pi$ be the Bayes error for the single-task experiment. Under the independent prior $\pi^{\otimes r}$ the posterior distribution on the test labels is a product. The largest posterior mass is the product of the column maxima. Taking expectations gives Bayes error $\pow r(b_\pi)$. Thus
+\[
+                 \Risk_r\ge\risk_r\ge \pow r(\sup_\pi b_\pi).
+\]
+In the separable Borel setting, $\sup_\pi b_\pi=e$ by~\cite[Proposition A.2 and Remark A.3]{wang}. A product of single-task rules gives the reverse randomized bound, so $\risk_r=\pow r(e)$. The preceding page now proves Theorem~\ref{top}.
+\end{proof}
+
+\head{Why finite priors suffice here.}
+For clarity, a countable dense subfamily suffices since the change in risk at any fixed rule is at most $(n+1)D\{f\ne g\}$, by coupling all inputs. For this subfamily one may encode a label at any input by the least index of a concept giving that label. A label outside the enumerated possibilities can be replaced by the first prediction. These countable tests are Borel.
+
+Under the common input law $D^{\otimes(n+1)}$ for training and test inputs, use one bounded function of these inputs per tuple of training indices and predicted index. Require nonnegativity and all finite partial sums in each row to be at most one almost everywhere. These conditions give a compact convex space in the product of the weak-star unit balls of $L^\infty$. Each target's success is continuous there. In fact one sums integrals over a countable partition by the true indices, with the tail bounded uniformly by its measure.
+
+Finite minimax for each finite list of targets and the finite intersection property give a single feasible array at the finite-prior value. One can choose Borel representatives, correct the countably many constraints on one null set, and give any unused mass to the first prediction. This explains the role of separability in the argument. We do not apply this minimax step to arbitrary target families with uncountable labels.
+
+\secpage{Beyond separable target classes}\label{general}
+
+The next statement compares deterministic and randomized \emph{joint} risks. It makes no claim of a product formula for the randomized value.
+
+\begin{theorem}\label{all}
+For every Borel experiment of page~\pageref{model} and $r\ge2$,
+\[
+            \risk_r\le\Risk_r
+               \le \bigl(1+2\sqrt{2r\kappa_n^{r-1}}\bigr)\risk_r.
+\]
+\end{theorem}
+\begin{proof}
+First, $e\le\risk_r$. To simulate a product learner on one task, fill the other columns by fresh independent training and test draws using fixed targets. Keep the first prediction. Integrating out the simulation gives a randomized Borel rule.
+
+Take an $\epsilon$-optimal joint kernel and average over independent orders within the columns. For any target tuple these reorderings preserve the law, by independence across columns and exchangeability in each. Let $M=\prod_i K_i$. Choose a threshold $T>0$. On $M\ge T$ use the rounding rule from page~\pageref{main} on this joint kernel. Its contribution to risk is at most $(1+1/T)(\risk_r+\epsilon)$.
+
+On $M<T$ use instead a deterministic rounding with $M=1$ in Lemma~\ref{quant} for each of the symmetrized single-task kernels of page~\pageref{main}. The contribution from column $i$ is at most
+\[
+  2\EE\left[L_i{\bf1}\{M<T\}\right]
+     \le 2(e+\epsilon)\PP\left\{\prod_{j\ne i}K_j<T\right\}
+     \le 2(e+\epsilon)T\kappa_n^{r-1}.
+\]
+The middle step uses independence from the other columns. Sum, let $\epsilon$ decrease to zero, use $e\le\risk_r$ and take $T=(2r\kappa_n^{r-1})^{-1/2}$.
+\end{proof}
+
+Since $r\kappa_n^{r-1}\le2\kappa_n$ when $\kappa_n\le1/2$, the relative approximation is uniform over $r\ge2$. A fixed non-point-mass input law suffices. In particular any substantial gap between the randomized product error and $\pow r(e)$ would still have to be analyzed separately.
+
+\secpage{Equal single-task curves on two points}\label{two}
+
+Let $D$ be uniform on $\{0,1\}$. In $\HH_q$ every function gives zero at 0 and a freely chosen label $j\in\{1,\ldots,q\}$ at 1. Use $q\ge2$ and put $N=2^{n+1}$.
+
+\begin{proposition}\label{tworesult}
+For every $q$ and $n\ge1$,
+\[
+            \Risk_1=1/N,\qquad
+            e=(1-1/q)/N .
+\]
+For every $r\ge1$ one has
+\[
+    0\le \Risk_r-\pow r(e)\le (2^r-1)/N^r .
+\]
+When $q^{r-1}$ divides $N$ the exact deterministic risk is
+\[
+             \boxed{\quad\Risk_r=\frac{\lceil N^r\pow r(e)\rceil}{N^r}.\quad}
+\]
+\end{proposition}
+
+\head{One task.}
+The only uncertainty occurs if every training input is 0 and the test input is 1. This event has probability $1/N$. Whatever deterministic guess is made there, the adversary can choose another label. Uniform guessing is randomized minimax by the uniform prior. In every other case the true prediction is known.
+
+\head{Different products.}
+The deterministic curves of $\HH_2$ and $\HH_q$ agree for all $n$, on the same input and label spaces if desired. For every fixed $r\ge2$,
+\[
+          \frac{\Risk_r(\HH_q)}{\Risk_r(\HH_2)}
+                          \ \longrightarrow\ 2(1-1/q).
+\]
+Thus the factor separating the two product curves can be arbitrarily close to two. At $q=2$ the improvement over $r\Risk_1$ tends to a factor of two, sharp in the separable setting when $r\Risk_1\to0$.
+
+\head{Exact comparison.}
+For $n=5$, $r=2$, the marginal deterministic risk is $1/64$. At $q=2$ the product risk is $64/4096$, and at $q=4$ it is $96/4096$. Both satisfy the divisibility condition.
+
+\secpage{A balanced schedule of guesses}\label{guesses}
+
+\begin{proof}[Proof of Proposition~\ref{tworesult}]
+The single-task calculation is on the previous page. There are $N^r$ equally likely histories of training and test \emph{inputs}. In each column there is one ambiguous history. For each subset $I$ of columns, there are
+\[
+                            m_I=(N-1)^{r-|I|}
+\]
+histories where the ambiguous columns are exactly $I$.
+
+Make all unambiguous predictions correctly. Distribute the $m_I$ histories as evenly as possible among the $q^{|I|}$ tuples of guesses on $I$, using any fixed enumeration. For each target this gives at least $m_I/q^{|I|}-1$ correct histories of this type, with no error in the count for the empty set. The ideal sum of the fractional counts is
+\[
+            V=\sum_I m_I q^{-|I|}=(N-1+1/q)^r=N^r(1-e)^r.
+\]
+The product uniform prior gives this same upper bound on the number of successes on average. This proves the asserted approximation.
+
+Suppose now that $q^{r-1}$ divides $N$. Put $\sigma_I=(-1)^{r-|I|}$. For every $I$ there is an integer $a_I$ with
+\[
+                          m_I=q^{|I|}a_I+\sigma_I .
+\]
+This holds also for the full set, since $m_{[r]}=1$. Give each tuple $a_I$ histories, then change the count for the all-ones tuple by $\sigma_I$. The counts are nonnegative since $a_I\ge1$ whenever $\sigma_I=-1$.
+
+For a fixed target let $Z$ be the set of its labels equal to 1, indexed by column. The success count is
+\[
+                \sum_I a_I+\sum_{I\subseteq Z}(-1)^{r-|I|}
+                     =\sum_I a_I+(-1)^r {\bf1}\{Z=\varnothing\}.
+\]
+The counts differ by at most one. Their mean is $V$, so their minimum is $\lfloor V\rfloor$. No deterministic rule can improve on this integer, by the prior bound.
+\end{proof}
+
+For $q=2$ and fixed $r$, the rounding gap is at least $2^{-r}N^{-r}$ for all sufficiently large $n$, since $(N-1/2)^r$ has odd numerator over $2^r$. Thus the exponential order of the relative correction on page~\pageref{orders} is sharp for this law.
+
+\secpage{Leading constants for any finite class}\label{finite}
+
+Assume $\HH$ is finite, identifying functions equal almost surely under $D$. Suppose it has at least two members and put
+\[
+                p=\max_{f\ne g}D\{f=g\}<1.
+\]
+If $p=0$, a single labeled example suffices almost surely. Assume $p>0$. For each pair attaining $p$, take its agreement set $A$, up to null sets. On that set form the group $C$ of all hypotheses agreeing with the pair almost surely on $A$. Keep each distinct $(A,C)$ just once. Denote the resulting finite collection by $\mathcal C$.
+
+Two different members of $C$ disagree almost surely outside $A$, by maximality of $p$. If two distinct groups contain the same $f$, their agreement sets intersect in measure strictly less than $p$. Indeed equal sets up to null sets would yield the same group through $f$.
+
+\head{Two allocation problems.}
+For each $(A,C)$ choose a probability vector $t_C$ on $C$. Define
+\[
+          L(t)=\max_{f\in\HH}\sum_{(A,C)\in\mathcal C:\, f\in C}(1-t_{C,f}).
+\]
+The agreement set is understood in the index $C$. Let $R$ be the minimum over unrestricted probability vectors. Let $J$ be the infimum under one extra condition. When the conditional law on $A$ is a point mass, $t_C$ must be the vector of masses of a Borel partition of $A^c$ under $D(\,\cdot\mid A^c)$. Use one part per member of $C$, allowing empty parts.
+
+\begin{theorem}\label{constants}
+There is $\eta<p$ such that
+\[
+        e_n=(1-p)p^n R+O(\eta^n),\qquad
+        \Risk_1(n)=(1-p)p^n J+O(\eta^n).
+\]
+Here $0<R\le J\le2R$. Constants may depend on $D$ and $\HH$. If no maximal agreement set is concentrated on a point, $J=R$.
+\end{theorem}
+
+Only a single atom in the conditional training law can leave a leading-order discrepancy for a finite class. Even then a nonatomic test law on its complement permits arbitrary partitions.
+
+\secpage{Why the finite allocation controls risk}\label{comparison}
+
+\begin{proof}[Proof of Theorem~\ref{constants}]
+For a fixed $f$, each group through $f$ gives an event $A^n$ of probability $p^n$. The union of pairwise intersections of these events has probability $O(\eta_0^n)$ for some $\eta_0<p$. Training sequences compatible with a second hypothesis whose agreement with $f$ is below $p$ have total probability $O(\eta_0^n)$ as well, increasing $\eta_0$ if necessary. These statements follow by finiteness. Outside these exceptions the consistent hypotheses are either a singleton or exactly one group $C$ through $f$.
+
+On $A^n$ all members of $C$ have identical training observations, up to null sets. At a test input outside $A$ at most one member can be correct almost surely. Thus every randomized rule yields average conditional success probabilities on these members summing to at most one. Fill unused mass arbitrarily to obtain $t_C$. For a deterministic rule with the conditional training law concentrated on one point, the correct-test sets are disjoint up to null sets and give the required partition after assigning unused points. Consequently the loss at each $f$ is at least
+\[
+                 (1-p)p^n\sum_{C\ni f}(1-t_{C,f})-O(\eta_0^n),
+\]
+where the remainder accounts for double counting. This proves both lower bounds.
+
+Conversely, on recognizing a group $C$ use its common label on $A$ and the specified allocation on $A^c$. In the randomized case draw a member from $t_C$. For a deterministic rule with a point-mass training law on $A$ use the chosen partition. Otherwise round $t_C$ using the distinct training orders, conditional on $A^n$. Pages~\pageref{round}--\pageref{orders} applied to $D(\,\cdot\mid A)$ give an exponentially small conditional error in the allocation. Over the finitely many groups these errors, multiplied by $p^n$, are $O(\eta^n)$ for some $\eta<p$ with $\eta\ge\eta_0$. Exceptional sequences cost at most their probability. Take the infimum over allocations.
+
+Some group has size at least two, so $R\ge1/2$. The factor-two estimate follows by rounding the one-task randomized rule as on page~\pageref{round}.
+\end{proof}
+
+\secpage{Computing the constants}\label{allocation}
+
+\begin{proposition}\label{minmax}
+The unrestricted constant is
+\[
+            \boxed{\quad R=\max_{\varnothing\ne U\subseteq\HH}
+             \frac{1}{|U|}\sum_{(A,C)\in\mathcal C}(|C\cap U|-1)_+ .\quad}
+\]
+\end{proposition}
+\begin{proof}
+Use finite minimax in the game that assigns a member to each group, against a distribution $w$ on the hypotheses. Independent choices of the assignments give all vectors $t_C$. The minimum expected loss at $w$ equals
+\[
+                 \sum_C\left(\sum_{f\in C}w_f-\max_{f\in C} w_f\right).
+\]
+For $U_s=\{f:w_f\ge s\}$ this is the integral over $0<s\le1$ of $\sum_C(|C\cap U_s|-1)_+$. The integral of $|U_s|$ is one, giving the upper bound. Uniform weight on a maximizing set $U$ gives equality.
+\end{proof}
+
+\head{Examples.}
+With two hypotheses and $0<p<1$ there is one group and $R=1/2$. If the agreement set is a single atom and the two outside test atoms have conditional masses $t,1-t$ with $1/2\le t\le1$, then $J=t$ (omit any zero mass). The best partition gives the two test atoms to different hypotheses. In fact $e_n=(1-p)p^n/2$ and $\Risk_1=(1-p)p^n t$ exactly in this example. For each fixed $r\ge2$,
+\[
+                     \lim_{n\to\infty}\frac{\Risk_r}{r\Risk_1}
+                                     =\frac{1}{2t}.
+\]
+Thus every constant from $1/2$ to one occurs as an improvement ratio.
+
+\head{A growing number of tasks.}
+For any finite class as on page~\pageref{finite}, if $r=r_n\ge2$ and $r_n p^n\to u\in[0,\infty]$, the product risk tends to
+\[
+                         1-\exp\big(-(1-p)Ru\big).
+\]
+At $u=0$ the more precise equivalent is $r_n(1-p)p^n R$. These conclusions follow from Theorems~\ref{top} and~\ref{constants}, including the uniformity in $r$.
+
+\secpage{A finite alphabet leaves only small exceptions}\label{large}
+
+\begin{theorem}\label{finitealphabet}
+Let the label space have $q\ge2$ elements. If $\HH$ has more than $q^2$ members modulo agreement almost surely, then
+\[
+            \Risk_r(n)=\bigl(1+O(c^n)\bigr)
+                    \left[1-\bigl(1-\Risk_1(n)\bigr)^r\right]
+                      \qquad( r\ge2 )
+\]
+for some $0<c<1$, uniformly in $r$. The constants may depend on the class and the input law. The same conclusion holds for any separable class with a pair of different hypotheses agreeing in measure $s$ for some $p_*<s<1$.
+\end{theorem}
+\begin{proof}
+Suppose such a pair exists. The uniform prior on it gives $e_n\ge (1-s)s^n/2$, by considering the training inputs where the targets agree and the test input where they differ. Theorem~\ref{exactupper} at $r=1$ gives $0\le \Risk_1-e_n\le \kappa_n$. By page~\pageref{orders} this is exponentially small relative to $e_n$. The product risk lies between $\pow r(e_n)$ and $\pow r(\Risk_1)$. By concavity,
+\[
+                 \pow r(e_n)\ge (e_n/\Risk_1)\pow r(\Risk_1),
+\]
+which proves the comparison uniformly.
+
+Now take more than $q^2$ distinct hypotheses modulo null sets. At a heaviest atom, at least $q+1$ of them take the same label. If there are no atoms, simply choose any $q+1$ of them. At each point off the chosen atom two in this group agree by the pigeonhole principle. Some pair therefore agrees on a positive additional mass since there are finitely many pairs. This gives $p_*<s<1$ as required.
+\end{proof}
+
+Together with pages~\pageref{finite}--\pageref{allocation} this determines the asymptotic improvement relative to independent deterministic learners for \emph{every} class on a finite alphabet. For a nonatomic law there is also the direct estimate $\Risk_1\le(1+1/n!)e_n$ from Lemma~\ref{quant}, even if $e_n$ is extremely small.
+
+\secpage{The answer in terms of the deterministic curve}\label{answer}
+
+\begin{corollary}\label{summary}
+Fix an input law and a finite-alphabet class. There is a number $\theta\in[1/2,1]$ such that for some $c<1$, uniformly over integers $r\ge2$,
+\[
+      \boxed{\quad\Risk_r(n)=\bigl(1+O(c^n)\bigr)
+                 \left[1-\big(1-\theta\Risk_1(n)\big)^r\right].\quad}
+\]
+One may take $\theta=1$ above $|Y|^2$ distinct targets modulo null sets. In the remaining nontrivial cases $\theta=R/J$ from page~\pageref{finite}. Every $\theta\in[1/2,1]$ is attained with two binary hypotheses.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{finitealphabet} in the large case. For a finite class with $0<p<1$, Theorem~\ref{constants} gives $e_n=(1+O(c_1^n))\theta\Risk_1(n)$ for some $c_1<1$. Concavity and monotonicity of $\pow r$ preserve this relative error bound uniformly in $r$. Apply Theorem~\ref{top}. For zero risk the formula holds identically. Attainment follows from page~\pageref{allocation}.
+\end{proof}
+
+\head{Finite input support.}
+The same formula holds on a finite input support with at most countably many distinguishable targets, allowing arbitrary label sets. In Theorem~\ref{constants} take suprema over targets and infima over allocations, with one entry per member of each possibly infinite group. There are finitely many distinct agreement sets and at most one group per agreement set through a given target. Thus all exceptional probabilities are still uniformly exponentially smaller than $p^n$. The countably many hypotheses and groups admit measurable consistency and allocation tests. On $A^c$ a countable union of null exceptions is null. The rounding on the conditional training law is uniform over the allocations by Lemma~\ref{quant} and there are only finitely many conditional laws. These observations give the same leading terms. The finite minimax computation on page~\pageref{allocation} is unnecessary for this extension.
+
+\secpage{Sharpness of the alphabet threshold}\label{q2}
+
+\head{Exactly $q^2$ targets can still benefit.}
+Take two inputs with probabilities $p,1-p$ where $1/2<p<1$, and take \emph{all} $q^2$ functions to a $q$-element label set. This example has $q$ maximal agreement groups. Each consists of the $q$ possible labels on the lighter input at one fixed label on the heavier input.
+
+Each hypothesis belongs to one group. Thus $R=1-1/q$ by the uniform allocation within each group. Since both training on the agreement set and testing on its complement are then deterministic, each group can give success to only one member. Hence $J=1$, and for each fixed $r\ge2$,
+\[
+                 \frac{\Risk_r}{r\Risk_1}\longrightarrow 1-\frac1q .
+\]
+This proves that the threshold in Theorem~\ref{finitealphabet} cannot be lowered, including for binary classification.
+
+\head{Several groups through each target.}
+For contrast take all eight binary functions on three equiprobable inputs. Maximal agreement has mass $2/3$. The groups are the edges of the three-dimensional cube on the functions. The unrestricted allocation has $R=3/2$, by giving half of each edge to either end and using the whole vertex set in Proposition~\ref{minmax}. Each agreement set has two inputs, so $J=R$. Directly, the randomized one-task risk is $\tfrac12(2/3)^n$, half the probability that the test input was unseen.
+
+\head{What is fixed.}
+The conclusions about a leading constant are for a fixed pair $(D,\HH)$. For instance in the first example the gap between the two input probabilities can be arbitrarily small. We do not assert a uniform sample size at which the leading agreement event dominates all the others. The bounds in Theorems~\ref{top} and~\ref{exactupper}, in contrast, are finite-sample inequalities.
+
+\secpage{Checks and references}\label{checks}
+
+\head{Finite calculations.}
+The companion script uses the Python standard library. Run from the project directory with assertions enabled.
+\begin{verbatim}
+python3 -B search/fixed_marginal.py
+\end{verbatim}
+It checks the quantile bound on 30,875 choices of a distribution and a budget, and the formula for the number of input orderings on 26,208 strings. It verifies 46 balanced schedules with 996,628 input histories and 1,300 target vectors in total. The latter counts enumerate the two sides separately, grouping histories by their required guesses.
+
+For 243 nontrivial binary classes on three equiprobable inputs with positive maximal agreement probability, the program computes the density in Proposition~\ref{minmax}. It checks feasibility separately by bipartite matching. For a proposed rational level $l/m$, make $m$ slots per group. A target belonging to $d_f$ groups needs at least $(md_f-l)_+$ slots among those groups. Each matched slot gives a fraction $1/m$ of a group's allocation. Unassigned slots can be allocated arbitrarily.
+
+\head{Scope.}
+The proofs are mathematical arguments, with finite checks of the explicit calculations. The randomized minimax identity is used in the separable setting only. Theorem~\ref{all} concerns jointly Borel learners, while some of the examples in~\cite{wang} use a different risk convention. The test loss here is the error on the entire output tuple. Hamming loss would lead to a different experiment.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}.
+COLT 2024, PMLR 247. Question 1.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint, Theorem 2.2 and Appendix A.
+\end{thebibliography}
+\endgroup
+\end{document}
+

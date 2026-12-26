@@ -1,0 +1,315 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,xcolor}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Squares forced by a spanning family},
+pdfsubject={A cycle count for tables with many moves}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}DS dimension of a product}
+\fancyhead[R]{\small\color{navy}Squares and spanning families}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.37em}
+\setlength{\parindent}{0pt}
+\linespread{1.055}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH NOTE\hfill 22 December 2026}\par\vspace{2mm}
+{\color{navy}\LARGE\bfseries Squares forced by a spanning family\par}
+\vspace{2mm}
+In a finite table a row has a \emph{move} at input $i$ if another row differs there alone. A finite nonempty set with all moves at every row is a \emph{pseudocube}. The ordinary Daniely--Shalev-Shwartz dimension $\DS$ is the largest size of a projection containing a pseudocube.
+
+A \emph{square} consists of the four rows obtained by varying two inputs independently between two labels each and fixing all other inputs. We require squares in the table itself.
+
+\begin{theorem}\label{group}
+Let $H$ have dimension at most three and at least five moves at every row. Suppose a group acts on $H$ by permutations of the labels at each input, leaving the inputs fixed. In every orbit of largest size suppose a row can make a move within the orbit. Then among the rows of these orbits the following hold.
+\begin{enumerate}
+\item Each row has exactly one input allowing a move within its orbit. Mark that input at the row. The other four moves are on two-row lines.
+\item Let $s$ count the unordered pairs differing at one input whose marks are different. Then $s>0$. There are at least $s/2$ squares using only unmarked moves.
+\end{enumerate}
+\end{theorem}
+
+In dimension at most two with at least three moves per row, the orbit hypothesis is impossible. At dimension three the proof also bounds the cycles that can remain inside regions with a constant mark.
+
+\head{Why this matters.}
+For two factors of dimension three an eight-input product witness would require at least five moves at every row of each participating marginal. Theorem~\ref{group} gives a test for symmetric proposals of any size. The proof uses a condition on a spanning family that can be applied without a group. It is not known here that every marginal in the open problem meets that condition.
+
+Pages~\pageref{span}--\pageref{eq} derive the linear algebra, pages~\pageref{two}--\pageref{mix} count the cycles and page~\pageref{use} gives applications. We use only finite tables and arithmetic over $\F$.
+
+\secpage{A spanning condition without symmetry}\label{span}
+
+Take a nonempty finite table $H$ on an input set $I$. Write $N=|H|$. An indicator on $T\subseteq I$ takes value one at all rows with a particular tuple of labels on $T$ and zero elsewhere. The set $T$ is part of the specification.
+
+\head{Spanning condition at order $a$.}
+Use a collection of indicators with $|T|\le a$ spanning all functions on $H$ over $\F$. Require that at each row $v$ there is some input common to the sets $T$ of all the indicators taking value one at $v$. The common input may depend on $v$.
+
+If marks $h(v)$ are proposed, simply take all indicators of order at most $a$ for which $h(v)\in T$ whenever the indicator takes value one. Their matrix must have rank $N$. Allowing arbitrary functions of $T$ gives the same test by expanding in indicators.
+
+\begin{theorem}\label{abstract}
+Let $a\ge2$. Assume the spanning condition at order $a$ and at least $2a-1$ moves at every row. Then the common input is unique at each row. Mark it and call all the other moves \emph{external}. Each row has a marked move and exactly $2a-2$ external moves on two-row lines.
+
+Write $s$ for the number of external edges joining different marks. Then $s>0$, and the number $q_4$ of squares of external edges satisfies
+\[
+           2q_4\ \ge\ (a-1)(a-3)N+s .
+\]
+For $a=2$ the hypotheses are impossible.
+\end{theorem}
+
+\head{The extra assumption.}
+The dimension bound alone yields a spanning family. Indeed in a projection to more than $a$ inputs, repeatedly delete a tuple lacking a move. Its indicator on the original table is the indicator on the deletion of that input minus previously deleted terms with that same restriction. Induct on the projection size. This argument alone gives no common input at a row. Page~\pageref{symmetry} proves the extra property for Theorem~\ref{group}.
+
+\secpage{Obtaining the common input from orbits}\label{symmetry}
+Let $H_0$ have dimension at most $a$ with the group action in Theorem~\ref{group}. Take $H$ to be the union of its largest orbits, each of size $M$. A tuple in a projection of $H$ is called \emph{full} if its orbit has size $M$. Projecting a full tuple further may lower its orbit size. Every extension in $H_0$ of a full tuple is full on its input set, since orbit size cannot decrease under extension and is at most $M$.
+
+\begin{lemma}
+On $H$, the indicators of full tuples on at most $a$ inputs span all functions. Each move of a row in $H$ that cannot be made within its orbit can still be made in $H$.
+\end{lemma}
+\begin{proof}
+Consider a projection on $S$ with $|S|>a$. Start with its full tuples. At each step the remaining tuples are a union of orbits. If any remain, one of them, say $y$, lacks a move at some $i\in S$. Remove its whole orbit. All those tuples lack this move by symmetry.
+
+The restriction $z$ of $y$ off $i$ is still full. Otherwise two members of the orbit of $y$ would agree off $i$, and transitivity would give $y$ an $i$-move. Every extension of $z$ to $S$ is full. Thus among all those extensions, every one except $y$ has been removed in an earlier round. Subtract their indicators from that of $z$ to obtain the indicator of $y$. This reduces all full indicators on $S$ to indicators of full tuples on fewer inputs. On $I$ we started with all point indicators of $H$.
+
+For the last assertion, if no move at $i$ stays in the orbit, the deletion off $i$ is full. Any neighbor therefore belongs to $H$.
+\end{proof}
+
+If a row has a move at $i$ within its orbit, no full tuple at that row can omit $i$. Thus the indicators just obtained meet the spanning condition when every largest orbit has such a move. This proof works directly on individual rows. The companion note \code{orbit\_determinant.pdf} gives a signed determinant using one row per orbit.
+
+\secpage{Equality in the count of inputs}\label{eq}
+Return to the hypotheses of Theorem~\ref{abstract}. Choose a basis from the indicators. For $i\in I$ let $E_i\subseteq\F^H$ be the orthogonal complement of the span of basis columns avoiding $i$. It is a coordinate space in the dual basis, on the indices whose sets contain $i$. In particular
+\[
+                \sum_{i\in I}\dim E_i = \sum_{\text{basis}} |T|\le aN.
+\]
+
+Use $e_v$ for a unit vector. On a line in direction $i$ (fixing all other inputs), $E_i$ contains every difference $e_v+e_w$ on that line. If $i$ is common at $v$, it also contains $e_v$. Then $i$ is common at every row of the line, since an indicator avoiding $i$ is constant there.
+
+A line with $t$ rows contributes at least $t-1$ dimensions, or $t$ if $i$ is common there. Supports on different lines are disjoint. Share this lower bound equally among the rows of the line. Each common input contributes one, and any other active input contributes at least one half. At each row the total is at least
+\[
+                        1+\tfrac12(2a-2)=a .
+\]
+If a common input were inactive, or two inputs common, the total at that row would exceed $a$. Equality is forced at every step. This argument also applies to an input common for the chosen basis alone.
+
+Consequently each row has a unique mark $h(v)$ and exactly $m=2a-2$ external moves. Each external line has two rows with neither marked in that direction. Draw one edge of that color between them. The resulting graph $G$ is simple and $m$-regular. We have the exact description
+\[
+ E_i=\left\langle e_v:h(v)=i\right\rangle
+           \ \oplus\ 
+     \left\langle e_v+e_w:vw\text{ is an edge of color }i\right\rangle .
+\]
+All basis sets have size exactly $a$. Intersecting coordinate spaces in the dual basis now gives
+\[
+              \sum_{i<j}\dim(E_i\cap E_j)=\binom a2 N,
+       \qquad
+              \bigcap_{i\in J} E_i=0\quad (|J|>a).
+\]
+Here and below use any one ordering of the inputs.
+
+\secpage{How to count two-color components}\label{two}
+
+Call an input \emph{active} at a row when it is marked there or has an external edge there. Keep just the edges whose colors are in $J$. A component in this graph is \emph{full for $J$} if every input of $J$ is active at every vertex of the component. Include isolated vertices when taking components.
+
+\begin{lemma}\label{components}
+The indicators of the components full for $J$ are a basis of $\bigcap_{i\in J}E_i$.
+\end{lemma}
+\begin{proof}
+Membership in $E_i$ requires equal values across each edge of color $i$ and zero at every vertex where $i$ is inactive. There is no restriction at a vertex marked $i$. Intersect these descriptions.
+\end{proof}
+
+For two colors, a full component is either an alternating cycle or an alternating path of positive length. Each endpoint of a full path has the unused color as its mark. All cycles are full and have even length at least four. A four-cycle is exactly a square on its two colors.
+
+Let $B$ be the number of full paths and $C$ the number of cycles over all unordered pairs of colors. Let $M_0$ count incidences $(v,e)$ of a vertex and an external edge at it for which the component on the edge color and $h(v)$ is not full. Each of the $mN$ incidences is either counted by $M_0$ or is an endpoint of a full path. Hence
+\[
+  B+C=\binom a2 N,\qquad 2B=mN-M_0,\qquad
+  C=\binom{a-1}{2}N+\tfrac12 M_0.                              \tag{1}
+\]
+If both ends have the same mark, their edge alone is a full path on its color and that mark. Only edges joining different marks can contribute to $M_0$. We call such an edge a \emph{switch}.
+
+\head{A useful restriction.}
+In a component full for $J$ with $|J|=a$, at least one vertex has its mark in $J$. Otherwise the component indicator would annihilate every basis column on $J$. It already annihilates all other basis columns by Lemma~\ref{components}, an impossibility.
+
+\secpage{There must be switches}\label{constant}
+
+Delete all switch edges from $G$. Denote the resulting connected components by $P$, including isolated vertices. In each $P$, the mark has a fixed input $i$ and the label there is fixed, because external edges never change that input inside $P$. Every basis column nonzero on $P$ therefore restricts to a function of at most $a-1$ inputs. The restricted functions span all functions on $P$.
+
+Define
+\[
+  \ell(P)=1+\sum_{j\in I}\bigl(|\pi_j P|-1\bigr).
+\]
+This is the dimension of the space spanned by functions of one input. Indeed, in a relation consisting of a constant and one function per input, each function is unchanged across each edge. Use the relation for edges changing that input. Connectedness makes the function constant, so normalizing it to zero at one reference label removes the ambiguity.
+
+\begin{lemma}\label{exit}
+If $s$ is the number of switches, then
+\[
+                    s\ \ge\ \sum_P\bigl(1+(a-2)\ell(P)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+In $P$ choose a basis starting with the constant and $\ell(P)-1$ one-input functions. Complete it using functions of at most $a-1$ inputs. The total number of input occurrences in this basis is at most
+\[
+              (a-1)|P|-1-(a-2)\ell(P).
+\]
+Each edge within $P$ costs one occurrence of its color. In fact for a fixed color the edge differences are independent, since the edges are disjoint, and annihilate basis functions omitting that color. The number of internal edges of $P$ is therefore at most the displayed expression. Sum over $P$ and use $|E(G)|=(a-1)N$.
+\end{proof}
+
+In particular $s>0$. At $a=3$, every component $P$ accounts for at least two in the lower bound. The estimate applies separately inside each connected component of the original graph $G$, by exactly the same proof.
+
+\secpage{The square bound}\label{square}
+Let $L$ be the total number of interior vertex occurrences of full paths over all color pairs. Let $D$ count the choices of two external edges at a vertex for which the component of those two colors is not full. Finally put
+\[
+                 X=\sum_{\substack{\text{alternating cycles }Z\\|Z|>6}}
+                                (|Z|-6).
+\]
+We now count the $\binom m2 N$ unordered pairs of incident external edges. Each is on a cycle, in the interior of a full path or counted by $D$. Thus
+\[
+             \binom m2 N=6C-2q_4+X+L+D .
+\]
+Inserting (1) gives the identity
+\[
+              2q_4=(a-1)(a-3)N+3M_0+X+L+D.                    \tag{2}
+\]
+
+Of the $2s$ endpoint incidences of switches, $2s-M_0$ are endpoints of full paths. Such a path has length at least two. At the opposite end of the switch edge the mark has changed, so the former marked input must now have an external edge. Charge the endpoint to the next vertex along the path. An interior occurrence receives at most two charges. Therefore
+\[
+   L\ge s-M_0/2,\qquad
+   2q_4\ge (a-1)(a-3)N+s+\tfrac52 M_0+X+D.                    \tag{3}
+\]
+This proves the square bound. Together with the orbit argument on page~\pageref{symmetry} it proves Theorem~\ref{group}. \hfill$\square$
+
+\head{At order three.}
+There are $N+M_0/2$ cycles. At a row consider the ten pairs of active inputs. A pair fails to be full there exactly when it contributes to $M_0$ or $D$. By (2) and $q_4\le C$,
+\[
+                 M_0+D\le 2N-M_0-X-L<2N .
+\]
+The strict inequality follows from $s>0$ and the lower bound on $L$. Hence at some row at least nine of the ten pairs are full. In particular four inputs there have all six pair components full. This is a local conclusion. It does not by itself provide a four-input pseudocube.
+
+\secpage{Why order two is impossible}\label{order2}
+At $a=2$ the external degree is two, so $G$ is a union of cycles. Each vertex has three active inputs, counting its mark. No component of $G$ can have a constant set of three active inputs, by Lemma~\ref{components} and the vanishing of every triple intersection.
+
+In this case (1) says $C=M_0/2$. Every alternating two-color cycle is a whole component of $G$. It must have at least two switches, since its mark cannot be constant. Each switch on it contributes both endpoints to $M_0$. Indeed the two external colors are the same throughout the cycle, so the mark at one end of the switch is inactive at the other. Thus
+\[
+                             M_0\ge4C .
+\]
+Together these give $M_0=C=0$.
+
+Take any switch $vw$ of color $i$, and put $j=h(v)$ and $k=h(w)$. The three inputs $i,j,k$ are distinct. The pair $i,k$ is full at $w$ because $M_0=0$. It is therefore full at $v$ as well, and $k$ is the second external color at $v$. Likewise $j$ is the second external color at $w$. Thus both ends have the same set of active inputs, and the two external colors at either end form a full pair.
+
+This last property propagates across any edge whose ends have the same mark. If the external colors at one end are $i,k$ and their pair is full, both inputs are active at the other end. Neither can be the unchanged mark. Thus they are its two external colors, and the pair is still full there.
+
+Starting at a switch, propagate along the cycle. Every vertex on it now has the same three active inputs, a contradiction. This proves Theorem~\ref{abstract}. \hfill$\square$
+
+\head{Consequence for arbitrary tables.}
+In a table of dimension two with at least three moves per row, every spanning family of indicators using at most two inputs has a row where the sets of inputs of the nonzero indicators have empty intersection. This includes the participating marginals of any five-input product pseudocube with both dimensions at most two.
+
+\secpage{How full pairs extend}\label{extension}
+
+Here is another consequence for the external graph in order three. It uses all the common coordinates in the dual basis, so a count of the total number of pairs alone would miss it.
+
+\begin{lemma}
+For each pair $i,j$, every full pair component lies in a component full on some triple $i,j,k$. The number of full pair components equals the sum over $k$ of the numbers of full $i,j,k$ components. The incidence matrix of containment between these two lists is invertible over $\F$.
+\end{lemma}
+\begin{proof}
+In the dual basis every coordinate of $E_i\cap E_j$ belongs to exactly one triple intersection. Thus
+\[
+             E_i\cap E_j =
+                \bigoplus_{k\notin\{i,j\}} E_i\cap E_j\cap E_k .
+\]
+By Lemma~\ref{components} a basis of the left side consists of the indicators of full pair components. Another basis, from the right side, consists of the indicators of full triple components for all the indicated triples. A full triple component is a union of whole full pair components. The containment matrix changes one basis to the other. It has no zero row.
+\end{proof}
+
+\head{The structure inside a full triple.}
+Fix a triple $T$ and a full $T$ component $U$. Let $u$ count its vertices with mark in $T$, and $r=|U|-u$. Recall that $u>0$. Among the three pairs in $T$, the number of full paths inside $U$ is $u$, since each marked vertex of this kind supplies two endpoints. The number of two-color cycles there is exactly
+\[
+                                  1+r/2 .
+\]
+Indeed on the coordinates in $T$ the dimension of $\sum_{i\in T}E_i$, restricted to $U$, is $|U|$. The edge differences span the even vectors by connectedness and a marked unit vector completes them. For $T=\{i,j,k\}$ the coordinate spaces satisfy the distributive law
+\[
+        E_i\cap(E_j+E_k)=(E_i\cap E_j)+(E_i\cap E_k).
+\]
+All the spaces split over $T$ components, so this holds on $U$ as well. The dimension of the sum on $U$ thus follows by inclusion and exclusion. The individual dimensions on $U$ sum to $(3r+4u)/2$. The pair intersections count the paths and cycles, and the triple intersection contributes one. This gives the formula.
+
+
+\secpage{Cycles inside regions of constant mark}\label{mix}
+
+Take $a=3$. Write $b$ for the number of components $P$ of page~\pageref{constant}. In each $P$, let $r_P$ be the dimension over $\F$ of its cycle space modulo the span of its alternating two-color cycles.
+
+\begin{theorem}\label{residual}
+The components satisfy
+\[
+                            \sum_P r_P+\tfrac14 M_0\le b .
+\]
+In particular some $P$ has its cycle space generated by its two-color cycles and at most one more cycle. If $M_0>0$, some $P$ needs no more cycles.
+\end{theorem}
+\begin{proof}
+Inside any $P$, its two-color cycles are linearly independent as edge sets. In fact their vertex indicators are independent. If a sum of the latter were zero, group the terms by color pair. Fix one pair $i,j$. All the terms from other pairs annihilate every function of $i,j$, by pairing vertices across edges in a color outside $\{i,j\}$. Thus the group for $i,j$ also annihilates those functions. It already annihilates functions on every other pair by the same reasoning. Functions on at most two inputs span on $P$ by page~\pageref{constant}. Hence the sum in the group is zero, and cycles on the same pair are vertex disjoint.
+
+To see independence as edge sets directly, a two-color cycle sum with zero edge vector has zero vertex sum for the cycles \emph{using any fixed color}, by counting the incident edges in that color at each vertex. Apply the vertex independence just proved.
+
+There are $2N-s$ edges inside the components $P$. The cycle spaces have total dimension $N-s+b$, by removing a spanning tree in each component and counting remaining edges. So $N-s+b-\sum_P r_P$ alternating cycles stay inside those components. Subtracting from (1), the number meeting a switch is
+\[
+                       s-b+\sum_P r_P+M_0/2.                    \tag{4}
+\]
+
+\clearpage
+Each cycle counted in (4) uses at least two switches. On a given switch $vw$ with edge color $i$, the other color of such a cycle must be external at both ends. There are at most three choices, each giving at most one cycle.
+
+If $h(v)$ is active at $w$, then it is one of the three other external colors at $w$ but cannot be external at $v$. This leaves at most two choices. The same holds in the reverse direction. Thus three choices are possible only if both endpoint incidences of this switch count toward $M_0$. There are at most $M_0/2$ such switches.
+
+Counting incidences with switches now gives
+\[
+          2\left(s-b+\sum_P r_P+M_0/2\right)\le 2s+M_0/2.
+\]
+Rearrangement proves the theorem.
+\end{proof}
+
+\head{A local strengthening.}
+The graph conclusions of Theorems~\ref{abstract} and~\ref{residual} apply separately to each connected component of $G$. For the spanning condition, restrict the indicators to the chosen component. Marked lines may lose their other rows, so one must retain the marked inputs as distinguished directions for this assertion. More directly, all $E_i$ on page~\pageref{eq} split over the connected components of $G$. On a component with $n$ vertices their dimensions sum to $3n$ by the explicit formula for $E_i$. The restricted indicators still span, and each includes the mark wherever nonzero. Taking a basis from them gives equality again, with the marked unit vectors counted even on singleton lines. The two-color counts and the argument above then apply unchanged.
+
+\head{What the counts measure.}
+For a putative example one can work with the external graph alone after the spanning argument. Check the path endpoints, count the cycles and compare (1)--(4). The last inequality concerns the ordinary cycle spaces of the constant-mark subgraphs. It can therefore detect a failure even when many squares are present in the full graph.
+
+\secpage{Applications to products and constructions}\label{use}
+
+A product prediction on $(u,v)$ is the pair $(f(u),g(v))$. Suppose $W$ is a product pseudocube on $d$ inputs and the second class has dimension at most $b$. Every row in the first marginal of $W$ has at least $d-b$ moves. Indeed, fixing this whole row forces every move at its inactive positions to occur on the other side. Project onto those positions to get a pseudocube in the second class. Repeated original inputs cannot both be used in a shattered projection of one class.
+
+Thus Theorem~\ref{group} applies at $d=8$ and $a=b=3$ if the participating marginal satisfies the orbit hypothesis. It also applies to the union of the translates of the participating rows under any input-preserving label symmetries of a proposed ambient class. This union still has at least five moves at every row. In this application the guaranteed squares are in that union.
+
+\head{A group parameter.}
+For example, use the construction
+\[
+                 \bigl((x_i,tD_{i,x_i})\bigr)_{i\in I},
+          \qquad x\in V,\quad t\in L ,
+\]
+where $L$ is a finite group and each $D_{i,u}$ a subgroup. If the parameter is determined by the row, the orbits under left multiplication have size $|L|$. Suppose the parameter alone can supply some move at each $x$. A candidate of dimension three and minimum activity five then has exactly one such input per base row. All its other moves come from changing one base label with $t$ fixed.
+
+In this example every external edge preserves $t$. Indeed the same parameter at the new word gives a neighbor and there is only one neighbor in that direction. One can therefore perform the graph test on $V$ itself. See \code{three\_tags.pdf} for more on such constructions.
+
+\head{Scope.}
+The unrestricted maximum remains seven or eight here. See \href{https://proceedings.mlr.press/v247/hanneke24c.html}{Hanneke et al., COLT 2024, Question 6} and \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{Wang, Theorems 6.1 and 6.2} for the problem and the surrounding bounds.
+
+\secpage{Reproducing the tests}
+The script \code{search/marked\_squares.py} uses Python 3.10 or later. Run from the project directory without the optimization flag \code{-O}.
+\begin{verbatim}
+python search/marked_squares.py --test
+python search/marked_squares.py input.json
+\end{verbatim}
+
+For a proposed family, give a JSON object with a list \code{rows} of distinct rows, one proposed input index per row in \code{marks}, and the order \code{a}, defaulting to three. Indices start at zero. The test scans all indicators on at most $a$ inputs and keeps those respecting the marks. It computes the rank over $\F$ by elimination. It also checks the activity at every row. If both hypotheses hold it extracts the graph and checks the numerical conclusions.
+
+\head{A small example.}
+The 32 rows on page 2 of \code{switch\_graphs.pdf} have dimension two and three moves apiece. Their first input can always move. Marking that input at every row gives rank 26 in the test at order two. The proof on page~\pageref{order2} excludes every choice of marks for that table.
+
+\head{Checks of the counting formulas.}
+The test command compares 100 indicator ranks with a separate dense implementation. It also uses 240 randomly marked subgraphs of binary cubes and the 16 products of two alternating polygons of lengths in $\{4,6,8,10\}$. On each graph it compares full component counts against dimensions computed by elimination, and counts failed pairs separately from path endpoints.
+
+For example, the product of polygons of lengths $r,t$ with four distinct colors for their edges has $rt+r+t$ alternating cycles. Its $rt$ crossing squares come from one edge of each polygon, and the other cycles are the $t$ copies of the first polygon and $r$ copies of the second. These graph checks exercise identities used in the proof. They do not assume the graph samples arise from tables satisfying the spanning condition.
+\end{document}

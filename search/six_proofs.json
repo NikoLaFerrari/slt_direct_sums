@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "support",
+    "shape": "TBBBBB",
+    "options": {
+      "project_cost": true,
+      "residual_rank": true,
+      "cut_caps": true
+    },
+    "cnf_sha256": "ce4fc5dae0463ecae30d06751e7e3f20a0c28b1cdcd4dc32cea0083e506c3b23",
+    "proof": "six-rank-TBBBBB.drat",
+    "variables": 16894,
+    "clauses": 141178,
+    "drat_sha256": "adf77f9cab9ce27c7d3bc219526091dbb9590494e21a82ba63268a54f1a838f8"
+  },
+  {
+    "kind": "line spaces",
+    "shape": "TTTTTT",
+    "contexts": "six_TTTTTT_support.json",
+    "cnf_sha256": "5258b44d8cd881ca7fe5f06fef91a4da647275ad0e9b31ac3c4eb4b0d6981460",
+    "proof": "compact-six.drat",
+    "variables": 29949,
+    "clauses": 75775,
+    "drat_sha256": "ee1d015397f031891a3479e56f5cc476f967eb2c4411a83428216996b3d72ef8"
+  },
+  {
+    "kind": "filling",
+    "shape": "TBBBBB",
+    "contexts": "six_TBBBBB_support.json",
+    "cnf_sha256": "25f421ffd2553a56881121dd47034bc96f14e94450f5e6b47bcccebd6556acec",
+    "proof": "six-sample-TBBBBB.drat",
+    "variables": 3130,
+    "clauses": 31153,
+    "drat_sha256": "ecef81c1f576c1159c4c4fbaf461f0ca52ff2689f925a545857e1f3cbc0fd41c"
+  },
+  {
+    "kind": "filling",
+    "shape": "TTBBBB",
+    "contexts": "six_TTBBBB_support.json",
+    "cnf_sha256": "b2444fd5ccb1faa8332d6957bf9c43872b7ef47d8b476df6d87a8335d24da386",
+    "proof": "six-sample-TTBBBB.drat",
+    "variables": 5847,
+    "clauses": 41761,
+    "drat_sha256": "49dbe01c2734238a0325b57bf2931574c2e34d00b7a9728481a7cc82450d44cd"
+  }
+]

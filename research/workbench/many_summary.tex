@@ -1,0 +1,20 @@
+\newpage
+\section*{Many factors and powers}\label{pg:many}
+
+Write $d_j=k_j+1$ for the positive marginal dimensions of $r$ classes, $S=\sum_j k_j$ and $K=\max_j k_j$. The companion paper \texttt{many\_ds\_products.pdf} gives the entire range of possible product dimensions
+\[
+                        \max\{K+1,S\}\ \le\ m\ \le\ r+2S-K.
+\]
+Every integer in the interval has finite examples. Leaving a largest factor to the end and applying Wang's low-degree row argument to the others gives this upper bound. One class of dimension $d$ on a countable domain reaches the maximum $(2d-1)r-(d-1)$ for every power. A finite class suffices for any finite range of powers.
+
+\paragraph{How to share the inputs.}
+Use the graph systems from page~\pageref{pg:sharp}. The $i$th block has $t$ participants, those $j$ with $k_j\ge i$. Give the block $t$ tags and $t-1$ slots. Each participant can leave the block blank, use one tag alone on a root edge, or use one tag and one slot holding a nonroot endpoint. In the last case the slot also records which tag is used. A tag names an edge, and records the slot index only if its edge misses the root. The same stability tests as before give marginal dimension $k_j+1$.
+
+\paragraph{The transfer.}
+Use $t$ or $t-1$ tags per block, all distinct, and require the occupied slots to be distinct. A participant that uses just a tag can fill any empty slot. An occupied slot moves by switching the endpoint, and an associated tag can change its edge at the nonroot endpoint. A vacant tag can be filled from the blank participant. A singleton tag can be erased if all tags are used. Otherwise it can pass from its holder to the blank participant. These two changes affect one joint position. Private colors bring the total to $r+2S-K$.
+
+\paragraph{A small instance.}
+Three copies of one dimension-two class on 135 functions attain eight positions. The script \texttt{search/many\_factors.py} expands all 130,848 joint rows, verifies all 1,046,784 required moves and checks that every marginal projection onto three nonconstant inputs peels. The construction uses a rooted graph with four vertices and six edges.
+
+\paragraph{Formal proof.}
+The theorem \texttt{ds.many} proves the full interval and the maximum for each power. The theorem \texttt{ds.all\_products} adds a fixed countable class per dimension maximizing all products simultaneously, the shorter powers result and the extension to partial classes. The script \texttt{lean/check\_all\_products.sh} verified 1,475 declarations from source with the same three core axioms.

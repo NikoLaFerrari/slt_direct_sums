@@ -1,0 +1,13 @@
+\secpage{Shattering and a finite record budget}\label{shatter}
+Taking suprema over $n,m$ in Lemma~\ref{fixedcap} and then the infimum over $d$ proves supermultiplicativity of $\cb$. Its second assertion gives $B(F\otimes G)\ge B(F)\cb(G)$. In both arguments an infinite width can be tested using arbitrarily large finite lower bounds. The cost $cm^d$ uses only the length bound for $T$. Compare~\cite[Proposition C.7]{wang}.
+
+\head{Dimensions.}
+A trace on a finite set uses concepts defined at every input in the set. A line through a row fixes every coordinate except one. A rank-$s$ pseudocube is a finite nonempty table of distinct rows with every nonempty line of length at least $s+1$. The dimension $\DS_s(H)$ is the supremum of lengths of input lists with distinct entries whose trace contains such a table. Write $\Nat_s(H)$ for the variant requiring a Cartesian product of $s+1$ prescribed labels per input, the $s$-Natarajan dimension~\cite{cp}.
+
+\begin{lemma}\label{short}
+If $\cb(H)<\infty$ then some $\DS_k(H)$ is finite. If $\Nat_s(H)=\infty$, then $\cb(H)\ge s+1$.
+\end{lemma}
+\begin{proof}
+Choose the record budget $d$ for $\cb(H)$ and consider samples of size $d+1$. Unite all lists over the finitely many auxiliary states to obtain a finite width $L$. In a table on these inputs with every line of length at least $p$, consider a fixed sequence of record positions. In each fiber with these labels fixed, the decoder has at most $L$ guesses at one unrecorded position, so it can succeed on a fraction at most $L/p$ by partitioning into lines. This holds for every sequence. For $p>L\sum_{j=0}^d(d+1)^j$, even their union cannot cover the table. Hence $\DS_{p-1}(H)\le d$.
+
+For the other assertion, fix $d$ and suppose a width-$s$ scheme works up to $n=(d+1)(s+1)+d$ with finitely many states. On an arbitrarily large ordered shattered set number the labels at each point by $[s+1]$. Color each subset of at most $d+1$ inputs by the table of all decoder answers there, keeping only these label numbers. Specify the state, record and query positions in the ordered subset, and all record labels. There are finitely many colors. Finite Ramsey gives $n$ points homogeneous by size.

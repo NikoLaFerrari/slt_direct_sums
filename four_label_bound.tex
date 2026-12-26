@@ -1,0 +1,319 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Five joint labels are necessary for an eight-position DS product witness},
+pdfsubject={A finite alphabet restriction for the direct-sum problem in learning theory}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}DS dimension of a product}
+\fancyhead[R]{\small\color{navy}A necessary joint alphabet}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Sym}{\mathbin{\triangle}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.37em}
+\setlength{\parindent}{0pt}
+\linespread{1.055}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH NOTE\hfill 21 December 2026}\par\vspace{2mm}
+{\color{navy}\LARGE\bfseries Five joint labels are necessary for an\\[2pt]
+eight-position DS product witness\par}
+\vspace{3mm}
+The ordinary Daniely--Shalev-Shwartz dimension of a product of two classes of dimension three can reach seven and is at most eight~\cite{wang}. We prove a restriction on equality in the upper bound. The proof uses a slice inequality, two small enumerations, and integer combinations of counting inequalities. All required checks use only the Python standard library.
+
+\begin{theorem}\label{main}
+Let $W$ be a pseudocube on eight positions with symbols $(f_i,g_i)$. If both marginal traces have DS dimension at most three, then there is a position $i$ where the set of joint labels
+\[
+                        E_i=\{(f_i,g_i):(f,g)\in W\}
+\]
+has size at least five and neither projection of $E_i$ is injective.
+\end{theorem}
+
+A pseudocube is a finite nonempty set of rows in which every row has a neighbor differing at each prescribed position alone. The DS dimension of a trace is the largest size of a set of positions on which the projection contains a pseudocube. A move at $i$ means the existence of such a neighbor at $i$. Rows of the marginal traces $F,G$ are distinct after removing repetitions.
+
+The product of two classes predicts $(f(x),g(z))$ at $(x,z)$. In any product witness, a pseudocube in a marginal projection can only use distinct marginal inputs, since repetitions cannot move independently. Its marginal dimensions therefore respect the original dimension bounds. Conversely a pair of finite traces can be used as classes on the position indices. This is the formulation of the extremal question in~\cite{hmw,wang}.
+
+\head{Scope.}
+The theorem concerns symbols used in the witness. It allows arbitrarily many symbols where one projection is injective. For instance, large labels used to index layers on a single side cannot by themselves meet the conclusion. The unrestricted maximum remains open.
+
+\head{Plan of proof.}
+A count on two slices removes all but four kinds of local alphabets. If a marginal is constant in two positions, the problem reduces to a grid of four bipartite graphs. With at most one constant on each side, we first handle many binary positions and then combine the counts on the two marginals. Section~\ref{verify} lists the complete checks. No archived satisfiability proofs are needed.
+
+\secpage{Activity and the two private labels}\label{private}
+For a finite trace $V$ put $e(V)=\sum_i(|V|-|\pi_{-i}V|)$, where $\pi_{-i}$ deletes $i$. A line of $m$ rows in direction $i$ contributes $m-1$. Thus the total number of moves, counting a direction at most once per row, is at most $2e(V)$.
+
+When $\DS(V)\le a$, functions of at most $a$ positions span all functions on $V$ over $\F$. Indeed a vector orthogonal to functions omitting any one position has zero sum on every line. If there are more than $a$ positions, its nonempty support would be a pseudocube. Induction on the deletion projections proves the assertion. This is the finite trace argument of~\cite{wang}.
+
+For $a\ge1$ let $Z_a(V)$ be the arrays orthogonal to all functions on at most $a-1$ positions. Start a basis with the constant, span those functions, and complete with $\dim Z_a(V)$ functions on at most $a$ positions. A deletion preserves independence of the basis terms avoiding that position. For nonempty $V$,
+\begin{equation}\label{cost}
+ e(V)\le(a-1)(|V|-1)+\dim Z_a(V)\le a(|V|-1).
+\end{equation}
+In a product witness on $d$ positions with dimensions at most $a,b$, every row in the first marginal has at least $d-b$ moves. Fixing the entire row gives a witness in the other marginal on all its inactive positions.
+
+\begin{lemma}\label{two}
+Let $a\ge2$ and $d=2a+b-1$. At an input with exactly three first labels, call a label private if it occurs in only one joint symbol. Any two private labels have the same second label.
+\end{lemma}
+\begin{proof}
+Write $A_0,A_1,A_*$ for the first marginal slices, with $0,1$ private. A private label always has a move, so $X=A_0\setminus A_*=A_1\setminus A_*$. Suppose the two partners are distinct. At either private label over $X$, a joint move can only switch to the other private label. The first row must then have at least $2a$ moves. Otherwise it has $b$ inactive positions and the forced switch copies a witness on them at a second partner label, giving dimension $b+1$.
+
+Each $A_s$, $s=0,1$, has at least $2a-2$ moves per row and at least $2a-1$ over $X$. By~\eqref{cost}, $\dim Z_a(A_s)\ge a-1+|X|/2$. Yet the map
+\[
+  Z_a(A_0)\oplus Z_a(A_1)\longrightarrow\F^X,\qquad
+                  (v_0,v_1)\longmapsto(v_0+v_1)|_X
+\]
+is injective. Extend arrays by zero. In the kernel, $v_*=v_0+v_1$ is supported on $A_*$. The array with these three slices annihilates every function of at most $a$ positions. If the function uses the input, use orthogonality in each slice. Otherwise the three slices sum to zero. Spanning forces the array to vanish. The two lower bounds exceed $|X|$ in total, a contradiction.
+\end{proof}
+
+\secpage{The local alphabets}
+Assume both dimensions are at most three. For a contradiction, suppose every position with two noninjective projections uses at most four joint symbols. Each marginal row has at least five moves. Hence there are at most two constant positions per marginal, since five or fewer nonconstant positions would give a pseudocube in all five or too few moves.
+
+\head{A binary marginal has no private label.}
+If it did, fix the corresponding joint symbol. The residual first trace extends across both first labels, so its dimension is at most two. The residual witness has seven positions, and its first trace needs four moves per row. This contradicts~\eqref{cost} with $a=2$. In particular no joint alphabet has size two.
+
+\head{Erasure.}
+Whenever one projection of an input is injective on its joint symbols, replace the opposite labels there by a single constant. No joint symbols are identified and every joint move survives. Neither marginal dimension increases. Apply this at every possible input, choosing either side in a tie.
+
+\head{Classification.}
+Three joint symbols now give a constant and an injective ternary projection. At four symbols, a nonconstant noninjective projection has blocks of sizes $2+2$ or $2+1+1$. If both sides have two labels the graph is a binary square. If a side has three labels, its two private labels have the same partner by Lemma~\ref{two}. The remaining two joint symbols use the same first label and distinct partners. Neither partner can be the private labels' partner, since this would give a binary projection with a private label.
+
+Up to relabeling, the four possibilities from the viewpoint of $F$ are
+\[
+\begin{array}{ccl}
+ \text{number}&\text{kind}&\text{joint labels}\\
+ \midrule
+ t&D &(0,*),(1,*),(*,0),(*,1)\\
+ b&B &\{0,1\}\times\{0,1\}\\
+ p&P & [q]\times\{*\},\quad q\ge3\\
+ c&C &\{*\}\times[q],\quad q\ge3 .
+\end{array}
+\]
+Thus $t+b+p+c=8$, $p,c\le2$. Exchanging factors swaps $p,c$. Call the nonstar labels of a $D$ position its signs. The sizes $q$ at different positions may differ. The two supports, consisting of the $D$ positions occupied by signs, are complementary in a joint row. Every sign and every $P$ position requires a marginal move. A row is \emph{critical} if it has exactly five moves.
+
+\secpage{Critical rows and the partner positions}\label{stars}
+\begin{lemma}\label{starbound}
+At a critical row of $F$, at most one $D$ star can move. If $c\le1$, none can move.
+\end{lemma}
+\begin{proof}
+Fix a critical row $f$. Let $J$ be its three inactive positions. Every joint move in $J$ keeps $f$ fixed. All $C$ positions are in $J$. Each other position of $J$ has exactly two possible partner labels, both forced by the moves. Fixing the partner labels off $J$ therefore gives all combinations on these binary positions times a pseudocube on the $C$ positions whenever the slice is nonempty.
+
+First let $c\le1$ and suppose a $D$ star at $i$ can move. Keep all partner labels off $J\cup\{i\}$ fixed at an occurring pattern. At the two possible signs of $G_i$, the slices on $J$ are two full binary positions times sets $A,B$ of labels at the third. Either set may be empty, and each nonempty one has at least two elements. At $G_i=*$, the joint moves force $A\Sym B$ with both binary positions. If $|A\cap B|\ge2$, the two sign layers already give a four-position witness. Otherwise $|A\Sym B|\ge2$ and the three layers together give one.
+
+Now let $c=2$. Suppose two $D$ stars at $i,j$ can move. Fix the partner labels off $J\cup\{i,j\}$ at an occurring pattern. On the two $C$ positions, called tags, each sign pair $u,v$ at $G_i,G_j$ gives a bipartite graph $A_{uv}$. Each graph occurs with both values of the last binary position of $J$. Every nonisolated vertex has degree at least two.
+
+At the star in either direction the symmetric difference of the corresponding adjacent graphs is forced, still with both binary values. Indeed an edge absent at the other sign can only move to a star, since the other sign would preserve $f$. All four graphs are nonempty. An adjacent nonempty and empty pair would already give the two tags, the binary position and the changing direction as a witness. Writing $A,B,C,D$ for the four graphs in row order, we find that a projection of $G$ contains two copies of the array
+\begin{equation}\label{grid}
+ \begin{pmatrix}
+ A&B&A\Sym B\\
+ C&D&C\Sym D\\
+ A\Sym C&B\Sym D&\varnothing
+ \end{pmatrix}.
+\end{equation}
+The first two rows and columns correspond to the signs $0,1$, and the third row and column to stars. The empty cell records no requirement. Lemma~\ref{gridlemma} gives three positions in the array witnessing dimension three. The two copies add a fourth position, a contradiction.
+\end{proof}
+
+\secpage{A four-graph lemma for arbitrary tag alphabets}\label{graphs}
+\begin{lemma}\label{gridlemma}
+Take four nonempty finite bipartite graphs on the same two tag sets, each without degree-one vertices. The four-position trace~\eqref{grid}, with row, column and the two tags as positions, has DS dimension at least three. There is no bound on the sizes of the tag sets.
+\end{lemma}
+\begin{proof}
+Suppose this trace has dimension at most two. The cycle space of a graph consists of the edge arrays even at each vertex over $\F$. Its dimension is edges minus incident vertices plus nontrivial components, by a spanning forest. To each tag pair $e$ assign the $2\times2$ matrix $P_e$ of its incidences in the four original cells, over $\F$.
+
+\head{Even matrices are independent.}
+Take each $e$ with $P_e\ne0$ and an even number of ones. Adjoin a third column of row sums and a third row of column sums, with zero in the corner. The resulting $3\times3$ matrix is supported on the cells carrying $e$ in~\eqref{grid}, and is even along every row and column.
+
+The original matrices in this list are linearly independent, counting different tag pairs separately. Indeed, any dependence extends to a dependence of the enlarged matrices by linearity. Place each participating enlarged matrix in its own tag slice. The resulting nonzero array annihilates all functions of at most two positions. A function missing the row or column position uses evenness there, and a function using both uses the dependence. This contradicts spanning.
+
+\head{Each column needs two particular matrices.}
+Fix an original column $v$. The two graphs in that column cannot both have cycle dimension one. Each would be a single cycle after ignoring isolated vertices, since each component has minimum degree two. The two cycles and their symmetric difference in the third row would give an even nonempty array on the row position and both tags, hence a three-position witness.
+
+Let $E$ be a graph in column $v$ of cycle dimension at least two. Restrict its cycle space to the edges absent from the entire third row of~\eqref{grid}. This restriction is injective. Otherwise a nonempty even edge set in $E$ would also be present at the third row after projecting away the column. These two copies would give a three-position witness. At least two edges of $E$ must therefore be absent from the third row.
+
+Such an edge has identical incidence rows in $P_e$, with a one in column $v$. There are only two possibilities, the two ones in column $v$ alone, or all four ones. They are even, so neither can repeat. Both must occur for each $v$. But the two single-column matrices sum to the all-ones matrix. This is the forbidden dependence.
+\end{proof}
+
+
+\secpage{Three bits and the cases with two constants}\label{constants}
+\begin{lemma}\label{threebits}
+A nonempty trace on six positions with at least five moves at every row and three designated binary positions has dimension at least four. A binary position here may use just one label.
+\end{lemma}
+\begin{proof}
+We give Wang's three-bit argument~\cite[Appendix E.2]{wang}. Call the other three positions tags. Each tag tuple has a layer of bit words of minimum degree two. Each layer shatters a pair of bits, meaning it realizes all four patterns on that pair. Indeed, if no pair were shattered its rank would be at most one, contradicting~\eqref{cost}.
+
+Suppose the dimension is at most three. For every bit pair $J$, the tuples whose layers shatter $J$ form a trace of dimension at most one. A witness on two tags there would extend by $J$. On each tag, at most one label has a union of layers containing all eight bit words. Call it central, choosing any label if there is none.
+
+Take a tuple shattering $J$ and having a noncentral label. Hold that label fixed. On either of the other tag lines through this tuple some bit word is missing. By bit flips and permutation write the missing word as $111$ and $J$ as the first two bits. Our layer contains $110$, which requires both bit neighbors $100,010$ and all three tag moves. In particular there is another tuple on the line carrying $110$. Its layer contains the same two neighbors and must shatter $J$. Otherwise both $000,001$ are absent, forcing $101$ at $100$, and $101$ then has degree only one.
+
+Thus among tuples shattering $J$ the part with some noncentral label has minimum activity two, impossible at dimension one by~\eqref{cost}. Every tuple would therefore consist of central labels only, leaving no tag moves.
+\end{proof}
+
+\head{If $c=2$.}
+There are six nonconstant positions, so $b\le2$ by Lemma~\ref{threebits} and $t=6-b-p\ge2$. No row of $F$ has two $D$ stars. Otherwise fix two of these stars. Every row of this slice has moves at all four remaining nonconstant positions. Indeed a row with an inactive position among the four would be critical and both fixed stars would be active in the original trace, violating Lemma~\ref{starbound}.
+
+It follows that every row of $G$ has at most one $D$ sign. Fix an occurring $D$ pattern with one sign. Such a pattern exists since every $D$ uses all four symbols. Its stars are all inactive in $G$. Its rows need four moves among the $b+2\le4$ remaining nonconstant positions, impossible at dimension three.
+
+\secpage{The cases with many bits}\label{many}
+Exchange the two sides so $c\ge p$. We now have $0\le p\le c\le1$. If $c=1$ and $t>0$, fix a $D$ star. In this slice the remaining six nonconstant positions still supply five moves per row. A critical row loses no move by Lemma~\ref{starbound}, and any other row initially has at least six. Thus $b\le2$ by Lemma~\ref{threebits}.
+
+\head{Two facts about bits.}
+Every nonempty subset of the five-cube with minimum bit degree three shatters a triple, and every nonempty subset of the six-cube with minimum bit degree four shatters a quadruple. The facts hold for fewer bits by padding with constants. Here is the full search for $(n,d)=(5,3),(6,4)$. Require the origin and its first $d$ neighbors by symmetry. Start with all words allowed. Delete words of degree below $d$ until stable. Reject a branch losing a required word. If some $d$-position projection is full, branch on which pattern to omit, deleting the entire corresponding fiber. Skip patterns containing a required word. A branch without a full projection would be a counterexample. There is none. The program in Section~\ref{verify} takes a projection with the fewest choices, breaking ties by lexicographic order, and visits 411 and 285,201 distinct starting masks.
+
+Also a binary trace on at most eight positions of dimension at most three cannot have minimum degree five. Select independent squarefree monomials in increasing degree with lexicographic ties. The selected family is closed under divisors as explained in Section~\ref{bases}. If $n_j$ terms have degree $j$, $j n_j\le(9-j)n_{j-1}$, so the average degree is at most that for weights $1,8,28,56$, namely $232/93$. Indeed the ratios to those weights are nonincreasing. The deletion argument gives average activity at most $464/93<5$.
+
+\head{Few disjoint positions.}
+For $t=0$, a wholly binary marginal is now impossible. If $p=c=1$, fixing the pure label would leave six bits of minimum degree four. For $p=c=0$ and $t=1,2$ take an occurring $D$ word with a star. In its bit layer every row has at least $6-t$ bit moves, since $5-t$ would make it critical with a moving star. This violates the binary bounds just proved.
+
+\secpage{Three disjoint positions and the last systems}\label{last}
+\head{Three disjoint positions with five bits.}
+Suppose $p=c=0$, $t=3$. For any occurring $D$ word with a star, its bit layer has minimum degree at least three by Lemma~\ref{starbound}. It shatters a triple and contains a word of degree exactly three by Section~\ref{many}. No two different $D$ words can shatter the same triple in their bit layers, since the position where they differ adds a fourth direction. In particular no such layer can be contained in any other layer.
+
+Consequently, at a signed position of a $D$ word with a star, both alternatives must occur somewhere on that line of $D$ words. A single alternative would have to contain the entire bit layer, since a sign always requires a move. Starting with any word having a star, repeated changes to stars show that the all-star word occurs. Its degree-three bit word needs all three $D$ moves. Hence all three singleton supports occur, with both signs on each. At any one of these, a degree-three bit word forces a support of size two. That support uses all four sign patterns by the same alternatives argument. This gives at least $1+6+4=11$ layers with disjoint nonempty sets of shattered triples. Only ten triples exist.
+
+\head{The remaining cases.}
+We are left with the following eleven systems, where $t=8-b-p-c$.
+\[
+\begin{array}{cccl}
+p&c& b &\text{information used}\\
+\midrule
+0&0&0,1,2,3,4&\text{both factors}\\
+0&1&0,1,2&\text{the factor with a constant}\\
+1&1&0,1,2&\text{both factors}
+\end{array}
+\]
+The following sections give necessary linear inequalities on nonnegative counts. In the two symmetric lines we use the arithmetic mean of corresponding counts in the two factors. The equations for each factor are linear and the same bounds apply to both, even if the pure alphabet sizes differ. We impose no upper bound on the number of pure labels.
+
+\head{What is counted.}
+We distinguish a sign flip which stays on a support from a move between a star and a sign which changes the support. In one factor a critical row forces a full binary face in the other. The counts will bound how many such faces can coexist.
+
+\secpage{Bases and supports}\label{bases}
+Write a marginal row as a nonbit word $v$ and a bit word. Let $V_v$ be the set of bit words at $v$. Select the columns of the squarefree bit monomials on $V_v$ greedily over $\F$, in increasing degree and then increasing subset mask, numbering bits from the least significant. For a subset $J$ of $j$ bits set
+\[
+ T_J=\{v:\text{the monomial on } J \text{ was selected on } V_v\}.
+\]
+Selection implies shattering $J$. A missing pattern would give a zero indicator with leading monomial $J$. Thus $\DS(T_J)\le 3-j$, since a witness there would extend by all the bits of $J$.
+
+On $T_J$ take variables $r_i=\one\{0,1\}$ and $z_i=\one\{1\}$ at each $D$ position, indicating support and sign. At the pure position take all label indicators except one. Greedily select monomials using at most one variable per position, in increasing degree then lexicographic order. They span by the argument before~\eqref{cost}. Only degrees at most $3-j$ occur.
+
+For both procedures the selected family is closed under divisors. A dependence of a divisor on earlier terms could be multiplied by the remaining variables. A repeated position reduces the degree, since $r_i z_i=z_i$ and products of indicators at one position reduce to a single indicator or zero. Otherwise the order is preserved. Also a column selected on a subset remains selected on a superset in the same order, by restriction of dependences. In particular $T_J\subseteq T_{J'}$ for $J'\subseteq J$.
+
+\head{Global counts.}
+Let $g_{jAdf}$ count the selected terms summed over $J$ of size $j$, with $A$ flags $r$, $d$ signs $z$ and $f$ pure indicators. Here $j+A+d+f\le3$, $A+d\le t$, $f\le p$ and $j\le b$. The all-zero entry is one. For each of the first three indices, multiplying a count by a positive index gives at most the count with that index decreased by one times the corresponding factor
+\[
+                  b-j+1,\quad t-A-d+1,\quad t-A-d+1.
+\]
+This counts allowed extensions of divisors, using persistence for the bit index.
+
+\head{Local counts.}
+Restrict $T_J$ to each exact support of size $k$ and take a basis with the constant flags removed. Write $h_{kjdf}$ for the counts summed over these supports and all $J$ of size $j$. Here $d\le k$, $j+d+f\le3$. The divisor bound for $d$ uses the factor $k-d+1$. We impose no divisor bound for $f$ in either basis.
+
+\secpage{Counting moves}\label{moves}
+For each $j$ the total in $h$ equals that in $g$. Also for $1\le a\le3-j$,
+\[
+       \sum_k\sum_{d+f\ge a}h_{kjdf}
+        \ \le\ \sum_A\sum_{d+f\ge a}g_{jAdf}.
+\]
+Indeed quotient the function space on each $T_J$ by the functions of degree below $a$ separately on each support. The local bases give the dimension of this quotient. Every global term with fewer than $a$ sign and pure variables together vanishes in the quotient, since flags become constants.
+
+For each nonempty bit set $V\subseteq\{0,1\}^b$ record $a_i(V)$, the number of vertices of bit degree $i$, and $z_j(V)$, the number of selected bit monomials of degree $j$. Omit the full four-cube if $b=4$. Let $x_{k,V}$ count the nonbit words on supports of size $k$ with bit set $V$. At fixed $k$ write $\langle w\rangle_k=\sum_V x_{k,V}w(V)$. Put $N_k=\langle |V|\rangle_k$, so $\sum_{d,f}h_{kjdf}=\langle z_j\rangle_k$.
+
+Let $I_k$ count pairs differing only by a sign flip, $U_k$ active star incidences, and $C_k$ critical rows at support size $k$. Set $I_0=U_t=U_{-1}=0$. A missing flip at a sign needs a star, and a star incidence serves at most one missing flip. Therefore
+\[
+ \begin{aligned}
+ kN_k&\le2I_k+U_{k-1}, &
+ I_k&\le\sum_{j,d,f} d h_{kjdf}, &
+ pN_k&\le 2\sum_{j,d,f} f h_{kjdf},\\
+ \sum_k I_k&\le\sum d g_{jAdf},&
+ \sum_k(I_k+U_k)&\le\sum(A+d)g_{jAdf},&
+ p\sum_k N_k&\le2\sum f g_{jAdf}.
+ \end{aligned}
+\]
+Sums on $g$ use all indices. Merging the signs loses one word per flip. Deleting the position loses an additional word per active star. A pure deletion loses at least half the rows. To apply the basis bound, observe that identified nonbit words have their bit sets united. Every column chosen on any constituent persists on the union. Hence the loss in row count is at most the sum of the corresponding losses over $T_J$. There, terms avoiding the affected variables remain independent. Merging signs removes only the sign variable. The local bounds follow in the same way within each support.
+
+\secpage{How critical rows force opposite faces}\label{faces}
+By Lemma~\ref{starbound}, a critical row has exactly $i=5-k-p$ active bits. Thus
+\[
+ C_k\le\langle a_{5-k-p}\rangle_k,\quad
+ U_k\le(t-k)(N_k-C_k),\quad
+ \sum_v(6-k-p-v)_+\langle a_v\rangle_k\le U_k+C_k ,
+\]
+using zero for out-of-range entries. The last inequality counts the extra moves needed from stars to reach six, allowing one fewer per critical row. When $t+p+v<5$, $\langle a_v\rangle_k=0$. At equality those rows must be critical, so $\langle a_v\rangle_k\le C_k$, and they cannot occur if $k<t$.
+
+When $p=c$ also use the following bounds on the averages of the two projections. Fix $k$ with $0\le i=5-k-p\le b$. Let $r=t-k$ and $s=b-i$, so $r+s+p=3$. For a critical row, the inactive positions are its $r$ stars, a set $S$ of $s$ bits and the $c$ constants. With the row fixed, its partners contain all signs on the complementary support $R$ times a full bit face on $S$, times a choice of two pure labels if $p=1$. Fix all other partner positions at occurring values. This product follows from the required moves on the three inactive positions.
+
+For $0\le j\le s$ let $M_{kj}$ count distinct $(R,J)$ with $J\subseteq S$ of size $j$ over these critical rows. Use means as before. We have
+\[
+ j M_{kj}\ge(s+1-j)M_{k,j-1}\quad(j\ge1),\qquad
+ h_{rjdf}\ge\binom rd M_{kj}\quad(0\le d\le r,\ 0\le f\le p).
+\]
+The first bound counts extensions within an occurring $S$. For the second, a face makes the bit monomial on $J$ selected, by restriction to the face. The opposite $T_J$ on support $R$ contains every sign pattern times the pure choice. On that product a basis has all sign monomials, and if $p=1$ also their products with the first nonconstant pure indicator. They remain selected on a superset. Averaging allows us to use $h$ of the opposite marginal on the right support.
+
+\head{Marked supports.}
+Use $m=0$ to count each critical row once, or $m=1$ to count it once per active bit, omitting the latter test for $i=0$. Write $P_0=1$, $P_1=i$ and $K_0=M_{k0}$, $K_1=iM_{ks}$. The distinct support and marked-bit pairs in the second count number at most $K_1$, since $S$ determines the active bits.
+
+\secpage{Exact verification}\label{verify}
+For each support or support and marked bit just counted, take the entire local basis of $T_\varnothing$ or $T_{\{\text{marked bit}\}}$ on that support. Write $Z_{kmdf}$ for its total term counts over distinct such choices, again averaged. Then
+\[
+ Z_{kmdf}\le h_{kmdf},\qquad Z_{kmd0}\le K_m\binom kd .
+\]
+At a bit set $V$ let the list $L_0(V)$ have the single entry $a_i(V)$. For $L_1(V)$ list, for each bit, the number of degree-$i$ vertices active on it. For each positive entry $w$ occurring in any such list for this $m$,
+\[
+ P_m C_k \ \le\
+ \left\langle\sum_{v\in L_m(V)}(v-w)_+\right\rangle_k
+      +w\sum_{d,f} Z_{kmdf}.
+\]
+Keep at most $w$ occurrences per nonbit word and mark. The excess is bounded by the first term. The retained nonbit words occur in the indicated $T_J$ since an actual bit edge selects its bit. Their number is bounded by the count of local basis terms.
+
+\head{Integer contradictions.}
+The checker groups bit sets having the same counts $a_i,z_j$ and the same sorted marked lists. It expands equalities in both directions. In each of the eleven systems, the listed positive integer combination of inequalities yields $c_0+\sum_x c_x x\le0$ with $c_0>0$ and all $c_x\ge0$. This is impossible for nonnegative counts. The combinations use 925 of 2,087 inequalities in total. This completes the proof of Theorem~\ref{main}. \hfill$\square$
+
+\head{Reproduction.}
+Run from the project directory with Python 3.10 or later. Keep \code{four\_label\_weights.json} beside the Python file. Use \code{--show D5B1P1C1} to inspect one weighted system.
+\begin{verbatim}
+python search/four_label_bound.py
+\end{verbatim}
+The two optional C++20 programs on the next page test the four-graph lemma for tag sets of size at most four. The proof in Section~\ref{graphs} applies without a size restriction and is independent of these programs.
+
+\secpage{Verification details and references}
+\head{Optional finite checks of Lemma~\ref{gridlemma}.}
+For tag sets of size at most four, pad with isolated vertices to size four. Check the three-position projections by repeatedly deleting a row without a move. A nonempty remainder witnesses three positions. Any witness survives the deletions.
+
+The file \code{search/star\_unions.cpp} enumerates the 67 possible total unions up to independent permutations of the tags. For each, it considers the possible row and column unions, checking the third layers forced by the symmetric differences. The 104 surviving choices have 484 possible arrays. All have a three-position witness.
+
+The file \code{search/two\_stars.cpp} instead enumerates the four graphs. Their cycle spaces must be in direct sum in the cycle space of the complete $4\times4$ graph if the trace has dimension at most two. A dependence would lift to a nonzero array annihilating functions of at most two positions, by evenness on the tags and cancellation on the pair of tags. Therefore the four dimensions would sum to at most nine. Put a graph of minimum cycle dimension at the upper left. Its dimension is at most two, giving 14 choices up to permutations. The program finds 152 completed arrays passing the tests with both tags and one sign position. Each fails with both sign positions and one tag.
+
+\head{Certificate table.}
+The last column is the constant in the final integer inequality. The tuple lists $(t,b,p,c)$.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Tuple&Generated&Used&Constant\\
+\midrule
+$(8,0,0,0)$&133&61&17,512,320\\
+$(7,1,0,0)$&189&91&23,724,546,300\\
+$(6,2,0,0)$&229&108&77,788,620\\
+$(5,3,0,0)$&269&111&2,295,068,666,880\\
+$(4,4,0,0)$&290&99&67,633,346,592\\
+$(7,0,0,1)$&108&47&3,910,200\\
+$(6,1,0,1)$&137&65&22,624,800\\
+$(5,2,0,1)$&152&61&7,544,160\\
+$(6,0,1,1)$&139&73&82,841,220,000\\
+$(5,1,1,1)$&201&103&58,897,200\\
+$(4,2,1,1)$&240&106&19,734,960\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{thebibliography}{2}\small
+\bibitem{hmw} S. Hanneke, S. Moran and T. Waknine. \href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open problem: Direct sums in learning theory}. COLT, 2024. Question 6.
+\bibitem{wang} M. Wang. \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When learning tasks meet: Direct sums for risk, list width, and dimension}. Preprint. Theorems 6.2 and 7.1, Appendices D and E.
+\end{thebibliography}
+\end{document}

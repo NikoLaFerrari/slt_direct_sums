@@ -1,0 +1,16 @@
+\secpage{Reducing to pairs of factors}\label{reduction}
+Fix a maximizing row, its spare $j$ and one full factor $i$. Keep only the five positions $S_i\cup S_j$. Hold all entries outside them fixed, and fix all factors other than $i,j$ to their complete rows. All moves on these five positions persist because the fixed factors are full with disjoint supports. We have a two-factor witness. Its participating tables on each side still have at least three moves per row. The two retained factors have no counted differences outside these five sites.
+
+\head{Four positions per side.}
+Each of the two tables must vary on at least four positions. With three or fewer, the move condition would force a three-input pseudocube. Every varying position belongs to some full support on that side. To see this, start at a row with a counted entry there. While its support has size less than three, one of the three moves is outside the support and adds a counted entry without losing the first one. This argument takes place in the participating marginal table and every resulting row has a joint occurrence. Thus each side has at least two different full supports.
+
+\head{Changing the spare.}
+Whenever one side is full, fix its row. The other side has a pseudocube on the two complementary positions. By changing them in turn if necessary, both can be made different from their references. All other factors are full and an all-full row is impossible. Hence these two positions give exactly the new spare support, at a maximizing row. In particular every factor can be the spare.
+
+\head{Counting.}
+Take any factor $j$ as spare and write $S=S_j$. For each of the $r-1$ disjoint triples of the other factors, $j$ must vary on at least two positions of the triple. Its two positions in $S$ can also move, by fixing all full rows. This needs $2+2(r-1)=2r$ uniquely queried inputs. Since $3r-1>2r$, there must be at least one further input.
+
+In each five-position witness, the opposite side has two different full supports. At least one of their complements differs from $S$ and meets the chosen triple. Thus $j$ has at least $r$ possible spare supports, since the triples are disjoint. For each such support repeat the argument from its maximizing row. In each of the $r-1$ restrictions, a move of the spare row outside its support adds a position of the chosen triple. This gives $r-1$ distinct full supports containing that spare support.
+
+A full triple contains just three pairs. We have proved that each factor needs at least $r(r-1)/3$ distinct full supports and hence as many functions.
+

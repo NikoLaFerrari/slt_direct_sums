@@ -1,0 +1,27 @@
+\secpage{A finite ordered host}\label{host}
+We use the ordered-template argument of Wang~\cite[Appendix C]{wang}. A specification describes at most $d$ ordered product records, one state in $[2^d]$ and a query block. Each record specifies for each track a block, site and mark. Include repetitions. If there are $R$ specifications, take
+\[
+                      p_0=2^{R\prod_i|\pr_{\{i\}}D|}
+\]
+to hold one answer list for each specification. This count uses no symbols. Choose the ingredients by Lemma~\ref{choice}.
+
+For each configuration form an ordered template whose positions are
+\[
+                      (b,t,i,\omega)
+       \quad\text{for all blocks, sites, tracks and marks.}
+\]
+Order them in these four stages using fixed orders. The label is $\omega_i$. The order, block, site, track and symbol $X_t(\omega)$ are public. The mark and label are omitted from the public unary data.
+
+For each pair of distinct positions $x,y$ within one track publish two predictions, one in each direction, given by
+\[
+          \lambda(x,y)=
+          \begin{cases}
+           1&\text{if the block of $x$ points to that of $y$},\\
+           \text{label at $y$}&\text{otherwise}.
+          \end{cases}
+\]
+Publish also the smaller directed distance between their blocks if in $[M]$, and one otherwise, including within a block. All cross-track pair data are constant. Concatenate the templates for \emph{all} configurations into a single ordered structure $J$ with default pair data between templates.
+
+The ordered relational Ramsey theorem~\cite[Theorem 1.1]{ramsey} gives a finite host $E$ such that, for finite color bounds fixed below, coloring occurrences of the public induced types on at most $r(d+1)$ points leaves an induced copy of $J$ homogeneous by type. Indeed the signature is finite and relational. Take successive Ramsey extensions for the finitely many types and color bits and pass back to subcopies in reverse order.
+
+For every induced copy of $J$ transport the marks by the order. Include for each of its templates and each track a concept supported on that track of the template and carrying its labels. Include all restrictions. Discard points with invalid unary data and use defaults at malformed pairs, preserving the indicated copies. This defines the finite partial classes.

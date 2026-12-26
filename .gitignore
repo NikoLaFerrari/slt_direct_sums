@@ -1,0 +1,50 @@
+# Build products and local caches
+/build/
+__pycache__/
+*.py[cod]
+*.olean
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/*.log
+*.o
+*.a
+*.so
+.venv/
+.env
+.env.*
+.DS_Store
+
+# The identical copy in the offline replay has a portable filename.
+/open problem: direct sums in learning theory.pdf
+
+# Large verification inputs live in a private release.
+/search/*.tar.xz
+
+# Keep one standalone offline replay and the unique pause material.
+/research/slt-result-*/
+!/research/slt-result-20261223-1148-CET/
+!/research/slt-result-20261225-1129-CET/
+!/research/slt-result-20261226-1012-CET/
+/research/slt-result-20261225-1129-CET/*
+/research/slt-result-20261226-1012-CET/*
+!/research/slt-result-20261225-1129-CET/continuation/
+!/research/slt-result-20261226-1012-CET/continuation/
+
+# Track exploratory sources and notes. Solver dumps and duplicate trees stay local.
+/research/workbench/*
+!/research/workbench/*.md
+!/research/workbench/*.tex
+!/research/workbench/*.py
+!/research/workbench/*.cpp
+!/research/workbench/*.hpp
+!/research/workbench/*.inc
+!/research/workbench/*.lean
+!/research/workbench/*.sh
+!/research/workbench/baseline/
+
+# Stored under triLP_generic.py in Git to coexist with trilp.py on other filesystems.
+/research/workbench/triLP.py

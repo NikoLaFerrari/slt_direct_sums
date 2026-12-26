@@ -1,0 +1,6 @@
+Lean (version 3.51.1, commit cce7990ea86a, Release)
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+theorem ds.odd_choices : (Π N : ds.oc.pointset, Π a b : nat, Π C D : ds.oc.pick, ds.oc.pair N a b C D -> (ds.oc.full N (a + has_one.one) C <-> ¬ds.oc.full N (b + has_one.one) D)) /\ ((Π N : ds.oc.pointset, Π a b : nat, Π C D : ds.oc.pick, ds.oc.card N ((a + b) + has_one.one) -> ds.oc.full N (a + has_one.one) C -> ds.oc.full N (b + has_one.one) D -> ds.oc.obstruction N a b C D) /\ (Π a b : nat, Π A B : ds.gw.word -> Prop, ds.gw.bound ((a + b) + has_one.one) A a -> ds.gw.bound ((a + b) + has_one.one) B b -> A ds.gw.zero -> B ds.gw.zero -> ds.oc.fragile ((a + b) + has_one.one) A B))
+checked 510 declarations

@@ -1,0 +1,16 @@
+\secpage{The class and the indispensable positions}\label{force}
+At each turn start with $b_s$. For every row of $H$ replace the bits of the window as follows. A zero in the local table leaves the current bit unchanged. A one or two gives a private symbol recording the turn and that letter. All other positions keep their bits. This defines $W_t$ with the extra constant always zero.
+
+At each input just six turns have that input in the window. We need two bit labels and twelve private symbols. Relabel independently at each input to use only fourteen labels globally. A private entry still determines its turn from the input. All $38m$ rows are distinct since the backgrounds are distinct and a private symbol identifies a turn. In the full table the active positions of a row are precisely its window. At the background itself the missing left move goes to $b_{s+1}$.
+
+\begin{lemma}\label{ind}
+Suppose every row of a nonempty subtable of a trace of $W_t$ can move at three or more positions. Then every cyclic input occurs exactly once, even if the original query list allowed repetitions. All $2m$ backgrounds occur in the subtable on those inputs.
+\end{lemma}
+\begin{proof}
+A repeated input cannot move, so project to the cyclic inputs occurring just once. Every row still has three movable positions. Call these retained inputs $U$, where $|U|\ge3$.
+
+The distinct projected binary backgrounds form a cycle of length $2|U|$. Its only single-position differences are between consecutive vertices. Indeed deleting unchanged steps leaves the bits of $U$ flipped in order twice. On the shorter arc between distinct vertices no bit flips twice, so the Hamming distance equals that arc length. Projected rows containing no private symbol are among these backgrounds.
+
+A row with any private entry determines a turn. It can change only within that window, since any change outside leaves a private symbol identifying the turn. All three inputs of that window must therefore be retained. For such a turn $s$, the steps before and after $b_s$ toggle $C$ and $L$ respectively, both in $U$. Its projected background occurs at just this one turn. Its two binary neighbors differ at $C$ and $L$.
+
+We claim that \emph{every} turn contributing a private row also contributes its binary background. A move preserving any private symbol stays in the same turn. To leave a turn from a private row, its sole private entry would have to change. The new background would have to agree everywhere off this entry.

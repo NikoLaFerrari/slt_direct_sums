@@ -1,0 +1,422 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Exact attainment after one observation},
+pdfsubject={Proper hypotheses and bounded private randomness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Exact attainment after one observation}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 26 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Exact attainment after one observation\par}
+\vspace{2mm}
+{\large\color{navy}Proper hypotheses and bounded private randomness\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\supp}{\operatorname{supp}}
+A learner observes one labeled subset of $r$ tasks and must predict all labels on a fresh subset. There are $m$ names per task. The two sets are independent with the same arbitrary law. With private randomness the best worst-case success $F$ can be attained by copying the observation and filling every unseen position uniformly. How much randomness does \emph{exact} attainment require?
+
+This problem comes from the agnostic product in Question 3 of Hanneke, Moran and Waknine~\cite{colt,powers}. We give two answers. A uniform random seed is one draw from $d$ equally likely indices. An unrestricted learner can turn that seed into an arbitrary prediction function after seeing the observation.
+
+\begin{theorem}\label{seed}
+Let $2\le m<\infty$ be an integer and $h=\lfloor r/2\rfloor\ge120$. For $r=2h$ the least uniform seed size for exact attainment is
+\[
+                            d_*=\frac{m^h}{\gcd(2,m)}.
+\]
+For $r=2h+1$ the same size suffices, and is minimal if $\gcd(m,h+1)=1$.
+\end{theorem}
+In particular the binary problem needs exactly $h-1$ fair bits at even $r=2h$ and at $r=2h+1$ with $h$ even. For all odd sizes with $h\ge120$ the binary minimum lies within $O(\log r)$ of $h$. Yet $\log_2 r+O(\log\log r)$ fair bits suffice for a vanishing relative loss by~\cite{words}.
+
+Our second answer concerns proper learners, which use one complete word as their prediction function. We allow arbitrary real probabilities and determine the least support and entropy at every sufficiently large task count.
+\secpage{How many words and how much entropy?}\label{main}
+A proper rule chooses a word of length $r$ after the labeled observation. All test answers are its restrictions. Write $L_*$ for the least possible maximum support size of this distribution among rules attaining $F$. Write $H_*$ for the least maximum Shannon entropy in nats. The maxima run over all labeled observations.
+
+\begin{theorem}\label{proper}
+For every $m\ge2$ and $h\ge600$ the two minima can be attained by the same rule. Their values are given by
+\[
+\begin{array}{c|c|c}
+       &L_*&H_*\\ \hline
+ r=2h  &m^{h-1}\lceil m/2\rceil
+               &h\log m-\dfrac{2\lfloor m/2\rfloor}{m}\log 2\\[6pt]
+ r=2h+1&m^h    &h\log m
+\end{array}
+\]
+The lower bounds already hold for $h\ge3$. At odd sizes every optimal proper rule after copying the observed labels uses the uniform distribution on all $m^h$ completions after every observation on $h+1$ tasks.
+\end{theorem}
+
+For $m$ a power of two and $h\ge600$, the least number of fair bits sufficient in the worst case for a proper rule is $h\log_2 m-1$ for even $r$ and $h\log_2 m$ for odd $r$. For other $m$, no finite worst-case bound on fair bits suffices, even for an unrestricted rule at these sizes. This concerns exact probability laws. A sampler with an unbounded stopping time is a different resource.
+
+\head{Example.}
+With three names at $r=2h$, a proper rule needs $2\cdot3^{h-1}$ possible words after some observations. It can use probabilities $1/3^h$ and $2/3^h$ at the middle level. The minimum uniform seed has $3^h$ outcomes. A nonuniform distribution on fewer distinct outcomes and the use of a uniform seed to implement that distribution are compatible.
+
+The lower bound arguments below start at $h=3$. The larger cutoffs in the upper bounds are sufficient conditions chosen for uniform estimates in $m$.
+
+\secpage{The experiment and the equality equations}\label{rows}
+An input is $S\subseteq[r]$. A hypothesis is $w\in[m]^r$ and labels $S$ by $w|_S$. This is the product of $r$ copies of the class with one common input and one identifying input. Training and test sets $S,T$ have a common law $\mu$. In the realizable experiment both labels come from one fixed word, and the score is the probability of predicting the entire test label correctly.
+
+Write $a=1/m$. The optimal randomized worst-case score
+\[
+ F=\min_\mu\E a^{|T\setminus S|}
+   =\binom rh^{-1}\sum_{j=0}^h\binom hj\binom{r-h}j a^j            \tag{1}
+\]
+uses the middle-level theorem of~\cite{layers}, for $h\ge3$ throughout. A uniform law on either middle size is optimal for the adversary. We can assume every rule copies the observation on the overlap. This never hurts realizable success and a proper rule can do it by modifying its output word, increasing neither support nor entropy.
+
+For a fixed hidden word $w$, let $P_w(S,T)$ be the success probability after training on $S$ and testing on $T$. Fix a middle level $\mathcal L$ of size $N=\binom rh$. The mean over uniform $w$ of the score at the uniform law on $\mathcal L$ is exactly $F$. Thus an optimal rule must attain exactly $F$ there for every $w$. Differentiating the score over laws on $\mathcal L$ in each zero-sum direction gives
+\[
+           \sum_{T\in\mathcal L}\big(P_w(S,T)+P_w(T,S)\big)=2NF
+             \qquad(S\in\mathcal L,\ \text{every }w).            \tag{2}
+\]
+This is the row equation of~\cite{layers} with probabilities in place of indicators.
+
+\head{Agnostic learning.}
+For each of our restrictions the optimal worst-case realizable success $G$ equals one minus the minimax agnostic excess. Indeed $G\le F\le1/2$. Condition on a best word of success $p$ getting both examples right. The conditional inputs are independent with the same law, so the learner can obtain success at least $p^2G$. Use $p-p^2G\le1-G$ and the converse from realizable laws, as in~\cite{words}. Thus exact attainment in either experiment is equivalent.
+
+\secpage{A denominator obstruction for all learners}\label{denom}
+With a uniform seed of size $d$ all entries of $P_w$ are integral multiples of $1/d$, so $2dNF$ must be an integer. A rule using at most $q$ private fair bits has such a seed of size $2^q$ by padding shorter runs with ignored bits.
+
+At $r=2h$ we have $2NF=2C/m^h$ with
+\[
+                         C=\sum_{j=0}^h\binom hj^2m^{h-j}.
+\]
+It is one modulo every prime dividing $m$, by the last term. Thus $m^h/\gcd(2,m)$ divides $d$. For $r=2h+1$ put $n=h+1$. The corresponding numerator is
+\[
+ C=\sum_{j=0}^h\binom hj\binom{h+1}j m^{h-j}
+   =n\sum_{k=0}^{n-1}\binom{n-1}k^2\frac{m^k}{k+1}.
+\]
+This is $n$ modulo every prime dividing $m$, proving the same requirement if $\gcd(n,m)=1$.
+
+\head{The other odd sizes.}
+Let $\nu_p$ denote the exponent of $p$ in a nonzero rational. For any odd prime $p$ dividing $m$, every summand for $k\ge1$ in the second expression after removing $n$ has positive valuation. Indeed $p^k>k+1$. Hence $\nu_p(C)=\nu_p(n)$. This also holds for $p=2$ if $4\mid m$, since $4^k>k+1$. In particular any odd prime dividing $m$ must divide $d$, as $p^h>h+1$ for $h\ge3$. This proves the impossibility for a bounded supply of fair bits.
+
+For $m=2$, the coefficient argument of~\cite[pp.~18--20]{layers} gives $\nu_2(C)=0$ for odd $n$ and $3\nu_2(n)-1$ otherwise. Thus the number of fair bits needed at $r=2h+1$ is at least $h-1$ for odd $n$ and at least $h-3\nu_2(n)$ for even $n$. For $m=2^v$ with $v\ge2$ the lower bound is $hv-1-\nu_2(n)$. No restriction to proper predictions was used.
+
+\secpage{Proper rules force equality on every pair}\label{pairwise}
+A proper rule after copying determines a distribution $\pi_{S,x}$ on completions of the observed assignment $x$. Fix one optimal level $\mathcal L$ of sets of size $k$. On the uniform word space define
+\[
+           f_S(w)=m^{r-k}\pi_{S,w|_S}(w),\qquad z_S=f_S-1.
+\]
+Let $E_U$ be conditional expectation given the values of the hidden word on the coordinates in $U$. Then $E_S f_S=1$, and with $j=|T\setminus S|$ and $S,T\in\mathcal L$,
+\[
+                     P_w(S,T)=m^{-j}E_{S\cup T}f_S(w).
+\]
+This just sums the probabilities of all completions agreeing on $T$.
+
+\begin{lemma}\label{forces}
+Every optimal proper rule satisfies
+\[
+                P_w(S,T)+P_w(T,S)=2m^{-j}
+            \qquad(S,T\in\mathcal L,\ \text{every }w).
+\]
+\end{lemma}
+
+\begin{proof}
+Subtract the row equation (2) for independent uniform completion from that for the given rule. The result is
+\[
+               \sum_{T\in\mathcal L}m^{-j}E_{S\cup T}(z_S+z_T)=0.
+\]
+Multiply by $z_S$, average over words and sum over $S$. Pair the two orders of $S,T$. Conditional expectation is an orthogonal projection, so
+\[
+           0=\frac12\sum_{S,T\in\mathcal L}m^{-j}
+                     \big\|E_{S\cup T}(z_S+z_T)\big\|_2^2 .
+\]
+This proves the claim term by term because every word has positive probability.
+\end{proof}
+
+This strengthening of (2) uses the same $f_S$ for all test sets. For a rule choosing different completions on different tests that representation is not available in general.
+
+\secpage{When every marginal must be uniform}\label{oddcycle}
+Fix a set $U$ with $k<|U|\le r$ and consider the $k$-sets $S\subseteq U$. Lemma~\ref{forces} implies that the functions $E_U z_S$ have opposite signs at the two ends of every pair with $S\cup T=U$, meaning they sum to zero. Write $j=|U|-k$. On replacing each $S$ by its complement within $U$, these pairs become disjoint pairs of $j$-sets in $U$.
+
+If $|U|\ge2j+1$, two $j$-sets differing by a single exchange have a common disjoint $j$-set. Thus their functions agree, by two sign changes. Any two $j$-sets can be joined by single exchanges, so the functions are constant across the vertices. A disjoint pair forces the common function to vanish. We conclude that
+\[
+             E_U f_S=1\quad\text{if}\quad S\subseteq U,\quad
+                            k\le |U|<2k .                      \tag{3}
+\]
+The case $U=S$ used only normalization. In probabilistic terms all restrictions to fewer than $k$ missing coordinates are uniform.
+
+\head{Odd task count.}
+Take $r=2h+1$ and $k=h+1$. Then (3) includes the whole coordinate set. Therefore $f_S=1$ pointwise and all $m^h$ completions have equal probability for every observation on this level. This proves both lower bounds in Theorem~\ref{proper} for odd sizes.
+
+\head{Even task count.}
+For $r=2h$ and $k=h$, (3) gives all marginals on $h-1$ missing coordinates. At $U=[r]$ every pair of complementary $h$-sets gives
+\[
+                             f_S+f_{S^c}=2 .                   \tag{4}
+\]
+Thus $0\le f_S\le2$. The support and entropy consequences use (3) and (4) together.
+
+\secpage{The lower bounds and the middle rows}\label{middle}
+Fix a middle observation at $r=2h$. Fix also the values on $h-1$ missing coordinates. The $m$ possibilities for the last coordinate have conditional probabilities bounded by $2/m$, by (3) and (4). Thus at least $\lceil m/2\rceil$ are positive. Their entropy is at least that of $\lfloor m/2\rfloor$ entries $2/m$ and, for odd $m$, one entry $1/m$. Indeed moving mass from a smaller to a larger entry until one is zero or the other is $2/m$ cannot increase entropy, by concavity. Apply this until at most one entry is strictly between the endpoints. Including the uniform $h-1$ coordinates gives exactly the two lower bounds stated on page~\pageref{main}.
+
+\head{Attaining both bounds on the middle rows.}
+Index the names by residues modulo $m$. Let $g$ on the residues take value two at $\lfloor m/2\rfloor$ points, zero at as many, and one at the remaining point if $m$ is odd. Order the two sets in each complementary pair arbitrarily. For observations on the first set use
+\[
+                     f_S(w)=g\left(\sum_{i=1}^{2h}w_i\bmod m\right)
+\]
+and on the second use $f_{S^c}=2-f_S$. For every fixed observed assignment these are normalized densities because averaging a single missing name gives one. They give exactly the asserted support and entropy. Every proper subset of the missing names is uniform. On complementary pairs the two scores sum to $2m^{-h}$ by construction.
+
+\head{Middle rows at odd size.}
+For $r=2h+1$ take the uniform distribution on completions at size $h+1$. At size $h$, draw uniformly from the completions with sum of all names zero modulo $m$. This has exactly $m^h$ possibilities, and every restriction to at most $h$ missing coordinates is uniform.
+
+The constructions preserve all symmetrized scores within each individual middle level. Exact attainment also requires control of mixed input laws, including laws on sets of other sizes.
+
+\secpage{How much room is there away from the middle?}\label{slack}
+Put $s=\sqrt a$, $\rho=(1+s)/2$ and $n=r-h=h+c$ with $c=0$ or $1$. For the ideal uniform rule write
+\[
+  K(S,T)=\frac{a^{|S\setminus T|}+a^{|T\setminus S|}}2,\qquad
+  e_{kl}=\E K(S,T)
+\]
+where the mean in $e_{kl}$ is over independent uniform sets of sizes $k,l$. For fixed $k,l$ let $H_{kl}$ be the corresponding mean of $m^{|S\cap T|}$. Then
+\[
+  K(S,T)=e_{kl} B(S,T),\qquad B(S,T)=m^{|S\cap T|}/H_{kl}.
+\]
+We use the normalized matrix theorem of~\cite[pp.~4--8]{layers}. On all subsets the matrix $D=B-\ind\ind^{\mathsf T}$ is positive semidefinite, with $\ind$ the vector of ones.
+
+\begin{lemma}\label{separate}
+For $h\ge50$, the displayed estimates hold uniformly in $m$.
+\begin{align*}
+ \rho^r &\le F\le(3/4)^h,\\
+ e_{kk}&\ge(1+1/(8h))F &&(k\notin\{h,n\}),\\
+ e_{kl}&\ge(1+1/40)F &&(k\ne l).
+\end{align*}
+\end{lemma}
+
+For the first bound $K(S,T)\ge s^{|S\triangle T|}$ by the arithmetic and geometric means. This latter matrix is a tensor power of the two by two matrix with diagonal one and off-diagonal $s$. It is positive semidefinite with constant row sums, so its quadratic form over probability vectors is minimized at the uniform law with value $\rho^r$. The upper bound follows from sampling $h$ elements without replacement from $h$ ones and $n$ copies of $a$. The expected product is at most the $h$th power of their mean by pairwise averaging~\cite[p.~9]{layers}.
+
+The balancing and gap comparisons in~\cite[pp.~9--10]{layers} reduce the two remaining bounds to $e_{h-1,h-1}$ and $e_{h,h+1}$ respectively. Indeed the smallest value at each gap occurs when the sizes sum as close to $r$ as possible, increasing with each step away. These minima are nondecreasing from gap one to $r-1$. Gap $r$ costs at least $1/2$.
+
+\secpage{Moving both sizes down by one}\label{down}
+Let $J$ have probabilities proportional to $\binom hj\binom nj a^j$ for $0\le j\le h$. Dividing the terms in the formula for $e_{h-1,h-1}$ by those for $F$, including the two level sizes, gives
+\[
+            \frac{e_{h-1,h-1}}{F}=\E R_J,\qquad
+            R_j=\frac{(n+1)^2(h-j)}{h^2(n+1-j)} .
+\]
+In particular
+\[
+            R_j-1=\frac{(c+1)[h(n+1)-(n+1+h)j]}{h^2(n+1-j)}.
+\]
+
+Reweight the probabilities of $J$ by $1/(n+1-j)$ and renormalize. The new variable $J'$ has weights $\binom hj\binom{n+1}j a^j$. Comparing successive probabilities gives
+\[
+                  \E (J')^2=a\,\E (h-J')(n+1-J').
+\]
+Writing $u=\E J'$ and removing the variance gives $u^2\le a(h-u)(n+1-u)$. The geometric mean is bounded by the arithmetic mean, hence
+\[
+       u\le\delta\,\frac{h+n+1}2,\qquad
+                   \delta=\frac{s}{1+s}\le\sqrt2-1<\frac5{12}.
+\]
+Consequently
+\[
+ \begin{split}
+  h(n+1)-(n+1+h)u
+    &\ge(1-2\delta)h(n+1)-\delta(c+1)^2/2\\
+    &\ge h(n+1)/8 .
+ \end{split}
+\]
+The normalizing factor $\E[1/(n+1-J)]$ for the change of law is at least $1/(n+1)$. Applying the last inequality to the numerator under the changed law proves $\E R_J-1\ge1/(8h)$.
+
+The small excess here will allow a uniform additive loss for every ordered pair involving a level outside the middle. Merely knowing that the balanced diagonal is a strict minimum would give no quantitative control as $r$ grows.
+
+\secpage{Moving one size up by one}\label{up}
+With $J$ as on the preceding page put $u=\E J$. Grow one of two independent uniform $h$-sets by a uniform unused element. Conditional on $j$ names in the first set outside the second, the chance of hitting one of these names is $j/n$. The two directed scores therefore give
+\[
+              \frac{e_{h,h+1}}F=\frac{1+a}{2}
+                        \left(1+(1/a-1)\frac un\right).
+\]
+We prove $u>11an/(10(1+a))$. We will use the decreasing function
+\[
+                  g(j)=\frac{a(h-j)(n-j)}{j+1}
+\]
+on the support of $J$. By consecutive weights, $\E g(J)=u$ and $\E Jg(J)=\E J(J-1)$. Since $g$ decreases, the covariance of $J$ and $g(J)$ is nonpositive, as seen by taking two independent copies and multiplying the differences. Thus $\E J^2\le u^2+u$.
+
+As before $\E J^2=a\,\E(h-J)(n-J)$, so
+\[
+             a h n\le(1-a)(u^2+u)+a(h+n)u.
+\]
+If $u\le 11an/(10(1+a))$, dividing the right side by $ahn$ gives at most
+\[
+          \Big(\frac{11}{10}\Big)^2\frac{1+1/h}8+
+                \frac{11}{10h}+\frac{11}{10}\frac{2+1/h}3<1
+                \quad (h\ge50).
+\]
+Here $a(1-a)/(1+a)^2\le1/8$ and $a/(1+a)\le1/3$. This contradiction proves the mean bound. Substitution gives
+\[
+              e_{h,h+1}/F\ge1+(1-a)/20\ge1+1/40 .
+\]
+This completes the proof of Lemma~\ref{separate}. The constant excess for distinct sizes will help with pairs of different middle levels when $r$ is odd.
+
+\secpage{An estimate for arbitrary input laws}\label{mass}
+Call a set central if its size is $h$ or $n=r-h$. Fix any law $\mu$. Let $v$ be the restriction of $\mu$ to noncentral sets, without renormalizing. Put
+\[
+            q=\sum_S v_S,\qquad
+            \Delta=\mu^{\mathsf T}D\mu,\qquad
+            \beta=v^{\mathsf T}B\mu .
+\]
+Both $\Delta$ and $\beta$ are nonnegative. By the matrix theorem and the nonnegative entries of $B$ we have
+\[
+             v^{\mathsf T}Dv\le v^{\mathsf T}Bv\le\beta .
+\]
+Cauchy--Schwarz for the positive semidefinite form gives
+\[
+     q=\beta-v^{\mathsf T}D\mu
+            \le\beta+\sqrt{\beta\Delta}
+            \le(3\beta+\Delta)/2 .
+\]
+Thus the ideal score satisfies
+\[
+  \mu^{\mathsf T}K\mu
+       \ \ge\ F(1+\Delta+\beta/(8h)) + W
+       \ \ge\ F+\frac{Fq}{12h}+ W,                            \tag{5}
+\]
+where $W=0$ for even $r$. For odd $r$ we retain the excess from the two different central levels,
+\[
+               W=2(e_{h,n}-F)
+                    \sum_{|S|=h,\ |T|=n}\mu_S\mu_T B(S,T).
+\]
+Indeed Lemma~\ref{separate} gives the $\beta$ term by taking just the ordered pairs whose first set is noncentral, disjoint from the pairs contributing to $W$.
+
+Write $p_k$ for the mass of size $k$. For odd $r$ the ratio $(e_{h,n}-F)/e_{h,n}$ is at least $1/41$, and $2K(S,T)\ge a^h$ on the two levels since one set has size $h$. In particular
+\[
+                           W\ge a^h p_h p_n/41.                \tag{6}
+\]
+The estimate (5) is linear in the off-center mass. It applies even to highly uneven input laws within a level.
+
+\secpage{A sufficient condition for exact optimality}\label{robust}
+\begin{lemma}\label{absorb}
+Let $h\ge120$ and $\eps=F/(64h)$. Suppose for each word the diagonal scores are one and the following hold.
+\begin{enumerate}
+\item On either individual central level the sum of the two directed scores is $2K(S,T)$ on every pair.
+\item On any ordered pair involving a noncentral set the loss from the directed ideal $a^{|T\setminus S|}$ is at most $\eps$.
+\item For odd $r$, on pairs from different central levels the sum of the two scores is at least $2K(S,T)$, except possibly when $|S\cap T|\le1$. On those pairs the loss in the sum is at most $2a^h$.
+\end{enumerate}
+Then the rule attains $F$.
+\end{lemma}
+\begin{proof}
+We have $a^h\le\eps$ since
+\[
+       a^h/F\le2(2s/(1+s))^{2h}\le2(5/6)^{2h}\le1/(64h).
+\]
+The loss involving noncentral sets is at most $2q\eps$. The other possible loss at odd $r$ is at most $2a^h p_h p_n$. If $q\ge1/2$ this is at most $\eps/2\le q\eps$, and (5) covers both losses.
+
+Suppose $q<1/2$ and the actual score for some word and law is below $F$. Every atom then has mass below $\sqrt F$ by the diagonal. Each central set has at most $A=1+h(h+1)$ partners of the other size meeting it in at most one element, by counting omissions from the complement. Thus the loss between the two levels is at most
+\[
+       2 a^h A\sqrt F\min(p_h,p_n)
+                   \le8 a^h A\sqrt F p_h p_n ,
+\]
+using $\max(p_h,p_n)\ge1/4$. Now $8 A(3/4)^{h/2}<1/41$ at $h=120$ and decreases thereafter. By (6), $W$ covers this loss. In both parities (5) now contradicts a score below $F$.
+\end{proof}
+
+\secpage{A common seed for all the test answers}\label{construct}
+We now prove the upper bound in Theorem~\ref{seed}. Draw one index uniformly from
+\[
+                            d=m^h/\gcd(2,m)
+\]
+possibilities. For each observation and each index we specify an entire function of the test set. It may use the index in a different way at each test. Always copy observed labels on the overlap.
+
+Let $j=|T\setminus S|$. At $j<h$ use a uniform guess on the $m^j$ missing assignments, possible since $m^j$ divides $d$. For $m$ odd use this rule also at $j=h$.
+
+\head{Pairs on the same central level.}
+The remaining case there has $m$ even and $j=h$. Fix an order on the subsets and let $\sigma(S,T)$ be zero in the forward order and one in the reverse order. Label the names $0,\ldots,m-1$. Draw uniformly among the assignments on $T\setminus S$ completing the observed values on $S$ to a labeling of $S\cup T$ with
+\[
+                      \sum_{i\in S\cup T} w_i\equiv \sigma(S,T)\pmod 2 .
+\]
+There are exactly $d$ such assignments. For a fixed true word one direction now succeeds with probability $2a^h$ and the other with probability zero. The sum is the ideal sum. This also applies at odd $r$ when two sets on the larger central level have one point in common.
+
+\head{All other cases.}
+Use any fixed values on missing coordinates where no rule has yet been prescribed. Any deficit in one direction is at most $a^h$ since $j\ge h$. This is at most $\eps$ on page~\pageref{robust}. At odd $r$ a pair from different central levels with $j\ge h$ has intersection of size at most one, since the larger set has size $h+1$. The sum of both deficits is at most $2a^h$. Lemma~\ref{absorb} applies and proves the upper bound. Together with page~\pageref{denom} this proves Theorem~\ref{seed}.
+
+\secpage{A proper distribution at the smaller sizes}\label{smaller}
+For Theorem~\ref{proper} take $h\ge600$. Use the distributions on page~\pageref{middle} on central sets. Above size $n$ draw uniformly on all completions. Such observations need at most $m^{h-1}$ possibilities. Below size $h$ we will use a uniform draw from a fixed list of
+\[
+                             b=\lfloor m^h/2\rfloor
+\]
+completions with repetitions allowed. Both $b$ and $\log b$ are within the respective bounds of Theorem~\ref{proper}, since the maximum entropy allowed there is at least $h\log m-\log2$.
+
+For each $S$ of size below $h$ sample $b$ independent uniform assignments on its complement. Use these same fillings regardless of the labels observed on $S$. We want each restriction to any $J\subseteq S^c$ and any value $x\in[m]^J$ to have frequency at least
+\[
+                            m^{-|J|}-\eps .
+\]
+For a single restriction of probability $p=m^{-|J|}$ the failure probability is at most $\exp(-b\eps^2/2)$. Indeed a Bernoulli indicator $X$ of mean $p$ satisfies
+\[
+              \E e^{-\eps X}\le1-\eps p+\eps^2/2
+                                  \le\exp(-\eps p+\eps^2/2).
+\]
+Apply Markov's inequality to the product over the $b$ independent draws. This one-sided estimate is enough since we only need protection from a smaller success probability.
+
+There are at most $(m+2)^r$ triples $(S,J,x)$, by distinguishing each coordinate in $S$, each coordinate outside both sets and the $m$ possible values on $J$. We next check that
+\[
+                            b\eps^2/2>r\log(m+2).                \tag{7}
+\]
+The union bound will then yield one fixed list per smaller set, working simultaneously for every word and test.
+
+\secpage{Uniform estimates and completion of the proof}\label{finish}
+By $b\ge m^h/3$, $\rho^2\ge1/4$ and Lemma~\ref{separate},
+\[
+            \frac{b\eps^2}{2}\ge
+                       \frac{(m\rho^4)^h}{98304\,h^2}.
+\]
+As a function of real $m\ge2$,
+\[
+   \frac{d\log(m\rho^4)}{d\log m}=\frac{1-s}{1+s}>\frac1{10},
+   \qquad
+   m\rho^4\ge\frac{106}{100}\left(\frac m2\right)^{1/10}.
+\]
+Integrate from $m=2$ for the second bound. At $h=600$ the quantity $(106/100)^h/(98304\,h^2)$ exceeds $40000$. Its ratio to $2(2h+1)$ increases thereafter by consecutive comparison. Since $\log(m+2)\le 2(m/2)$ and $h/10\ge1$, this proves (7).
+
+\head{Using the lists.}
+Choose lists as above. Rows of size below $h$ now lose at most $\eps$ on every ordered pair. Rows above size $n$ are exactly uniform. At central sizes any loss occurs only if at least $h$ missing labels are tested, by the construction on page~\pageref{middle}. Such a loss is at most $a^h\le\eps$. Within an individual central level the sum over both directions is exact. Across two different central levels only disjoint pairs can incur loss, since at odd $r$ the size-$h$ row is uniform on every $h$ missing coordinates. Lemma~\ref{absorb} proves optimality. This gives both upper bounds in Theorem~\ref{proper}.
+
+\head{Fair bits.}
+If $m=2^v$ then every list at a smaller size has length $2^{hv-1}$. On an even central level each nonzero probability is $2/m^h$ and at odd central levels every nonzero probability is $1/m^h$. The larger sizes require only powers of two dividing these support sizes. Thus one supply of $hv-1$ bits at even $r$ or $hv$ bits at odd $r$ suffices for all observations. The support lower bounds prove necessity.
+\secpage{Checks and remaining questions}\label{checks}
+\head{Reproduction.}
+Run from the root of the project
+\begin{verbatim}
+python3 -B search/exact_completion.py
+\end{verbatim}
+The script checks denominator valuations, the conditional distributions on central sets, the two ratios between level means, the counts of exceptional partners and the numerical inequalities at the cutoffs. Its arithmetic is integral or rational. The constructions for smaller observations in Theorem~\ref{proper} use existence by a finite probability argument. The checks do not attempt to construct the exponentially long lists at the cutoffs.
+
+\head{Open cases.}
+For odd task counts with $\gcd(m,h+1)>1$, the row equation can have a smaller denominator than the seed we constructed for arbitrary prediction functions. Deciding the least uniform seed there would require more than the denominator argument, or a more economical construction.
+
+Theorems~\ref{seed} and~\ref{proper} concern exact attainment. They leave open how close deterministic learners can come in relative terms. The companion paper~\cite{words} gives a sharp relative transition when many completed words are allowed, and a sharp entropy threshold for proper rules. For arbitrary prediction functions the minimum randomness needed for a vanishing relative loss remains open. The product class here isolates one of the ways equal marginal agnostic curves can lead to different product curves. Other concept classes can have different randomness requirements.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, Question 3.
+\bibitem{powers} \emph{Agnostic learning curves under powers}. Companion draft, pp.~14--17.
+\bibitem{layers} \emph{One sample in the partial-assignment product}. Companion draft, pp.~1--14 and 15--20.
+\bibitem{words} \emph{How many complete words are needed after one observation?} Companion draft, pp.~1--6 and 24--26.
+\end{thebibliography}
+\endgroup
+\end{document}
+

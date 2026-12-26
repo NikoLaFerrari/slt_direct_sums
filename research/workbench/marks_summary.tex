@@ -1,0 +1,19 @@
+\newpage
+\section*{A spanning family forces squares}\label{pg:marks}
+
+Suppose a finite table of $N$ rows has at least $2a-1$ moves at every row, $a\ge2$. Assume it has a family of tuple indicators on at most $a$ inputs spanning all functions over $\mathbb F_2$ with the following extra property. At each row, some input belongs to the sets of inputs of all the indicators taking value one there.
+
+\begin{theorem}
+The common input at each row is unique. Mark it. The row can move there and on exactly $2a-2$ other inputs, each on a line of size two. Draw the latter moves as edges colored by input. Write $s$ for the number of edges joining different marks. Then $s>0$ and the number $q_4$ of two-color squares satisfies
+\[
+                   2q_4\ge(a-1)(a-3)N+s .
+\]
+At $a=2$ the hypotheses are impossible.
+\end{theorem}
+
+Choose a basis from the indicators. For each input $i$, the orthogonal complement $E_i$ of all basis columns avoiding $i$ contains the edge differences on each line and the unit vectors of rows marked $i$. Counting dimensions gives $\sum_i\dim E_i\ge aN$. The reverse inequality holds since each basis set has at most $a$ inputs. Equality gives the asserted move structure and says $E_i$ consists exactly of the indicated generators.
+
+The $E_i$ are coordinate spaces in the dual basis. Thus $\sum_{i<j}\dim(E_i\cap E_j)=\binom a2N$. Each intersection has a basis of indicators of two-color components where both inputs are active throughout. Such components are cycles or paths with the missing color marked at either endpoint. Let $M$ be the number of incidences of an edge at a row where the pair of its color and the mark fails this test. Counting path endpoints leaves $\binom{a-1}2N+M/2$ cycles. Of the $2s-M$ full path endpoints on edges joining different marks, each neighbors an interior point. Thus at least $s-M/2$ pairs of incident edges are used by path interiors. All cycles except squares use at least six pairs each. This gives the bound.
+
+A component with fixed mark throughout would have a spanning family using at most $a-1$ other inputs, impossible at degree $2a-2$. See \texttt{marked\_squares.pdf} for the full count, the contradiction at order two and a direct proof that the extra spanning condition holds on the largest orbits in the setting of page~\pageref{pg:determinant}, when each of those orbits has an internal move. It is not assumed for an arbitrary marginal.
+

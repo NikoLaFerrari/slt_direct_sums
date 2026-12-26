@@ -1,0 +1,507 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={One word and slowly growing families of words},
+pdfsubject={The partial-assignment product after one observation}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}One word and slowly growing families of words}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 26 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries One complete word and slowly\\[2pt]growing families of words\par}
+\vspace{2mm}
+{\large\color{navy}The partial-assignment product after one observation\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Grp}{G^{\rm pr}_r}
+\newcommand{\Grd}{G^{\rm det}_r}
+A learner observes one labeled subset of $r$ tasks and predicts all labels on a fresh subset. Training and test sets are independent with the same arbitrary law. Both labels are restrictions of one hidden word, with $m$ possible names at each task. One wrong name loses the entire test. The learner in our first result must output one complete word deterministically, using its restrictions on every test set.
+
+Let $P_r(m)$ be the highest guaranteed success over all such learners, in the worst case over the hidden word and the input law. Use $2\le m\le\infty$ with countably many names at infinity. Put
+\[
+                 a=1/m,\qquad b=1-a,\qquad M=1+b=2-1/m.
+\]
+
+\begin{theorem}\label{top}
+Uniformly over $m$ as $r\to\infty$,
+\[
+ \boxed{\quad
+     \sqrt{\frac{\pi b\log_2 M}{M}}-o(1)
+      \ \le\ \frac{M^r}{\sqrt r}\,P_r(m)
+      \ \le\ \frac{\sqrt{2\pi b}}{M}+o(1).\quad}
+\]
+In particular $P_r(m)$ has order $\sqrt r\,M^{-r}$. If $m\to\infty$ the normalized success converges to $\sqrt{\pi/2}$ at every growth rate of $m$.
+\end{theorem}
+
+This is an agnostic direct-sum problem from Question 3 of Hanneke, Moran and Waknine~\cite{colt,powers}. At $r\ge5$ our success equals one minus the minimax agnostic excess with the same learner restriction. Our second theorem finds the exact exponent when the number of available complete words grows arbitrarily slowly.
+
+\secpage{How much do additional words help?}\label{more}
+For each labeled observation, allow a fixed family of at most $L$ complete words. Write $G_r(L)$ for the best worst-case success when each test answer can be any restriction of one of these words. The choice may depend on the test and can use private randomness. Write $\Grd(L)$ when the answer function must be deterministic and $\Grp(L)$ when the learner draws one word, using its restrictions everywhere. The alphabet $m$ is implicit. At $L=1$ all three values are $P_r(m)$.
+
+\begin{theorem}\label{slow}
+Fix $2\le m<\infty$. Let $L=L_r\to\infty$ with $\log L=o(r)$. For any of the three success probabilities $G$ above,
+\[
+                   \boxed{\quad
+                \lim_{r\to\infty}G^{1/r}=\frac1{1+b a^{a/b}}.\quad} \tag{1}
+\]
+The bound on the exponent $-r^{-1}\log G$ from our construction differs from $\log(1+b a^{a/b})$ by at most $O_m(1/L+\log(r+1)/r)$.
+\end{theorem}
+
+The earlier rate theorem in~\cite{words} needed $L\ge r^{50}$ in the zero-rate case. We will use groups of $m$ words with balanced guesses and count how many training sets can be isolated on a given test. For a fixed number of groups this gives a finite bound on page~\pageref{fixed}.
+
+\head{Three different exponential rates.}
+For two names the limiting $r$th roots of success are
+\[
+   \frac23\quad\text{for one word},\qquad
+   \frac45\quad\text{under (1)},\qquad
+   \frac{1+1/\sqrt2}{2}\quad\text{without a word bound}.
+\]
+The last value holds even for unrestricted deterministic prediction~\cite{sat,layers}. Between one and a diverging number of words the exact roots at fixed $L>1$ are left open. The word count is a restriction on the collection of answers to all tests after one observation. It is unrelated to the length of a list returned as the answer to an individual test.
+
+\secpage{The experiment and the agnostic comparison}\label{game}
+An input $S$ is a subset of $[r]$. A word $w\in[m]^r$ labels $S$ by $w|_S$. This class is the $r$th power of a one-task class with a common input and an identifying input. Such classes occur in the classification of agnostic product curves of~\cite{powers}.
+
+In the realizable experiment the learner sees $(S,w|_S)$ and answers at $T$ for $S,T$ independent with law $\mu$. It can copy the observed names on the overlap, improving success weakly. With a word family, overwrite the entries on $S$ in each word. This preserves all restrictions in the two theorems.
+
+In the agnostic experiment two labeled subsets are independent draws from a common arbitrary law. Let $E$ be the minimax expected excess loss compared with the best word. For any one of the learner classes above and its realizable value $G$,
+\[
+                            1-E=G \qquad(G\le1/2).              \tag{2}
+\]
+Indeed realizable laws give one inequality. For the other, fix a word having success probability $p$ on one draw. If it gets both labels right, the input sets are still independent with a common conditional law. A learner with realizable guarantee $g\le G$ therefore has success at least $p^2g$ on the original experiment. Since $p-p^2g\le1-g$, the result follows by taking suprema and arbitrarily close guarantees.
+
+\head{When does this apply?}
+Even with unlimited randomness and arbitrary predictions, a uniform hidden word on two names and a uniform input law on two-subsets of five tasks give average success at most
+\[
+                      \frac{1+6/2+3/4}{10}<\frac12 .
+\]
+This follows by counting the number of unobserved test entries. Additional tasks can always be ignored by the adversary. Thus (2) applies for every $r\ge5$ and every $m\ge2$ in both theorems.
+
+\secpage{The upper bound from completely wrong guesses}\label{wrong}
+Fix any deterministic complete-word rule and a level $k$ of the input cube. For a hidden word $w$, call a $k$-set $S$ closed if the word predicted after observing $w|_S$ gets every one of the $r-k$ missing entries wrong. We assume copying throughout.
+
+With finite $m$ and a uniform hidden word, each given $S$ is closed with probability $b^{r-k}$. Indeed conditional on $w|_S$ the true missing names are independent uniform values and the guesses are fixed. Hence some word has at least $\binom rk b^{r-k}$ closed sets on this level.
+
+Use the uniform input law on these closed sets. A test set of the same size can be answered correctly only when it equals the training set. Therefore
+\[
+                P_r(m)\ \le\ \frac1{\displaystyle
+                            \max_{0\le k\le r}\binom rk b^{r-k}} . \tag{3}
+\]
+For countably many names one may take uniform hidden words over any finite set of names. A guess outside this set only increases the probability of being wrong. Letting that finite size tend to infinity proves (3) also for $b=1$.
+
+\head{The largest level.}
+After division by $M^r$ these level sizes are the probabilities of $\Bin(r,1/M)$. A largest atom is at $\lfloor(r+1)/M\rfloor$ by consecutive ratios. Since $1/2\le1/M\le2/3$, Stirling's formula there gives
+\[
+              \max_k\binom rk b^{r-k}
+              = (1+o(1))\,\frac{M^{r+1}}{\sqrt{2\pi r b}}
+\]
+with uniform relative error. This gives the upper bound in Theorem~\ref{top}.
+
+We next show how to limit the number of closed sets for every possible word at once. A second part of the construction will use the partial order on the input sets to recover the square root factor.
+
+\secpage{A chain inequality for arbitrary laws}\label{chain}
+Write $B(0)=1$, $B(1)=4/3$ and $B(d)=\binom d{\lfloor d/2\rfloor}$ for $d\ge2$.
+\begin{lemma}\label{inclusion}
+For two independent sets $I,J$ of common arbitrary law on $2^{[d]}$,
+\[
+                           \Prb(J\subseteq I)\ge 1/B(d).
+\]
+The bound is sharp for every $d$.
+\end{lemma}
+\begin{proof}
+For $d=0$ the assertion is immediate. For $d=1$ the failure probability is $p(1-p)\le1/4$. Suppose $d\ge2$ and let $u_S$ be the mass at $S$. Use a uniform random ordering of the coordinates to get a chain $\mathcal C$ consisting of all initial segments. Put $N_k=\binom dk$. Then
+\[
+          Z=\sum_{S\in\mathcal C}u_S N_{|S|}
+                       \quad\text{satisfies}\quad \E Z=1 .
+\]
+In $\E Z^2$ the coefficient of $u_S^2$ for a $k$-set is $N_k$. For $S\subsetneq T$ of sizes $k<l$ the coefficient of $u_Su_T$ is
+\[
+                           \frac{2 N_k}{\binom lk}.
+\]
+This is at most $B(d)$ since for $k>0$ the denominator is at least two, while at $k=0$ the coefficient is two. All other cross terms vanish. Consequently $1\le\E Z^2\le B(d)\Prb(J\subseteq I)$. The uniform law on a largest level attains equality for $d\ge2$.
+\end{proof}
+
+Always copying observed labels suffices for success on $T\subseteq S$. In particular
+\[
+        P_r(\infty)=1/B(r),\qquad
+        P_r(m)\ge1/B(r)\quad (2\le m<\infty).
+\]
+For the first equality at $r=1$ one can use independent input bits of mean $1/2$ and a true name different from the fixed guess after the empty observation. For $r\ge2$ use (3).
+
+\secpage{The two parts of the construction}\label{plan}
+We may assume $2\le m\le r^2$ in the rest of the lower bound. If $m>r^2$, then $M^r/2^r=(1-1/(2m))^r=1-o(1)$ uniformly, so page~\pageref{chain} already gives the required bound.
+
+Split the $r$ coordinates into a first group of size $s$ and a second of size $t$, where
+\[
+             t=\lfloor r\log_2 M-\sqrt r\rfloor,\qquad s=r-t .
+\]
+We work at large $r$, so $t$ is at least a fixed positive fraction of $r$ and $s\ge\sqrt r$. The rule will be deterministic once its tables are fixed.
+
+\head{First group.}
+Give all $m^s$ complete words a common strict ordering. After observing the first-group part of the input, use the earliest word $v$ consistent with those observed labels. Fix any true word $w'$ on these coordinates. If $v$ occurs at some observation, its agreement set
+\[
+                         A=\{j:v_j=w'_j\}
+\]
+contains the observed set. Observing $A$ itself gives exactly the same answer, since $v$ is still eligible and the additional constraints cannot introduce an earlier word. Thus $A$ is closed in the sense of page~\pageref{wrong}. Distinct possible answers for this same truth give distinct closed sets. Conversely a closed set is the exact agreement set of its answer.
+
+\head{Second group.}
+Assign to each possible first word $v$ a default word $z_v$ of length $t$. Use $z_v$ on all remaining unobserved coordinates in the second group, copying the entries seen there. The rule always gives one full word.
+
+The ordering controls how many different $v$ can occur under one fixed truth. Within each such group of inputs, page~\pageref{chain} will control the cost of using a single default word. We will choose the defaults independently to ensure good total performance simultaneously for every truth.
+
+\secpage{A concentration estimate with shared priorities}\label{read}
+We include the estimate used to choose the ordering. Let $Z_1,\ldots,Z_N$ take values in $[0,1]$. Each is a function of some of a finite collection of independent random variables. Assume each underlying variable is used by at most $D$ of the functions. Let $P$ be an upper bound on $\sum_i\E Z_i$. For $u>0$,
+\[
+       \Prb\left\{\sum_i Z_i\ge P+u\right\}
+            \le\exp\left(-\frac{u^2}{2D(P+u)}\right).            \tag{4}
+\]
+
+\head{Proof.}
+For nonnegative functions $f_i$ of the same respective inputs,
+\[
+                    \E\prod_i f_i
+                              \le\prod_i (\E f_i^D)^{1/D}.
+\]
+Integrate one underlying variable at a time. At each step at most $D$ factors depend on it. Use H\"older's inequality on these factors, filling any spare places by ones. The factors replacing them are the $D$th roots of their $D$th moments over that variable. Repeating leaves the indicated product.
+
+Apply this to $f_i=e^{zZ_i/D}$ for $z>0$. By convexity on $[0,1]$,
+\[
+             \E \exp\left(\frac zD\sum_i Z_i\right)
+                    \le \exp\left(\frac{(e^z-1)P}{D}\right).
+\]
+Take $z=\log(1+u/P)$ for $P>0$ and use Markov's inequality. This gives (4) since $(P+u)\log(1+u/P)-u\ge u^2/(2(P+u))$ by integrating $\log(1+x)\ge x/(1+x)$ with the denominator bounded at the endpoint. If $P=0$ the sum is zero almost surely.
+
+We will first apply (4) to conditional probabilities in the random ordering and then, with $D=1$, to independent indicators conditional on other priorities.
+
+\secpage{Candidates for a closed set}\label{priorities}
+\begin{lemma}\label{closed}
+For $s\to\infty$ and $2\le m\le s^4$ there is an ordering of the first-group words such that for every true word the total number of closed sets is at most $(1+o(1))M^s$, with uniform error.
+\end{lemma}
+
+Assign independent uniform priorities in $[0,1]$ to all words, with smaller values earlier. Ties occur with probability zero. Fix a truth $w'$ and a size $k$ with
+\[
+             s/10\le k\le9s/10,\qquad l=s-k,\quad N=\binom sk .
+\]
+For a $k$-set $A$ the words agreeing with the truth on $A$ number $m^l$. The $(m-1)^l$ of these that differ on every other coordinate will be called candidates. They have exact agreement set $A$. All remaining words agreeing on $A$ are competitors.
+
+\head{Discarding some competitors.}
+Keep only competitors differing from $w'$ on at least $l/4$ coordinates. For a uniform word agreeing on $A$, the distance to $w'$ is $\Bin(l,b)$, so the discarded fraction among all $m^l$ words is at most $e^{-c_0l}$ for an absolute $c_0>0$. For instance the mean of $2^{-\Bin(l,b)}$ is at most $(3/4)^l$ and $2^{1/4}(3/4)<1$. Discarding can only increase the chance that the earliest word is a candidate.
+
+\head{Conditioning.}
+The candidate sets of distinct $A$ at this level are disjoint. They also exclude all the competitors used at this level, since those have strictly larger agreement sets. Condition on all retained competitor priorities. The events that some candidate beats all its retained competitors are now independent over $A$. Write $p_A$ for their conditional probabilities and $U_A$ for the least retained competitor priority, taking $U_A=1$ for an empty collection. Then
+\[
+             p_A=1-(1-U_A)^{(m-1)^l},\qquad
+             \E p_A\le\frac{b^l}{1-e^{-c_0 l}}.                 \tag{5}
+\]
+The bound follows by uniformity of the earliest word in the reduced comparison.
+
+\secpage{How many conditional probabilities can be large?}\label{truncate}
+Use the truncated values $p'_A=\min(p_A,s^2 b^l)$. If $s^2b^l\ge1$ this changes nothing. Otherwise the number of retained competitors is at least $m^l/2$ for all large $s$, since the candidate fraction is below $1/s^2$ and the discarded fraction decays exponentially. In this case
+\[
+           \Prb\{p_A\ne p'_A\}
+             \le\Prb\{U_A>s^2/m^l\}\le e^{-s^2/2}
+\]
+by (5) and $1-(1-u)^j\le ju$. This estimate is unconditional for the competitor priorities.
+
+A word differing from the truth on $d\ge l/4$ coordinates has a priority involved in at most $\binom{s-d}k$ of the conditional probabilities. We can therefore use (4) with
+\[
+ D=\binom{s-\lceil l/4\rceil}k,\qquad
+ \frac DN\le (1-l/(4s))^k\le(39/40)^{s/10}.
+\]
+Apply it to $Z_A=p'_A/(s^2 b^l)$ with
+\[
+                      P=\frac{N}{s^2(1-e^{-c_0l})},
+                            \qquad u=N/s^3 .
+\]
+The failure probability is at most $\exp(-c_1 N/(D s^4))$ for some absolute $c_1>0$. Thus except on these events and any truncation failure we have
+\[
+                       \sum_{|A|=k} p_A\le (1+2/s)N b^l          \tag{6}
+\]
+for all sufficiently large $s$.
+
+The small probability of a completely wrong guess has been divided out before applying (4). A priority shared by many comparisons is harmless here because its word must differ from the truth on at least $l/4$ positions. Without the discarding step even the single true word would enter every comparison.
+
+\secpage{One ordering for all the truths}\label{close}
+\begin{proof}[Conclusion of Lemma~\ref{closed}]
+For the fixed truth and level condition on competitor priorities satisfying (6). The actual closed count is at most the number of candidate wins in the reduced comparison. The latter is a sum of conditionally independent indicators. Its conditional mean is at most $(1+2/s)N b^l\le2M^s$, since
+\[
+                      \sum_{k=0}^s\binom sk b^{s-k}=M^s .
+\]
+Taking $D=1$ and additive error $M^s/s^2$ in (4), we see that the closed count is at most
+\[
+                      (1+2/s)N b^l+M^s/s^2                       \tag{7}
+\]
+except with probability at most $\exp(-c_2 M^s/s^4)$ for an absolute $c_2>0$. This last estimate applies conditional on any such competitor priorities.
+
+Take the union bound over $m^s$ possible truths, at most $s+1$ levels and, for truncation, at most $2^s$ sets per truth. Since $m\le s^4$, the total number of events is at most $\exp(O(s\log s))$. The truncation bound is $e^{-s^2/2}$ and the other two failure probabilities are doubly exponentially small in $s$. Thus there exists an ordering satisfying (7) for every truth and all levels under consideration.
+
+The omitted levels have total cardinality at most $2(s+1)e^{s H(1/10)}$, where
+\[
+             H(x)=-x\log x-(1-x)\log(1-x),\qquad H(0)=H(1)=0 .
+\]
+This follows from $\binom sk\le e^{s H(k/s)}$, for example by considering a binomial law of mean $k$. Since $H(1/10)<\log(3/2)\le\log M$, this term is $o(M^s)$. Summing (7) proves the lemma.
+\end{proof}
+
+The leading constant one in Lemma~\ref{closed} cannot be improved. For every fixed ordering, the expected closed count for a uniform truth is $M^s$ by page~\pageref{wrong}.
+
+\secpage{How much one default word costs}\label{weight}
+Fix the first-group ordering as in Lemma~\ref{closed}. The assumption $m\le r^2$ implies $m\le s^4$. For a fixed true word $w=(w',w'')$, let $\mathcal V$ be the set of all possible first answers $v$ for this $w'$. We have
+\[
+                            |\mathcal V|\le(1+o(1))M^s .
+\]
+For a default $z_v$ let $D_v$ be its set of disagreements with $w''$ and $d_v=|D_v|$.
+
+\head{Grouping the input law.}
+Let $\mu_v$ be the mass of observations giving first answer $v$. When both training set $S$ and test set $T$ are in the same group, write $S',T'$ for their first parts and $S'',T''$ for their second parts. Since $v$ would also be chosen at $T'$, it agrees with $w'$ there. Thus the first-group prediction is correct. The second group is correct exactly when
+\[
+                          T''\cap D_v\subseteq S''\cap D_v .
+\]
+Within a group of positive mass, the two sets after intersection are independent with a common law. By Lemma~\ref{inclusion} this yields a lower bound for success at $w$,
+\[
+             \sum_{v\in\mathcal V}\frac{\mu_v^2}{B(d_v)}
+                        \ \ge\ \frac{1}{\sum_{v\in\mathcal V} B(d_v)}            \tag{8}
+\]
+by Cauchy--Schwarz and $\sum_v\mu_v=1$. The argument puts no restriction on dependence between the two parts of one input.
+
+\head{Random choice of the defaults.}
+Draw each $z_v$ independently and uniformly from $[m]^t$ once. For the fixed truth, $d_v$ are independent $\Bin(t,b)$ variables. We will need their mean weight $\E B(d_v)$ and the bound $B(d_v)\le2^t$.
+
+\secpage{A simultaneous choice of defaults}\label{defaults}
+Write $Z\sim\Bin(t,2b/M)$. Tilting the binomial probabilities by $2^d$ gives
+\[
+                  \E B(d_v)= M^t \E[B(Z)/2^Z]
+                     =(1+o(1))M^t\sqrt{\frac{M}{\pi b t}}.      \tag{9}
+\]
+Indeed $2b/M\ge2/3$, and with probability $1-O(t^{-2/3})$ the variable $Z$ is within $t^{5/6}$ of its mean by Chebyshev's inequality. On that interval Stirling's formula gives $B(Z)/2^Z=(1+o(1))\sqrt{2/(\pi Z)}$. The other outcomes contribute $o(1/\sqrt t)$ since the ratio is bounded by one. The estimates are uniform.
+
+For fixed $w$ the independent summands $B(d_v)/2^t$ in (8) are in $[0,1]$. Use as an upper bound on their total mean
+\[
+ P=(1+o(1))\frac{M^r}{2^t}\sqrt{\frac{M}{\pi b t}}
+                 \ge c_3\,2^{\sqrt r}/\sqrt r
+\]
+for some absolute $c_3>0$, by the choice of $t$. The error can be taken uniform over all words and $m\le r^2$ by Lemma~\ref{closed} and (9). With $u=P/r$ and $D=1$ in (4), the failure probability is at most $\exp(-P/(4r^2))$. This beats the union bound over $m^r\le r^{2r}$ words. Thus one fixed choice of defaults achieves
+\[
+               \sum_{v\in\mathcal V} B(d_v)
+                         \le(1+o(1)) M^r\sqrt{\frac{M}{\pi b t}}
+\]
+simultaneously for all $w$. Equation (8) and $t/r=\log_2 M+o(1)$ prove Theorem~\ref{top}.
+
+This argument uses randomness only to choose a deterministic rule before the experiment. No claim is made about efficient storage of that rule.
+
+\secpage{How to bound success with several words}\label{other}
+We now prove Theorem~\ref{slow} at a fixed finite $m$. Let
+\[
+  N_k=\binom rk,\quad
+  \omega_{ke}=\binom ek/N_k,\quad
+  J(\theta)=H(b(1-\theta))-(1-\theta)H(b),\qquad 0\le\theta\le1 .
+\]
+For $\theta=k/r$ and $e_k=k+\lceil a(r-k)\rceil$, we have
+\[
+      -\log\omega_{k,e_k}=rJ(\theta)+O(\log(r+1)).                \tag{10}
+\]
+To see this, $\omega_{ke}=\binom{r-k}{r-e}/\binom r{r-e}$ and $r-e_k=\lfloor b(r-k)\rfloor$. Use $e^{jH(i/j)}/(j+1)\le\binom ji\le e^{jH(i/j)}$ from the probability of a mode in a binomial law of mean $i$. Rounding changes the entropy estimates by $O(\log(r+1))$ by expanding $x\log x$. At $k=r$ both sides before the error are zero.
+
+\head{A closed form.}
+The maximum over $0\le x\le b$ of $H(x)-x H(b)/b$ occurs at
+\[
+                    x_*=\frac{b a^{a/b}}{1+b a^{a/b}}\in(0,b)
+\]
+by differentiation. Consequently
+\[
+               \Gamma:=\max_\theta J(\theta)=\log(1+b a^{a/b}).
+\]
+For one word, Theorem~\ref{top} gives exponent $\log(1+b)$, strictly larger than $\Gamma$. A smaller exponent means better success. We will reach $\Gamma$ with every diverging subexponential count.
+
+The meaning of $\omega_{ke}$ is the fraction of $k$-sets contained in any one $e$-set. If a completion is correct on $e$ positions, that is the fraction of tests at size $k$ that it answers correctly.
+
+\secpage{A converse for any subexponential family}\label{converse}
+Take an integer $k$ with $k/r\to 1-x_*/b$. Thus $r-k$ is proportional to $r$. Fix a word family rule as on page~\pageref{more}, copying observed entries. Take a uniform truth $w$ independent of a uniform $k$-set $S$. Conditional on $w|_S$, each available word has a $\Bin(r-k,a)$ number of correct entries outside $S$.
+
+Fix $0<\eps<1-a$. For each truth call $S$ bad if some available word is correct on more than $(a+\eps)(r-k)$ entries outside $S$. The binomial upper tail is exponentially small by (4) with independent bits, and $\log L=o(r)$. Thus the mean bad fraction tends to zero by a union bound. There exists a truth for which a $1-o(1)$ fraction of the $k$-sets are good.
+
+Use the uniform law on those good sets. At a good training set all successful tests are contained in the agreement sets of the available words, each of size at most
+\[
+                            e=\lfloor k+(a+\eps)(r-k)\rfloor.
+\]
+Even the rule with unrestricted choice among its words has success at most
+\[
+                         \frac{L\,\omega_{ke}}{1-o(1)} .
+\]
+The bound does not require independence among guesses for different tests. It applies also to randomized rules whose choice of index can depend on the test.
+
+Take the exponential rate as in (10), then let $\eps$ decrease to zero. Continuity and the chosen size give for every subexponential count
+\[
+                       \liminf_r -r^{-1}\log G_r(L)\ge\Gamma.
+\]
+This is the zero-rate converse of~\cite{words}. The new part of Theorem~\ref{slow} is the matching construction for any $L$ tending to infinity. We develop it using a graph on one level at a time.
+
+\secpage{From a graph to a worst-case score}\label{graph}
+Fix a hidden word. On a given level put a directed arc $S\to T$ whenever at least one of the learner's available words after observing $S$ is correct on $T$. We omit loops, as copying gives success one there. For independence ignore directions, joining distinct sets if either direction occurs.
+
+\begin{lemma}\label{indep}
+For any graph with independence number at most $A$, and any law of mass one on its vertices, the probability of equality or adjacency in two independent draws is at least $1/A$.
+\end{lemma}
+\begin{proof}
+Whenever two adjacent vertices have positive mass, keep their combined mass fixed and vary the split. Their contribution from equality and adjacency with each other is fixed, and interactions with the remaining vertices are linear in the split. An endpoint gives a value no larger than before. Iteration leaves an independent support of size at most $A$, whose sum of squared masses is at least $1/A$.
+\end{proof}
+
+If each directed arc gives success at least $\eta>0$, then for two independent inputs from this level the score is at least $\eta/(2A)$. Indeed at least one direction gives this success on an adjacent pair. If the bound holds on every level, an arbitrary law gives at least
+\[
+                             \frac{\eta}{2A(r+1)}                \tag{11}
+\]
+since the probability of matching sizes is at least $1/(r+1)$. Uniform choice from $L$ available words gives $\eta=1/L$.
+
+\head{An edge count.}
+Using the uniform law on any $h$ vertices in the lemma, the number of unordered edges there is at least $(h^2/A-h)/2$. For $h\ge2A$ this is at least $h^2/(4A)$. We will use the count to make deterministic choices of individual answers once we have bounded $A$.
+
+\secpage{A group of balanced guesses}\label{balanced}
+At every labeled observation choose $m$ complete words together. On each missing coordinate put a uniform random permutation of the $m$ names into the $m$ words, independently over missing coordinates. Copy the observed entries. Use independent constructions across labeled observations. The resulting words are fixed before learning.
+
+Fix a hidden word $w$. For a training set $S$ of size $k$, each missing coordinate is correct in exactly one of the $m$ words. At least one word has agreement set of size at least $e_k=k+\lceil a(r-k)\rceil$. Pick a largest agreement set, breaking ties by the word index. Conditional on its size, the selected set is uniform among the supersets of $S$ of that size by permutation symmetry of the missing coordinates.
+
+For counting only, take a uniform $e_k$-subset of this selected set containing $S$. Call the result $U_S$. It is a uniform $e_k$-set containing $S$. Both the selection of a largest agreement set and the subsequent restriction are used just to analyze the graph. They will require no knowledge of the hidden word during prediction.
+
+\begin{lemma}\label{alone}
+For a nonempty family $\mathcal F$ of $k$-sets, let $p_S$ be the probability that $U_S$ contains no member of $\mathcal F$ other than $S$. Then
+\[
+          \frac1{|\mathcal F|}\sum_{S\in\mathcal F}p_S
+                           \le\frac{1}{|\mathcal F|\omega_{k,e_k}} .
+\]
+\end{lemma}
+\begin{proof}
+Each $U_S$ has $\binom{r-k}{e_k-k}$ equally likely possibilities. When counting the favorable supersets for all $S\in\mathcal F$, an $e_k$-set can be counted at most once, since it must contain a unique member. Divide $\binom r{e_k}$ by $|\mathcal F|\binom{r-k}{e_k-k}$ to obtain the displayed bound.
+\end{proof}
+
+In an independent family every $S$ must have this property. Any other member contained in $U_S$ would receive a successful prediction from at least one word in the group.
+
+\secpage{A finite guarantee for a fixed number of groups}\label{fixed}
+For $d\ge1$ independent groups of $m$ words define
+\[
+         A=\left\lceil r^2\max_{0\le k\le r}
+                     (N_k\,\omega_{k,e_k}^{-d})^{1/(d+1)}\right\rceil .
+\]
+For all sufficiently large $r$ depending only on $m$, one table of these $dm$ words per observation has independence number at most $A$ on every level for every hidden word.
+
+\begin{proof}
+On a level of size $N_k\ge A$, fix an $A$-element family. The events in Lemma~\ref{alone} are independent across training sets and groups for the fixed truth. Thus the probability that the family is independent in the graph is at most
+\[
+       \prod_{S\in\mathcal F} p_S^d
+                       \le (A\,\omega_{k,e_k})^{-d A}
+\]
+by the arithmetic and geometric means. Multiply by $\binom{N_k}A\le(e N_k/A)^A$, with $e$ the base of natural logs. The bound becomes
+\[
+                  \left(\frac{e N_k\,\omega_{k,e_k}^{-d}}
+                                  {A^{d+1}}\right)^A
+                           \le (e/r^{2(d+1)})^A .
+\]
+Since $A\ge r^2$, even summing over the $(r+1)m^r$ choices of level and truth gives less than one for all large $r$. Smaller levels already satisfy the asserted bound.
+\end{proof}
+
+Choosing uniformly from these words gives $\Grp(dm)\ge 1/(2dm A(r+1))$ by (11). The finite number of groups enters the exponent through
+\[
+        \Gamma_d=\max_{0\le\theta\le1}
+                      \frac{H(\theta)+dJ(\theta)}{d+1}.
+\]
+Indeed (10) gives $\log A\le r\Gamma_d+O(\log(r+1))$ with an absolute error constant independent of $d$. In particular
+\[
+                       \Gamma_d\le\Gamma+\frac{\log2-\Gamma}{d+1}.
+\]
+
+\secpage{Deterministic answers from the same words}\label{deter}
+Fix the table on page~\pageref{fixed}. For every labeled observation and every test set choose one of the $dm$ words uniformly and independently. The whole table of indices will be fixed before the experiment. For a fixed truth and any $h\ge2A$ vertices on the same level there are at least $h^2/(4A)$ distinct edges, by page~\pageref{graph}. Select one successful direction for each of these edges in the original graph.
+
+The choices for these ordered pairs are independent and each preserves the selected direction with probability at least $1/(dm)$. The probability that these $h$ vertices become independent after fixing answers is at most
+\[
+                           \exp\left(-\frac{h^2}{4A dm}\right).
+\]
+Take $h=\lceil 16 A dm\,r\rceil$. There are at most $2^{rh}$ choices of the vertices per level and $(r+1)m^r$ choices of level and truth. The union bound is below one for all large $r$. If a level has fewer than $h$ vertices its independence number is already small. We conclude that some deterministic index table has independence number at most $h$ throughout. Equation (11) now gives
+\[
+                          \Grd(dm)\ge\frac{1}{2h(r+1)} .
+\]
+
+\begin{proof}[Conclusion of Theorem~\ref{slow}]
+Choose $d=\min(r,\lfloor L/m\rfloor)$, positive eventually, and use only these $dm$ words. The two constructions show for all three scores
+\[
+        -\frac{\log G}{r}\le
+                    \Gamma+\frac{\log2-\Gamma}{d+1}
+                             +O_m\left(\frac{\log(r+1)}r\right).
+\]
+The term from $d$ is at most $O_m(1/L+1/r)$. This proves the claimed finite upper estimate. Combine it with page~\pageref{converse} to obtain (1).
+\end{proof}
+
+The indices in this last argument may depend on the test set. Requiring a single deterministic word returns the model of Theorem~\ref{top}, with its strictly different exponential rate.
+
+\secpage{Two further bounds for fixed families}\label{bounds}
+Keep $2\le m<\infty$ and $L$ fixed. The following comparisons apply to all three scores.
+
+\head{Forcing failure on whole blocks.}
+Use only inputs that are unions of $j$ of $n=\lfloor r/s\rfloor$ disjoint blocks of size $s$. Ignore any remaining coordinates. If $L<m^s$, a uniform hidden word gives probability at least $(1-L/m^s)^{n-j}$ that no available word is correct on any of the unobserved blocks. Indeed conditional on the observation each block has at most $L$ guessed assignments, and the missing blocks are independent. Using the sets with that property as on page~\pageref{wrong} yields
+\[
+  \liminf_r -r^{-1}\log G\ge
+             \max\left(\Gamma,\ \sup_{s:\, m^s>L}
+                                   s^{-1}\log(2-L/m^s)\right).   \tag{12}
+\]
+In particular a fixed $L$ with $L/m<1-b a^{a/b}$ forces a strictly worse exponent than $\Gamma$.
+
+\head{Using constant guesses.}
+If $L\ge m$, include $m$ words, one for each constant on all missing entries. For a fixed true word some name occurs on a set $D$ of size at least $r/m$. Whenever $T\setminus D\subseteq S\setminus D$, the corresponding guess answers $T$ correctly. For a uniform draw from the $m$ words the chain bound gives success at least $2^{-(1-1/m)r}/m$. For deterministic answers the graph on each level has independence number at most $2^{(1-1/m)r}$ since sets with the same projection outside $D$ are adjacent. The argument on page~\pageref{deter} again gives this exponent. Thus
+\[
+        \limsup_r -r^{-1}\log G\le
+                         \min\big(\Gamma_{\lfloor L/m\rfloor},\,b\log 2\big).
+\]
+For $m=L=2$ these estimates place the possible limiting roots between $1/\sqrt2$ and $4/5$. Neither the existence of the limit at this count nor its exact value is assumed.
+
+\secpage{Reproduction and remaining gaps}\label{checks}
+\head{Finite checks.}
+The following command uses the Python standard library.
+\begin{verbatim}
+python3 -B search/small_word_counts.py
+\end{verbatim}
+The script checks the chain coefficients and the binomial tilt in (9). It enumerates orderings on a small cube and tests the correspondence between possible answers and closed sets. It also checks the comparison of retained competitors, unique supersets in Lemma~\ref{alone} and the graph bound on small instances. The proof of the concentration estimates is uniform and uses no experimental fit.
+
+\head{The fixed-alphabet constant.}
+In Theorem~\ref{top} the ratio of the two limiting bounds is $\sqrt{M\log_2 M/2}$. At $m=2$ this is about $0.6624$. The construction pays for using some coordinates to choose the first answer. A different construction or a sharper upper bound may be needed to find the constant at fixed $m$.
+
+\head{Unrestricted deterministic prediction.}
+The equality of exponents for all diverging subexponential counts does not yet reach unrestricted prediction. A positive exponential number of words is necessary to reach that exponent by~\cite{words}. At the unrestricted exponent itself it remains open whether the deterministic score is a positive fraction of the fully randomized score as $r$ tends to infinity at fixed finite $m$.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, Question 3.
+\bibitem{powers} \emph{Agnostic learning curves under powers}. Companion draft.
+\bibitem{sat} \emph{Agnostic excess risk near one}. Companion draft, pp.~16--17.
+\bibitem{layers} \emph{One sample in the partial-assignment product}. Companion draft.
+\bibitem{words} \emph{How many complete words are needed after one observation?} Companion draft, pp.~1--8, 15--18 and 24--26.
+\end{thebibliography}
+\endgroup
+\end{document}
+

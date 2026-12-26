@@ -1,0 +1,215 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,xcolor}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Finite diagrams for DS products},
+pdfsubject={A finite realization theorem}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}DS dimension of a product}
+\fancyhead[R]{\small\color{navy}Transitions and finite covers}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\G}{\Gamma}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.37em}
+\setlength{\parindent}{0pt}
+\linespread{1.055}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH NOTE\hfill 22 December 2026}\par\vspace{2mm}
+{\color{navy}\LARGE\bfseries Finite diagrams for DS products\par}
+\vspace{2mm}
+To build a product witness, it suffices to describe finitely many types of rows and how labels can be transported between them. The transitions may be partial. A finite group construction turns the resulting path test into a test for \emph{ordinary finite tables}. The number of labels in the table need never be specified.
+
+\head{Problem.}
+A row has a \emph{move} at an input if another row differs at that input alone. A finite nonempty set of rows having all moves at every row is a \emph{pseudocube}. The ordinary Daniely--Shalev-Shwartz dimension $\DS(H)$ is the largest size of a set of inputs on which the projection of $H$ contains a pseudocube. A product predicts the pair of labels on a pair of inputs.
+
+Equivalently, for a product witness on $d$ inputs with dimension bounds $a,b$ on the factors, we seek a nonempty finite table of paired labels on $d$ columns. It must be a pseudocube and its two marginal tables must have dimensions at most $a,b$. Restrictions of a product witness give such a table. In reverse, take the indices as the domain of each class and use the diagonal pairs as product inputs.
+
+\head{Main result.}
+Pages~\pageref{diagram}--\pageref{real} give a finite test for a proposed diagram and prove the realization theorem. In particular, the unrestricted eight-input problem is equivalent to finding a diagram with eight moves at every type for which both four-slot tests empty out. The theorem uses the finite inverse monoid result of Auinger, Bitterlich and Otto~\cite{abo}.
+
+\head{A limitation.}
+If a transition only records which labels remain unchanged, the construction cannot attain eight. Pages~\pageref{keys}--\pageref{obstruction} prove a stronger statement about how labels must be transported. The obstruction uses no bound on the number of types.
+
+Page~\pageref{algorithm} gives an algorithm and page~\pageref{example} checks a five-input example. There is no bound here on the size of a diagram needed for eight, and existence at eight remains open.
+
+\secpage{Types, slots and partial maps}\label{diagram}
+Fix $d$ slots, a finite nonempty set of types and one or more sides. At each type $v$, on each side and at each slot $i$, take a finite set of tokens with one marked token, written $0$. The sets are disjoint, even though we use the same symbol for the different marks.
+
+Each directed edge $e:v\to w$ has a distinct letter, a permutation $p_e$ of the slots and a partial injection on each side from the tokens at $v,i$ to those at $w,p_e(i)$. Include the reverse edge $e^{-1}$ with a formal inverse letter, the inverse permutation and the inverse partial maps. Loops and parallel edges are allowed. A \emph{reduced} path has no adjacent mutually inverse edges.
+
+A path $P$ transports slots by the composed permutation $p_P$ and tokens by composition in path order. An undefined image remains undefined. At a slot $i$, the path \emph{matches} on a side if it carries the mark to the mark at $p_P(i)$ on that side. A nonzero image and an undefined image both count as mismatches.
+
+An edge supplies a \emph{joint move} at $i$ if all sides match at every other slot and some side mismatches at $i$. We require such an edge out of every type for each slot when constructing a product.
+
+\head{The test on a side.}
+Fix $2\le k\le d$. Start with all positions $(v,U)$ for $|U|=k$. At a position and $i\in U$, a move to a current position is a reduced path $P:v\to w$ such that
+\begin{enumerate}
+\item the endpoint $(w,p_P U)$ is current,
+\item on the side under test, $P$ matches on $U\setminus\{i\}$ and mismatches at $i$.
+\end{enumerate}
+Delete any position missing one of its moves and repeat. Only the endpoints must be current. The greatest stable family remains, independently of deletion order. Indeed, no deletion can touch any family whose members have all their moves within that family.
+
+The test is finite. One can track the type, the transported slots and tokens, an undefined symbol and the last edge. Visit each such state at most once in a search from a specified starting position and slot.
+
+\secpage{Realizing partial maps in a finite group}\label{cover}
+For a word $z$ over an alphabet $A$ and formal inverses, write $[z]$ for its value in a specified $A$-generated group. The letters act on a finite set $D$ by specified partial injections, the inverse letters by their inverses. Write $T_z$ for the resulting partial injection.
+
+\begin{lemma}\label{greatest}
+Given any finite list of reduced words, there is a finite $A$-generated group $\G$ and, for each $g\in\G$, a reduced word $z_g$ with $[z_g]=g$ such that
+\[
+          T_z\subseteq T_{z_g}\qquad\text{whenever }[z]=g.
+\]
+Inclusion is inclusion of graphs. For every listed word $u$ we can require $z_{[u]}=u$.
+\end{lemma}
+\begin{proof}
+First ignore the list. Let $M$ be the inverse monoid generated by the partial injections. Extend each injection arbitrarily to a permutation of $D$ and let $Q$ be the finite group generated by these permutations. A word trivial in $Q$ acts as a partial identity in $M$.
+
+Apply Theorem 2.4 and Lemma 2.5 of Auinger, Bitterlich and Otto~\cite{abo}. In their construction the finite group $H$ serves as $\G$. In the monoid of pairs $([z],T_z)$ with multiplication in word order, the pairs with a fixed first coordinate have a greatest element in the restriction order on the second coordinate. This is precisely the required extension property. Freely reducing a representative preserves the group element and can only extend its partial action.
+
+For each listed $u$ adjoin to $D$ a separate path with $|u|+1$ new vertices, spelling $u$ from one end to the other. Add only the corresponding partial transitions on that path, orienting a negative letter backwards. They are partial injections since $u$ is reduced. Apply the first part to the enlarged set. The greatest representative of $[u]$ must take the first vertex to the last. A reduced walk in this path graph between those vertices spells exactly $u$. Restrict the maps back to $D$.
+\end{proof}
+
+The list protects \emph{undefined} transitions. A word not defined at a given token might otherwise share a group value with a word that is defined there.
+
+\secpage{The table and the equality rule}\label{table}
+Apply Lemma~\ref{greatest} with one generator for each pair of reverse edges. Take $D$ to be the disjoint union of all token sets and a separate copy of the $d$ slots. An edge acts on the tokens at its source as prescribed and is undefined on tokens at other types. It also acts on the separate slots by its total permutation. Protect all single letters in both directions. We will add finitely many more protected words on page~\pageref{real}.
+
+The permutation on slots is the same for any words with the same group value. Both permutations are total and extend to the same map by Lemma~\ref{greatest}. Write $p_g$ for it, so $p_{gh}=p_h\circ p_g$.
+
+Use rows indexed by $(g,v)\in\G\times V$, where $V$ is the type set. Repetitions are harmless. On each side form equivalence classes of pairs of group elements and tokens, generated by
+\[
+      (g,t)\ \sim\ (g[e],T_e(t)) \qquad
+                  \text{when }T_e(t)\text{ is defined}.
+\]
+The label on the chosen side of row $(g,v)$ at actual input $i$ is the class of $(g,0_{v,p_g(i)})$ on that side.
+
+\begin{lemma}\label{equality}
+For any two entries at the same actual input, with associated tokens $s,t$ in rows $(g,v),(h,w)$ on the same side, equality holds if and only if
+\[
+                     T_{z_{g^{-1}h}}(s)=t .
+\]
+\end{lemma}
+\begin{proof}
+A chain of elementary identifications gives a word of value $g^{-1}h$ carrying $s$ to $t$, and conversely. Reverse steps use inverse letters. Lemma~\ref{greatest} gives the stated test.
+\end{proof}
+
+This uses \emph{one common word} for every equality between the two rows. If even one entry matches, that word must be a path from $v$ to $w$, since the token sets are disjoint and every edge is defined on tokens only at its source. For the empty word this means $v=w$. For a protected edge $e:v\to w$, the move from $(g,v)$ to $(g[e],w)$ agrees exactly with its prescribed matches and mismatches, including undefined images.
+
+\secpage{The finite realization theorem}\label{real}
+\begin{theorem}\label{main}
+There is a single finite table realizing every prescribed edge at every row as above. Simultaneously for all sides and all $2\le k\le d$, a side has dimension at least $k$ if and only if its test at $k$ has a nonempty stable family.
+\end{theorem}
+\begin{proof}
+Before constructing the group, for every nonempty greatest stable family choose one reduced witnessing path for every position and every required slot in that family. Protect their words in addition to the single letters. All lists are finite.
+
+Suppose a side contains a pseudocube on $k$ actual inputs $S$. Take all lifts $(g,v)$ of its projected rows and form the positions $(v,p_g S)$. For any lift and any input in $S$, lift a neighbor to $(h,w)$. The two projections agree on $k-1\ge1$ inputs. By Lemma~\ref{equality} the common greatest word is a reduced path from $v$ to $w$, matching on the required slots and mismatching at the changed one. It gives the move to $(w,p_h S)$, so these positions are stable.
+
+Conversely, take $S$ to be the slot set of one stable position, and use all rows $(g,v)$ with $(v,p_g S)$ in the family. This includes a row with group coordinate $1$. For a required move, use the protected path $P:v\to w$ from the current position. The row $(g[P],w)$ belongs to the same selection and has exactly the required agreements and disagreement on $S$, by Lemmas~\ref{greatest} and~\ref{equality}. The projected rows form a pseudocube.
+\end{proof}
+
+\begin{corollary}
+For $1\le a,b<d$ a product witness exists with dimension bounds $a,b$ if and only if some two-sided diagram supplies all joint moves and its tests at $a+1,b+1$ on the respective sides both empty out.
+\end{corollary}
+\begin{proof}
+The forward construction takes one type per joint row, identity slot permutations, and one edge per adjacent pair. At each type and side take as tokens the labels occurring at that input and mark the current label. Transport each actual label unchanged along every edge. Stable positions then give a pseudocube on a fixed set of slots by following the paths. The reverse implication follows from the theorem and the protected single letters.
+\end{proof}
+
+\secpage{Keys for closed paths}\label{keys}
+We give a necessary condition that can be used before searching for the partial injections. Unfold the slot permutations by replacing $v$ by $(v,p)$ for permutations $p$ of the actual slots. An edge $e:v\to w$ goes from $(v,p)$ to $(w,p_e\circ p)$. Its token at actual slot $i$ is read at local slot $p(i)$. Thus the new slot permutations are identities. Each lifted edge has its own inverse. A reduced path projects to a reduced path by uniqueness of the reverse lift. Any stable family in the unfolding projects to a stable family in the original diagram.
+
+Fix one side, with test at $a+1$ empty. Work in the unfolding. At a type $v$ call $S$ a \emph{key} if any reduced closed path based at $v$ matching at every slot of $S$ also matches at every slot of the side.
+
+\begin{lemma}\label{key}
+Every inclusion-minimal key has size at most $a$. If there is no closed reduced path matching everywhere except at $i$, some key omits $i$.
+\end{lemma}
+\begin{proof}
+The full set is a key. For each member $i$ of a minimal key $S$, there is a closed reduced path matching on $S\setminus\{i\}$ and failing somewhere. It must fail at $i$ by the key property. If $|S|\ge a+1$, take any $a+1$ members. These paths make the corresponding position stable by itself. For the last claim, the complement of $\{i\}$ is already a key under the given hypothesis.
+\end{proof}
+
+\head{A path fact.}
+In a finite connected multigraph of minimum degree two, from a chosen base vertex there is a reduced closed walk traversing any given edge in a specified orientation. Use a spanning tree rooted at the base. For a nontree edge, walk out in the tree, take the edge, and return in the tree. For a tree edge, the branch beyond it contains an endpoint of a nontree edge, since otherwise it contains a leaf. Use that nontree edge as before. Reversing the walk gives the other orientation. Loops count twice toward degree.
+
+On such a subgraph whose edges match on a key, every closed reduced walk from the key vertex must transport \emph{all} its marks back. There is even a consistent choice of one token per slot at each vertex, starting with the marks at the base. Transport out along tree paths. The nontree walks just described show the maps are defined, and injectivity gives agreement across each nontree edge.
+
+\secpage{Why retaining only the marks fails}\label{obstruction}
+Suppose every type supplies all joint moves, the dimension bounds are $a,b$ and both tests empty out. Keep just the joint move edges and their reverses, in the unfolding. Study the first side.
+
+Contract connected components of edges matching everywhere on this side. Retain all other edges, including any loops or parallel edges created, with their original directions and their single changed slots. Call the resulting graph $B$. Each vertex of $B$ has incident edges in at least $d-b$ distinct slots. Otherwise choose $b+1$ missing slots. At every original type of that vertex the joint moves there must stay in the component and change the second side. This gives a stable family for the second side.
+
+\begin{theorem}\label{aux}
+Assume $d\ge a+b+2$. At any vertex of $B$ choose a type $v$ there and a minimal key $S$ for the first side at $v$. Every outgoing edge of this vertex changing a slot $i\notin S$ must transport the mark at $i$ to a \emph{defined nonzero} token. This applies in at least $d-b-a$ different slots at each vertex.
+\end{theorem}
+\begin{proof}
+Delete the edges of $B$ changing a member of $S$. The remaining graph has minimum degree at least $d-b-|S|\ge2$. For a specified outgoing edge, one can start with this edge and extend to a reduced closed walk. Indeed, after traversing the edge, follow a nonbacktracking walk up to its first repeated vertex. The resulting cycle allows a return along the initial stem in reverse, or the walk has already returned to the base.
+
+Lift the walk to the original graph, joining successive endpoints by simple paths in the contracted components, starting and ending at $v$. It remains reduced. All steps match on $S$, so all marks must return. The path before the specified edge preserves every mark. Thus its changed token cannot become undefined. It does change, proving the claim. The count follows from Lemma~\ref{key}.
+\end{proof}
+
+Consequently, a diagram having just one token per slot and type on either side cannot witness eight at $a=b=3$. The theorem also applies to a single side with at least $t$ one-slot moves per type, replacing $d-b$ by $t$. In that case retaining just the marks forces dimension at least $t-1$ for $t\ge3$.
+
+\secpage{Testing every direction in a component}\label{algorithm}
+Here is a faster version of the path search. For one side and one $k$, form a multigraph with states
+\[
+             \bigl(v,i,\{(j,t_j):j\in J\}\bigr),
+         \qquad |J|=k-1,\quad i\notin J .
+\]
+Transport the $k-1$ displayed tokens and all indicated slots by an edge. Require that every displayed image be defined. Keep the partial map on the omitted token at $i$ as an annotation on the resulting edge. Reverse edges undo the transport. A state is \emph{live} if its displayed tokens are marked and $(v,J\cup\{i\})$ is current.
+
+In a connected component containing live states, repeatedly trim vertices of degree at most one which are not live. On what remains, try to assign a value to the omitted token at each state. Require the value $0$ at every live state and agreement with every annotated partial map. This can be done by propagation from a single live state.
+
+\begin{lemma}
+If the assignment exists, every live state of the component lacks its omitted move. If it fails, every live state of the component has that move.
+\end{lemma}
+\begin{proof}
+A reduced walk between live states survives all trimmings. An assignment makes the omitted token return to a mark along each such walk.
+
+Conversely, suppose one live state lacks its move. Root a spanning tree of the trimmed component there. Each tree path from the root to another live state must carry the omitted mark to the mark. For each nontree edge, the closed walk from the root using the edge once and tree paths out and back is reduced. Thus it too transports the mark back to itself. These tests cover every tree edge. Indeed a branch with no live state or endpoint of a nontree edge would contain an untrimmed nonlive leaf.
+
+Hence the omitted mark can be transported along every tree path from the root. Take the resulting values. They are marked at live states. They agree across each nontree edge by the corresponding closed walk, using injectivity to recover the value before the return along the tree. This gives the assignment.
+\end{proof}
+
+After a deletion round recompute the live states and trim afresh. Internal states of a walk can survive even if their positions have been deleted.
+
+\secpage{Reproducible checks}\label{example}
+\head{A partial example.}
+Use types $0,1$, two slots, identity permutations and a single mark in each set. An edge $0\to1$ changes the first slot and a loop at $1$ changes the second, with undefined maps at the changed slots. Keep both inverses. At $k=2$ type $0$ deletes first. No reduced closed path from $1$ through $0$ can change just the first slot. Hence type $1$ deletes next. Add a second parallel edge $0\to1$. Now the two distinct edges allow a reduced return through the deleted type, so type $1$ survives.
+
+\head{A product with two sides of dimension two.}
+Use slots $A,X_0,X_1,Z_F,Z_G$. Take triples $a,x,z$ from
+\[
+ \{000,002,011,012,020,021,101,102,110,112,120,121,
+        210,211,220,221\}.
+\]
+On each side choose a slot index $i$ and use $A=(i,a)$, $X_i=x$, $X_{1-i}=0$ and the private $Z=z$, with the other $Z$ constant. Pair the sides with opposite indices. The 512 rows have symmetries exchanging the two slots and independently interchanging $0,1$ in both $a,z$ on either side.
+
+Take representatives with the first side using slot $0$ and with $a=0$ or $(a,z)=(2,0)$ on each side. The checker uses each symmetry taking a representative to a neighbor of another representative as a transition, retaining one orientation. Transport labels by that symmetry, marking the current ones. There are 64 types and 301 generators. Every type has five joint moves. Each side at $k=3$ deletes
+\[
+                      560,\quad24,\quad16,\quad16,\quad16,\quad8
+\]
+positions in successive rounds, exhausting all $640$. At $k=2$ each retains $256$ positions. The script also compares independent searches on random partial diagrams.
+
+Run \code{python search/transition\_diagrams.py -{}-test} or export the diagram with \code{-{}-example}. For the explicit rows see \code{switch\_graphs.pdf}.
+
+\begingroup\small
+\renewcommand{\refname}{Reference}
+\begin{thebibliography}{1}
+\bibitem{abo} K.~Auinger, J.~Bitterlich and M.~Otto.
+\href{https://www2.mathematik.tu-darmstadt.de/~otto/papers/hrfinal25.pdf}{Finite approximation of free groups I: The $F$-inverse cover problem}.
+\emph{Advances in Mathematics} 482 (2025), 110563.
+\end{thebibliography}
+\endgroup
+\end{document}
+

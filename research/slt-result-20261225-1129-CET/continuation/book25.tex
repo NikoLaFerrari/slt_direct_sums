@@ -1,0 +1,28 @@
+\pg{laminar}{Graph dimension}{All growth regimes at dimension one}
+Fix a reference concept $f_0\in C$. On each input $x$ consider the set of concepts that disagree with it,
+\[
+                        E_x=\{f:f(x)\ne f_0(x)\}.
+\]
+When $\Gr(C)=1$ these sets are laminar. Two intersecting, incomparable sets would supply the intersection and both differences, with $f_0$ supplying the fourth pattern. That would shatter the two labeled inputs.
+
+\hd{Two parameters}
+Take suprema over reference concepts. Let $w$ be the largest size of a pairwise disjoint family of nonempty events $E_x$. Let $T$ be the largest $t$ for which $t$ such disjoint events each contain at least $t$ distinct nonempty proper subevents of the same form. Either parameter may be infinite.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Structure & Growth of $G_r$\\\midrule
+$w<\infty$ & $G_r\le wr$\\
+$w=\infty$, $T<\infty$ & $r\log r+O_T(r)$\\
+$T=\infty$ & $r\log r+r\log\log r+O(r)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{Three examples}
+A nested family has bounded width for a fixed order of thresholds. Empty and singleton indicators allow arbitrarily many disjoint choices and give the middle regime. The star class gives the last regime. Large families of nested subevents in many disjoint branches can give the same second term as stars.
+
+\hd{Finite powers}
+The exact maxima at graph dimension one for two and three copies are three and six. The seven-position exclusion for three copies uses a finite enumeration of 7,638 rooted forests after the structural reduction. The asymptotic classification uses an analytic argument independent of this enumeration.
+\seealso{\paper{graph_powers}{Classification, pp.\ 2--6 and small powers, p.\ 20}\enspace /\enspace\go{tests}{Computation guide}}
+

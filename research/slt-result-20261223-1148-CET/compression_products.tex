@@ -1,0 +1,398 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Product bounds for list compression},
+pdfsubject={Compression and direct products with arbitrary labels}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Product bounds for list compression}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 23 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Product bounds for list compression\\[2pt]with arbitrary labels\par}
+\vspace{4mm}
+\newcommand{\Nat}{\operatorname{N}}
+\newcommand{\cb}{\beta}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+
+A record is a labeled training example. Suppose that a decoder gets at most $d$ records and a state from a finite set. How many labels must the decoder list at each training input to include the true one? Write $B(H)$ for the least width that works for every finite realizable sample, with a fixed record budget and a fixed finite set of states.
+
+Let $\cb(H)$ be the variant in which we can choose a different finite state set and decoder for each bound on sample size. The number of records and the width must still work uniformly. Let $K(H)$ be the least $k\ge1$ for which the rank-$k$ DS dimension is finite. Under the list learnability characterization this is the realizable PAC list width~\cite{cp,hmw}.
+
+\begin{theorem}\label{main}
+For independent products of nondegenerate partial or total classes with arbitrary alphabets,
+\begin{align*}
+       K(H)&\le\cb(H)\le B(H),\\
+       \cb(F\otimes G)&=\cb(F)\cb(G),\\
+       \max\{B(F)\cb(G),\cb(F)B(G)\}
+        &\le B(F\otimes G)\le B(F)B(G).
+\end{align*}
+In particular, $B(F)=\cb(F)$ guarantees multiplication of its compression width with every partner.
+\end{theorem}
+
+The lower bound with $K$ in place of $\cb$ extends the finite-alphabet inequality in Wang~\cite[Theorem 5.3]{wang}. There are binary partial classes with $K=1$, linear single-label covers on finite restrictions, and $\cb=B=2$. These force exact multiplication even against a partner with an infinite alphabet. For two width-two classes to give width three, both must have $\cb=1$.
+
+\head{Further results.}
+We give a quantitative comparison of DS and Natarajan dimensions across different list sizes. We also characterize the simultaneous growth rates of compression and local covering widths on all products of a fixed finite collection of finite-alphabet classes. Both product endpoints in Theorem~\ref{main} are sharp for prescribed marginal widths.
+
+\head{Sources.}
+The problems are from Hanneke, Moran and Waknine~\cite{colt,hmw}. The proofs use the grid argument and finite examples of Wang~\cite{wang}, the density theorem of Pabbaraju~\cite{pab}, and the sparse construction in the companion note~\cite{sparse}.
+
+\head{Formal check.}
+The Lean theorem \texttt{ds.compression\_products} verifies the product inequalities and equality involving $B,\cb$, including the compactness and transfer proofs. The comparison with $K$ and the later results have written proofs.
+\secpage{Compression with a bound on sample size}\label{conventions}
+A partial concept on $X$ assigns labels on some subset of $X$. A sample is a finite set of records $(x,y)$ whose labels all agree with a single concept defined on those inputs. Repeated observations can be discarded. We assume each class has a concept with at least one defined value. In $F\otimes G$ the two concepts are chosen independently. The label at $(x,z)$ is $(f(x),g(z))$ if both are defined, and undefined otherwise.
+
+For a sample size bound $n$, write $\cb_{d,n}(H)$ for the least positive list width attainable using an ordered sequence of at most $d$ actual sample records, with repetitions allowed, and a state from any fixed finite set. The decoder sees these and one query input. Every sample of size at most $n$ must admit some message whose lists include all its labels. Set a width to infinity if no finite width works. Thus
+\[
+           \cb(H)=\inf_{d\ge0}\sup_{n\ge1}\cb_{d,n}(H).
+\]
+For $B(H)$ the decoder and state set are chosen once for all sample sizes. The empty sample imposes no condition. A width may be enlarged freely.
+
+\begin{lemma}[Finite obstructions]\label{compact}
+For fixed record, state and list bounds, failure of a scheme is witnessed on a finite universe $E$ of labeled records. This also holds with a bound on sample size.
+\end{lemma}
+\begin{proof}
+Use Boolean variables for membership of each label at each message and query. Enforce the width by excluding every set of one more than the allowed number of labels. For each sample require that one of its finitely many messages works at every sample point. All these conditions involve finitely many variables individually. If every finite universe admitted a decoder, every finite subsystem could be satisfied. Propositional compactness gives a simultaneous decoder, as in~\cite[Lemma C.2]{wang}.
+\end{proof}
+
+\head{Projection and combination.}
+Fixing one valid record on the unused side and adjoining it at every point proves monotonicity under adding a factor. For an upper bound, compress the two projections separately. Each chosen projected record can be sent by retaining a whole product record that projects to it. Include the layout of those choices in the finite state. The product of the two predicted lists works. This proves submultiplicativity of both $B$ and $\cb$.
+
+\head{Constants.}
+The number of auxiliary states, record budget and decoder may all depend on the class and the number of factors. Only $\cb$ additionally lets the state space and decoder depend on a bound on sample size.
+
+\secpage{A transfer using the size of one sample}\label{transfer}
+\begin{lemma}\label{fixedcap}
+For $d\ge0$ and $n,m\ge1$,
+\[
+           \cb_{d,nm}(F\otimes G)
+                       \ \ge\ \cb_{d,n}(F)\cb_{d,m}(G).
+\]
+If a width-$w$ product scheme with $d$ records works without a sample bound, then $w\ge B(F)\cb_{d,m}(G)$ for every $m$.
+\end{lemma}
+\begin{proof}
+Suppose the product has a scheme using $d$ records, $c$ states and width $w<ab$, where $a\le\cb_{d,n}(F)$ and $b\le\cb_{d,m}(G)$ are positive integers. The same proof allows all first-factor samples and $a\le B(F)$ in the second assertion. By projection the only case to check has $a,b\ge2$.
+
+By Lemma~\ref{compact}, choose a finite first-factor record universe $E$ on which width $a-1$ fails with $d$ records and $cm^d$ states. Write $U$ for its inputs and $Y_x$ for the labels at $x$ in $E$. Use the following candidate width-$(b-1)$ decoder on $G$. Its state supplies a product state, the first-factor record sequence in $E$ paired with the received second-factor records, a query $x\in U$ and a set $A\subseteq Y_x$ of size $a$. Using the resulting product message $M$, at $z$ predict
+\[
+                   \{v:A\times\{v\}\subseteq L_M(x,z)\},
+\]
+where $L_M$ is the product decoder. This has size at most $b-1$. There are finitely many states. Allow a dummy empty output as well.
+
+Fix a nonempty second-factor sample $T$ of size at most $m$ defeating this decoder. For every product message of the indicated form with second records in $T$, and each $x\in U$, it follows that
+\[
+       D_M(x)=\{u\in Y_x:\ \forall (z,v)\in T,\ (u,v)\in L_M(x,z)\}
+               \quad\text{has size less than }a.
+\]
+Otherwise an $a$-set inside it would have predicted every label of $T$.
+
+To compress a first-factor sample $S$ in $E$, apply the product scheme to the grid $S\times T$. Send the first records and encode the corresponding indices in the fixed sample $T$ together with the product state. The record length is known, so $cm^d$ states suffice. Output $D_M(x)$, which contains each true label on $S$. This contradicts the choice of $E$.
+\end{proof}
+\secpage{Shattering and a finite record budget}\label{shatter}
+Taking suprema over $n,m$ in Lemma~\ref{fixedcap} and then the infimum over $d$ proves supermultiplicativity of $\cb$. Its second assertion gives $B(F\otimes G)\ge B(F)\cb(G)$. In both arguments an infinite width can be tested using arbitrarily large finite lower bounds. The cost $cm^d$ uses only the length bound for $T$. Compare~\cite[Proposition C.7]{wang}.
+
+\head{Dimensions.}
+A trace on a finite set uses concepts defined at every input in the set. A line through a row fixes every coordinate except one. A rank-$s$ pseudocube is a finite nonempty table of distinct rows with every nonempty line of length at least $s+1$. The dimension $\DS_s(H)$ is the supremum of lengths of input lists with distinct entries whose trace contains such a table. Write $\Nat_s(H)$ for the variant requiring a Cartesian product of $s+1$ prescribed labels per input, the $s$-Natarajan dimension~\cite{cp}.
+
+\begin{lemma}\label{short}
+If $\cb(H)<\infty$ then some $\DS_k(H)$ is finite. If $\Nat_s(H)=\infty$, then $\cb(H)\ge s+1$.
+\end{lemma}
+\begin{proof}
+Choose the record budget $d$ for $\cb(H)$ and consider samples of size $d+1$. Unite all lists over the finitely many auxiliary states to obtain a finite width $L$. In a table on these inputs with every line of length at least $p$, consider a fixed sequence of record positions. In each fiber with these labels fixed, the decoder has at most $L$ guesses at one unrecorded position, so it can succeed on a fraction at most $L/p$ by partitioning into lines. This holds for every sequence. For $p>L\sum_{j=0}^d(d+1)^j$, even their union cannot cover the table. Hence $\DS_{p-1}(H)\le d$.
+
+For the other assertion, fix $d$ and suppose a width-$s$ scheme works up to $n=(d+1)(s+1)+d$ with finitely many states. On an arbitrarily large ordered shattered set number the labels at each point by $[s+1]$. Color each subset of at most $d+1$ inputs by the table of all decoder answers there, keeping only these label numbers. Specify the state, record and query positions in the ordered subset, and all record labels. There are finitely many colors. Finite Ramsey gives $n$ points homogeneous by size.
+Use the periodic labels $1,\ldots,s+1$ on those points. Any message misses a consecutive gap of at least $s+1$ points. Throughout this gap the query has the same order relative to the stored records. Hence the same list of at most $s$ numbers must cover all $s+1$ numbers, a contradiction. This is the ordered gap argument in~\cite[Lemma C.2]{wang} at a fixed sample bound.
+\end{proof}
+
+\secpage{Comparing two ranks on any alphabet}\label{comparison}
+We now prove the remaining inequality $K\le\cb$ in Theorem~\ref{main}. The dimension comparison used here has a quantitative version.
+
+\begin{theorem}\label{ranks}
+Fix $s\ge1$, let $q=s+1$, and take $k\ge q$. Suppose $d=\DS_k(H)$ and $v=\Nat_s(H)$ are finite. With natural logarithms and
+$A=\max\{1,\binom{k}{q}/(2q-1)\}$,
+\[
+        \boxed{\quad\DS_s(H)\le 4qd+8qv\log(8\e q A).\quad}
+\]
+Consequently, if any DS rank has finite dimension, then at \emph{every} rank $s$ finiteness of $\DS_s$ is equivalent to finiteness of $\Nat_s$.
+\end{theorem}
+\begin{proof}[Deduction of the equivalence]
+Choose a finite-dimensional rank $k$ at least $s+1$, using monotonicity in the rank. The bound gives one implication and $\Nat_s\le\DS_s$ gives the other.
+\end{proof}
+
+If $\cb(H)$ is finite, Lemma~\ref{short} gives a finite-dimensional rank and $\Nat_{\cb(H)}(H)<\infty$. The equivalence implies $K(H)\le\cb(H)$, as required. In particular a class with infinite ordinary DS dimension and finite ordinary Natarajan dimension has infinite DS dimension at \emph{every} finite rank.
+
+\head{Proof idea for the bound.}
+Choose a uniformly random row of an $s$-pseudocube. A restriction to $4qd$ observed positions will predict most other entries using $k$ guesses. On fixing the observed labels we still have an $s$-pseudocube, so no prescribed pattern of length $t$ has probability greater than $q^{-t}$. A counting inequality will compare these two facts.
+
+\head{For ordinary DS.}
+With $s=1$, this gives $\DS_1(H)=O(\DS_k(H)+\Nat_1(H)\log(2k))$ for every $k\ge2$ with finite $\DS_k(H)$. The number of distinct labels allowed at a single input can be arbitrarily large.
+\secpage{Prediction from a random restriction}\label{density}
+We include the finite density argument to specify exactly which list bound we use. It is the density inequality in Pabbaraju~\cite[Theorem 1]{pab}.
+
+\begin{lemma}\label{weight}
+Let $V$ be a finite table of rank-$k$ dimension at most $d$. Give each row $v$ a nonnegative integer weight $w_v$. On every line predict the $k$ labels of greatest weight, using all of them if fewer occur. Summed over the coordinates, the total weight missed by these predictions is at most $d\sum_v w_v$.
+\end{lemma}
+\begin{proof}
+First take unit weights. Assign distinct real numbers to the labels at each coordinate. On $V$, monomials with at most $d$ exponents at least $k$ span all real row functions. To see this, project onto any $d+1$ coordinates. On that projection take the spaces of functions which, in one coordinate, have degree less than $k$ with coefficients arbitrary in the others. Their sum spans. Otherwise consider nonzero orthogonal row weights. On each line the first $k$ moments, starting at degree zero, vanish. A Vandermonde matrix forces every line meeting the support to have at least $k+1$ points in it. The support would be a rank-$k$ pseudocube.
+
+Ordinary interpolation on finite label sets expresses all functions by polynomials. If a monomial has at least $d+1$ large exponents, take such a set of $d+1$ coordinates. Replace the product of those powers using the span just proved, interpolating the coefficient functions. Each term now has fewer large exponents, with the other coordinates unchanged. Repeating proves the claim.
+
+Select a basis of the indicated monomials. Those with exponent less than $k$ at coordinate $i$ have rank at most $\sum_L\min(k,|L|)$ over the lines in this direction. At least $\sum_L(|L|-k)_+$ basis elements must therefore have a large exponent there. Summing over $i$ gives the bound $d|V|$.
+
+For integer weights, apply this result separately to the subtables $\{v:w_v\ge j\}$ for positive $j$. On each line the sum of their excesses is exactly the total weight outside the $k$ largest values. This proves the lemma.
+\end{proof}
+
+\head{Finite checks.}
+The companion script \texttt{search/list\_prediction.py} tests weighted projection bounds on 9,221 choices of table and rank. It also checks the exponential moment bound on the next page for 1,635 choices of tables and lists, using integer arithmetic throughout.
+\secpage{How many entries can match the lists?}
+\begin{proof}[Proof of Theorem~\ref{ranks}]
+Let $V$ be a rank-$s$ pseudocube on $n>\ell=4qd$ inputs and draw a uniform row. Given $\ell$ entries on a set $R$, predict another entry $i$ by its $k$ most frequent labels conditional on them. If $R$ is uniform and $i$ is uniform outside $R$, the error probability is at most $d/(\ell+1)$. Indeed first draw $R\cup\{i\}$ and apply Lemma~\ref{weight} to this projection, with weights equal to the numbers of original rows, then leave out a uniform coordinate of the projection.
+
+Set $m=n-\ell$. Fix $R$ and observed labels so that the conditional expected number $M$ of matches among the remaining $m$ sites satisfies
+\[
+                        \mathbb E M\ge (1-1/(4q))m .
+\]
+The remaining row is uniform on a rank-$s$ pseudocube. Any prescription on $t$ sites holds with probability at most $q^{-t}$, since after each fixing every surviving line at a new site still has length at least $q$.
+
+On those $t$ sites there are at most
+\[
+             \sum_{j=0}^{\min(v,t)}\binom tj\binom{k}{q}^{j}s^{t-j}
+\]
+possible words that match all the fixed lists. This is the list version of Sauer's bound~\cite{cp}. For completeness, renumber each list inside $[k]$. A prefix with $u$ extensions contributes at most $s+\binom{u}{q}$. All prefixes together have dimension $\Nat_s\le v$. Those supporting a fixed set of $q$ extensions have $\Nat_s\le v-1$, since any shattered product extends by one coordinate. Induction on $t$ gives the sum, using the empty family when $v=-1$.
+
+Count all subsets of the matching positions. Jensen's inequality and the preceding bounds give
+\begin{align*}
+ 2^{(1-1/(4q))m}
+  &\le \mathbb E 2^M\\
+  &\le \sum_{t=0}^m\binom mt q^{-t}
+               \sum_{j=0}^{\min(v,t)}\binom tj\binom{k}{q}^j s^{t-j}\\
+  &= (2-1/q)^m\sum_{j=0}^{\min(v,m)}
+                  \binom mj\left(\frac{\binom{k}{q}}{2q-1}\right)^j .
+\end{align*}
+
+\clearpage
+As $\log(1-1/(2q))\le-1/(2q)$ and $\log 2\le1$, we obtain
+\[
+             \frac{m}{4q}\le\log\sum_{j=0}^{\min(v,m)}\binom mj A^j.
+\]
+If $v=0$ this contradicts $m>0$. If $v\ge m$ the asserted bound already holds. Otherwise the sum is at most $(\e A m/v)^v$, by the binomial theorem with parameter $v/m$ and $A\ge1$. With $y=m/(8qv)$,
+\[
+           2y\le\log(8\e q A)+\log y\le\log(8\e q A)+y .
+\]
+Adding back $\ell$ proves the bound.
+\end{proof}
+
+\head{An equivalent criterion for a finite rank.}
+There is a finite-dimensional DS rank if and only if, for some $d\ge0$, there is a finite-width decoder using $d$ records which works on samples of size $d+1$. The reverse implication was the first argument of Lemma~\ref{short}. For the forward one, take $\DS_k\le d$. On every set of $d+1$ inputs, any finite subtable has a line of length at most $k$. Assign the rows of that line to the coordinate it varies and delete them. No point of that line remains. Repeat to obtain a choice of one omitted coordinate for each row, with at most $k$ assignments per line. By compactness the same holds for the full, possibly infinite table. Retain the other $d$ records. At the missing input the query supplies the final input, so the decoder knows the table and the line. It predicts the at most $k$ assigned values and reproduces the retained labels on their inputs.
+
+\head{Consequence for arbitrary labels.}
+If the class has a finite-dimensional DS rank, its minimum PAC list size under the characterization of~\cite{cp,hmw} is
+\[
+              K(H)=\min\{s\ge1:\Nat_s(H)<\infty\}.
+\]
+The qualification matters for infinite alphabets. If no rank is finite then $K(H)=\infty$ even when the ordinary Natarajan dimension is one. The example of Brukhim et al.~\cite{bcd} has this property by Theorem~\ref{ranks}.
+
+\secpage{A factor that forces multiplication}\label{force}
+We recall a local parameter. For a finite input set $U$, let $C_H(U,w)$ be the minimum number of list predictors of width $w$ that cover all concepts on $U$. For each concept, one predictor must include its label at every input in $U$ where it is defined. Put $C_H(n,w)=\sup_{|U|\le n} C_H(U,w)$. Let $P(H)$ be the least width for which this is polynomial in $n$. On a finite alphabet
+\[
+           K(H)\le P(H)\le B(H).
+\]
+Indeed, if $K>w$ then there are arbitrarily large full $(w+1)$-choice products by Theorem~\ref{ranks}, since some rank is finite. A list covers at most $w^n$ of their $(w+1)^n$ words. The upper bound follows by enumerating messages.
+
+\begin{proposition}\label{universal}
+For each $b\ge2$ there is a countable partial class $J_b$ with $b$ labels and ordinary Natarajan dimension one satisfying
+\[
+        K=P=1,\quad \cb=B=b,\qquad
+        C_{J_b}(n,1)=1+(b-1)n+o(n).
+\]
+In particular $B(J_b\otimes F)=b B(F)$ for every nondegenerate $F$.
+\end{proposition}
+\begin{proof}
+Use the one-track finite construction in~\cite[Sections 5--8]{sparse}, with record budget $d\ge1$, $\delta=1/d$ and one pair color. Its template size $m_d$ is chosen before the Ramsey host. For \emph{each} finite state bound $c$ take a separate copy of the construction. In the Ramsey coloring table use $c$ states in place of $2^d$. This changes only the host and the number of lifts, since $c$ is fixed during both operations. Thus each finite class has the following properties.
+\begin{itemize}
+\item Every width-$(b-1)$ decoder using $d$ records and $c$ states misses a sample of size at most $m_d$. All concept supports have at most $m_d$ points.
+\item Its ordinary Natarajan dimension is at most one. On $u$ points, $1+(b-1+1/d)u$ single-label predictors suffice.
+\end{itemize}
+\clearpage
+Take all these pieces on disjoint domains, each concept undefined off its piece. Also include a separate infinite piece carrying the zero function and all functions with one nonzero entry. This forces the lower bound $1+(b-1)n$ and gives dimension at least one. Inputs from different pieces never co-occur.
+
+For any fixed $d$ no finite state bound can work with width $b-1$ up to sample size $m_d$. This proves $\cb=b$, and the full alphabet gives $B=b$. Theorem~\ref{main} gives the assertion about products.
+
+The cover size on a restriction to several pieces is the maximum of the individual sizes. Pad shorter covers by repetition and combine predictors of the same index on the separate domains. For each fixed $d$ the supports have bounded size uniformly over $c$. They therefore have covers of size $O_{b,m_d}(\log(n+1))$ on $n\ge1$ inputs. Indeed $L$ uniform random maps miss some partial pattern of size at most $m_d$ with probability at most
+\[
+                  (m_d+1)(bn)^{m_d}\exp(-L/b^{m_d}).
+\]
+For arbitrarily small $\epsilon>0$ the pieces with $1/d>\epsilon$ thus have a common logarithmic bound. The remaining ones have covers of size at most $1+(b-1+\epsilon)n$. This proves the asymptotics.
+\end{proof}
+
+\head{Why the order of the quantifiers matters.}
+In the family of~\cite[Theorem 1]{sparse}, the directed girth tends to infinity along the finite pieces. Fix any sample bound. On every sufficiently late piece, one record and a finite state suffice for single-label prediction on such samples. The finitely many earlier pieces can be handled by enlarging the state set. Thus that family has $\cb=1$ even though its compression width is $b$ and every power has width $b^r$. In Proposition~\ref{universal} we instead repeat one fixed template size for arbitrarily large state budgets.
+
+\head{Total functions.}
+One may complete a partial concept by giving it its own private new label at undefined points~\cite[Lemma C.1]{wang}. This preserves $B$ and $\cb$. A private label in the sample identifies the concept, and otherwise the partial scheme applies. Conversely restrict to ordinary samples. For $K$ observe that a private label cannot occur in a pseudocube on at least two inputs. The local cover assertions here concern the original partial classes.
+
+\secpage{Joint growth rates on finite alphabets}\label{profile}
+Take $l$ nondegenerate classes $H_i$ over finite alphabets. For $n\in\mathbb N_0^l$, take the independent product with $n_i$ copies of $H_i$ and denote its widths by $P(n),B(n),\cb(n),K(n)$. Give the empty product width one. Use the notation $a^n=\prod_i a_i^{n_i}$, $k_i=K(H_i)$ and $h_i=\cb(H_i)$. Then $k\le h$ coordinatewise and
+\[
+               K(n)=k^n,\qquad \cb(n)=h^n.
+\]
+The first formula is Wang's PAC product theorem~\cite[Theorem 5.1]{wang} and the second is Theorem~\ref{main}.
+
+\begin{theorem}\label{rates}
+The limit $Q(n)=\lim_{t\to\infty} B(tn)^{1/t}$ exists. For fixed positive integer vectors $k\le h$, the possible simultaneous functions $P,Q$ are precisely
+\[
+        \boxed{\quad P(n)=\max_{u\in\mathcal U}u^n,\qquad
+                     Q(n)=\max_{v\in\mathcal V}v^n,\quad}
+\]
+where the two sets of positive integer vectors are nonempty and finite,
+\[
+           u\ge k,\quad v\ge h,\qquad P(n)\le Q(n)\text{ for all }n .
+\]
+For each such choice there are countable partial classes on finite alphabets with these values and $B(n)=Q(n)$ at \emph{every} multiplicity.
+\end{theorem}
+
+\head{Example.}
+For two factors take $k=(1,1)$, $h=(2,1)$, $\mathcal U=\{(1,3)\}$ and $\mathcal V=\{(2,3),(4,1)\}$. There exist classes with
+\[
+         P(r,s)=3^s,\qquad \cb(r,s)=2^r,\qquad
+         B(r,s)=\max\{2^r3^s,4^r\}.
+\]
+Thus $P$ and $\cb$ can be ordered in either direction, even on the two margins of one example. The individual compression widths are four and three, while the product width is six.
+
+\head{Interpretation.}
+For an arbitrary given family, the theorem describes the exponential rates of $B$. Equality $B(n)=Q(n)$ is guaranteed for the constructed representatives.
+
+\secpage{Necessity of the formulas}\label{grid}
+For $W=P$ or $B$ put
+\[
+           \mathcal A_W=\{a\in\mathbb N_{\ge1}^l:
+                         a^n\le W(n)\text{ for every }n\}.
+\]
+It contains the all-ones vector and is finite by testing unit vectors. For $B$ the rate theorem of~\cite[Theorem 2]{sparse} gives $Q(n)=\max_{a\in\mathcal A_B}a^n$.
+
+\head{Local covers.}
+For clarity, we give the corresponding argument for $P$. The finite-grid inequality of Wang~\cite[Lemma C.3]{wang} says that, when $a,b\ge2$,
+\[
+ \min\{C_F(U,a-1),C_G(V,b-1)\}
+ \le |U||V|\binom{ab-1}{a} C_{F\otimes G}(U\times V,ab-1).
+\]
+Here $U,V$ are finite nonempty input sets. To see it, fix a cover on the grid. For each second concept intersect the compatible first labels over all its defined columns, separately at each first input and for each table. If some second concept with nonempty support leaves lists of size at most $a-1$ everywhere, these cover the first class. Otherwise, each such second concept admits a table, first input and $a$-set all of whose labels survived. The second labels paired with that whole set give a width-$(b-1)$ predictor. The $a$-set occurs inside the first projection of some table entry, giving the displayed count. A side with no defined values is immediate.
+
+Write $p_i(D,t)$ for the least width with $C_{H_i}(t,p_i(D,t))\le(t+1)^D$. The vectors $p(D,t)$ take finitely many values. As $D$ increases the sets of vectors dominated by some $p(D,t)$ decrease, so eventually stabilize to a fixed nonempty set $\mathcal U_0$.
+
+For every fixed $n$, multiplying the local covers gives $P(n)\le\max_{a\in\mathcal U_0}a^n$. Conversely, for $a\in\mathcal U_0$ and arbitrarily large $D$ there is a common $t$ with all widths $a_i-1$ for $a_i>1$ requiring more than $(t+1)^D$ predictors on suitable restrictions of size at most $t$. Iterating the grid inequality on the indicated factors loses only a fixed polynomial in $t$. Thus $P(n)\ge a^n$. Factors with $a_i=1$ are omitted by projection.
+\clearpage
+\head{Raising small entries of the bases.}
+For any nonnegative $m,n$ we have
+\[
+      P(n+m)\ge P(n) k^m,\qquad
+      B(n+m)\ge B(n) h^m.
+\]
+The second inequality is Theorem~\ref{main}. For the first take a single additional factor with $k_i>1$. On every size $t$ it realizes a product of $k_i$ labels per point by Theorem~\ref{ranks}. Local covers of width $k_i-1$ there require at least $(k_i/(k_i-1))^t$ predictors. In the grid inequality this eventually exceeds every polynomial. Apply the inequality at the arbitrarily large sizes witnessing failure of width $P(n)-1$ when $P(n)>1$. When $P(n)=1$, use projection to the extra factor. Iterate, using projection also for each $k_i=1$.
+
+For $a\in\mathcal A_B$ replace every entry by $\max(a_i,h_i)$. The new vector still lies in $\mathcal A_B$, by splitting the multiplicities between the entries raised and the others and applying the second inequality. The analogous statement holds for $\mathcal A_P$ with $k$. Thus we can take bases with the requested lower bounds. Finally $P(n)\le Q(n)$ follows from $P(tn)=P(n)^t\le B(tn)$ and passage to the limit. This proves necessity in Theorem~\ref{rates}.
+
+\section{Ingredients for realizing the formulas}\label{pieces}
+We use two kinds of finite systems on fresh domains. In the first kind we need large cover numbers. In the second we need compression obstructions despite small cover numbers. A track means a separate domain carrying partial concepts, with labels from an initial segment of the positive integers. Different tracks never share inputs. At each stage $j$ choose a finite positive integer $M_j$, to be specified later.
+
+\head{Systems for local covers.}
+Given $u\in\mathcal U$, a size cutoff $T$ and a desired exponent $D$, take one track for each factor with $u_i>1$. Use the delayed blocks with pair colors in Wang~\cite[proof of Theorem 5.2, Appendix C.3]{wang}. We record the simultaneous version we need on the next page. A vector all of whose entries are one needs no such tracks.
+\clearpage
+All these tracks have $u_i$ labels. At some common finite size bound $L$ they satisfy $C_i(L,u_i-1)>(L+1)^D$. A sample of size at most $T$ can be predicted exactly with a bounded number of records and states independent of the stage. For an arbitrary sample either the same rule applies, or the encoder can use a bounded number of actual records to communicate \emph{any} index in $[M_j]$.
+
+Here is why the construction of~\cite[Appendix C.3]{wang} gives this version. Use the same binary block for every track. Its number of inputs is $N$ and the exponent of its single-label cover obstruction on the full block can be prescribed arbitrarily high. Take $e_i=\lceil\log_2 u_i\rceil$ independent binary coordinates and relabel by a surjection onto $u_i$ labels. A width-$(u_i-1)$ cover pulls back to width at most $2^{e_i}-1$. Iterating the grid inequality loses only a polynomial in $N$. With $L=N^{\max_i e_i}$ the desired common exponent follows by taking the binary exponent large enough.
+
+For each projected sample choose a consistent lift to binary labels. In each binary coordinate the positive error graph either has a sink, has no vertices, or contains a directed cycle. In the first two cases a sink record or a default state predicts all labels in that coordinate. The graph has girth greater than $T$. Every cycle exhibits every pair color in $[M_j]$, so in the last case two sample records transmit any prescribed index. Store the coordinate choices and needed binary lift labels in the state.
+
+\head{Systems for compression.}
+Given $v\in\mathcal V$ and a nonzero multiplicity vector $r$, take $r_i$ separate tracks with $v_i$ labels for factor $i$. Use the finite sparse construction in~\cite{sparse} with record budget $j$, state bound $2^j$, pair colors in $[M_j]$ and a girth parameter larger than $T$. Its grid defeats every such decoder of width less than $v^r$ on some selected copy. Tracks with $v_i=1$ can instead be constants. All tracks have single-label covers of size at most $1+(v_i+1)n$ on $n$ inputs, using the sparse selection with $\delta\le1$. The same alternative between bounded reconstruction and sending any index holds by the sink and cycle argument. These bounds on records and states only depend on the fixed alphabet bounds.
+
+\secpage{Combining the ingredients}\label{construct}
+For each $H_i$ take the $k_i$-label functions on the positive integers that are one outside a finite set. Add a separate copy of $J_{h_i}$ from Proposition~\ref{universal}, taking $J_1$ constant. Each concept is undefined off its own piece. Add finite stages in the same manner, each with its own tracks. Visit every $u\in\mathcal U$ and every pair $(v,r)$ from page~\pageref{pieces} infinitely often, one visit per stage. Make the following choices at stage $j$.
+\begin{itemize}
+\item Choose $M_j$ large enough to index every ordered tuple of at most $j$ concepts from strictly earlier finite stages with their track identities.
+\item Use a strictly increasing cutoff $T_j$ greater than $j$ and the total number of concepts from strictly earlier finite stages. Use exponent $D=j$ for a local cover stage.
+\end{itemize}
+Only the finite stages enter those choices. Factor $i$ needs at most $\max_{v\in\mathcal V}v_i$ labels, since this bounds $h_i$ and also every $u_i$ by the comparison on the $i$th unit vector.
+
+\head{The two smallest widths.}
+On the union of finite stages $\cb=1$. At a fixed sample bound all sufficiently late tracks allow exact prediction with a common bounded number of records and states. Earlier tracks form a finite family that the state can handle. One sample point identifies the track. Therefore $K=1$ there. Taking the maximum over the three pieces gives $K(H_i)=k_i$ and $\cb(H_i)=h_i$. For $K$ this uses the fact that a trace on a nonempty set is confined to a single piece, and for $\cb$ a record identifies the piece.
+
+\head{Lower bounds on $P$ and $B$.}
+Fix multiplicities $n\ne0$. At visits to $u$, the common input size bound and grid inequality in Section~\ref{grid} give $P(n)\ge u^n$. Use the same hard restrictions repeatedly for repeated factors. At visits to $(v,n)$, the compression obstructions with $j$ tending to infinity force $B(n)\ge v^n$. These are restrictions of the independent products, so both lower bounds survive adding all the other pieces.
+
+\head{Upper bounds.}
+The products here allow arbitrary paired samples, including those that omit most of the Cartesian grid. We give the arguments for these samples explicitly.
+\secpage{Upper bounds for every mixture}
+Fix the multiplicities $n$ and write $R=\sum_i n_i$. For local covers take any restriction on $t$ product inputs. Separate it by the tuple of tracks or other pieces in each coordinate. A product concept applies only to one such tuple, so the cover size is the maximum over the separate restrictions.
+
+Locate the last finite stage $j$ with $T_j<t$, if one exists. On tracks from strictly earlier stages enumerate their concepts, fewer than $t$ in total. Later tracks have single-label covers of polynomial size by enumerating the bounded messages. If no such $j$ exists this holds on every finite track. A track at stage $j$ itself has a polynomial single-label cover in the compression case. In the local cover case use its whole alphabet $u_i$. On a $J_{h_i}$ piece use the linear single-label cover, and on a free piece use the $k_i$ labels. Since every $u\ge k$, the resulting list width is at most $\max_{u\in\mathcal U} u^n$. The product of cover sizes is polynomial for fixed $R$. This proves the claimed formula for $P$.
+
+For record compression retain a product record to identify all pieces, assuming the sample is nonempty. Use full lists on the $J_{h_i}$ and free pieces. Apply the bounded exact schemes wherever possible on finite stages. If any such tracks remain, let $j$ be the latest stage among them. For $j<R$, the finitely many tracks in question can be handled in the state since $R$ is fixed. Otherwise use one remaining track at stage $j$ to transmit the index of a tuple of consistent concepts for all remaining coordinates from strictly earlier stages. This uses actual product records by lifting each chosen projected record.
+
+Use full lists on the remaining tracks of stage $j$. For a compression stage $v$, the width is at most $v^n$ since $v\ge h$. For a local cover stage $u$, let $n'$ count coordinates using its full lists and $n''=n-n'$. The width is at most
+\[
+           u^{n'}h^{n''}\le
+             \left(\max_{v\in\mathcal V}v^{n'}\right) h^{n''}
+                        \le\max_{v\in\mathcal V}v^n .
+\]
+This bound also covers the case with no remaining finite tracks. The numbers of records and states are bounded for fixed $R$. This proves Theorem~\ref{rates}. \hfill$\square$
+\secpage{Sharp endpoints and the binary question}
+\begin{corollary}\label{ends}
+Fix any finite number of factors with prescribed positive integers
+\[
+     K_i=k_i,\qquad \cb_i=h_i,\qquad P_i=p_i,\qquad B_i=b_i,
+            \qquad k_i\le\min(h_i,p_i)\le\max(h_i,p_i)\le b_i .
+\]
+Over finite-alphabet partial classes the least and greatest possible compression widths of their product are respectively
+\[
+              \max_i\Bigl(b_i\prod_{j\ne i}h_j\Bigr)
+                  \qquad\text{and}\qquad \prod_i b_i .
+\]
+\end{corollary}
+\begin{proof}
+The inequalities follow from Theorem~\ref{main}. Use for $\mathcal U$ the vectors obtained from $k$ by replacing one entry at a time by $p_i$. For $\mathcal V$ use the vectors obtained from $h$ by replacing one entry at a time by $b_i$. These choices satisfy the hypotheses of Theorem~\ref{rates} and realize the minimum. Replacing $\mathcal V$ by $\{b\}$ gives the maximum.
+\end{proof}
+
+\head{Two binary factors.}
+Suppose both widths equal two. If either $\cb=2$ the product has width four. If both $\cb=1$, compression into either two or four labels is possible for suitable examples even at $P_1=P_2=1$. A product of width three would require both $\cb=1$ and product local width at most two, by the formula for $P$. The companion draft \texttt{width\_three.pdf} gives such independent factors, even with linear local covers.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{bcd} N.~Brukhim, D.~Carmon, I.~Dinur, S.~Moran and A.~Yehudayoff.
+\href{https://arxiv.org/abs/2203.01550}{A Characterization of Multiclass Learnability}. 2022.
+\bibitem{cp} M.~Charikar and C.~Pabbaraju.
+\href{https://arxiv.org/abs/2211.04956}{A Characterization of List Learnability}. 2023.
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. 2024.
+\bibitem{hmw} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24b.html}{List Sample Compression and Uniform Convergence}. 2024.
+\bibitem{pab} C.~Pabbaraju. \href{https://arxiv.org/abs/2604.24749}{The Optimal Sample Complexity of Multiclass and List Learning}. Preprint, version 5, 2026.
+\bibitem{wang} M.~Wang. \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. Preprint, December 2026.
+\bibitem{sparse} \emph{Compression rates for products and linear local covers}. Companion draft, \texttt{sparse\_compression.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,346 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Moving windows and exact delays in DS powers},
+pdfsubject={Two infinite families with explicit dimensions at every power}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Moving windows and exact delays in DS powers}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 23 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Moving windows and exact delays\\[2pt]in powers of a DS class\par}
+\vspace{4mm}
+Let $F$ be a class of total functions and set $P_r(F)=\DS(F^{\otimes r})$. A function in this independent product maps $(x_1,\ldots,x_r)$ to $(f_1(x_1),\ldots,f_r(x_r))$ with all $f_i\in F$. Throughout, dimension means ordinary Daniely--Shalev-Shwartz dimension.
+
+\begin{theorem}\label{top}
+For every $t\ge2$ there are finite classes $W_t,A_t$ of dimension two with a constant input such that for every $r\ge1$,
+\[
+  \boxed{\quad P_r(W_t)=2r+\left\lfloor\frac rt\right\rfloor,\qquad
+             P_r(A_t)=3r-\left\lceil\frac rt\right\rceil .\quad}
+\]
+The class $W_t$ has $2t+2$ inputs, $38(2t+1)$ functions and at most fourteen labels. The class $A_t$ has $2t+1$ inputs.
+\end{theorem}
+
+Thus the first gain over $2r$ can occur \emph{exactly} at any prescribed power $t$. The first strict loss from the general maximum $3r-1$ can occur exactly at $t+1$. The limiting rates in the two examples add up to five. For $r\ge1$ the first example uses a cycle of $2t+1$ positions per group of $t$ factors. The three positions on which a marginal row can move travel around that cycle.
+
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=5mm]
+\foreach \x in {0,...,10}{
+ \fill[navy] (\x,0) circle (1.7pt);
+ \node[below=1.5pt,font=\small] at (\x,0) {\x};}
+\foreach \x in {0,2,4,6,8}{
+ \draw[teal,line width=1.1pt] (\x,.25) -- (\x,1.05) -- ++(2,0) -- ++(0,-.8);
+ \fill[teal] (\x+1,1.05) circle (2.6pt);}
+\draw[copper,thick,-{Stealth[length=2mm]}] (1,1.7)--(0,1.7);
+\end{tikzpicture}\\
+\small Five windows on eleven cyclic positions. The first can slide left.
+\end{center}
+
+\head{Background.}
+The product problem is Question 6 of Hanneke, Moran and Waknine~\cite{colt}. Wang~\cite{wang} gave the first square of dimension five at dimension two. The general upper bound and extremizers are in~\cite{many}. A previous construction~\cite{powers} delayed the first gain to somewhere between $t$ and $2t-1$. Here we obtain the exact power and every later value. Our second formula concerns the finite tag and slot construction of~\cite{many}.
+
+\secpage{A local table and a moving background}\label{patch}
+A trace is a table on specified inputs with one row per distinct restriction. A move at an input changes just its entry, giving another row of the table. A pseudocube is a finite nonempty table with a move at every input from every row. The DS dimension is the supremum of the numbers of inputs on which the trace contains such a table. Projection preserves the pseudocube property at retained positions.
+
+\head{A local table.}
+Use the following subset of $\{0,1,2\}^3$ from~\cite[Section 6]{sparse}. Denote the coordinates by $C,L,R$ in that order. In each matrix the rows correspond to $C$, the columns to $L$ and a one means membership.
+\[
+ \begin{array}{ccc}
+ R=0 & R=1 & R=2\\[2pt]
+ \begin{pmatrix}{\color{copper}1}&0&0\\1&1&1\\0&1&1\end{pmatrix}&
+ \begin{pmatrix}1&1&1\\0&1&1\\1&0&1\end{pmatrix}&
+ \begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}
+ \end{array}
+\]
+Call this table $H$. Every move is available except $L$ at $000$, by inspection. We need the following stronger fact about the other 18 rows. Delete $000$ and allow the remaining table to ignore the requirement for a $C$ move at $100$. There is still no nonempty subtable satisfying the move requirements. Indeed deleting all rows missing a required move in simultaneous rounds gives the following sequence.
+\begin{center}
+\begin{tabular}{@{}cl@{\qquad}cl@{}}
+\toprule
+Round & Rows removed & Round & Rows removed\\\midrule
+1 & $001$ & 5 & $012,\ 100,\ 120,\ 122,\ 210$\\
+2 & $201$ & 6 & $011,\ 022,\ 110,\ 121$\\
+3 & $202,\ 221$ & 7 & $021,\ 111$\\
+4 & $102,\ 212,\ 220$ & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+A subtable satisfying the requirements cannot lose its first row in such a deletion. In particular $H$ has no pseudocube on its three inputs.
+
+\head{Backgrounds.}
+Take $m=2t+1$ inputs arranged on $\mathbb Z/m\mathbb Z$ and one additional constant input. There are $2m$ turns indexed cyclically by $s$. Turn $s$ has center $i=-s\bmod m$. Start at turn zero with the all-zero binary word $b_0$. To form $b_{s+1}$ toggle the bit of $b_s$ at $i-1$, leaving the other bits unchanged. Each bit toggles twice, so the background returns to $b_0$.
+
+At turn $s$ use the three positions $i-1,i,i+1$ for $L,C,R$. We call these the window. Moving to the next turn shifts the window one step to the left.
+\secpage{The class and the indispensable positions}\label{force}
+At each turn start with $b_s$. For every row of $H$ replace the bits of the window as follows. A zero in the local table leaves the current bit unchanged. A one or two gives a private symbol recording the turn and that letter. All other positions keep their bits. This defines $W_t$ with the extra constant always zero.
+
+At each input just six turns have that input in the window. We need two bit labels and twelve private symbols. Relabel independently at each input to use only fourteen labels globally. A private entry still determines its turn from the input. All $38m$ rows are distinct since the backgrounds are distinct and a private symbol identifies a turn. In the full table the active positions of a row are precisely its window. At the background itself the missing left move goes to $b_{s+1}$.
+
+\begin{lemma}\label{ind}
+Suppose every row of a nonempty subtable of a trace of $W_t$ can move at three or more positions. Then every cyclic input occurs exactly once, even if the original query list allowed repetitions. All $2m$ backgrounds occur in the subtable on those inputs.
+\end{lemma}
+\begin{proof}
+A repeated input cannot move, so project to the cyclic inputs occurring just once. Every row still has three movable positions. Call these retained inputs $U$, where $|U|\ge3$.
+
+The distinct projected binary backgrounds form a cycle of length $2|U|$. Its only single-position differences are between consecutive vertices. Indeed deleting unchanged steps leaves the bits of $U$ flipped in order twice. On the shorter arc between distinct vertices no bit flips twice, so the Hamming distance equals that arc length. Projected rows containing no private symbol are among these backgrounds.
+
+A row with any private entry determines a turn. It can change only within that window, since any change outside leaves a private symbol identifying the turn. All three inputs of that window must therefore be retained. For such a turn $s$, the steps before and after $b_s$ toggle $C$ and $L$ respectively, both in $U$. Its projected background occurs at just this one turn. Its two binary neighbors differ at $C$ and $L$.
+
+We claim that \emph{every} turn contributing a private row also contributes its binary background. A move preserving any private symbol stays in the same turn. To leave a turn from a private row, its sole private entry would have to change. The new background would have to agree everywhere off this entry.
+\clearpage
+For a different background the changed entry must therefore be at $C$ or $L$. A private row with its only private symbol at $L$ does not exist by the first row of the first matrix. At $C$ the different background must be the immediately preceding one. The moved position is its $L$, so the new row cannot have a private symbol there. Thus the only possible move from a private row to a \emph{different} turn is from $100$ in local $C,L,R$ order, at $C$, to the previous binary background. Here a binary row is identified by its projected background, even if several turns project to it.
+
+If the binary background of a turn contributing a private row were absent, its private rows would now give the forbidden subtable on page~\pageref{patch}. Indeed all their required moves except possibly $C$ at $100$ would have to stay within the private rows of that turn. This proves the claim.
+
+\head{Propagation around the cycle.}
+Every binary row in the subtable must have a private neighbor from a turn with the \emph{same} background. Otherwise all moves would be at the two positions of the neighboring backgrounds in the binary cycle, even those going to private rows. Consequently each binary row identifies a unique turn with its whole window present. There is at least one such row by the claim and nonemptiness.
+
+At this row of turn $s$ the only possible moves are on $C,R$ within the turn and on $C,L$ from differences of backgrounds. Hence $L$ must move. That move cannot stay in the turn and leads to a row with background $b_{s+1}$ on $U$. Whether it is binary or private, this next background occurs by the claim. Continuing forces all turns. Every cyclic input is therefore in $U$, as asserted.
+\end{proof}
+
+\head{Dimension.}
+Any pseudocube on three or more inputs would require all $m$ cyclic inputs by Lemma~\ref{ind}. In particular a three-input pseudocube is impossible since $m\ge5$, and every larger one would project to three inputs. Conversely at a single turn $C,R$ always have moves within $H$. Projecting its rows to these two inputs gives a pseudocube. Thus $\DS(W_t)=2$.
+
+\head{Why the exceptional move matters.}
+The next turn can already contribute a private neighbor at the previous binary background. The seven rounds on page~\pageref{patch} allow that move explicitly. They ensure that the change of turn forces the new binary background to occur as well.
+\secpage{One additional position every \texorpdfstring{$t$}{t} factors}\label{turn}
+Query all $m=2t+1$ cyclic inputs diagonally in $t$ factors. In the product of their full tables keep the rows whose $t$ centers are at cyclic distances two apart except for a single distance three. Use either turn above each center and every local word. The choice of center of each marginal row is well defined by page~\pageref{force}.
+
+\head{Moving a position.}
+The centers and their immediate right neighbors occupy $2t$ distinct positions. Each can change by a move internal to its own window, since $C$ and $R$ always have moves. The one uncovered position $x$ is immediately left of the center $i$ following the long gap. If the owner of $i$ can move at $L$ within its turn, do so. Otherwise it is at its binary background and takes the next binary background. This flips exactly $x$ and moves the center one step left. The gap on the left becomes two and the one on the right becomes three. Thus the new centers are still allowed.
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=5mm]
+\foreach \x in {0,...,10}{
+ \fill[navy] (\x,0) circle (1.7pt);
+ \node[below=1.5pt,font=\small] at (\x,0) {\x};}
+\foreach \x in {0,3,5,7,9}{
+ \draw[teal,line width=1.1pt] (\x,.3)--(\x+1,.3);
+ \fill[teal] (\x,.3) circle (2.6pt);}
+\draw[copper,thick,-{Stealth[length=2mm]}] (3,1.15)--(2,1.15);
+\foreach \x in {0,2,5,7,9}{
+ \draw[teal,line width=1.1pt] (\x,-1.7)--(\x+1,-1.7);
+ \fill[teal] (\x,-1.7) circle (2.6pt);}
+\end{tikzpicture}\\
+\small The position needing the left move changes from 2 to 4.
+\end{center}
+This proves $P_t(W_t)\ge 2t+1$. Group $r$ factors into $\lfloor r/t\rfloor$ sets of $t$ and a remainder. Use two positions per remaining factor and query the constant outside each group. This gives
+\[
+                        P_r(W_t)\ge2r+\lfloor r/t\rfloor .
+\]
+
+\head{Removing one factor.}
+In any finite product pseudocube, choose one participating marginal row on its queried inputs. Fix this entire row in the joint table and discard the positions of its possible moves in the participating marginal table. At any remaining position, every joint move must keep the chosen marginal row. The other factors therefore have a pseudocube on the remaining positions. No two of their retained input tuples can coincide, since each must move alone. We will apply this operation several times.
+\secpage{The matching upper bound}\label{delete}
+We induct on $r$ to prove $P_r(W_t)\le 2r+\lfloor r/t\rfloor$, starting with zero factors and dimension zero. If there is a counterexample, project it onto exactly
+\[
+                         n=2r+\lfloor r/t\rfloor+1
+\]
+positions. If some participating marginal row has at most two moves, page~\pageref{turn} and induction contradict this value of $n$.
+
+Otherwise by Lemma~\ref{ind} every factor uses all $2t+1$ cyclic inputs exactly once. Its marginal table contains every background. Every background has at most three moves, precisely on its window. In particular every cyclic position in that factor occurs in such a triple. Since $n\ge2t+1$ we have $r\ge t$.
+
+Some position uses a cyclic input in at least $t$ factors. Otherwise the number of cyclic occurrences is bounded by
+\[
+             (t-1)n\le(t-1)(2r+r/t+1)< (2t+1)r ,
+\]
+where the last inequality follows from $r\ge t$. In one of these $t$ factors remove a background with a move at the selected position, at a cost of three positions. Each of the other indicated factors is now missing an indispensable input. By the contrapositive of Lemma~\ref{ind} it has a participating row with at most two moves. This remains true under further restrictions and deletions. Remove those $t-1$ factors in turn. Induction gives
+\[
+       n\le 3+2(t-1)+2(r-t)+\lfloor(r-t)/t\rfloor
+          =2r+\lfloor r/t\rfloor,
+\]
+a contradiction. This proves the first formula in Theorem~\ref{top}.
+
+\head{Independent checks.}
+The script \texttt{search/cycle\_windows.py} computes the exceptional deletion rounds, all moves on full rows, and every proper projection onto at least three positions for cycles of lengths 5 through 9. On each projection it repeatedly deletes rows with fewer than three movable positions. All $837$ such tables become empty.
+
+In the $t$-factor witness the set of centers can be chosen in $m$ ways by locating the long gap. Each center admits 38 rows. For $t=2,3$ the script checks every position in each row up to permutation of the participants by searching the lists of actual neighbors. At $t=3$ this gives $384\,104$ representatives of $2\,304\,624$ joint rows and $2\,688\,728$ move tests. The marginal checks are independent of this enumeration.
+
+\secpage{A loss of one every \texorpdfstring{$t$}{t} factors}\label{high}
+Here is the second example $A_t$. Take the six-edge construction on page 12 of~\cite{many} with $t$ tags, $t-1$ slots, one color and a constant. These are $2t+1$ inputs. We recall the rules and the reason it has dimension two.
+
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Edge & Ends & Allowed colors\\\midrule
+$a$ & $0,1$ & red, blue\\
+$b$ & $0,2$ & red, green\\
+$c$ & $1,3$ & red, green\\
+$d$ & $2,3$ & red, blue\\
+$e$ & $1,2$ & blue, green\\
+$f$ & $1,3$ & blue, green\\
+\bottomrule
+\end{tabular}
+\end{center}
+Choose an edge and an allowed color, which is recorded on the color input. With blanks elsewhere allow these possibilities.
+\begin{itemize}
+\item All tags and slots blank.
+\item Just a tag at $p$ giving the edge, allowed if it meets the root 0.
+\item A tag at $p$ and a slot at $q$. The slot gives $(p,x)$ for a nonroot endpoint $x$. The tag gives the edge, including the slot name $q$ exactly when the edge avoids the root.
+\end{itemize}
+This gives $3+4t+20t(t-1)$ functions. The tag and color give a two-input cube by using a fixed root edge or leaving all tags blank, with either color of that edge.
+
+A triple in a pseudocube must use a tag, a slot and the color. Indeed two tags or two slots cannot both vary independently since at most one of each can be occupied. A blank tag with occupied slot is impossible since the slot names a different tag, and both cannot be blank because the slot must move. A tag naming a different slot also prevents a slot move.
+
+The triple must therefore record a named edge, one endpoint and a color, interpreting a blank slot as the root. Moves force both endpoints and both colors for every edge used, and a second edge at either endpoint within each color. The edges $a,b$ fail at the root in blue and green respectively. With them gone $c,d$ fail at vertices 1 and 2 in red. The remaining $e,f$ fail at 2 and 3. This excludes every triple.
+\secpage{Grouping the factors and counting supports}\label{count}
+For $1\le u\le t$ obtain $3u-1$ positions on $u$ copies of $A_t$ by using only $u$ tags and $u-1$ slots aligned across them, and a private color position for each with all other factors constant. Keep the product rows with $u$ or $u-1$ tags occupied, at distinct positions, and with occupied slots at distinct positions.
+
+Every color can change. An occupied slot switches endpoints, becoming blank at the root. When a slot is unoccupied a tag without a slot can fill it, since at most $u-2$ slots are occupied. At a tag with an occupied slot choose a different edge of its color at the same nonroot vertex. There is always one, by the table. An unused tag can receive a root edge from the blank factor with its current color. A tag without a slot can be erased if all tags are occupied. Otherwise transfer it to the blank factor at the same position, using any root edge of that factor's color. Every move stays in the indicated rows. Groups of size $t$ and one last smaller group now give $3r-\lceil r/t\rceil$ positions by using the constants outside each group.
+
+\head{Upper bound.}
+Consider an $n$-position product pseudocube on $r$ copies. Work in a connected component under moves. Every repeated input is constant there in its factor, and can be ignored. At a joint row let $S_j$ consist of the unique occurrences for factor $j$ of its color input and its occupied tags and slots. Thus $|S_j|\le3$. Choose a row maximizing $\sum_j|S_j|$. At this row the supports cover all $n$ positions. A move at an uncovered position would increase the sum, since every changed component would go from blank to occupied.
+
+Put $\delta_j=3-|S_j|$, $e=\sum_j|S_j|-n$. Call a support full if it has size three. At most $2e$ full supports meet another support, since each position covered $l\ge2$ times accounts for $l-1$ repetitions and $l\le2(l-1)$.
+
+For each isolated full support, some other factor must have a marginal move into it at the chosen row. Otherwise fixing all the other rows leaves a three-input pseudocube in the isolated factor. Such an outside move must be by a nonfull factor, since a full one can move only inside its own support.
+
+\clearpage
+\head{How many isolated supports can one factor meet?}
+A nonfull factor $j$ has at most $t\delta_j-1$ movable positions outside its support, for the following reasons.
+\begin{itemize}
+\item If $\delta_j=1$, a color and a tag allow at most $t-1$ new slots. A color and a slot cannot gain a new tag, since the nonblank slot names its owner and that tag must already be occupied if queried. A tag and slot without a unique color cannot gain another ordinary position.
+\item If $\delta_j\ge2$, use the total of $2t-1$ ordinary positions in the domain, each movable at most once in the query list. The color cannot move outside the support.
+\end{itemize}
+The isolated full supports are disjoint, so counting all factors gives
+\[
+             r\le 2e+\sum_{j:\delta_j>0}t\delta_j
+                  \le t\left(e+\sum_j\delta_j\right)=t(3r-n).
+\]
+Thus $n\le3r-\lceil r/t\rceil$, proving Theorem~\ref{top}.\hfill$\square$
+
+\section{A stronger bound for every class of radius three}\label{cost}
+Suppose every function differs from a common reference on at most three inputs. Call this the radius-three condition. At most $N$ inputs, or at most $N$ functions, give the following improvement on the rate bound $3-1/(N-2)$ of~\cite[Theorem 7]{sparse}.
+
+\begin{theorem}\label{general}
+Let $N\ge4$ and let $F$ have radius at most three and $\DS(F)\le2$. If $|X|\le N$ or $|F|\le N$, set
+\[
+                        c_N=\frac{N-1+\lfloor(N-2)/2\rfloor}{2}.
+\]
+For every $r$ with $P_r(F)>N$,
+\[
+                     P_r(F)\le (3-1/c_N)r .
+\]
+In particular this bounds the limiting rate. Under the input budget $N=2t+1$ the class $A_t$ attains $3-2/(N-1)$. Taking $t=\lfloor(N-1)/2\rfloor$ bounds the least possible loss under the input budget between $(4/3+o(1))/N$ and $(2+o(1))/N$.
+\end{theorem}
+\secpage{One factor responsible for several triples}
+\begin{proof}[Proof of Theorem~\ref{general}]
+Take a product pseudocube on $n>N$ inputs and one connected component under moves. In factor $j$ let $U_j$ consist of all positions that vary anywhere on this component. Then $|U_j|\le N-1$. Indeed if $|X|\le N$, some input repeats and none of its occurrences can move. If $|F|\le N$, for each position in $U_j$ choose a joint move changing that factor there. The indicators of the first of the two labels, one per position, together with the constant one, are linearly independent on the functions participating there. The differences at those selected moves isolate the individual coefficients.
+
+Count nonreference entries only within $U_j$, writing $S_j$ for their positions at a row. Repeat the choice of a row maximizing $\sum|S_j|$ on page~\pageref{count}, and keep the notation $e,\delta_j$ there. Put $B=\{j:\delta_j>0\}$. An isolated full support will be called a triple. Let $\mathcal T$ be the collection of triples. The same proof gives
+\[
+                 r\le |B|+2e+|\mathcal T| .
+\]
+For each triple, count the outside factors with a move into that triple at the chosen row in their participating marginal table. There is at least one, all in $B$. For $j\in B$ write $a_j$ for the number of triples counting $j$ and $b_j$ for the number counting \emph{only} $j$. We have
+\[
+                    a_j\le N-4+\delta_j,\qquad
+                    2|\mathcal T|\le\sum_{j\in B}(a_j+b_j).
+\]
+
+\head{A transfer.}
+We claim that whenever $\delta_j=1$,
+\begin{equation}\label{sole}
+                          b_j\le \lfloor(N-2)/2\rfloor .
+\end{equation}
+Suppose $b_j>0$ and choose a triple $T$ belonging to factor $i$ and counting only $j$. Fix the other factors and all entries outside $T$. Every move on $T$ survives in the resulting joint rows since those other factors have no marginal move in $T$ from their fixed rows.
+
+Among the retained rows agreeing with the original row of $j$, at least one admits a move changing $j$. Otherwise those rows give a three-position pseudocube in factor $i$. Use such a move at position $x$.
+\clearpage
+Factor $j$ has added a nonreference entry, filling its support. Just before the move, factor $i$ may already have lost some entries of $T$. We first explain how to obtain a row in which $i$ is supported exactly on $T\setminus\{x\}$ while $j$ is full.
+
+Since $j$ is now full on $S_j\cup\{x\}$ it cannot move at either of the two remaining positions of $T$. Their moves are supplied by $i$ alone and can make each entry nonreference in succession. At the resulting row the sum of support sizes is at least the old maximum. Hence it is exactly that maximum, and $i$ has a reference entry at $x$. In particular $x\in U_i$ because it was nonreference in the original maximizing row.
+
+\head{A second triple.}
+For each of the $b_j-1$ other triples $T'$ that counted only $j$, let $k$ be its factor. Fix all rows except those of $i,k$ at the newly obtained values. The moves on
+\[
+                           (T\setminus\{x\})\cup T'
+\]
+survive. Indeed all unchanged outside factors had no move there at the original maximizing row, and $j$ is full on positions disjoint from these five. We have a five-position pseudocube in two factors.
+
+Each factor must vary in at least four of these positions. Otherwise it has a participating marginal row with at most two moves, since three varying positions with three moves everywhere would give a marginal pseudocube on all three. Fixing such a row would leave at least three positions in the other factor alone. Thus $i$ must have at least two positions of $U_i$ in $T'$. As all the original triples are disjoint, this gives
+\[
+                      N-1\ge |U_i|\ge3+2(b_j-1).
+\]
+This proves~\eqref{sole}.
+
+\head{Summation.}
+If $\delta_j=1$, then $1+(a_j+b_j)/2\le c_N$. For $\delta_j\ge2$ the same expression is at most $N-3+\delta_j\le c_N\delta_j$. Since $c_N\ge2$,
+\[
+         r\le 2e+\sum_{j\in B}\left(1+\frac{a_j+b_j}{2}\right)
+              \le c_N\left(e+\sum_j\delta_j\right)=c_N(3r-n).
+\]
+This proves the assertion. Powers of dimension at most $N$ contribute zero to the limiting upper bound after division by $r$.
+\end{proof}
+
+\secpage{Some exact spectra and higher dimensions}
+\begin{corollary}\label{small}
+For $r=6,7,9,10$, the possible dimensions of the $r$th power of a single class of ordinary DS dimension two are exactly
+\[
+                        \{r,r+1\}\ \cup\ [2r,3r-1]_{\Z}.
+\]
+\end{corollary}
+\begin{proof}
+The gap between $r+1$ and $2r$, the endpoints $r,r+1$ and the example at $2r$ are in~\cite[pages 5--7]{powers}. Briefly, if the largest dimension after fixing one input to one label is one, fixing one tuple in a product witness gives $P_r\le r+1$. That slice dimension is always at least one. If it is two, disjoint witnesses against the fixed anchors give $P_r\ge2r$. The general maximum is $3r-1$.
+
+The table lists the positive gains over $2r$ by the formulas in Theorem~\ref{top} as $2\le t\le r$. The last column gives the gains from the matched pairs of~\cite[Theorem 9]{powers}, with parameter $2\le t\le r$, namely
+$r-2\lfloor r/(t+1)\rfloor-\min(2,r\bmod(t+1))$.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$r$ & $W_t$ & $A_t$ & Matched pairs\\\midrule
+6 & $1,2,3$ & $3,4,5$ & $2,3,4$\\
+7 & $1,2,3$ & $3,4,5,6$ & $2,3,4,5$\\
+9 & $1,2,3,4$ & $4,6,7,8$ & $3,4,5,6,7$\\
+10 & $1,2,3,5$ & $5,6,7,8,9$ & $3,4,6,7,8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All values in this proof have finite examples.
+\end{proof}
+
+\head{Higher dimensions.}
+For each $d\ge2$, adjoining $d-2$ new independent binary inputs to $W_t$ or $A_t$ increases every power dimension by exactly $r(d-2)$. In a witness discard positions with a unique occurrence of a new input in a factor and replace repeated occurrences by the old constant, since they cannot move. Conversely, add private positions using the new inputs and constants elsewhere. Thus the first gain over $dr$ can be prescribed for every $d\ge2$.
+\secpage{How to obtain a short list of candidate gains}
+For any $r$, the two sequences of Theorem~\ref{top} and the matched pairs of~\cite{powers} are useful in conjunction with the general maximum and the additive example. For instance, for $1\le g<r$ the moving windows attain $2r+g$ whenever
+\[
+                       \frac{r}{g+1}<t\le\frac rg
+\]
+contains an integer $t\ge2$. The loss $l$ from $3r$ is attainable using $A_t$ whenever $r/l\le t<r/(l-1)$ contains such an integer, interpreting the right endpoint as infinity for $l=1$. Both tests therefore cover growing intervals of length at least $\sqrt r-O(1)$ from the two ends of the range above the additive value.
+
+\head{Scope.}
+These tests are sufficient. At $r=8$ they and the matched pairs leave $P_8=19$ undecided. The three-color construction in \texttt{gated\_pairs.pdf} attains this value. The proof of the rate bound uses a radius assumption only in the argument on pages~\pageref{cost}--11. The moving windows do not require sparsity from any fixed reference.
+
+\head{Checks and proof status.}
+The formulas in this paper have written proofs. The earlier finite check in \texttt{search/many\_factors.py} expands the $A_3$ witness and checks the marginal triples as well as over a million joint moves. The new script \texttt{search/cycle\_windows.py} checks the windows as described on page~\pageref{delete}. The general product theorem used for context is formalized in \texttt{lean/Many.lean}.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. 2024.
+\bibitem{wang} M.~Wang. \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. Preprint, December 2026.
+\bibitem{many} \emph{Sharp bounds for the DS dimension of finite products}. Companion draft, \texttt{many\_ds\_products.pdf}.
+\bibitem{sparse} \emph{The cost of extremal powers in sparse DS classes}. Companion draft, \texttt{sparse\_powers.pdf}.
+\bibitem{powers} \emph{Powers of a single DS class}. Companion draft, \texttt{ds\_powers.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}

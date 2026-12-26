@@ -1,0 +1,18 @@
+\pg[0]{compression}{List compression}{What the decoder may keep}
+A partial concept labels a subset of its domain. A sample is a finite set of labeled inputs agreeing with one concept on its defined domain. We assume each class has a valid record. A product sample can be an arbitrary subset of a grid. The independently chosen concepts must agree with their respective projections.
+
+\hd{Four widths}
+\begin{description}[leftmargin=2.6em,labelwidth=2.1em,font=\color{sea}\bfseries]
+\item[$B$] The least uniform list length allowing compression into a bounded number of actual labeled sample records and a state from a fixed finite set. The decoder sees only this message and a query. Some message for each sample must list every training label at its input.
+\item[$\beta$] Keep the record and list budgets uniform, but allow a new decoder and a new finite state set for each upper bound on the sample size.
+\item[$P$] The least list width for which every set of $n$ inputs admits a polynomial number of list predictors covering the class on that set. One predictor must cover all the defined values of each concept. The polynomial is uniform in the input set.
+\item[$K$] Realizable PAC list width, in a model with the list-DS characterization. Equivalently here, the least positive rank $k$ at which $\DS_k$ is finite.
+\end{description}
+For compression, records may be ordered and repeated. Supplying this pattern through the finite state gives the same widths with unordered subsamples. Each product has its own decoder and constants.
+
+\hd{Relations to keep in mind}
+Under the learning assumptions, $K\le\beta\le B$. For finite alphabets also $K\le P\le B$. Both $K$ and $\beta$ multiply on independent products, in their respective settings. The other widths need not multiply across two different tasks.
+
+\band[oat]{\small\textbf{Notation.} In these chapters $P$ denotes polynomial local cover width. Earlier $P_r$ denoted the ordinary DS dimension of a power. The symbol $B$ always refers to compression with a fixed state set for all sample sizes.}
+\seealso{\paper{compression_products}{Definitions and product bounds}\enspace /\enspace \go{map}{COLT Question 5}}
+

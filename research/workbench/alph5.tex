@@ -1,0 +1,22 @@
+\secpage{Why the product of the label counts matters}\label{labels}
+Now impose the color condition. Every spare support consists of the fixed color position and one ordinary position. A full support thus contains at most two possible spare supports. It requires two distinct rows, since the color must move without changing anything else. The count on page~\pageref{reduction} now gives at least $r(r-1)$ functions per factor.
+
+Fix one factor and a spare support consisting of its color $C$ and a position $p$. At least $r-1$ distinct positions $q$ give full supports $\{C,p,q\}$. Work with the table of all participating rows of this factor in the original witness.
+
+\begin{lemma}\label{missing}
+For each such $q$, there is an occurring pair of values at $(p,C)$ that never occurs with value zero at $q$.
+\end{lemma}
+\begin{proof}
+Fix a nonzero value $y$ at $q$ from a row with this full support. Make a bipartite graph on $p$-labels and colors. Include the pairs at $q=y$ with $p$ nonzero. Add the edges with $p=0$ at $q=y$ for colors already present.
+
+Every nonzero $p$-vertex in this graph has at least two neighbors by the color move of the full row. Every color vertex has at least two neighbors by the move at $p$ of such a row. At most one vertex, the zero at $p$, can be a leaf. A nonempty finite forest without isolated vertices would have at least two leaves. We therefore have a cycle.
+
+If every pair on the cycle occurred also at $q=0$, the cycle times $\{0,y\}$ would give a three-input pseudocube. This proves the claim.
+\end{proof}
+
+Charge each $q$ to one pair given by Lemma~\ref{missing}. For a fixed pair with $p$ nonzero, every row realizing it is already using one ordinary entry. Hence at most one $q$ can charge that pair. For a pair with $p=0$ there is room for at most two. The zero label occurs at $p$ since the factor has other spare supports. Consequently
+\[
+                       r-1\le c(b-1)+2c=c(b+1).
+\]
+In particular a fixed finite alphabet cannot attain the maximum for unbounded powers under the color condition. This proof uses neither a list of possible local tables nor a bound on the number of functions in the class.
+

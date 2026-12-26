@@ -1,0 +1,66 @@
+\newpage
+\section*{A volume bound in arbitrary dimension}\label{pg:vol}
+
+\begin{theorem}
+Let $W$ be a $d$-position product witness with marginal dimensions summing to at most $s<d$. Without any restriction on the alphabets,
+\[
+                    |W|\ \ge\ \frac{7}{2}\,2^d\,2^{d-s-1}.
+\]
+In particular a seven-input witness with marginal dimensions at most three has at least $448$ rows. An eight-input witness with these dimensions has at least $448q$ rows if any input uses $q$ joint symbols. This gives $1{,}792$ rows always, and $2{,}240$ when any input uses at least five symbols.
+\end{theorem}
+
+\textbf{Proof strategy.}
+We prove $|W|\ge(7/2)2^d$ by strong induction on $d$ whenever the marginal dimensions sum to less than $d$. The case $d=1$ is immediate. Page~2 handles $d=2,3$. For the stated bound, when $d-s>1$ split at any position in $B(W)$, available by page~1. Each of at least four slices has the original dimension bounds and one fewer input. Repeating down to $s+1$ inputs gives the extra factor $2^{d-s-1}$.
+
+\textbf{A small witness has an even subset.}
+On $r$ inputs every witness costs at least $2^r$ rows, and at least $(3/2)2^r$ unless it is a binary box. A witness of size strictly below $2\cdot2^r$ has a nonempty even subset. Indeed, binary boxes are even. Otherwise some input has three values, and the sizes of its three slices sum to less than $4\cdot2^{r-1}$. Two of them must be boxes $A,B$. The third contains $A\mathbin{\triangle}B$ by the neighbor property. Keep the two boxes and their symmetric difference. This subset is even in every direction.
+
+\textbf{A restriction on moves at a fixed joint label.}
+Let the two marginal dimensions be $a,b$. Suppose a slice $W_{i=p}$ contains a nonempty even subset $Z$ on the $d-1$ remaining inputs. Write its elements as $(f,g)$ in marginal coordinates. For every $f$ that occurs, $Z_f=\{g:(f,g)\in Z\}$ has dimension $b$. Indeed the first marginal indicator of $f$ is spanned by functions of at most $a$ inputs, by page~\pageref{pg:rows}. Multiply it by any second marginal function on at most $b-1$ inputs. Since $a+b-1<d-1$, the product sums to zero over $Z$ in $\mathbb F_2$. Thus $Z_f$ annihilates all functions on at most $b-1$ inputs. If it had dimension below $b$, these functions would span its row indicators, a contradiction. Interchanging the factors also shows that the first marginal of $Z$ has dimension $a$.
+
+The assertion is about each individual nonempty fiber of $Z$. Merely knowing that the two projections separately have full dimension would allow the choice of a second marginal row incompatible with the first. The fiber assertion lets us prescribe one of the two rows before choosing the other.
+
+\newpage
+\section*{What the parity restriction forces}\label{pg:volmove}
+
+Write $p=(p_F,p_G)$. For every alternative first label $x\ne p_F$ there is some $f$ in the first marginal of $Z$ with no extension to $x$ at $i$ in the first marginal of $W$. Otherwise that marginal would contain the first projection of $Z$ times the two choices $p_F,x$, giving dimension $a+1$. Fix this $f$. For each alternative $y\ne p_G$ the same argument gives a $g\in Z_f$ with no extension to $y$, since $\DS(Z_f)=b$. A joint move at $(p,f,g)$ must avoid both $x$ and $y$.
+
+\textbf{Test on a projection.}
+Display $i$ and any other two positions. For each $x$ there must be one fixed pair of first marginal labels on the other positions such that for every $y$ some displayed word with these first labels and $p$ can move at $i$ avoiding $x,y$. The other two \emph{joint} labels are unchanged during that move, but can depend on $y$. Apply this in both orders of the factors. If even one choice of $x,y$ covers all alternatives to $p$, then no such $Z$ can exist.
+
+\textbf{The three-position projection.}
+Suppose for contradiction that $|W|<(7/2)2^d$. Take three positions in $B(W)$, which exist by page~1. Each uses four to six symbols, by slicing. In units of $2^{d-3}$ rows our budget is strictly below 28. Each cell of the displayed triple $T$ costs at least one unit, and each cell of a displayed pair at least two. Thus $|T|\le27$ and every pair has at most 13 cells.
+
+On a projection $P$ of $r=2$ or $3$ displayed inputs, join the two cells on each line of length two. A connected component $C$ has a common residual set $R$, as on page~\pageref{pg:chains}. If $\DS(C_F)+\DS(C_G)\ge r$, the product $C\times R$ in $W$ forces the residual marginal dimensions to sum to less than $d-r$. By induction every cell in $C$ then costs at least $7/2$ times its minimum. In particular $C$ cannot contain an $r$-input pseudocube. Such a pseudocube forces this rank sum by page~2. For $r=2$ the pair already has at least eight cells, four in $C$, and would cost at least $2(8+5\cdot4/2)=36$ units. For $r=3$ there are at least 16 cells, eight in $C$, giving the same contradiction.
+
+Every pair has at least nine cells, since eight would force all vertices to have degree two. A pair component of at least two cells has one factor constant throughout, since otherwise the cost is at least $2(9+5\cdot2/2)=28$. For a triple component with $|T|+5|C|/2\ge28$ the marginal ranks sum to at most two. If neither factor is constant, every pair in each of its two marginal projections must be acyclic.
+
+\newpage
+\section*{The finite check below 28 units}\label{pg:volcheck}
+
+For a label $p$ let $h$ count the cells of its level in $T$. The corresponding slice costs at least $h$ units and strictly less than $h+28-|T|$. Use the following restrictions in addition to the component tests.
+\begin{itemize}
+\item If the slice costs less than six, it is a binary box. Its $d-1$ directions must each vary in exactly one factor, since the rank sum is at most $d-1$. If it costs less than eight, it contains a nonempty even subset, so the move test on page~\pageref{pg:volmove} applies.
+\item Charge at least eight when some $x,y$ cover all alternatives to $p$. Charge at least 14 when either endpoint of $p$ is unique and its marginal alphabet has size two. In the latter case the corresponding dimension drops by one after fixing $p$, as on page~\pageref{pg:local}, so induction applies. Take the maximum of these charges and $h$ at each label. Their sum at one input must be below 28.
+\end{itemize}
+
+\textbf{Enumeration.}
+Order the alphabet sizes $m\le n\le k$. Enumerate the first pair graph up to independent permutations of its vertices on each side, with minimum degree two and at most 13 edges. Each of the $k$ layers is a nonempty subgraph with no degree-one vertex. Take all multisets of layers covering every edge at least twice, with total size below 28. Test all three pairs and the triple for components containing a pseudocube. The middle column counts projections left at this point, identifying layer multisets equivalent by a graph automorphism. The last column also requires some compatible local tables. The checker enumerates pairs of noninjective partitions separating the joint symbols.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Sizes & Projections & With compatible tables\\
+\midrule
+$444$ &43,626&3\\
+$445,446$ &9,026 and 261&0\\
+$455,456$ &1,385 and 15&0\\
+$555$ &152&35\\
+$466,556,566,666$ &0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The last two patterns.}
+For $555$ the component sizes are $(7,7,13)$ or $(1,13,13)$. Every long line meets all three once. At least two carry boxes, since a nonbox costs at least half the size of its component extra. Keep the two boxes and their symmetric difference on the third. For $444$ the sizes are $(8,4,4,4,4)$. Every long line meets the first component and one of two disjoint pairs, once each. The first carries a box, and so does at least one of each pair. Keep these boxes and put the appropriate symmetric difference on each partner. The neighbor condition guarantees containment on both kinds of lines. This gives a nonempty even subset of $W$, contradicting page~\pageref{pg:rows}. \hfill$\square$
+
+Run \texttt{python search/check\_volume.py}. With \texttt{--all-layers} the checker also tests equivalent layer multisets, giving 182,751 projections and the same two conclusions.

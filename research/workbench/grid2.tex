@@ -1,0 +1,29 @@
+\secpage{A classification at graph dimension one}\label{class}
+The graph dimension $\GD(C)$ is the VC dimension of the sets of errors on labeled examples $(x,y)$, one set $\{(x,y): f(x)\ne y\}$ for each $f\in C$. For binary classes this equals the usual VC dimension. Assume in this section that $\GD(C)=1$.
+
+For a reference function $f_0\in C$ let $\err(f_0)$ consist of the distinct nonempty sets
+\[
+                  E_x=\{f\in C:f(x)\ne f_0(x)\}.
+\]
+This family is laminar. If two sets meet and neither contains the other, the intersection and the two differences give three error patterns. The reference gives the fourth, contradicting dimension one.
+
+Define two numbers, taking the supremum also over the reference function.
+\begin{itemize}
+\item $w$ is the maximum possible number of pairwise disjoint sets in $\err(f_0)$, or infinity if unbounded.
+\item $T$ is the supremum of integers $t\ge0$ for which $t$ pairwise disjoint members of $\err(f_0)$ each contain at least $t$ distinct proper subsets belonging to $\err(f_0)$.
+\end{itemize}
+
+\begin{theorem}\label{classify}
+The following cases exhaust all classes of graph dimension one.
+\[
+ \begin{array}{ll}
+  w<\infty                 &G_r\le wr,\\[2pt]
+  w=\infty,\ T<\infty       &G_r=r\log r+O_T(r),\\[2pt]
+  T=\infty                 &G_r=r\log r+r\log\log r+O(r).
+ \end{array}
+\]
+In the first case $G_r=1$ for every $r$ if no two distinct functions agree anywhere. Otherwise $r\le G_r\le wr$, and $G_r/r$ has a limit.
+\end{theorem}
+
+\head{Examples.}
+With only singletons and the empty set, a nonzero reference gives at most one event containing other events. Thus $T$ is finite, while the zero reference gives infinite $w$. For the stars on page one, under the zero reference the event at each center contains all leaf events in that star. Two points cannot be shattered, since points in different stars cannot both be positive, two leaves cannot both be positive and a positive leaf forces its center. Thus $T=\infty$ and the marginal dimension is one.

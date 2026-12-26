@@ -1,0 +1,27 @@
+\newpage
+\section*{Ranks on three-input pseudocubes}\label{pg:load}
+
+Over any field let $R_j(T)$ be the dimension of the span of functions of at most $j$ inputs. Write $N=|T|$.
+
+\begin{theorem}
+For a connected three-input pseudocube,
+\[
+                 R_1(T)\le\max\{N/2,(5N-8)/9\}.
+\]
+The second term is attained for every $N=9r+16$, $r\ge1$. If every row belongs to a minimal pseudocube, then $2R_1\le N$, and equality requires all lines even.
+\end{theorem}
+
+For sharpness take a tree on $r$ vertices properly edge-colored by three inputs. Start at the root and change the indicated input to a fresh label on each edge. At each missing move attach a whole binary cube using two fresh labels at that input and the original and a fresh label at each other input. This gives $r+2$ cubes and $9r+16$ rows. The number of labels minus two gives the rank $5r+8$. At $r=1$ the rank is 13 on 25 rows.
+
+\paragraph{Counting line relations.}
+Let $\nu$ count independent arrays with zero sum on every line, $s=\sum_L(|L|-2)_+$ and $U$ be the union of supports of such arrays. For $k$ components of $U$ under moves, $2\nu\le s(U)+2k$. Indeed add supports one at a time, minimizing their new part. This adds one independent relation and each old component touched receives at least two new incidences, since restricting a relation to a component cannot leave just one nonzero line sum.
+
+Counting inputs in a function basis gives $P=R_1-N/2\le\nu-1-s(T)/2$. If $U$ is nonempty and proper, $s(T)\ge s(U)+k$, hence $2P\le k-2$. Also $2P\le N-|U|\le N-8k$ by the bound on each component of $U$. Together these give the theorem's first inequality. See \texttt{line\_sums.pdf} for the minimal case, the classification of positive equality and sharp extensions in every dimension.
+
+\paragraph{Application.}
+In a marginal of an eight-input witness with three further inputs and at most two nonzero slots, take all occupied pairs $e$ and their layers $T_e$ on the three inputs. The five moves at every row force such pairs to exist and each $T_e$ to be a pseudocube. For each triple $y$, let $d_y$ be the binary rank of the pair columns (constant and label indicators) there modulo the singleton and all-zero columns present there. Then
+\[
+           \sum_y d_y\ge\sum_e(|T_e|-R_1(T_e))>\tfrac49\sum_e|T_e|.
+\]
+If the layers are covered by minimal pseudocubes and the pair count is even whenever the all-zero word is absent, some pair at some triple lacks both corresponding singletons. Pages 9--13 of the note give the linear map and the alternatives in general.
+

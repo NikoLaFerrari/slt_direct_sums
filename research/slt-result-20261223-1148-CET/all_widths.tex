@@ -1,0 +1,408 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={All compression widths of independent products},
+pdfsubject={A characterization by finite projections}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}All compression widths of independent products}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 23 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries All compression widths of\\[2pt]independent products\par}
+\vspace{4mm}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\Proj}{\operatorname{pr}}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\lab}{\operatorname{lab}}
+
+We characterize exactly which functions can be the minimum list widths of compression on all finite products of a fixed collection of classes. The criterion uses finite sets of words. It gives a finite decision procedure for any finite set of prescribed widths.
+
+Write $B$ for the least list size that permits compression by a bounded number of labeled training records and a fixed finite set of states. For $s$ classes and $n\in\N^s$, form a product with $n_i$ independent copies of class $i$. Its positions are a set $I_n$ with types $\tau(j)\in[s]$. Write $n(S)$ for the multiplicities of types in $S\subseteq I_n$. The empty product has width one.
+
+\begin{theorem}[All mixed powers]\label{main}
+Let $b:\N^s\to\{1,2,\ldots\}$ have $b(0)=1$ and put $a_i=b(e_i)$. A family of classes with widths $b(n)$ for every product exists if and only if $b$ is coordinatewise nondecreasing and, for every $n\ne0$, there is a family
+\[
+           W_n\ \subseteq\ \prod_{j\in I_n}[a_{\tau(j)}]
+\]
+such that
+\[
+          \boxed{\quad |W_n|=b(n),\qquad
+                   |\Proj_S W_n|\le b(n(S))\quad (S\subseteq I_n).\quad}
+\]
+Here $[a]=\{1,\ldots,a\}$. The families can equivalently be required to be downsets. They need no consistency with each other beyond the inequalities.
+\end{theorem}
+
+All realizable profiles occur for countable partial classes on exactly $a_i$ labels per type, even with linear single-label covers on finite restrictions. They also occur for countable total classes if arbitrary alphabets are allowed.
+
+In particular a single binary partial class can have widths $2,4,7,7,\ldots$ on successive powers. Another has widths $2,4,7,11,16,\ldots$, given by $1+r+\binom r2$. Both examples use the same seven words for the third power.
+\secpage{Compression and the necessary condition}
+A partial concept labels a subset of its domain. A sample is a finite set of labeled inputs agreeing everywhere with one concept defined on them. Each class has at least one defined value. In a product an input and a label are tuples. Each factor uses its own independently chosen concept. All coordinate answers must be defined. A sample may be an arbitrary subset of a grid.
+
+An encoder may send an ordered sequence of at most $d$ actual sample records, with repetitions allowed, and a state from a fixed finite set. For every realizable sample some such message must give lists including all the observed labels at their respective inputs. The decoder sees only the message and a query. The least positive uniform upper bound on list sizes, allowing any fixed $d$ and state set, is $B$. Each fixed product may use its own decoder and constants.
+
+\begin{proof}[Necessity in Theorem~\ref{main}]
+Fixing one valid record in each additional position and projecting outputs proves monotonicity. For fixed $n$, run the optimal schemes for all nonempty subsets of positions on the projections of a sample. Each requested projected record can be sent by retaining a full record above it. The joint state specifies all individual states and the layout. There are finitely many projections.
+
+At each query keep all words satisfying all projected constraints. This is a valid scheme, so some message and query give at least $b(n)$ words. Keep $b(n)$ of them and number the candidate labels in each position by its marginal indices. All projection bounds hold.
+
+To get a downset, shift each coordinate once. In every fiber replace its available letters by the initial segment of the same size. This preserves downward closure in coordinates already shifted, since nested sets become nested initial segments. A projection omitting the shifted coordinate is unchanged. For one containing it, each projected fiber is a union of shifted fibers, of size the largest constituent size, at most the original union size. The final family therefore has the required properties.
+\end{proof}
+
+\head{Background.}
+The question concerns the compression version of the product problem of Hanneke, Moran and Waknine~\cite[Appendix C]{list}. Wang~\cite{wang} studies the two-factor endpoints, the width-three question and powers after a strict saving. We use the finite coloring results of~\cite{corners}. The construction in~\cite{powers} handled word families specified by pair conditions. We remove that restriction by letting several positions with different hidden marks carry the same observed letter.
+\secpage{Seven words as a guide}\label{seven}
+Write the two letters as $0,1$ on this page. Consider
+\[
+                   D=\{000,001,010,011,100,101,110\}.
+\]
+All three pair projections contain all four pairs, so imposing just these projections on a candidate list also admits $111$.
+
+Instead, give each of three tracks a copy of the \emph{whole} set of marks $\Omega=D$. On track $i$ the observed label of mark $x$ is $x_i$. The same observed bit now has several possible explanations. For each pair of tracks the decoder will reconstruct a relation $R\subseteq\Omega\times\Omega$ with the property
+\[
+     \left|\{(\ind_{x\in A},\ind_{y\in B}):(x,y)\in R\}\right|
+                         \le 3\quad\text{for every }A\cap B=\varnothing .
+                         \tag{1}\label{cuts}
+\]
+The marks need not be equal across tracks. But the decoder requires one simultaneous choice of marks satisfying all pair relations.
+
+\head{Why eight words cannot survive.}
+Suppose every binary word $t$ of length three survives. Choose witnesses and write $x(t)\in D$ for the witness on the first track. It satisfies $x(t)_1=t_1$. For $j=2,3$ split the marks $x(t)$ into two sets according to $t_j$. Both sets have size at least two by variation of $t_1$.
+
+Fix a bit $b$ and let $B$ be the set of marks with $j$th bit $b$. On track $j$, the second test in~\eqref{cuts} then gives $\ind_{t_j=b}$. If neither of the two first-track sets were contained in $B$, collapsing $B$ to a single point would leave both sets of size at least two. A two-coloring can split any two such sets. Take a single common point when possible, and otherwise one point from each. Flip the coloring if needed to assign zero to the collapsed point. The ones give a set $A$ disjoint from $B$ splitting both sets, contrary to~\eqref{cuts}.
+
+Thus one first-track set is contained in $B$ for each $b$. Consequently $x(t)_j$ is $t_j$ up to a fixed flip, for each $j=2,3$. This would require eight distinct marks on the first track. There are only seven.
+
+Conversely, equal marks on all three tracks meet the tests on every pair. The challenge is to force this many outputs against a decoder that may choose its own finite collection of retained records.
+\secpage{Relations on a common set of marks}\label{relations}
+For a finite set $\Omega$, say $R\subseteq\Omega\times\Omega$ passes the tests if it satisfies~\eqref{cuts}. A matching means that each row and each column has at most one entry. A double star means a subset of the union of one row and one column.
+
+\begin{lemma}\label{matching}
+Every relation passing the tests is a matching or a double star. A matching passing the tests and having at least five entries is contained in the diagonal.
+\end{lemma}
+\begin{proof}
+Suppose row $x$ has at least two entries. Use $A=\{x\}$. If the union of the columns used by all other rows has size at least two, a subset $B$ of columns splits both that union and the columns in row $x$. To see this, take a common point of the two sets if there is one and otherwise take one point from each. Complement $B$ if necessary to avoid $x$. Now all four images occur. So all entries off row $x$ belong to a single column. The transpose argument covers a branching column. The only remaining case is a matching.
+
+Suppose a matching with at least five entries contains $(x,y)$ with $x\ne y$. Choose a used row $z$ different from $x,y$ and put $A=\{x,z\}$. The columns of the two rows in $A$ form a set of size two containing $y\notin A$. The other rows use at least three columns, none in the first set. Choose $B$ to consist of $y$ and a column outside $A$ from the other rows. It is disjoint from $A$ and splits both column sets. Again all four images occur.
+\end{proof}
+
+\head{Sharpness of the threshold.}
+On four marks the permutation interchanging $1,2$ and $3,4$ gives a matching passing every test. Indeed four images would require $A$ and $B$ to be disjoint pairs, hence complements of one another. The permutation sends $A$ to $A$ or its complement, leaving only two images. Thus an argument assuming unconditional equality of the marks would fail.
+
+We next show that the small matchings cause no problem after projecting the marks to observed letters.
+\secpage{Counting the possible observed words}\label{counting}
+Let $D$ be a nonempty finite downset of words with positions indexed by a finite set $I$. Use $\Omega=D$ as the set of marks. On track $i$ define $\lab_i(x)=x_i$. For a subset $S\subseteq I$ consider a family $T$ of observed words on $S$. For every $t\in T$ suppose there is a mark $x_i(t)\in\Omega$ for each $i\in S$, with $\lab_i(x_i(t))=t_i$.
+
+\begin{theorem}[Counting with hidden marks]\label{count}
+If all relations
+\[
+                  R_{ij}=\{(x_i(t),x_j(t)):t\in T\},\qquad i\ne j,
+\]
+pass the tests~\eqref{cuts}, then $|T|\le|\Proj_S D|$.
+\end{theorem}
+
+\begin{proof}
+Assume $T$ and $S$ are nonempty. Group two tracks together if the maps $x_i,x_j$ induce the same partition of $T$ into fibers. This is equivalent to their joint relation being a matching. In a group $J$, the observed subword is determined by the mark on any one representative. We claim
+\[
+                        |\Proj_J T|\le|\Proj_J D|.             \tag{2}\label{group}
+\]
+If there are at least five distinct representative marks, Lemma~\ref{matching} makes all the marks within $J$ equal on each word, proving the claim. With at most four, the left side is at most four.
+
+Call a track active if the corresponding letter in $D$ is nonconstant. With at most one active track in $J$, the claim follows from the individual labels. With at least three, the downset contains the all-ones word and at least three words having a single increased entry in $J$. Their projections give at least four choices.
+
+With exactly two active tracks $i,j$ we only need address $|\Proj_J D|=3$. The two letters are then binary and the projection on these tracks contains just $(1,1),(2,1),(1,2)$. Take $A=\{x\in D:x_i=2\}$ and $B=\{x\in D:x_j=2\}$. They are disjoint, so~\eqref{cuts} allows at most three observed pairs on $i,j$. The other tracks are constant. This proves~\eqref{group} in all cases.
+\clearpage
+\head{Combining the groups.}
+Between representatives of distinct groups the mark relation is a double star by Lemma~\ref{matching}. Replacing each mark by the observed word of its group takes a double star into a double star. We can therefore regard $T$ as a family of words indexed by groups whose pair projections are all double stars.
+
+For any finite nonempty family of distinct words with this property, with $d_J$ distinct symbols in position $J$, one has
+\[
+                             |T|\le 1+\sum_J(d_J-1).            \tag{3}\label{starbound}
+\]
+Here is a direct injection. Fix a base word $o$, giving it the one extra code. For each other $u$, choose a position $J$ at which $u$ differs from $o$ and where its fiber $\{v:v_J=u_J\}$ is as small as possible among such positions. Encode $u$ by $(J,u_J)$. These pairs give $\sum_J(d_J-1)$ possible codes.
+
+If distinct words $u,v$ choose the same pair, some other position $K$ separates them. In the $J,K$ projection their shared row has at least two entries. Outside this row, including at $o$, the $K$ symbol is constant by the double-star property. At least one of $u,v$ differs from $o$ in $K$. Its $K$ fiber is strictly contained in the shared row, since the other word is excluded. This contradicts the choice.
+
+Applying~\eqref{starbound} and~\eqref{group} gives
+\[
+                |T|\le1+\sum_J(|\Proj_J D|-1)\le|\Proj_S D|.
+\]
+For the last inequality, embed each group projection into $\Proj_S D$ by filling every other position with one. Downward closure permits this. The embedded sets intersect pairwise only at the all-ones word.
+\end{proof}
+
+\head{What the counting theorem gives.}
+The family $T$ need not be a subset of $\Proj_S D$. The bound controls its size even if different tracks explain the same word using different marks. Conversely the relations that consist just of equal mark pairs permit every word in $\Proj_S D$.
+
+For the decoder it suffices to give one passing relation per pair and take all words admitting simultaneous witnesses. Choose one set of witnesses for each such word to apply Theorem~\ref{count}. The resulting pair relations are subsets of the original relations, so they still pass the tests.
+\secpage{A realization theorem for arbitrary downsets}\label{real}
+A diagram is now any nonempty finite downset $D$ of words on positions called tracks. Each track $i$ has a type $\tau(i)\in[s]$ and uses an alphabet $[q_i]$ equal to its projection. There is no condition on how many coordinates are needed to define membership in $D$.
+
+\begin{theorem}\label{family}
+Let $\calD$ be a countable collection of diagrams, with bounded alphabet sizes and every type represented. The function
+\[
+            V(n)=\max\{|\Proj_S D|:D\in\calD,\
+                                  S\subseteq\mathrm{tracks}(D),\ n(S)\le n\}
+\]
+is the compression width profile of a family of countable partial classes. The alphabet for each type can have size equal to the largest alphabet for that type. The empty projection counts as one.
+\end{theorem}
+
+\begin{proof}[Deduction of the main result]
+For each $n\ne0$ take the shifted $W_n$ of Theorem~\ref{main}. Use them all in Theorem~\ref{family}. The projection inequalities and monotonicity give $V(n)\le b(n)$. The diagram $W_n$ gives equality. A singleton diagram of size $a_i$ appears for every type, so the alphabets have the prescribed sizes.
+\end{proof}
+
+\head{Proof plan.}
+Use separate disjoint stages for all nonempty projections of all diagrams, repeated for increasing record and state budgets. At a stage for one diagram $D$ we arrange the following properties.
+\begin{itemize}
+\item each track has positions for the whole mark set $\Omega=D$, with each position labeled only by the track's letter of that mark,
+\item a decoder can send the relations in Theorem~\ref{count} using a fixed number of records per track pair, and
+\item against every proposed shorter list with the stage budgets, some sample forces a common answer on all query tuples having equal marks across the tracks.
+\end{itemize}
+The last property requires a list of size $|D|$ because the observed words of these queries are exactly the members of $D$. Crucially the upper bound will apply to all independent choices of targets. For repeated uses of one track, a separate functional list will reduce those copies to one observed letter.
+
+We give the construction in detail, using two finite coloring results of~\cite{corners} and the ordered-template method of Wang~\cite{wang}.
+\secpage{The two coloring results used in each stage}\label{ingredients}
+Both results give finite structures with two palettes. One palette size is fixed independently of a larger palette bound $p$ which we may prescribe. The larger one will encode all possible answers of a competing decoder on the required layouts.
+
+\head{Three corners~\cite[Theorem 4]{corners}.}
+For every $p\ge1$ there are finite graphs on $U,V$ and a coloring of $U\times V$ with four colors which is nonconstant on every product of two edges. Every $p$-coloring of $U\times V$ admits ordered edges $(u_0,u_1),(v_0,v_1)$ for which
+\[
+                    (u_0,v_0),\quad (u_1,v_0),\quad (u_0,v_1)
+\]
+have one color.
+
+\head{Diagonals~\cite[Theorem 5]{corners}.}
+For every $q,p\ge1$ there are two finite sets $U,V$ with systems of ordered $q$-tuples of distinct elements, and a coloring of $U\times V$ with $c(q)$ colors, independent of $p$. Each color class restricted to any product of two prescribed tuples is functional in one direction, meaning one of the two coordinates determines the other. Every $p$-coloring admits prescribed tuples $(u_h),(v_h)$ for which $(u_h,v_h)$, $1\le h\le q$, have one color.
+
+In both statements, by using a coloring depending only on one side, that side alone admits a monochromatic tuple under any $p$-coloring.
+
+\head{Why these results apply.}
+For two different tracks, we want to enforce one test for every disjoint pair $A,B\subseteq\Omega$. The image of the equal-mark pairs under a test lies in $00,01,10$. The three-corner theorem allows a common answer on these three cases and gives another coloring with which we can forbid having all four cases. For two occurrences of the same track the diagonal theorem provides a functional constraint between their observed letters, allowing all letters on a matched diagonal for the large palette.
+
+Only the two finite statements above are needed. The draft~\cite{corners} gives the probability argument for three corners on pages 14--22 and the sphere and hypergraph proof for diagonals on pages 23--25. For an alternative proof of the first see \texttt{three\_corners.pdf}.
+\secpage{Entries of the public symbols}\label{symbols}
+Fix a stage with $r$ tracks and a budget of $d\ge1$ records and $2^d$ states. Choose a loopless finite digraph $D_0$ with no opposite arcs, in which any set of at most $rd$ sites has a common out-neighbor. A large random tournament works. For a fixed $k$-set the failure probability is $(1-2^{-k})^{L-k}$ on $L$ sites, summable over these sets for fixed $k\le rd$ as $L$ grows.
+
+For each site $i$, track $j$ and mark $\omega\in\Omega$ introduce a public symbol $X_{ij}(\omega)$. The symbol is a vector of entries described below. A configuration chooses one ordered tuple in each of the two sets of each ingredient, independently of all the others.
+
+\head{Different tracks.}
+For each pair of tracks $j<k$, every ordered site pair $i,i'$ including coincident sites, and every disjoint pair $A,B\subseteq\Omega$, take a separate copy of the three-corner ingredient. With chosen ordered edges $(u_0,u_1)$ and $(v_0,v_1)$ put
+\[
+           u_{\ind_{\omega\in A}}\ \text{in }X_{ij}(\omega),
+           \qquad
+           v_{\ind_{\omega\in B}}\ \text{in }X_{i'k}(\omega).
+\]
+Use no other entries from this ingredient. Given independent choices of the two configurations, the vector of the fixed four-colors on this site pair defines a relation on the possible pairs of marks for each color vector. These relations pass~\eqref{cuts}. Indeed if one contained all four images for the test $A,B$, that ingredient would have a product of two monochromatic edges in the sense of a constant color on the rectangle.
+
+\head{A repeated track.}
+For each track $j$ and ordered site pair $i,i'$ use a separate diagonal ingredient with $q=q_j$. Put $u_{\omega_j}$ in $X_{ij}(\omega)$ and $v_{\omega_j}$ in $X_{i'j}(\omega)$ from its chosen tuples. Give the entries distinct slots even when $i=i'$. Here a color determines a functional relation on the \emph{observed} letters, even for independently chosen configurations.
+
+These tables of relations can be indexed for any one track pair by $[M]$ with $M$ chosen before any large palettes. There are finitely many site pairs and tests and the small palettes are fixed. Include a lower bound on $M$ equal to the number of earlier concepts.
+\secpage{Holding the predecessor information fixed}\label{select}
+Let $P_i=\{i':i'\to i\}$ in $D_0$. Consider a coloring at each site of one query symbol per track, together with the entire indexed arrays of symbols at all predecessor sites. The query arguments are just the entries of the symbols. The indices of the query marks are not supplied.
+
+\begin{lemma}\label{choice}
+For any palette bound $p_0$ the structures in Section~\ref{symbols} can be chosen so that every family of these colorings admits one configuration with the following property at every site $i$. With its actual predecessor arrays held fixed, the color is constant on
+\[
+                    \big\{(X_{ij}(\omega))_{j=1}^r :\omega\in\Omega\big\}.
+\]
+\end{lemma}
+\begin{proof}
+Order the ingredients. Construct their structures in this order and select their tuples in reverse order. Extend the colorings by defaults to all combinations of entries, including combinations never realized.
+
+When selecting tuples, impose equalities on the vector containing the color for every possible assignment of earlier entries to the other query and predecessor arguments. Use one fixed reference mark for every later query entry and the selected tuples for later predecessor entries. The number of earlier assignments is finite and known at the time of constructing the current structures, so the palette needed for the vector can be prescribed then. The number of possible assignments to later entries is irrelevant.
+
+For coincident sites neither current entry occurs in the relevant predecessor arrays. Between different tracks, select a monochromatic three-corner pattern for the vector. All equal-mark queries land there since $A,B$ are disjoint. Within one track select a monochromatic diagonal. Each equal-mark query uses one diagonal pair indexed by its observed letter.
+
+For distinct sites, if $i'\to i$, first select the tuple at $i'$ so that the vector there is constant. Its predecessor arrays cannot use $i$. Next select the tuple at $i$ with the now determined entries of $i'$ as parameters. Reverse the order for the opposite arc and choose separately with neither arc. Only the single-side consequences of the ingredients are needed.
+
+In the resulting configuration, change an arbitrary equal-mark query to the reference query in reverse ingredient order. At each change the equalities imposed for that ingredient preserve the color, with the final predecessor arrays fixed. Defaults on unrealized combinations justify the intermediate evaluations.
+\end{proof}
+\secpage{The ordered templates}\label{templates}
+Choose a second digraph on a finite set of blocks with directed girth exceeding $2M+rd+2$, in which any set of at most $rd$ blocks has a common out-neighbor. This is obtained by reversing the arcs in~\cite[Theorem 11]{digraph}.
+
+For each configuration form an ordered template with one position
+\[
+                            (b,i,j,\omega)
+\]
+for each block, site, track and mark. Order in these four stages using fixed orders on their ranges. The position has observed label $\omega_j$. Publish the order, block, site, track and symbol $X_{ij}(\omega)$. Neither $\omega$ nor $\omega_j$ is a public unary predicate.
+
+On each pair in one track publish the smaller of the two directed block distances when in $[M]$, and one otherwise, including within a block. Also record both ordered predictions on distinct positions $x,y$ of this track,
+\[
+                 \lambda(x,y)=
+                 \begin{cases}
+                    1 &\text{if the block of }x\text{ points to that of }y,\\
+                    \text{observed label at }y&\text{otherwise.}
+                 \end{cases}
+\]
+Cross-track relations are constant.
+
+\head{Choosing $p_0$.}
+A layout specifies a sequence of at most $d$ records, each with one position on every track. Specify each such position by block, site and mark. Include repetitions, order, a state in $[2^d]$ and one block for the query. If the number of these specifications is $R$, take $p_0=2^{R\prod_j q_j}$. This bounds the number of tables of lists of observed label words. The marks in a layout identify positions for the analysis. Only their observed letters will be given to the decoder.
+
+Choose all ingredients by Lemma~\ref{choice}. Form one structure $J$ by concatenating the templates for \emph{all} configurations, with arbitrary fixed default pair data between templates. This is a finite ordered relational structure. It is essential that one copy contain every configuration, because the choice of configuration will depend on the decoder's answers.
+\secpage{Forcing a common answer}\label{lower}
+Apply the ordered relational Ramsey theorem~\cite[Theorem 1.1]{ramsey} to obtain a finite host in which every coloring of the induced types of at most $r(d+1)$ points has an induced copy of $J$ homogeneous by type. The finite color bounds are given below. The simultaneous assertion follows by taking successive extensions for the finitely many types and color bits and then passing to subcopies in reverse order.
+
+On each induced copy of $J$ transport the marks by the order. Include for each of its templates and each track the partial concept supported on that single track of the template and carrying its observed labels. Include all restrictions. The two kinds of bookkeeping, track and stage, are part of the domain. Retain only points with legal unary data and use defaults at malformed pairs, preserving every intended copy.
+
+Fix a putative decoder of width less than $|D|$ with the stage budgets. Color each small induced type by all decoder lists for all layouts on the points of the occurrence, indexing them by order, including all possible observed record labels, repetitions, orderings, states and one query. This needs only finitely many colors bounded before taking the host. Pass to the homogeneous copy.
+
+For query site $i$ and the specifications in Section~\ref{templates}, consider specifications with all recorded sites in $P_i$ and query block a common out-neighbor of all recorded blocks. The queries have one position per track in this block at site $i$. Given their symbols and the predecessor arrays, the following observations determine the induced data.
+\begin{itemize}
+\item the recorded positions have specified marks, hence specified observed labels, orders, symbols and pair data,
+\item both query order relative to records and order among the query positions are fixed, since the block is new and the tracks of the queries are distinct,
+\item predictions into a query from its own track are one, those in reverse are the recorded labels, and the remaining relations are determined by blocks or are constant.
+\end{itemize}
+There are at most $r(d+1)$ points. Thus the lists give colorings as in Lemma~\ref{choice} by taking their vector with defaults for other specifications.
+
+Use the full product grid of the tracks of the configuration selected by that lemma. Every possible message touches at most $rd$ sites and blocks. Choose a common successor site and a common successor block. The queries with one common mark $\omega$ receive identical lists as $\omega$ varies. Their observed words are exactly $D$, so the decoder fails.
+\secpage{Decoding independent choices}\label{upper}
+Enumerate disjoint stages for all nonempty projections of the diagrams of $\calD$, each with arbitrarily large budgets. A concept has support in a single track of a single template at its stage. Put the tracks of each type in its class. The lower bound $B(n)\ge V(n)$ follows from Section~\ref{lower} and monotonicity.
+
+\head{Sending a table.}
+Within a nonempty one-track sample draw an arc from $x$ to $y\ne x$ for a wrong prediction $\lambda(x,y)$. Either a sink with its observed label predicts the whole sample correctly, or the errors contain a cycle projecting to a closed directed walk of blocks. That walk contains a cycle. Distances from a vertex around this cycle start at zero, increase by at most one per step and reach at least the girth minus one at its predecessor. At the first appearance of any $c\le M$, the reverse distance exceeds $c$ by the girth bound. Thus two actual records can send any index in $[M]$ by their published distance color.
+
+\head{Selecting a stage.}
+For a nonempty sample one full record identifies all stages and tracks. Use one consistent template and concept for each coordinate throughout the encoding. If every projected sample has a sink, decode all exactly. Otherwise choose the latest stage with a cyclic projection. Later projections have sinks. Use the cyclic projection to send one earlier concept index for each earlier projection. This leaves only the coordinates at the selected stage uncertain.
+
+\head{Repeated tracks.}
+Use that same cyclic projection repeatedly to send one table per pair of positions at the selected stage. For copies of the same track use the functional tables on observed letters of Section~\ref{symbols}. Within each represented track orient each pair from a determining coordinate to a determined one at the query. A vertex of largest outdegree reaches every vertex in at most two steps, since otherwise a vertex would beat it and all its out-neighbors. Thus one representative letter determines the entire track group.
+
+\head{Different tracks.}
+For each pair of representatives use the reconstructed table of pairs of marks. Keep the observed words that admit \emph{simultaneous} marks for these representatives satisfying all those tables. Every training tuple survives, since the template choices were made once per coordinate. By Theorem~\ref{count} the number of possibilities is at most $|\Proj_S D|$ for the represented tracks $S$ of the stage diagram. This is at most $V(n)$, and each possibility determines all other letters. The number of records and layouts is bounded for this product. Use empty lists for malformed data and clip extraneous lists to the bound.
+\secpage{Alphabets and finite restrictions}
+This proves Theorem~\ref{family}. The positions in each stage may have many different marks carrying the same visible letter. No learner has access to an extra record containing a mark. A table of possible pairs of marks is sent using an index in the ordinary distance colors, and evaluating it uses the public symbols at the query.
+
+\head{Linear covers.}
+As in~\cite[Sections 11--12]{corners}, one can make the local single-label cover numbers at most $1+(a_i-1)t+o(t)$ on $t$ inputs of type $i$. We recall the estimates to clarify that the use of marks has no effect on sparsity. Fix a stage tolerance $\eta>0$. Take $e=r(d+1)$ and choose an additional girth bound $T$ with $\eta(T+1/2-e)>1$ and $T>e$. Let a single template have $b$ positions. Replace every point of the host by $N$ clones. A lift of a marked template chooses one clone over each of its positions with all data inherited.
+
+Independently retain each lift with probability $N^{e+1/2-b}$. Every transversal of clone groups contains a failing grid for each proposed decoder by Section~\ref{lower}. A given decoder therefore fails on at least $N^b$ lifts by counting extensions to transversals. There are only $\exp(O(N^e))$ decoders with the stage budgets. A union bound shows that with high probability every such obstruction survives.
+
+For any fixed cutoff $T_0$, every set of $t\le T_0$ points meets at most $\eta t$ retained lifts in more than $T$ points each with high probability. Indeed a given set has $O(N^{b-T-1})$ candidate lifts for such intersections. Sum the bound $O(N^{-(T+1/2-e)(\lfloor\eta t\rfloor+1)})$ over $O(N^t)$ sets. Smaller intersections admit the default or a sink rule on nondefault marks. All predictions into the default letter are correct. For larger sets, $t$ random maps on an alphabet of size $a_i\ge2$ cover all partial patterns of size at most $b$ with positive probability for large enough $T_0$, since the failure probability is at most $(b+1)(a_i t)^b\exp(-t/a_i^b)$. Now take $\eta\to0$ and share the default rule across disjoint tracks.
+
+\head{Total classes.}
+Giving each partial concept an exclusive new label at undefined points preserves every product width~\cite[Lemma C.1]{wang}. A private label in a sample identifies that target by one record. Compress the remaining subproduct by monotonicity. Restricting to ordinary labels gives the converse.
+\secpage{A finite decision procedure}\label{extension}
+Suppose we are given widths $c_m$ only at a finite set $P$ of multiplicity vectors containing all the unit vectors and zero, with $c_0=1$, $c_{e_i}=a_i$. For any finite vector $n$ let $U_P(n)$ be the largest size of a downset on the corresponding marginal alphabets satisfying
+\[
+           |\Proj_S W|\le c_m\quad\text{whenever }m\in P
+                                         \text{ and } n(S)\le m .
+\]
+This includes the bound on $W$ itself if $n\le m$. It can be computed by finite enumeration.
+
+\begin{corollary}\label{test}
+The data are feasible exactly when $U_P(m)=c_m$ for every $m\in P$. When feasible, $U_P$ is the greatest possible simultaneous extension.
+\end{corollary}
+\begin{proof}
+Any extension obeys these upper bounds by Theorem~\ref{main}. Conversely take a maximizing downset for each vector and use all of them in Theorem~\ref{family}. Every projection of one of them satisfies the same restrictions on its own positions. If there are too few positions, pad with coordinates fixed at one. This preserves the restrictions since the definition uses $n(S)\le m$. Thus no projection in the construction exceeds $U_P$ at any vector, and each required maximum is attained.
+\end{proof}
+
+\begin{corollary}\label{interval}
+With feasible data the possible widths at one more specified vector $n$ form an integer interval. Its minimum is the maximum over $m\in P$ of the following finite minimum. Among the admissible downsets $W$ at $m$ of size $c_m$, minimize
+\[
+                      \max_{S:\ n(S)\le n}|\Proj_S W|.
+\]
+Its maximum is $U_P(n)$.
+\end{corollary}
+\begin{proof}
+The individual minima are necessary by Theorem~\ref{main}. Choose one minimizing witness for each $m$. Applying Theorem~\ref{family} only to these witnesses gives the stated minimum. To increase the value to any intermediate integer, add a downset of that size contained in a maximizer at $n$. Delete maximal words one at a time to obtain it. Its projections still respect the prescribed data, and no projection can exceed its size.
+\end{proof}
+\secpage{Consequences for products and powers}
+\begin{corollary}\label{arbitrary}
+For any nonempty finite list of marginal widths $a_1,\ldots,a_r$, every integer from $\max_i a_i$ through $\prod_i a_i$ occurs as the product width. For one class of width $a$, every integer $w$ from $a$ through $a^r$ occurs as the width of its $r$th power. In either statement the width can be required to stay at the chosen value after adding any number of further copies of the participating classes.
+\end{corollary}
+\begin{proof}
+Choose a downset of the prescribed size in the full rectangle, and add singleton diagrams for the margins. Assign separate types in the first case and one type in the second. Apply Theorem~\ref{family}. Monotonicity and the marginal schemes give the necessary endpoints.
+\end{proof}
+
+\head{Given all pair widths.}
+If the widths of all pairs are also prescribed, including squares, then the lower endpoint at any multiplicity is the maximum among the prescribed singleton and pair widths present. The upper endpoint is the largest size of a set of words respecting all unary and pair projection bounds. This follows from Section~\ref{extension} by using just singleton and pair diagrams for the minimum. The endpoints were proved in~\cite{powers}. The additional conclusion here is that no intermediate value is missing.
+
+\head{A sharp bound after the first saving.}
+Suppose $q=B(H)\ge2$ and $B(H^{\otimes l})<q^l$ for some $l\ge2$. Wang's bound~\cite[Theorem C.9]{wang} is
+\[
+                B(H^{\otimes r})\le
+                        \sum_{j=0}^{l-1}\binom rj(q-1)^{r-j}
+                              \qquad(r\ge l).
+\]
+Indeed a shifted family may have at most $l-1$ letters equal to $q$ per word. Theorem~\ref{family} shows that all these inequalities can be equalities for one class, for any $l,q$. Use all diagrams defined by this letter-count rule, of all finite lengths. Every projection is exactly the diagram of the corresponding length. The earlier powers have full width $q^r$. In particular the first strict saving can occur as late as desired.
+
+With $q=2$ and $l=3$ this gives the quadratic example on the first page. Using only its three-track diagram instead gives the sequence $2,4,7,7,\ldots$.
+\secpage{Binary powers through the third position}
+For $B(H)=2$, identify a binary word with the set of its twos. A downset becomes a simplicial complex including the empty face. Projection onto positions $S$ gives exactly the faces contained in $S$. Theorem~\ref{main} says that the width at $r$ must be witnessed by a complex on at most $r$ vertices with that many faces whose induced subcomplexes satisfy the bounds at all smaller sizes. Conversely the maximum face counts on sets of at most $r$ vertices from \emph{any} collection of finite complexes give an attainable sequence.
+
+Suppose $b_1=2$ and $b_2=4$. The possibilities at $b_3$ and the largest simultaneous extension for $r\ge3$ are
+\[
+\begin{array}{cll}
+\toprule
+ b_3&\text{permitted complexes}&\text{maximum }b_r\\
+\midrule
+ 4&\text{isolated vertices or a single edge alone}&1+r\\
+ 5&\text{matchings with isolated vertices}&1+r+\lfloor r/2\rfloor\\
+ 6&\text{triangle-free graphs}&1+r+\lfloor r^2/4\rfloor\\
+ 7&\text{all graphs, with no faces of size three}&1+r+\binom r2\\
+ 8&\text{all complexes}&2^r\\
+\bottomrule
+\end{array}
+\]
+To see this, a face of size three already forces eight faces on its vertices. On a triple of active vertices of a graph there are four faces before the edges are counted. The limits on edges in every triple give the displayed restrictions. The graph with only a single edge has four faces. A graph with one vertex or none is allowed throughout. For triangle-free graphs the upper bound follows by summing $d(x)+d(y)\le r$ on edges and using Cauchy--Schwarz. The complete balanced bipartite graph attains it.
+
+\head{Exact sequences when $b_3\le5$.}
+A matching on $t$ vertices including isolated vertices, with $e$ edges, contributes
+\[
+                         1+\min(r,t)+\min(\lfloor r/2\rfloor,e).
+\]
+Choose as many whole edges as possible and then fill unused positions. The possible profiles in these cases are precisely the maxima of these expressions over collections of such matchings giving the prescribed initial widths. The $b_2\le3$ case reduces to isolated vertices and gives $1+\min(r,M)$ as in~\cite[Theorem 1]{powers}.
+\secpage{What remains a finite extremal question}
+The classification replaces the search over all decoders by questions about sets of words. Those finite extremal questions can still be difficult. As one illustration, require a binary class to have full width $2^j$ for $j\le3$ and width $14$ at $j=4$. The largest possible width at $r\ge4$ is
+\[
+                  1+r+\binom r2+\operatorname{ex}(r,K_4^{(3)}).
+\]
+Here the final term is the largest number of triples with no four vertices spanning all four triples.
+
+Indeed any four-element face would force width sixteen. If there are four triples on four vertices their subsets give fifteen faces. Hence at most the indicated number of triples can occur. Conversely use all faces of sizes zero, one and two, and any family of triples with this forbidden configuration. Every four-position projection then has at most fourteen faces. These data are feasible since on four vertices one can use exactly three triples. Section~\ref{extension} gives the assertion.
+
+\head{Infinite widths.}
+If a marginal has infinite width, any product using it has infinite width by projection. Such a marginal can be supplied independently by a disjoint union of examples of arbitrarily large finite widths. The classification applies unchanged on positions with finite marginal widths.
+
+\head{Verification.}
+The Lean proofs \texttt{ds.compression\_profile} and \texttt{ds.hidden\_count} check necessity for every finite product and the counting theorem, respectively. The realization, including the coloring results of~\cite{corners}, has a written proof. See \texttt{lean/README.md}. Separately, \texttt{search/all\_widths.py} tests all relations on up to four marks, all large matchings on seven marks, all $20\,736$ first-track assignments on page 3 and all $7\,580$ nonempty binary downsets of length five.
+
+\begingroup\footnotesize\raggedright
+\begin{thebibliography}{9}
+\bibitem{digraph} Y.~Anbalagan, H.~Huang, S.~Lovett, S.~Norin, A.~Vetta and H.~Wu.
+\href{https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2015.78}{Large Supports are Required for Well-Supported Nash Equilibria}.
+APPROX/RANDOM, 2015. Theorem 11.
+\bibitem{ramsey} D.~M.~Evans, J.~Hubi\v{c}ka and J.~Ne\v{s}et\v{r}il.
+\href{https://arxiv.org/abs/1705.02379}{Ramsey properties and extending partial automorphisms for classes of finite structures}. Theorem 1.1.
+\bibitem{list} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24b.html}{List Sample Compression and Uniform Convergence}. COLT, 2024. Appendix C.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. Preprint, December 2026.
+\bibitem{corners} \emph{Width three for independent factors and the full compression spectrum}. Companion draft, \texttt{width\_three.pdf}.
+\bibitem{powers} \emph{Powers of a compression class and the information in pair widths}. Companion draft, \texttt{compression\_powers.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}

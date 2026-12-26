@@ -1,0 +1,37 @@
+\pg{interval}{Ordinary DS dimension}{The full interval}
+Prescribe positive finite dimensions $d_j=\DS(F_j)$ for $r\ge1$ factors. Subtract one anchor from each and write
+\[
+ k_j=d_j-1,\qquad S=\sum_j k_j,\qquad K_*=\max_j k_j.
+\]
+\band{\textbf{Product theorem.} The possible ordinary DS dimensions of the product are exactly the integers $m$ with
+\[
+                   \max\{K_*+1,S\}\ \le m\le\ r+2S-K_* .
+\]
+Each occurs on finite domains with finite alphabets. The same interval holds for partial classes when witnesses use fully defined traces.}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Marginal dimensions & $S$ & $K_*$ & Sum of dimensions & Product values\\\midrule
+$1,1$   &0&0& 2 & $1,2$\\
+$2,2$   &2&1& 4 & $2,\ldots,5$\\
+$3,3$   &4&2& 6 & $4,\ldots,8$\\
+$2,3,4$ &6&3& 9 & $6,\ldots,12$\\
+$2,2,2$ &3&1& 6 & $3,\ldots,8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{Two different quantifiers}
+At fixed $r$, the maximum for $r$ identical factors of dimension $d$ is
+\[
+                               (2d-1)r-(d-1).
+\]
+One finite class can simultaneously realize this maximum for every power up to any prescribed cutoff. There is also one \emph{countable} class $U_d$ per $d$ for which all finite products of the $U_d$ attain their upper endpoints, including mixed dimensions. Finite classes behave differently in the limit (\tpage{finite}).
+
+\hd{Boundary conventions}
+For total classes, dimension zero means a single function. Such a factor can be omitted. An infinite marginal dimension forces infinite product dimension. The positive-dimensional statement for partial classes uses only inputs where the selected concepts are all defined.
+
+\seealso{\paper{many_ds_products}{Finite products, Theorem 1 and p.\ 11}\enspace /\enspace\go{checks}{Lean verification}}
+

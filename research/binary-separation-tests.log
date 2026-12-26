@@ -1,0 +1,6 @@
+Tables: input rows 166 allowed replacements 882 distinguished pairs and slot triples 357936
+Patterns on 16 positions of an 8-fold product, F and G [1, 65536]
+Sample polynomials and insertion derivatives {'samples': 1386, 'B close': 633, 'exact ties': 605, 'active gains': 203, 'laws': 13}
+Gaussian bridge cell pairs 6075 sign triples 8
+Merged binomial intercept triples 3375
+All finite tests passed. No assertion about a universal cutoff in m or d.

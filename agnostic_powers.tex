@@ -1,0 +1,497 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Agnostic learning curves under powers},
+pdfsubject={Exact equality, finite alphabets and maximal separation}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Agnostic learning curves under powers}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Agnostic learning curves under powers\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\htop}{\mathcal H}
+\newcommand{\EN}{E}
+\newcommand{\Nd}{\operatorname{Ndim}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ag}{\mathcal A}
+\newcommand{\bg}{\mathcal B}
+How much can the product agnostic risk vary when we know the entire single-task curve? This is one reading of Open Question 3 at COLT 2024~\cite{colt}. Wang~\cite[Theorems 3.1 and 3.2]{wang} gave an example with identical curves and different product rates, and a rate theorem in terms of two dimensions. We use that theorem to identify the two possible rates. We then classify exactly when identical curves can support both.
+
+\head{Convention.}
+Work on nonempty countable discrete spaces $X,Y$, including finite spaces. A nonempty class $C\subseteq Y^X$ consists of total functions. The learner is deterministic and may be improper. For an ordered i.i.d.\ labeled sample of size $n$, put
+\[
+ E_C(n)=\inf_A\sup_P\left(\sup_{f\in C}P\{f(X)=Y\}
+             -\E_{S\sim P^n}P\{A(S)(X)=Y\}\right).
+\]
+The inner probability uses a fresh test point. For $r$ copies the learner must predict a whole tuple correctly. The concepts in $C^r$ act in separate coordinates and $P$ may be any joint law on $X^r\times Y^r$.
+
+\begin{theorem}\label{rate}
+Let $n,r\ge1$. With universal comparison constants,
+\[
+  \boxed{\quad E_{C^r}(n)\asymp
+    \begin{cases}
+     E_C(n)&\text{if distinct concepts differ everywhere},\\
+     E_C(\ceil{n/r})&\text{if two distinct concepts agree somewhere}.
+    \end{cases}\quad}
+\]
+For finite $Y$ the first case is equivalent to $E_C(1)<1/4$. For arbitrary countable $Y$, $E_{C^2}(1)\le1/4$ identifies the first case, and in the second $E_{C^2}(1)\ge1/3$.
+\end{theorem}
+
+The distinction is visible even in a two-point example. A class of constants and a class that fixes the first input but varies freely on the second can have the same agnostic risks at all $n\ge2$ already with three labels. Allowing infinitely many labels, three concepts on each side suffice for equality at every $n\ge1$.
+
+\secpage{Exactly which curves are ambiguous?}
+Say an input is \emph{constant} if all concepts give it the same label. Write
+\[
+      a_m=\frac{m-1}{4m},\qquad a_\infty=\frac14 .
+\]
+An \emph{identifying} input is one where different concepts always give different labels. Let $L_m(n)$ be the minimax excess risk of choosing the most likely of $m$ symbols from $n$ draws, with loss of one for predicting a wrong fresh symbol. Here $m=\infty$ means countably many. We give a formula below.
+
+\begin{theorem}\label{class}
+Suppose $A$ is a nonsingleton whose distinct concepts differ everywhere, and $B$ has two distinct concepts agreeing somewhere. The following are equivalent.
+\begin{enumerate}
+\item $E_A(n)=E_B(n)$ for every $n\ge1$.
+\item The two values at $n=1,2$ agree respectively.
+\item For some $m\in\{3,4,\ldots,\infty\}$ the classes each have exactly $m$ concepts. The label alphabet of $A$ is infinite. Every input of $B$ is constant or identifying, with at least one of each kind.
+\end{enumerate}
+In these cases the common curve equals $1/4$ at $n=1$ and $L_m(n)$ at $n\ge2$. The label alphabet of $B$ can be finite if $m$ is finite.
+\end{theorem}
+
+\begin{corollary}\label{ratio}
+For $n,r\ge1$, the supremum of
+\[
+                 \frac{E_{B^r}(n)}{E_{A^r}(n)}
+\]
+over nonsingletons with identical complete curves is of order $\sqrt{\min\{n,r\}}$ with universal constants. The order is already attained by a fixed pair with three concepts each on two inputs. If both alphabets are finite the ratio is bounded by a universal constant.
+\end{corollary}
+
+The comparison here is across \emph{two} product risks subject to exact equality of the marginal curves. Wang's Corollary 3.3 takes the ratio of one product risk to its own marginal risk, maximized over classes, obtaining order $\min\{r,\sqrt n\}$. This asks a different extremal question.
+
+The classification concerns the two structural cases of Theorem~\ref{rate}. It does not assert equality of exact product values for arbitrary pairs in the same case.
+
+\secpage{The two rates}\label{wrate}
+We use Wang's expected agnostic risk theorem~\cite[Theorem 3.2]{wang}. If $d=\DS(C)$ and $v=\Nd(C)$ are the ordinary Daniely--Shalev-Shwartz and Natarajan dimensions of a nonsingleton then
+\begin{equation}\label{wangrate}
+         E_C(n)\asymp \min\{1,d/n+\sqrt{v/n}\}.
+\end{equation}
+The discrete assumptions ensure the measurability conditions in that work. A singleton has zero excess, so assume $C$ is a nonsingleton. Then $d,v\ge1$.
+
+\head{Dimensions.}
+A DS witness on $d$ inputs is a nonempty finite collection of realized rows, each of which can change its entry in any one coordinate while keeping all the other entries fixed. A Natarajan witness is a binary box of rows, with its own pair of labels at each input. A dimension is the supremum of witness sizes in inputs.
+
+If distinct concepts disagree everywhere, a single labeled observation consistent with the class identifies its concept. The product has the same property. Both dimensions are one, and~\eqref{wangrate} gives the first rate, of order $1/\sqrt n$.
+
+Otherwise take a pair agreeing at one input and differing at another. Put the varying input on just one axis of the product and the common input on every other axis, using one such point per axis. This gives a binary box on $r$ points. Also, from either kind of witness of size $k\ge2$, fix one input to an occurring label. The remaining rows still witness $k-1$ inputs. Repeating on separate axes with that fixed input elsewhere gives a witness of size $r(k-1)$. Thus
+\[
+  \tfrac12 rd\le\DS(C^r)\le2rd,\qquad
+  \tfrac12 rv\le\Nd(C^r)\le rv.
+\]
+For the DS upper bound use~\cite[Theorem 6.2]{wang}, iterating the upper estimate with the single factor as the smaller marginal. For Natarajan, assign each position to a coordinate distinguishing its two tuple labels. The positions assigned to each coordinate give a marginal binary box with distinct inputs. Arbitrarily large witnesses handle an infinite dimension.
+
+\head{Rescaling.}
+Insertion in~\eqref{wangrate} gives order $\min\{1,rd/n+\sqrt{rv/n}\}$. For $n\ge r$ the ceiling changes $n/r$ by at most a factor two. For $n<r$ both sides have constant order. This proves the rate formula.
+
+\secpage{Detecting the rate and comparing two products}
+\head{One observation.}
+For a nonsingleton with $q=|Y|$, Theorem 1 of~\cite{boundary} gives the exact value $a_q$ when any input identifies the target. At each input name the valid labels by the corresponding concepts. With finite $q$ assign all unused labels to the remaining slots. Copying the observed slot has regret at most $a_q$, attained in the worst case by a law at one input. With infinitely many labels the value is $1/4$. If two distinct concepts agree somewhere, the uniform law on an agreement and a disagreement input can force error $1/4$ for a deterministic learner.
+
+\head{Testing the square.}
+When every input identifies the target this remains true in the square. Otherwise the two selected concepts give the four possible binary targets on the two axis points of page~3. A third point, with both inputs fixed at the agreement, has a common tuple label. Suppose a learner has worst excess less than $1/3$. It copies every valid observation at its own input. For each of the four targets on the axis points it must predict correctly on at least one of the two cross predictions by the uniform law on the pair. Across four targets there are at most four such successes because each of the four observations can correctly predict at most one label on the other axis. Hence there is exactly one success per target.
+
+Choose the target missed at both axes after seeing the common point. Put uniform mass on all three points with their correct labels. There are at least three mistakes among the nine ordered pairs, a contradiction. This proves the last assertion of Theorem~\ref{rate}. The value $1/3$ can be attained, as shown below.
+
+\head{Proof of Corollary~\ref{ratio}.}
+In the same case of Theorem~\ref{rate} equal curves give comparable product risks. In different cases the common marginal curve is of order $1/\sqrt n$, so its values at $n$ and $\ceil{n/r}$ have ratio of order $\sqrt{\min\{r,n\}}$. For both alphabets finite the cases cannot differ.
+
+For sharpness let $Y$ be countably infinite, containing $0,1,2$. On $X=\{0,1\}$ take
+\[
+  A=\{x\mapsto j:0\le j\le2\},\qquad
+  B=\{b_j: b_j(0)=0,\ b_j(1)=j,\ 0\le j\le2\}.
+\]
+Theorem~\ref{class}, proved in the remaining sections, gives exact equality at all sample sizes. Theorem~\ref{rate} then proves sharpness with this one pair.
+
+\secpage{The single-symbol experiment}\label{mode}
+For a probability vector $p$ on $m\ge2$ symbols draw $n$ symbols independently and let $J$ be a symbol of highest count, resolving ties by the first occurrence among tied symbols. Write $p_*=\max_i p_i$. Then
+\begin{equation}\label{lexact}
+    L_m(n)=\sup_p\{p_*-\E p_J\}
+\end{equation}
+both for deterministic learners and for learners allowed private random bits.
+
+\head{Minimax argument.}
+For finite $m$ put a uniform prior on all permutations of a given mass vector. The best prediction maximizes posterior mean mass. When two counts satisfy $N_i\ge N_j$, pair permutations differing by a swap of masses $a,b$ at $i,j$. The difference of their combined posterior contributions has the sign of
+\[
+                     (a-b)(a^{N_i}b^{N_j}-b^{N_i}a^{N_j})\ge0
+\]
+with $0^0=1$, after omitting common nonnegative factors. Thus any empirical mode is Bayes. The specified tie rule commutes with renaming. Its risk at the given vector equals its prior average, a lower bound on worst risk for every rule. This argument also compares the mode pointwise in expected success with any rule commuting with renaming. The reasoning follows Wang~\cite[Appendix B.1]{wang}.
+
+For countably many symbols restrict to arbitrarily large finite sets for the lower bound. Finite-support approximation in total variation preserves both comparator success and expected success for fixed $n$, giving the upper bound. In particular $L_m(n)$ is nondecreasing in $m$ and nonincreasing in $n$.
+
+\head{Useful numerical bounds.}
+The mode at sample sizes one and two is the first draw. Therefore
+\[
+ L_m(1)=L_m(2)=a_m,\qquad
+           \frac1{8\sqrt n}\le L_m(n)\le\frac2{\sqrt n}.
+\]
+The upper bound follows from $p_*-p_J\le 2\|\hat p-p\|_2$ and $\E\|\hat p-p\|_2^2\le1/n$. For the lower bound take the two binary laws with masses $(1\pm g)/2$ in either order for $g=1/(2\sqrt n)$. The affinity of their sample laws is $(1-g^2)^{n/2}$. Cauchy--Schwarz on the sum and difference of square roots of the sample probabilities bounds total variation by $\sqrt{1-(1-g^2)^n}\le1/2$. Under the equal prior the probability of choosing the wrong sign is at least $1/4$. The loss in success is $g$ on a mistake.
+
+\secpage{Constant and identifying inputs}\label{tracks}
+Write $A_m$ for any class of $m\ge2$ concepts in which every input identifies the target. Write $B_m$ when every input is constant or identifying and both types occur. These classes are allowed unused labels, possibly infinitely many. Put
+\[
+                     c_n=\frac{n^n}{(n+1)^{n+1}}.
+\]
+\begin{theorem}\label{ab}
+For $m\ge2$ including $m=\infty$ and $q$ the alphabet size for $A_m$,
+\begin{align*}
+ E_{A_m}(1)&=a_q,& E_{A_m}(n)&=L_m(n)\quad(n\ge2),\\
+ E_{B_m}(n)&=\max\{L_m(n),c_n\}&&\hspace{-18mm}(n\ge1).
+\end{align*}
+For $m\ge3$ the second term is no larger than the first for $n\ge2$. For $m=2$, $c_n$ is larger exactly for $n=1,2,3$. Under private randomization the two classes both have exact value $L_m(n)$ at every $n$.
+\end{theorem}
+
+\head{The reduced data.}
+A valid observation at an identifying input names a unique concept $i$ and has total mass $w_i$ after aggregation over inputs. All other observations are called blanks. Put $s=\sum_i w_i$, $t=1-s$ and $w_*=\max_i w_i$. A learner following concept $\hat\imath$ has excess
+\[
+                           w_*-\E w_{\hat\imath}.
+\]
+The contributions at constant inputs cancel and the learner misses invalid labels at identifying inputs, as does each comparator.
+
+\head{Lower bounds.}
+Put all mass at one identifying input with valid labels for the bound $L_m(n)$. An invalid prediction there cannot help. In $B_m$, put mass $1/(n+1)$ on an identifying input, the rest on a constant one. Choose a concept missed at the former after $n$ copies of the common observation. This costs a deterministic learner at least $c_n$. The exact first value for $A_m$ follows from Theorem 1 of~\cite{boundary}.
+
+\head{Randomized upper bound for finite $m$.}
+Replace every blank independently by a uniform symbol and use the mode of the filled sample. The new probabilities $p_i=w_i+t/m$ have identical gaps to the $w_i$. Thus the excess is at most $L_m(n)$. We treat $m=\infty$ by truncation below.
+
+\secpage{What happens when the sample is blank?}
+Consider the deterministic learner that discards blanks, uses the first-occurrence mode of the remaining names and follows a fixed concept if none was observed. Let $R$ be its excess. For an upper bound let the default have the smallest mass. A single training observation gives $R\le w_*-\sum w_i^2\le1/4$. This settles the first value for $B_m$.
+
+\head{Two useful comparisons, finite $m$.}
+Suppose $n\ge2$ and $0<s<1$, since $s=0$ gives no regret and $s=1$ is the experiment on page~5. Set
+\[
+       z=w_*-s/m,\qquad y=s/m-\min_i w_i,\qquad
+       V=\sum_i(w_i-s/m)^2 .
+\]
+Then $V\ge z^2+y^2$ and $V\ge m z^2/(m-1)$ by Cauchy--Schwarz. Conditional on $M$ nonblank samples, their names are independent with distribution $w_i/s$. Their positions are uniform and independent of the names. For $M\ge1$ the mode maximizes expected success among rules commuting with renaming, by the prior argument on page~5. Comparing with copying the first valid draw, whose expected mass is $s/m+V/s$, gives
+\begin{equation}\label{first}
+           R\le z+t^n y-(1-t^n)V/s .
+\end{equation}
+
+Compare also with filling the blanks uniformly. It suffices to account for the difference when $M=0,1$, since for $M\ge2$ the deterministic mode is at least as good conditionally. For $M=0$ the difference in regret is $y$. For $M=1$, given the valid name $i$, the filled rule returns $i$ with probability
+\[
+     b=\E\max_j N_j/n,\qquad
+      (N_1,\ldots,N_m)\sim\operatorname{Multinomial}(n,1/m,\ldots,1/m).
+\]
+Indeed, choose a uniform position in a uniform i.i.d.\ word. The probability its symbol is the chosen mode is the expected maximal frequency. This probability is the same conditional on each possible symbol by symmetry. All other outputs then have equal probability.
+
+Consequently the improvement in conditional expected mass from using the valid name is $cV/s$, where $c=m(1-b)/(m-1)$. Since $\Pr(M=1)=ns t^{n-1}$ we obtain
+\begin{equation}\label{second}
+         R\le L_m(n)+t^n y-nc t^{n-1}V.
+\end{equation}
+
+\secpage{Bounding the cost of the default}
+The constant from the preceding page satisfies
+\[
+             \max\{1/2,1-1/\sqrt n\}\le c\le1.
+\]
+In fact $b$ is nonincreasing in $n$. Deleting a uniform observation leaves the empirical vector unchanged in conditional mean and the maximum is convex. At $n=2$ one has $b=(1+1/m)/2$. For the other estimate the maximum of a zero-sum vector is at most $\sqrt{(m-1)/m}$ times its Euclidean norm. Applied to the empirical frequencies minus $1/m$, with expected squared norm $(m-1)/(mn)$, this gives $b\le1/m+(m-1)/(m\sqrt n)$. The upper bound on $c$ follows from $b\ge1/m$.
+
+\head{Suppose $R>L_m(n)$.}
+Write
+\[
+  u=\frac{nz}{t},\qquad v=\frac{ny}{t},\qquad
+  S=t^n,\quad T=1+t+\cdots+t^{n-1},\quad D=\frac{tT}{n}.
+\]
+By~\eqref{second}, $V<ty/(nc)$, so $u^2+v^2\le v/c\le2v$ and $u\le1/(2c)$. Equation~\eqref{first} now gives
+\begin{equation}\label{short}
+        nR\le t\{u+S v-D(u^2+v^2)\}\le\frac{t}{2c}.
+\end{equation}
+For the second inequality use $D\ge S$ and $v-v^2\le1/4$. If $u\le1/2$, then $u+S(1/4-u^2)\le1/2$. Otherwise this expression is at most $u$.
+
+\head{Two further upper bounds.}
+Using $V\ge m z^2/(m-1)$ in~\eqref{first}, optimizing the quadratic in $z$ and using $y\le s/m$ gives
+\begin{equation}\label{coarse}
+       R\le\frac{1-1/m}{4T}+\frac{sS}m\le\frac1{4T}.
+\end{equation}
+Here $sST=S(1-S)\le1/4$. In~\eqref{short} add $\lambda(2v-u^2-v^2)\ge0$ inside the braces and maximize without constraints, obtaining
+\begin{equation}\label{quad}
+                nR\le\frac{t(1+(S+2\lambda)^2)}{4(D+\lambda)}
+                  \qquad(\lambda>0).
+\end{equation}
+
+\secpage{A uniform bound beyond eight samples}\label{large}
+Continue assuming $R>L_m(n)$ and take $n\ge9$. Set $x=n(1-t)/t$, so $t=n/(n+x)$ and $S=(1+x/n)^{-n}\le1/(1+x)$. Since $D=(1-S)/x\ge1/(1+x)$, inequalities~\eqref{short} and~\eqref{coarse} give
+\[
+        nR\le\frac{n}{n+x}\min\left\{\frac1{2c},\frac{1+x}4\right\}
+             \le\frac n{2c(n-1)+4}\le\frac58.
+\]
+The two functions meet at $x=2/c-1$, with the first decreasing and the second increasing after multiplication by $n/(n+x)$. For the last step use $c\ge1-1/\sqrt n$. The resulting inequality is $v^3-5v^2+5v+5\ge0$ at $v=\sqrt n$. The polynomial is positive and increasing for $v\ge3$.
+
+\head{Lower bounds for the mode.}
+For $n\ge25$ the lower bound on page~5 gives $nL_m(n)\ge5/8$. For $9\le n\le24$ and $m\ge3$, use weights $(2,1,1)$ divided by four. For positive integer weights $w=(w_1,w_2,w_3)$, denote by $J_k(w)$ the excess at these normalized masses. With $H(j)=\{i:j_i=\max_l j_l\}$ one has
+\begin{equation}\label{pay}
+ J_k(w)=\sum_{j_1+j_2+j_3=k}
+   \frac{k!\prod_i w_i^{j_i}}{(\sum_i w_i)^{k+1}\prod_i j_i!}
+   \left(\max_i w_i-\frac{\sum_{i\in H(j)}w_i}{|H(j)|}\right).
+\end{equation}
+All $j_i$ are nonnegative integers. Given counts, first occurrence among tied leaders is uniform. If $a\le n\le k$, then $nL_m(n)\ge aJ_k(w)$ by monotonicity of the minimax risk. These six substitutions suffice.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$a$ &9&10&12&14&17&21\\
+$k$ &9&11&13&16&20&24\\
+$\lfloor1000aJ_k(2,1,1)\rfloor$ &653&646&683&671&656&651\\\bottomrule
+\end{tabular}
+\end{center}
+In every case $nR\le5/8\le nL_m(n)$, contrary to the assumption.
+
+\secpage{Two to eight samples with at least three symbols}
+For $n=2$ the first inequality of~\eqref{coarse} gives $R\le a_m$ provided
+\[
+       \frac1{1+t}+\frac4{m-1}(1-t)t^2\le1.
+\]
+This holds for $m\ge3$ since $2t(1-t^2)\le1$ on $[0,1]$.
+
+For $3\le n\le8$ let $p=nJ_n(w)$, with $w=(3,1,1)$ at $n=3,4$ and $w=(2,1,1)$ thereafter. Suppose $R>L_m(n)$, so $nR>p$. Fix $h$ from the table below and put $T(h)=\sum_{j=0}^{n-1}h^j$. When $t\ge h$, equation~\eqref{coarse} gives $nR\le n/(4T(h))<p$.
+
+When $0<t<h$, use~\eqref{quad} at $\lambda=1/5$. To show $nR\le p$ it suffices to check
+\[
+                4p(D+1/5)-t(1+(t^n+2/5)^2)\ge0 .
+\]
+Keep just the first three powers from $D=tT/n$ and bound $t^{n+1}(4/5+t^n)$ by $t^2 h^{n-1}(4/5+h^n)$. This lower bounds the left side by
+\[
+  Q(t)=4p/5+(L-29/25)t+k t^2+L t^3,
+   \qquad L=4p/n,\quad k=L-h^{n-1}(4/5+h^n).
+\]
+Since $k>0$, $Q$ is convex for $t\ge0$. Its tangent at $h$ is positive at both endpoints $0,h$. Here are all the rational checks. The four right columns give the floors of $1000$ times the indicated quantities, with $\delta=p-n/(4T(h))$.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $p$ & $h$ & $\delta$ & $k$ & $Q(h)-hQ'(h)$ & $Q(h)$\\\midrule
+3&$228/625$&$13/20$&2&32&11&1\\
+4&$1328/3125$&$2/3$&9&129&30&33\\
+5&$245/512$&$7/10$&27&150&46&43\\
+6&$543/1024$&$7/10$&20&199&84&78\\
+7&$2359/4096$&$7/10$&3&225&124&102\\
+8&$639/1024$&$3/4$&68&191&128&102\\\bottomrule
+\end{tabular}
+\end{center}
+This proves $R\le L_m(n)$ for every finite $m\ge3$ and every $n\ge2$. The lower bound for $B_m$ now also gives $c_n\le L_m(n)$ in this range.
+
+\secpage{Two symbols and a fixed default}\label{two}
+Let $m=2$. With $g$ the nonnegative gap of the two active masses, encode a draw as $+1,0,-1$ with probabilities $(s+g)/2,1-s,(s-g)/2$. The positive sign favors the larger mass. Write $Z_k$ for the sum of $k$ draws. Conditional on a nonempty tie, first occurrence picks the losing sign with probability $1/2$. For the worse fixed default the regret is $g$ times
+\[
+    U(s)=\Pr(Z_n<0)+\tfrac12\Pr(Z_n=0)+\tfrac12(1-s)^n.
+\]
+
+\head{Only the endpoints can maximize the cost.}
+At fixed $g$ differentiate over $g<s<1$, one draw at a time. For the function $\ind_{\{z<0\}}+\tfrac12\ind_{\{z=0\}}$, the centered second difference divided by two vanishes except at $\pm1$, where it equals $\pm1/4$. Thus
+\[
+ U'(s)=\tfrac n4(\Pr(Z_{n-1}=1)-\Pr(Z_{n-1}=-1))
+                           -\tfrac n2(1-s)^{n-1}.
+\]
+After division by $(1-s)^{n-1}$ the probability difference is
+\[
+ g\sum_{2j+1\le n-1}
+ \frac{(n-1)!}{j!(j+1)!(n-2-2j)!}
+ \frac{((s^2-g^2)/4)^j}{(1-s)^{2j+1}} .
+\]
+It is nondecreasing. Hence a change of derivative sign can only be from negative to positive. At $s=g$ the regret is $g(1-g)^n\le c_n$ and at $s=1$ it is at most $L_2(n)$. This proves the asserted upper bound for $B_2$.
+
+\head{Comparing the endpoints.}
+For $n=1,2$ compare $1/8$ with $c_1,c_2$. At $n=3$ the mode regret is
+\[
+          F_3(g)=g(1-g)^2(2+g)/4 .
+\]
+It is at most $1/9$ by maximizing $g(1-g)^2$. More precisely its derivative has the sign of $1-3g+2g^3$ and the interior maximum is at $(\sqrt3-1)/2$, giving $L_2(3)<27/256=c_3$. For $n=4,\ldots,8$, taking $g=1/3$ gives respectively
+$7/81,17/243,17/243,379/6561,379/6561$, all exceeding $c_n$. For $n\ge9$, $c_n<1/(en)\le1/(8\sqrt n)$ by $(1+1/n)^{n+1}>e$.
+
+\secpage{Two concepts that differ everywhere}
+The remaining issue for $A_2$ is that the learner might see only labels unused by the two concepts. In that case the observations contain randomness, and an unused label can itself be a helpful prediction. We need only treat $n=2,3$ by the endpoint comparison on page~11.
+
+At each input complete the two valid names with a common ordered set of names for unused labels. This is possible since the number of such labels is the same at every input. Write $u_j$ for the probabilities of the unused names, so $\sum_j u_j=t$.
+
+\head{A deterministic rule.}
+With at least one valid observation, use the mode among valid names as before. If the observations are all invalid, compare the first two names. When they differ, their relative order selects one of the two concepts with equal conditional probability. When they agree, predict that unused name at every input.
+
+Compare this rule with a fair coin on the event of no valid observations. The change in regret is at most
+\[
+ t^{n-2}\sum_j u_j^2(s/2-u_j)\le t^{n-1}s^2/16,
+\]
+because $u(s/2-u)\le s^2/16$ for every $u\ge0$. This accounts for the success on unused names, including when the training and test inputs differ.
+
+\head{Two observations.}
+With the fair coin default, the expected signed prediction is $(1+t)g$, by conditioning on the number of active observations. The regret is at most
+\[
+ \tfrac g2(1-(1+t)g)\le\frac1{8(1+t)} .
+\]
+Adding $ts^2/16$ keeps the result below or equal to $1/8$ since $(1+t)s^2\le2$.
+
+\head{Three observations.}
+The same calculation with a fair default yields $F_3(g)-3t^2g^2/4$. For example the expected signed prediction is $(3(1+t^2)g-g^3)/2$ by conditioning on the number of valid draws. The correction is at most $t^2s^2/16$. If $g\ge s/\sqrt{12}$ the net change from $F_3(g)$ is nonpositive.
+
+Otherwise, for $g\le1/4$ use $F_3(1/4)+1/256<7/81$. For $g>1/4$ we have $t<0.14$ and $g<0.29$. Use $F_3(0.29)+0.14^2/16<7/81$. Both comparisons use monotonicity of $F_3$ up to $0.29$ and $7/81=F_3(1/3)\le L_2(3)$. This proves the matching upper bounds.
+
+\secpage{Countably many concepts and the classification}
+\head{Truncation without a distribution-dependent rule.}
+A countably infinite set of names has a fixed enumeration. Use the same rule for all laws, discarding blanks, taking a mode if possible and otherwise using the first name in the enumeration. For the proof only, erase all valid names beyond the first $k$ and treat them as blanks. If their total mass is $\eta$, the probability that a training sample changes is at most $n\eta$ and the optimum valid mass changes by at most $\eta$. Therefore the original excess is at most
+\[
+                    \max\{L_k(n),c_n\}+(n+1)\eta .
+\]
+Letting $k$ increase, $L_k(n)$ tends to $L_\infty(n)$ by page~5 and $c_n\le L_\infty(n)$ also at $n=1$. The upper bound applies to deterministic and randomized learners. The common finite-support lower bound completes Theorem~\ref{ab}.
+
+\head{Proof of Theorem~\ref{class}.}
+Only the implication from equality at $n=1,2$ to the structural description needs proof, since Theorem~\ref{ab} immediately gives equality at all $n$ under that description.
+
+Suppose $A$ has only identifying inputs and $B$ has two distinct concepts agreeing somewhere. The common first value must be $1/4$, and $A$ has infinite label alphabet. Let $m=|A|$. The class $A$ is at most countable because of identification at a single input. Its second value is $a_m$.
+
+Use the one-observation classification~\cite[Theorem 2]{boundary} on $B$. Its nonconstant inputs either all identify the concept or form one of two exceptional games. In the first exceptional game the class consists of three strings $00,10,01$ after repetitions, renamings and removal of constant inputs. In the other it is a full binary square with possible repetitions and renamings. Their second values lie respectively in
+\[
+                       (a_3,a_4),\qquad (a_4,a_5)
+\]
+by~\cite[Theorem 3]{boundary}. Neither can equal $a_m$.
+
+Thus $B$ has constant and identifying inputs, with $k$ concepts say. If $k=2$, $E_B(2)=4/27$ lies strictly between $a_2$ and $a_3$. Otherwise $E_B(2)=a_k$ and strict monotonicity, including the limit at infinity, forces $k=m\ge3$. This completes the proof.
+
+\secpage{How to recognize the two alternatives}
+For deterministic learning a complete curve $e=(e_n)_{n\ge1}$ of a nonsingleton specifies at most two product rates. The following table is for curves that actually occur in the countable model.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Available data & Order of $E_{C^r}(n)$\\\midrule
+$e_1<1/4$ & $e_n$\\
+$e_1>1/4$ & $e_{\ceil{n/r}}$\\
+$e_1=1/4$, finite alphabet known & $e_{\ceil{n/r}}$\\
+$e_1=1/4$, $e_2=1/8$ & $e_n$\\
+$e_1=1/4$, $e_2=a_m$ for $m\ge3$ & both possible if infinite labels allowed\\
+$e_1=1/4$, remaining $e_2$ & $e_{\ceil{n/r}}$\\\bottomrule
+\end{tabular}
+\end{center}
+The two rows that can overlap when $e_2=a_m$ are read with the stated alphabet information. In the ambiguous case measuring the first value of the square settles the choice. Conversely the first two values alone identify \emph{whether} ambiguity is possible without prior alphabet information. Indeed the classification on page~13 applies to any class at the boundary, and the two forms in Theorem~\ref{ab} realize both possibilities for every $m\ge3$.
+
+\head{How accurate must finite-alphabet data be?}
+With alphabet size at most $q<\infty$ the gap between the cases at one sample is at least $1/(4q)$. For $q\ge3$ take the two classes on page~4 using all $q$ labels instead of three. They attain this gap and have identical values at every $n\ge2$ by Theorem~\ref{ab}. Thus even exact knowledge of the entire tail can lose the factor $\sqrt{\min\{r,n\}}$ and the first value can be arbitrarily close. Under a uniform additive error model the sharp separation threshold for the two sets of curves in supremum norm is $1/(4q)$.
+
+\head{Private randomization.}
+For randomized rules even the binary classes $A_2$ and $B_2$ have identical full single-task curves $L_2$ by Theorem~\ref{ab}. Their products separate by the same order $\sqrt{\min\{r,n\}}$. The upper bounds are deterministic and the dimension lower bounds in~\cite[Appendix B.2]{wang} allow randomized learners. The small deterministic games in~\cite{boundary} use the ordered, nonrandomized convention of~\cite{colt}.
+
+\secpage{Reducing all ambiguous powers to two experiments}
+Take the pair in Theorem~\ref{class}. Once $m$ is known, there are just two canonical experiments for the product risks, at every $r$. This reduction also holds for $m=2$, although the two marginal curves then differ.
+
+\head{Every input identifies the target.}
+Every product input identifies the tuple of concepts, so Theorem~\ref{ab} gives
+\[
+  E_{A_m^r}(1)=a_{q^r},\qquad E_{A_m^r}(n)=L_{m^r}(n)\quad(n\ge2)
+\]
+where $q$ is the original alphabet size. For an ambiguous curve $q=\infty$.
+
+\head{The class has constant inputs.}
+Let $I$ be the set of $m$ names. There is a finite set of possible input types, indexed by $S\subseteq [r]=\{1,\ldots,r\}$. A target is a word $v\in I^r$. On input $S$ one must predict its restriction $v|_S$. An example is a partial assignment $(S,y)$ with $y\in I^S$, including the unique empty assignment. The law of these examples is arbitrary. A learner may predict separately for every $S$.
+
+This experiment has minimax excess risk exactly $E_{B_m^r}(n)$. To see the lower bound choose a representative constant input and a representative identifying input. Use them on each axis according to membership in $S$, with labels valid and fixed on the other axes. An invalid prediction can only be improved on this family of laws by replacing it with a valid one.
+
+For the upper bound translate a product observation to its set of identifying coordinates and corresponding names. If any label is invalid, including an incorrect label at a constant input, translate the whole observation to the empty assignment. Predict valid labels throughout by using the reduced learner and translating back at the test input. The invalid observations have zero success for learner and comparator in the original problem and unit success for both after translation. The change cancels in the excess for each comparator. Every other contribution is preserved.
+
+\head{Exact versus order information.}
+For finite $m$ this reduces the ambiguity at arbitrary $n,r$ to the ordinary symbol experiment and a finite game with $(1+m)^r$ possible labeled observations. The latter is not evaluated here for general $n,r$. The next two pages give sharp one-sample results.
+
+\secpage{The exact first value of the square}
+For the partial-assignment experiment just defined,
+\begin{equation}\label{sq}
+ E_{B_m^2}(1)=
+             \begin{cases}
+                1/3 &m=2,\\
+                1/2 &m\ge3.
+             \end{cases}
+\end{equation}
+This shows that the universal detection threshold in Theorem~\ref{rate} is sharp.
+
+\head{Binary case.}
+The lower bound was proved on page~4. For the upper bound, given a full assignment use that word. Given a singleton assignment, extend it by a four-cycle on the two pairs of bit values, as in~\cite{boundary}. Predict from this word at every test input. On the empty observation use any word.
+
+Fix a comparator $v$ and denote by $a,b,z$ the masses agreeing with it on inputs $\{1\},\{2\},\{1,2\}$ respectively. The empty input always cancels. Write $p=a+b+z$. Between the two singleton assignments of $v$ exactly one arrow is correct. Thus the learner's success on nonempty test inputs is at least
+\[
+        a^2+b^2+ab+z^2+z(a+b)+z\min\{a,b\}.
+\]
+Full training gives success on all three correct assignments. Singleton training also gives success on the correct full assignment when the arrow is correct. For $b\le a$ the displayed expression equals
+\[
+                 \tfrac34 p^2+(b+z-p/2)^2.
+\]
+Exchange $a,b$ for the other case. Hence excess is at most $p-3p^2/4\le1/3$.
+
+\head{At least three names.}
+For the lower bound choose three names on each axis. Of nine pairs at most six are covered by a correct prediction in either direction between singleton assignments. Take an uncovered pair with uniform mass on its two singleton assignments. Its comparator has success one, and the learner misses both cross predictions. This gives $1/2$.
+
+For the upper bound simply extend an observed assignment to any word. Training on the correct full word scores on every correct test. Training on a correct singleton scores at least on its repetition. Thus nonempty success is at least $a^2+b^2+z^2+z(a+b)\ge p^2/2$. This gives excess at most $p-p^2/2\le1/2$.
+
+\secpage{A sharp bound for one sample in every power}
+Put $W_r=\binom{r}{\lfloor r/2\rfloor}$. For every $r\ge2$,
+\begin{equation}\label{width}
+                  E_{B_m^r}(1)\le1-\frac1{W_r},
+\end{equation}
+with equality whenever $m>W_r(W_r-1)$, including $m=\infty$.
+
+\head{A weighted chain inequality.}
+Assign nonnegative weights $p_S$ to nonempty subsets of $[r]$ with total $p$. Then
+\[
+                 \sum_{\varnothing\ne T\subseteq S}p_Tp_S
+                                     \ \ge\ p^2/W_r .
+\]
+To prove this, partition the Boolean lattice into saturated chains symmetric about the middle rank. Start with the one-element lattice for $r=0$. On adjoining an element, from each chain $A_0\subset\cdots\subset A_k$ form the original chain extended by $A_k$ with the new element, and a second chain of the sets $A_0,\dots,A_{k-1}$ with the new element added, omitting it if empty. Both are symmetric. Each final chain meets a prescribed middle level exactly once, so there are $W_r$ chains.
+
+Permute the coordinates uniformly at random in this partition. For $\varnothing\ne T\subsetneq S$, the probability of being in the same chain is at most $1/\binom{|S|}{|T|}\le1/2$. Indeed the chain of $S$ includes at most one element of size $|T|$ and all such subsets of $S$ have equal probability. Now sum the squares of the chain masses. This is at least $p^2/W_r$ for every permutation, and its expectation is at most the displayed left side.
+
+\head{Application.}
+As on page~16, extend the observed partial assignment to an arbitrary word. For a fixed comparator let $p_S$ be the mass of its correct assignment on $S$. Training on this assignment succeeds on every correct restriction, so the excess is at most $p-p^2/W_r\le1-1/W_r$ since $W_r\ge2$.
+
+For the reverse inequality choose a word with independent uniform symbols from a finite set of $k>W_r(W_r-1)$ names. For two distinct middle-layer sets $S,T$ of the same size, observing the restriction to $S$ leaves at least one independent symbol in $T$. A fixed rule guesses the full restriction to $T$ correctly with probability at most $1/k$. By a union bound some word defeats every off-diagonal prediction. Uniform mass on its middle-layer restrictions now forces excess at least $1-1/W_r$.
+
+\secpage{What the proofs use}
+\head{Relation to the original question.}
+The comparison in Theorem~\ref{rate} uses the marginal curve at a possibly smaller sample size. Theorem~\ref{class} treats exact equality of the whole sequence. Even the whole sequence cannot universally replace the information about whether two concepts agree. The finite-alphabet result depends on the deterministic convention. For finite alphabets one sample detects the distinction exactly, with separation going to zero as the available alphabet grows.
+
+\head{Dependence on earlier results.}
+The rate estimates rely on Wang's expected agnostic risk theorem and dimension bounds. The single-task example for $m=\infty$ with all labels active is Wang's Theorem 3.1. Our classification uses the companion analysis of one and two observations and the finite-name mode calculation here. The exact small games, the deterministic finite-name thresholds and the partial-assignment bounds do not use the agnostic rate theorem.
+
+\head{Arithmetic checks.}
+The script \texttt{search/agnostic\_powers.py} evaluates the mode sums with rational arithmetic, checks the two tables on pages~9 and~10 and checks the binary comparisons. It also checks polynomial identities in the companion analysis and small instances of the weighted chain inequality. The table entries are given explicitly so the argument can be read independently of that script. They require only three-symbol multinomial sums and substitutions in cubics.
+
+\head{Further questions.}
+For fixed finite $m$ and many copies, what is the exact rate at which the first risk in~\eqref{width} tends to one? How close is the product risk of the partial-assignment experiment to that of predicting on singleton inputs when $n$ and $r$ grow together? Another question is how much information is retained if one only knows a relative approximation to a marginal agnostic curve.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, PMLR 247. Question 3.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint. Theorems 3.1, 3.2 and 6.2, Corollary 3.3, Appendices B and D.
+\bibitem{boundary} Companion paper. \emph{Agnostic risk with one or two examples}.
+December 2026. File \texttt{agnostic\_boundary.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

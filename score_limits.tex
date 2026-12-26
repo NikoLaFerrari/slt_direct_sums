@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={How far can one prediction table go?},
+pdfsubject={Sharp limits for two deletions in the graph dimension problem}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}How far can one prediction table go?}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 25 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries How far can one prediction table go?\par}
+\vspace{3mm}
+\newcommand{\VC}{\operatorname{VC}}
+\newcommand{\FA}{\mathcal A}
+\newcommand{\FB}{\mathcal B}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Pow}{\mathcal P}
+The graph dimension part of COLT 2024 Question 6~\cite{colt} leads to a covering problem. How large a Boolean cube can two families of limited VC dimension generate by pairwise unions? The maximum length $M(k,b)$ is of order $k+b$ by Wang~\cite{wang}. With one dimension fixed at one it equals $2b+1$~\cite{walk}. For fixed $k\ge2$ the behavior of the excess over $2b$ is more elusive.
+
+We study a construction underlying the exact walk for $k=1$ and the estimates in~\cite{periodic}. A fixed binary table $P(i,z)$ predicts the next bit at position $i$ from the number $z$ of matches so far. The score starts at zero and increases by one on each match. Let $L(k,b)$ be the largest length for which some table allows every target word to reach score at most $b$ by changing at most $k$ of its ones to zeros. All positions are retained.
+
+\begin{theorem}\label{top}
+For every integer $b\ge0$,
+\[
+                     \boxed{\quad L(2,b)=2b+2.\quad}
+\]
+For every integer $k\ge1$ and $b\ge0$,
+\[
+          2b+k\ \le\ L(k,b)\ \le\ 2b+k2^{k-1}+2k .
+\]
+The lower bound can be strict. For example $L(3,5)\ge15$.
+\end{theorem}
+
+\head{Why the restrictions matter.}
+A single table of length $n$ always gives exactly $\sum_{j=0}^b\binom nj$ words of score at most $b$. With $b=2,3$ there are families of this same maximum size and dimension $b$ on $2b+3$ positions covering with two deletions. Thus the obstruction at $2b+2$ depends on the way the table generates the family. The general question for $M(2,b)-2b$ remains open here.
+
+\head{Proof status.}
+The equality, its covering construction and both VC bounds are checked in Lean 3. The general bound is a written proof using a choice of target that balances predictions at several scores at once. Section~\ref{ex} gives directly verifiable finite examples.
+
+\secpage{Union covers and scores}\label{cover}
+
+For a class of functions $f:X\to Y$, graph dimension is the supremum of the VC dimensions of the families of error sets $\{i:f(x_i)\ne y_i\}$ on finite labeled lists. VC dimension is the largest size of a set on which all patterns occur, with value infinity when unbounded. For binary classes the two dimensions agree.
+
+A product predicts $(f(x),g(u))$ at $(x,u)$. The error set is the union of the two error sets. Thus $M(k,b)$ is the largest $n$ for which families on $[n]$ satisfy
+\[
+   \VC(\FA)\le k,\qquad \VC(\FB)\le b,\qquad
+   \{X\cup Y:X\in\FA,\ Y\in\FB\}=\Pow([n]).
+\]
+For sufficiency use binary indicators and diagonal queries with reference $(0,0)$. Independent points can increase each dimension to its stated budget.
+
+\head{The restricted problem.}
+Use $\FA=\{X:|X|\le k\}$ and identify a subset with its indicator word. A union representation of $T$ exists precisely when $Y\in\FB$ for some $Y\subseteq T$ with $|T\setminus Y|\le k$. Indeed $T\setminus Y$ is the smallest possible first component for this $Y$.
+
+In the table construction $\FB$ consists of all words with score at most $b$. For any $j$ positions $i_1<\cdots<i_j$, prescribe bit $P(i_h,h-1)$ at $i_h$. There are at least $h-1$ matches before that position by induction. At equality the prescribed bit forces one more. Every extension therefore scores at least $j$. For $j=b+1$ this gives a missing pattern, proving $\VC(\FB)\le b$ and $L(k,b)\le M(k,b)$.
+
+The map from a word to its sequence of match indicators is bijective. To invert it, read the indicators in order, evaluating $P$ at their running count and choosing the predicted bit or its complement accordingly. This gives
+\[
+                       |\FB|=\sum_{j=0}^b\binom nj .
+\]
+This is the maximum size allowed by the Sauer bound. The size identity by itself gives little information on directed deletions.
+
+With no deletions an all-match path forces $L(0,b)=b$. With one deletion the walk on the next page is optimal even among unrestricted pairs by~\cite{walk}.
+
+\secpage{A lower bound and a rule for forcing matches}\label{step}
+
+\head{The construction.}
+Reserve the first $k-1$ positions, predicting one there and changing any ones there to zeros. This leaves score zero. On the remaining $2b+1$ positions use the walk of~\cite{walk}. With $t$ walk bits read and $z$ matches, let the height be $2z-t$. Predict one at nonnegative height and zero at negative height. A match takes an up step, a mismatch a down step.
+
+A negative final height means at most $b$ matches. Otherwise the final height is positive by parity. Find the last visit to zero. The following bit is one, since the path then stays positive. Change it to zero. The two paths are now at opposite nonzero heights and receive opposite predictions. Each subsequent bit keeps their heights opposite, so the new final height is negative. This proves $L(k,b)\ge2b+k$.
+
+\head{What a target can force.}
+Fix a table on $n$ positions. For a target prefix of length $t$, write $S_j(t)$ for the minimum score after at most $j$ deletions in this prefix. At fixed time these minima decrease weakly as $j$ increases. They start at zero.
+
+For a fixed bit $x$ the map $z\mapsto z+\ind\{P(t+1,z)=x\}$ is nondecreasing. To update the minima under a new target bit $x$, keeping that bit can start at $S_j(t)$. A deletion is available when $x=1$ and $j>0$, and starts instead at $S_{j-1}(t)$. If this is strictly higher it cannot improve the answer. At equality there is a choice of both bits, so the increment can always be avoided. We have proved
+\[
+ S_j(t+1)=S_j(t)+\ind\{x=P(t+1,S_j(t))\}
+\]
+except that the increment is suppressed when $j>0$, $x=1$ and $S_{j-1}(t)=S_j(t)$. In particular no minimum ever goes down.
+
+\head{Forcing rule.}
+Suppose $S_j(t)\ge c$. Appending $x=P(t+1,c)$ forces $S_j(t+1)\ge c+1$ under any of the three conditions
+\[
+                   j=0,\qquad x=0,\qquad S_{j-1}(t)\ge c+1 .
+\]
+This follows immediately at equality. A score already above $c$ keeps its advantage. The rule thus works with lower bounds, even if they are attained by different deletion choices.
+\secpage{Two deletions require several target prefixes}\label{inv}
+
+For $k=2$ let $Z_t(h,l)$ mean there exists a target prefix of length $t$ for which
+\[
+                    (S_0,S_1,S_2)\ \ge\ (h,l,l)
+\]
+coordinatewise. Write $W_t(i,j)$ for the analogous assertion with lower bounds $(i,i,j)$. Each assertion can have its own prefix. All these prefixes use the same fixed prediction table.
+
+\begin{lemma}\label{invlemma}
+At every time $0\le t\le n$ there are integers $h\ge l\ge0$ with $h+l=t$ such that $Z_t(h,l)$ holds and, simultaneously,
+\[
+          W_t(i,j)\quad\text{for all }i+j+1=t,\quad 0\le j<i<h.
+\]
+\end{lemma}
+
+\begin{proof}
+At zero use $h=l=0$. Suppose the assertion holds at time $t<n$. Abbreviate $P(t+1,c)$ by $p_c$. We will choose the next pair to be either $(h+1,l)$ or $(h,l+1)$.
+
+For any required new $W_{t+1}(i,j)$ with $i<h$, we have $j=t-i\ge l+1$. The old $W_t(i,j-1)$ is available. Appending $p_{j-1}$ raises the last bound to $j$ by the forcing rule since $S_1\ge i>j$. This works for either choice of the next pair.
+
+Appending $p_h$ to a witness for $Z_t(h,l)$ always gives $Z_{t+1}(h+1,l)$. To choose this pair the only possible outstanding requirement is $W_{t+1}(h,l)$ when $h>l$. If $h=l$ we are done. If $h=l+1$, append $p_l$ to the old $Z$ witness. The middle bound rises to $h$, as required.
+
+Now $h\ge l+2$ and $W_t(h-1,l)$ is available. If $p_{h-1}=0$, append zero to that prefix. Both high bounds rise to $h$, finishing the first choice.
+
+If $p_{h-1}=1$, choose $(h,l+1)$ instead. No further $W$ is required. When $p_l=0$, append zero to the old $Z$ witness, raising both low bounds. When $p_l=1$, append one to the witness for $W_t(h-1,l)$. Its first bound rises to $h$ and its last to $l+1$, as its middle bound is already at least $h-1\ge l+1$. Both cases give $Z_{t+1}(h,l+1)$.
+\end{proof}
+
+\secpage{Finishing the exact bound}\label{end}
+
+Suppose there are at least $2b+3$ positions. Apply Lemma~\ref{invlemma} at time $t=2b+2$. We have $h\ge b+1$. There are just two cases.
+
+\begin{itemize}
+\item If $h=b+1$, then $l=b+1$ and the witness for $Z_t(h,l)$ already forces $S_2\ge b+1$.
+\item If $h>b+1$, use $W_t(b+1,b)$. This gives a prefix with $S_1\ge b+1$ and $S_2\ge b$. Appending $P(t+1,b)$ forces $S_2\ge b+1$.
+\end{itemize}
+
+Any continuation preserves this lower bound, contradicting coverage. With the construction on page~\pageref{step} we obtain $L(2,b)=2b+2$, including $b=0$.
+
+\head{An example of the simultaneous requirements.}
+At $t=8$, possible pairs and their required triples are as follows. A listed triple only gives lower bounds, so one prefix may satisfy several entries.
+
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+$(h,l)$ & $Z$ & Required $W$ triples\\\midrule
+$(4,4)$ & $(4,4,4)$ & none\\
+$(5,3)$ & $(5,3,3)$ & $(4,4,3)$\\
+$(6,2)$ & $(6,2,2)$ & $(4,4,3), (5,5,2)$\\
+$(7,1)$ & $(7,1,1)$ & $(4,4,3), (5,5,2), (6,6,1)$\\
+$(8,0)$ & $(8,0,0)$ & $(4,4,3), (5,5,2), (6,6,1), (7,7,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With $b=3$ each line gives a prefix that defeats the table in at most one more step. No particular line has to persist from one time to the next.
+
+\head{Where a common prediction is needed.}
+For $h\ge l+2$ the proof first inspects the prediction at $h-1$. When it is one, the prediction at $l$ decides whether to use the $Z$ prefix or a $W$ prefix. A rule depending arbitrarily on the previous target could give different predictions at $l$ on the two prefixes. The proof uses that both have the same entry $P(t+1,l)$ available.
+
+\secpage{Balancing any fixed number of scores}\label{balance}
+
+For $k\ge1$ a different argument gives a bound independent of the cap on scores. Construct one target in order. At position $i$ let
+\[
+ v_j=P(i,S_j(i-1)),\quad 0\le j\le k .
+\]
+Group these vectors into $2^k$ classes $q$ by identifying a vector with its bitwise complement. On an odd visit to a class take target bit $v_0$, and on an even visit take $1-v_0$.
+
+Let $\xi_{ij}$ indicate that the bit chosen agrees with $v_j$, including agreements that will be suppressed. Put
+\[
+ D_j(t)=\sum_{i=1}^t(1-2\xi_{ij}),\qquad
+ R_j(t)=\#\{\text{suppressed agreements for }j\text{ through time }t\}.
+\]
+Thus $R_0=0$ and $t-2S_j(t)=D_j(t)+2R_j(t)$. Each class contributes zero to $D(t)$ after an even number of visits and a fixed vector $e_q$ after an odd number. The $e_q$ are exactly the sign vectors with first entry $-1$. This gives
+\[
+  D_k(n)\le 2^{k-1},\qquad
+  D_{j-1}(t)-D_j(t)\le
+  \begin{cases}
+     0 & j=1,\\
+     2^{k-1} & 2\le j\le k .
+  \end{cases}
+\]
+Indeed the difference is positive for a contributing class only for the pair of signs $(+1,-1)$. For $j\ge2$ there are $2^{k-2}$ such classes.
+
+At the last suppression for budget $j$, let $t$ be the time just before it. Then $S_j(t)=S_{j-1}(t)$ and $R_j(n)=R_j(t)+1$. Consequently
+\[
+   2R_j(n)\le 2+2R_{j-1}(n)+
+                   \max_{0\le t\le n}\big(D_{j-1}(t)-D_j(t)\big).
+\]
+With no suppression this remains true by taking time zero in the maximum. Sum these inequalities for $1\le j\le k$ and use the estimate for $D_k$ to get
+\[
+                 n-2S_k(n)\le 2k+k2^{k-1}.
+\]
+If every target is covered, then $S_k(n)\le b$ for this target as well. This proves the claimed upper bound. Its exponential dependence on $k$ leaves a large gap when the number of deletions grows.
+
+\secpage{Two ways the exact formula can fail}\label{ex}
+
+\head{Keep the table and allow more deletions.}
+In each row of the next display give the prediction at position $i$ by the integer $q_i$ whose bit $z$ is $P(i,z)$. Bit zero is the least significant bit. The word is processed in the displayed order.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$k$ & $b$ & $n$ & $(q_1,\ldots,q_n)$\\\midrule
+3&1&6 & $1,1,1,3,2,2$\\
+3&2&8 & $1,1,3,2,6,3,2,4$\\
+3&3&11 & $1,1,1,3,3,13,6,5,12,8,8$\\
+3&5&15 & $1,1,3,10,22,11,44,13,53,25,48,48,16,16,32$\\
+4&2&10 & $1,1,1,3,3,6,6,4,4,4$\\\bottomrule
+\end{tabular}
+\end{center}
+Each table covers all $2^n$ targets. For example, on 15 positions the cap admits 4,944 words. Their unions with all sets of size at most three give 32,768 distinct sets. The length exceeds $2b+k$ by two.
+
+\head{Keep two deletions and allow other maximum families.}
+Let $\FA$ contain all sets of size at most two. The following two $\FB$ have the same sizes as table families. Use the integer mask $y$ for a word, with position one in bit zero. Bit $y$ of the indicated hexadecimal integer records membership in $\FB$. Concatenate adjacent lines for the second family, with the most significant digit first.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $b$ & $|\FB|$ & Distinct unions & Projections of sizes $b,b+1$\\\midrule
+7 & 2 & 29 & 128 & 56\\
+9 & 3 & 130 & 512 & 210\\\bottomrule
+\end{tabular}
+\end{center}
+{\small\begin{verbatim}
+7   10f3700310003551105030511
+9   2020000020a000a00000000470f444c000200e2020200ea00000080000000cc
+    020a003a020a003a00000020570f7f7f130351fb130351fb030200a2533351ff
+\end{verbatim}}
+
+Every $b$-set is shattered and every $(b+1)$-set misses precisely one pattern. The second families in~\cite{walk} already gave these lengths with fewer rows. These examples show that the full size allowed by Sauer's bound is compatible with beating the table limit. Neither example can come from a single table in any order.
+
+\secpage{Reproduction and scope}\label{checks}
+
+\head{Formal proof.}
+From the project directory, with the included Lean 3.51.1 toolchain, run
+\begin{verbatim}
+bash lean/check_two_deletions.sh research/workbench/certlean/bin
+\end{verbatim}
+The script rebuilds \texttt{GraphWalk.lean} and \texttt{TwoDeletions.lean} in a fresh directory. The separate checker replays \texttt{ds.two\_deletions} and its dependencies, 476 declarations in this run. The only axioms listed are propositional extensionality, the quotient axiom and classical choice.
+
+The theorem quantifies over tables and all finite lengths for each $b$. It gives the upper bound, both required VC bounds and the covering construction. Its prefix statements quantify over every union representation with a given first-component weight bound. This expresses the lower bounds on $S_j$ without a separate algorithm for computing the minima.
+
+\head{Independent finite checks.}
+Run
+\begin{verbatim}
+python3 -B search/score_limits.py
+\end{verbatim}
+The script checks every union and all projections of sizes $b$ and $b+1$ for Section~\ref{ex}. It compares the deletion recursion with direct enumeration of all allowed subwords for the displayed tables. Through length five it checks all 33,867 possible tables including shorter lengths, the invariant of Lemma~\ref{invlemma}, and the balancing rule for $k=1,2,3$. Logs are in \texttt{research/}.
+
+\head{Open question.}
+Can $M(2,b)-2b$ grow without bound? Even when the first family is all sets of size at most two, the table theorem leaves this question open for a general second family.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024. Question 6.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint, Theorem 4.1.
+\bibitem{walk} \emph{Graph dimension with one factor fixed}. Companion note, 24 December 2026. Sections 1--4 and the finite witnesses.
+\bibitem{periodic} \emph{Periodic scores in graph products}. Companion note, 25 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
+

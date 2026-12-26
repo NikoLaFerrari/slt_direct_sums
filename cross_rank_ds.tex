@@ -1,0 +1,452 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Product dimensions at different DS ranks},
+pdfsubject={Higher-rank DS product constructions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Product dimensions at different DS ranks}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 23 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Product dimensions at different DS ranks\par}
+\vspace{4mm}
+Let $\DS_k$ denote the Daniely--Shalev-Shwartz dimension in which each nonempty line of a witness needs at least $k+1$ entries. Thus $\DS_1$ is ordinary DS dimension. For a product of two classes prescribe
+\[
+        \DS_k(F)=a,\qquad \DS_\ell(G)=b,\qquad
+        m=\DS_q(F\otimes G),\qquad s=q+1 .
+\]
+We study positive integer ranks and nonnegative finite $a,b$. The alphabets are unrestricted. Examples throughout can be taken finite.
+
+\begin{theorem}\label{high}
+Let $k,\ell\ge2$ and $k\ell<s\le 2k\ell-\max(k,\ell)$. For every integer $0\le t\le\min(a,b)$ there are classes with
+\[
+                         \boxed{m=a+b+t.}
+\]
+When $a=b$, identical factors suffice for the largest displayed value if $k=\ell$. For $a=b=1$ the maximum is exactly three, even at $k=\ell=2$ and $q=5$.
+\end{theorem}
+
+\begin{theorem}\label{mixed}
+Let $k=1$, $\ell\ge2$, $a\ge1$ and $\ell<s\le2\ell-1$. Then every value
+\[
+                 m=a+b+t,\qquad 0\le t\le\min(a-1,b),
+\]
+is attainable. If $a\le b+1$, this reaches the universal upper bound $2a+b-1$. When $a\le b$ the same conclusion holds also at $s=2\ell$.
+\end{theorem}
+
+\head{Comparison.}
+Wang~\cite[Theorem 7.2 and Appendix D]{wang} showed that the maximum is unbounded for $s\le k\ell$ and finite above this threshold. For $k\ell<s\le2k\ell$ his lifting construction takes an ordinary witness to the new ranks. The ordinary maximum for $a,b\ge1$ is $a+b+\min(a,b)-1$~\cite{ordinary}. Theorem~\ref{high} exceeds this value by one. So does Theorem~\ref{mixed} when $a>b\ge1$ and $s<2\ell$. For $a=b=1$ the gain requires larger alphabets than the caps $k+1,\ell+1$ in Wang's Proposition D.5.
+
+We give the minimum and the remaining attainable values through $a+b$ on page~\pageref{low}. Page~\pageref{many} gives a construction for arbitrarily many factors. On page~\pageref{grouping} we prove a general upper bound by grouping positions. For all $q\ge k\ell$,
+\[
+                     m+1\le(a+1)(b+1).
+\]
+\secpage{Definitions and a chain of bipartite graphs}\label{chain}
+For nonempty classes of total functions on nonempty domains, $F\otimes G$ consists of $(x,y)\mapsto(f(x),g(y))$ for $f\in F$, $g\in G$. In a finite table of distinct rows, a line along a position fixes the values at all other positions. A nonempty finite set of rows whose nonempty lines have size at least $k+1$ is a rank-$k$ pseudocube. The dimension $\DS_k(F)$ is the supremum of the numbers of positions on which the trace of $F$ contains such a table.
+
+Projecting to fewer inputs preserves a pseudocube at the same rank. So does fixing one input to an occurring value and keeping the remaining positions. A repeated input cannot vary independently. At two inputs a rank-$k$ pseudocube is a bipartite subgraph of the pair projection with minimum degree $k+1$ on its used vertices.
+
+\head{The graph $D_k$ for $k\ge2$.}
+Use $2k$ groups of $k$ vertices, in the order
+\[
+                 X_0,\ Z_1,\ X_1,\ Z_2,\ \ldots,\ X_{k-1},\ Z_k.
+\]
+Write $X$ and $Z$ for the two sides. Call the vertices in $X_0$ the core. Give the vertices within each group matching indices from $1$ to $k$. Use precisely these edges.
+\begin{itemize}
+\item From each $X_i$ with $0\le i<k-1$ join every vertex to all differently indexed vertices in $Z_{i+1}$ and to its own index in $Z_k$.
+\item Join $Z_i$ completely to $X_i$ for $1\le i<k$, and join $X_{k-1}$ completely to $Z_k$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[x=1.72cm,y=.52cm,thick,font=\small]
+\foreach \x/\lab in {0/X_0,1/Z_1,2/X_1,3/Z_2,4/X_2,5/Z_3}{
+   \node[navy] at (\x,-1.85) {$\lab$};}
+\foreach \x in {0,2}\foreach \a in {-1,0,1}\foreach \b in {-1,0,1}{
+    \ifnum\a=\b\else\draw[teal] (\x,\a)--(\x+1,\b);\fi}
+\foreach \x in {1,3,4}\foreach \a in {-1,0,1}\foreach \b in {-1,0,1}{
+  \draw[navy!60] (\x,\a)--(\x+1,\b);}
+\foreach \x in {0,2}\foreach \a in {-1,0,1}{
+  \draw[copper,thin] (\x,\a) to[out=73,in=107,looseness=.62] (5,\a);}
+\foreach \x in {0,1,2,3,4,5}\foreach \a in {-1,0,1}
+   \fill[navy] (\x,\a) circle (2pt);
+\end{tikzpicture}\\[-1mm]
+{\small The graph $D_3$. The long edges in copper go to the last group.}
+\end{center}
+
+Every vertex has at most $k$ later neighbors. Thus deleting in this order rules out any subgraph of minimum degree $k+1$. The degrees in the full graph are
+\[
+          \deg X_0=k,\qquad \deg(X\setminus X_0)=2k,\qquad \deg Z=2k-1 .
+\]
+In particular a vertex of $Z_k$ has $k$ neighbors in the preceding group and one in each of $k-1$ earlier groups on the $X$ side.
+
+\secpage{A three-input class of marginal dimension one}\label{block}
+Use the graph $D_k$ on page~\pageref{chain} to define a class $B_k$ on two slots and a tag. Both slots take labels from $X$. The tag is a pair consisting of a type and a vertex of $Z$. There are two types of rows.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+First slot & Second slot & Tag & Condition\\\midrule
+$x$ & $b$ & $(L,z)$ & $xz\in D_k,\ b\in X_0$\\
+$b$ & $x$ & $(R,z)$ & $xz\in D_k,\ b\in X_0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two types together give $2k^3(2k-1)$ distinct rows.
+
+\begin{lemma}\label{blockdim}
+$\DS_k(B_k)=1$. On fixing the other two entries in a row, the slot named by the type has $2k-1$ choices, the other slot has $k$, and the tag has $2k$.
+\end{lemma}
+\begin{proof}
+On the two slots, delete every noncore vertex, which has at most $k$ neighbors. Only a $k$ by $k$ square remains. On the first slot and the tag, delete the type-$R$ tags, each having only $k$ neighbors. This leaves $D_k$, which peels. The second slot is symmetric. Each individual input uses more than $k$ values, proving the dimension claim.
+
+The slot counts follow from $\deg Z=2k-1$ and the size of the core. At a noncore slot label the type is forced and there are $2k$ adjacent tag vertices. When both slots are core labels there are $k$ choices of each type.
+\end{proof}
+
+\head{The product witness.}
+Align the inputs of $B_k$ and $B_\ell$. Keep every pair of rows of opposite types. The first and second slot lines have sizes $(2k-1)\ell$ and $k(2\ell-1)$, in some order. A tag line has at least $2k\ell$ choices. Indeed if either side has a noncore slot label, its type is forced and it supplies $2k$ or $2\ell$ choices while the other side has at least $\ell$ or $k$ choices, respectively. If both sides have only core labels, the two assignments of opposite types each supply $k\ell$ choices.
+
+Thus the least line size is
+\[
+                \min\{(2k-1)\ell,k(2\ell-1)\}=2k\ell-\max(k,\ell).
+\]
+At $k=\ell=2$ this gives 48 functions in each factor and 1,152 joint rows, with slot lines of size six and tag lines of size at least eight.
+
+\secpage{Combining blocks without overshooting}\label{combine}
+We can put several classes on disjoint parts of a single domain and choose functions independently on the parts. At any fixed rank the dimension of this class is the sum of the dimensions. Project a witness onto the parts for the upper bound. Combine marginal witnesses by taking all choices on the disjoint sets for the lower bound. An additional constant input contributes zero.
+
+\begin{proof}[Proof of Theorem~\ref{high}]
+Take $t$ independent copies of $B_k$ in the first factor and $t$ of $B_\ell$ in the second. Adjoin $a-t$ independent inputs with $s$ labels to the first and $b-t$ to the second, and a constant input to each. Since $s>k\ell$, the extra inputs contribute one each at the prescribed marginal ranks. The marginal dimensions are exactly $a,b$.
+
+The $t$ aligned blocks give $3t$ positions by page~\pageref{block}. Query each extra input against the opposite constant to get another $a+b-2t$. All these choices can be made independently. This gives $a+b+t$.
+
+It is important that a different way of pairing inputs cannot increase the dimension. Take any rank-$q$ product witness and assign two units per position. A factor participates at a position if its output changes between two rows of some line along that position. At least one factor participates. Give one unit to each if both participate and both units to the sole participant otherwise. Each input that receives a unit occurs at just one position on that side.
+
+Consider one $B_k$ block. If $h$ inputs receive units and $p$ of these are sole participants, the block receives $h+p$ units. We have $p\le1$. Indeed the sole-participant positions, projected to this block, form a rank-$q$ pseudocube since the opposite label is constant on each of their joint lines. The block has dimension one even at rank $k\le q$.
+
+If $h=3$, every position of this block holds the other two inputs fixed on each line. By Lemma~\ref{blockdim} this gives at most $2k$ labels, fewer than $s$ since $s>k\ell$ and $\ell\ge2$. Hence $p=0$. In all cases a block receives at most three units, and the same proof applies to $B_\ell$.
+
+Every extra input receives at most two units and a constant receives none. Consequently
+\[
+                         2m\le 6t+2(a+b-2t).
+\]
+This matches the construction. At equal ranks and dimensions we may use the same class on both sides.
+\end{proof}
+
+\secpage{Combining ordinary and higher ranks}\label{ordinary}
+Suppose $k=1$ and $\ell\ge2$. The upper bound
+\begin{equation}\label{wang}
+                      m\le 2a-1+b,\qquad a\ge1,\quad q\ge\ell
+\end{equation}
+is Wang's~\cite[Proposition D.3]{wang}. A row in the ordinary marginal trace has moves at at most $2a-1$ positions by the ordinary density lemma. Fix that row and remove these positions. Every line at a remaining position keeps the first row fixed, so at least $s$ second labels remain. These positions form a rank-$q$ witness in the second class.
+
+\head{The ordinary building block.}
+We recall the precise properties of the ordinary construction from~\cite[Sections 2--3]{ordinary}. For every $t\ge0$ there is a finite class $A_t$ of dimension $t+1$ on $t$ triples of inputs, a shared color input and a constant. Each triple has two slots and a tag. A graph with root $0$ corresponds to each triple. Choose a permitted tuple of edges with a color. For each triple independently, put one endpoint of its edge on one slot and $0$ on the other. The tag records the edge and the choice of slot. The color is visible at its own input. The following properties are used.
+\begin{enumerate}
+\item Holding all edges fixed, the color has at least two choices.
+\item Holding the color and other edges fixed, at every nonroot endpoint of an occurring edge there is a different edge with the same endpoint.
+\item When both slots are zero, either choice of slot is available with no change in the edge.
+\end{enumerate}
+In particular the chosen slot has two values when the tag is fixed. The graph existence and dimension assertions are also proved in the accompanying Lean development, in \texttt{Existence.lean}, \texttt{Marginal.lean} and \texttt{Square.lean}.
+
+\head{Where to place the extra labels.}
+For a desired $t\le\min(a-1,b)$ use $A_t$ in the first factor and $t$ independent copies of $B_\ell$ in the second. Adjoin $a-1-t$ independent binary inputs to the first factor. Give the second factor a separate independent $\ell$-valued input for each of these and for the color of $A_t$. Each contributes zero at rank $\ell$. Give the second factor another $b-t$ independent inputs with $s$ labels and a constant. This gives exactly the prescribed marginal dimensions.
+
+\secpage{The mixed witness and the lifting argument}\label{lift}
+
+\begin{proof}[Proof of Theorem~\ref{mixed} for $s\le2\ell-1$]
+For each triple align both slots and the tag across the two factors, with opposite slot choices. Pair the color and each binary input with its own $\ell$-valued input. Pair each remaining $s$-valued input with the first constant. We get
+\[
+                        3t+1+(a-1-t)+(b-t)=a+b+t
+\]
+positions. The colors and binary inputs have at least $2\ell$ joint options and the remaining extra inputs have $s$.
+
+At the slot chosen by the first side there are $2\ell$ options. At the other slot the second side alone supplies $2\ell-1$. Consider a tag line. If the ordinary endpoint is nonzero, we have two edges and at least $\ell$ second tags. If the second side has a noncore label it supplies $2\ell$ tags of the required type. Otherwise the ordinary endpoint is zero and both higher-rank slot labels are in the core. Both assignments of types are possible and each gives at least $\ell$ tags. This proves the lower bound.
+
+To see equality, discard from any product witness all positions querying one of the $a-1-t$ extra binary inputs just once on its side. Replace repeated queries to these inputs by the constant. No original line at a surviving position can change a repeated input, so it still gives $s$ distinct pairs. Now~\eqref{wang} applied with first dimension $t+1$ bounds the remaining size by $2t+1+b$. Adding the discarded positions gives $a+b+t$.
+\end{proof}
+
+\head{The remaining endpoint $s=2\ell$ when $a\le b$.}
+For completeness, Wang's lifting argument~\cite[Proposition D.3]{wang} works whenever $k\ell<s\le2k\ell$. Make enough copies of each input on each side. All copies use the old function value, but append an independent choice from $[k]$ or $[\ell]$ to each label. The rank-$k$ and rank-$\ell$ dimensions equal the old ordinary dimensions. The product at rank $q$ likewise has the old ordinary product dimension. Indeed a line with $s$ pairs still has two different pairs when the indices are forgotten. Conversely take distinct input copies for every position on each side of an ordinary witness and allow all appended indices. Each line then has at least $2k\ell$ choices.
+
+Applying this to the ordinary interval of~\cite{ordinary} attains $a+b+t$ up to $t=\min(a,b)-1$ for positive $a,b$. This finishes the endpoint case and gives a lower bound in other ranks as well.
+
+\secpage{The minimum and the interval through the sum}\label{low}
+Assume $s>k\ell$ and at least one of $k,\ell$ is greater than one. The minimum product dimension is
+\[
+  \begin{cases}
+      b,&k=1,\ q=\ell,\\
+      a,&\ell=1,\ q=k,\\
+      \min(a,b),&q>\max(k,\ell),\ s\le(k+1)(\ell+1),\\
+      0,&s>(k+1)(\ell+1).
+  \end{cases}
+\]
+Every integer from this minimum through $a+b$ is attainable. If either marginal dimension vanishes then $a+b$ is also the maximum. Indeed a dimension-zero factor at rank $k$ uses at most $k$ labels per input. The projection to the other factor then retains at least $\lceil s/k\rceil\ge\ell+1$ labels on each line. The argument for the other side is identical.
+
+\begin{proof}
+The first two lower bounds follow by keeping the other side fixed. For the third, align two marginal witnesses on $\min(a,b)$ positions. All pairs of their rows give at least $(k+1)(\ell+1)$ values on every line.
+
+For the constructions take independent inputs and one constant on each side. Of $a$ inputs on the first side give $u$ of them $s$ labels and the rest $k+1$. Of $b$ inputs on the second side give $v$ of them $s$ labels and the rest $\ell+1$. Count any input already having $s$ labels among the first groups. In particular take $v=b$ if $q=\ell$ and $u=a$ if $q=k$.
+
+The attainable dimension for these classes is exactly
+\[
+ u+v+
+ \begin{cases}
+    \min(a-u,b-v),&s\le(k+1)(\ell+1),\\
+    0,&s>(k+1)(\ell+1).
+ \end{cases}
+\]
+Use the inputs with $s$ labels against constants, and match the others if their product suffices. Conversely assign any position where an $s$-valued input changes to such an input. It occurs just once, so at most $u+v$ positions are assigned. Every remaining line needs a changing input on each side, since each remaining individual alphabet has fewer than $s$ labels. Both must occur just once and their alphabet product must reach $s$. This proves equality. Increasing $u$ and $v$ one at a time until all inputs have $s$ labels visits every intervening integer.
+\end{proof}
+
+\secpage{More than two factors}\label{many}
+For $r$ nonempty factors prescribe positive ranks $k_j$ and finite dimensions $a_j=\DS_{k_j}(F_j)$. Use
+\[
+ P=\prod_j k_j,\qquad
+ b_j=\begin{cases}
+       a_j,&k_j\ge2,\\
+       (a_j-1)_+,&k_j=1 ,
+      \end{cases}
+ \quad c=\#\{j:k_j=1,\ a_j>0\}.
+\]
+Suppose at least one $k_j$ is greater than one. Put $h=\min_{j:k_j>1} k_j$.
+
+\begin{theorem}\label{mtop}
+When $P<s\le(2-1/h)P$ finite examples give
+\[
+       \DS_{s-1}\Big(\bigotimes_j F_j\Big)
+                       \ \ge\ c+2\sum_j b_j-\max_j b_j .
+\]
+When all ranks coincide and the dimensions are equal, identical factors suffice. If there is exactly one higher rank, at index $j_*$, and $b_{j_*}=\max_j b_j$, this is the unrestricted maximum.
+\end{theorem}
+
+For example, at a common rank $k\ge2$ and dimension $a$ the construction gives at least $(2r-1)a$ positions. For $r=3$ and $k=2$ this gives five positions from three dimension-one factors even at product rank eleven.
+
+\head{The modified graph.}
+Prepend two new groups $B,C$ of $k$ vertices to the graph on page~\pageref{chain} and join $B$ completely to $C$ and $C$ completely to $X_0$. The new core is $B$. The same order of deletion, starting with $B,C$, still gives at most $k$ later neighbors per vertex. Now every vertex on the $X$ side outside the core has degree $2k$, including the old $X_0$. On the $Z$ side every vertex has degree at least $2k-1$. The vertices of $C$ are precisely the ones meeting the core and they meet all of it.
+
+\head{Inputs in a block.}
+For a block with $u$ participants take $u$ tag inputs and $u-1$ slots. For a participant of rank $k\ge2$, each unused tag has $k$ possible blank values and each unused slot has $k$ possible core labels. All these choices are independent. In addition to leaving the entire block unused, a row may use one tag alone or one tag with one slot.
+
+\secpage{One block at higher rank}\label{newblock}
+Here are the two nonempty possibilities for a participant of rank $k\ge2$.
+\begin{itemize}
+\item A tag alone has one of the $k$ labels in $C$. These are distinct from the $k$ blank labels.
+\item With tag $p$ and slot $q$, choose an edge $xz$ of the modified graph with $x$ outside the core. Put $(p,x)$ in the slot. On the tag write $z$ if $z\in C$, and $(z,q)$ otherwise.
+\end{itemize}
+Different label types are disjoint. The first case will be called a singleton.
+
+\begin{lemma}
+This block has dimension one at rank $k$.
+\end{lemma}
+\begin{proof}
+A tag already has $2k$ values, including the blank ones. Two tags cannot support a witness, since a used tag would force the other to have at most $k$ values. The same holds for two slots.
+
+In the projection to a tag $p$ and slot $q$, delete noncore slot labels naming a different tag. They meet only the $k$ blank labels. Next delete the blank labels at $p$ and all tags indexed by a different slot. These meet only the $k$ core labels. The remaining graph is contained in the modified graph on page~\pageref{many}. Indeed a tag labeled by $z\in C$ can be paired with any core label, including when a different slot was used. The order of deletion there excludes a witness.
+\end{proof}
+
+\head{Assembling the marginals.}
+Use blocks $i=1,\ldots,\max_j b_j$, with $j$ participating in block $i$ if $b_j\ge i$. Each higher-rank factor takes the independent product on disjoint inputs of its participating blocks. Each ordinary factor of positive dimension uses the class of~\cite[Sections 3--4]{many} with $b_j$ blocks, one common color and the indicated numbers of tags and slots. It has ordinary dimension $b_j+1$. Its unused values are single blanks. A singleton uses a graph edge meeting the root. A tag with a slot uses an edge with a nonroot endpoint recorded on the slot together with its tag name. As in that construction the tag records the slot index only when its edge misses the root.
+
+Add a private position for each ordinary color. Whenever a factor is absent at a position, supply a fresh independent $k_j$-valued input there. These additional inputs have dimension zero at rank $k_j$. Constant inputs can be added if needed for nonempty domains.
+
+\secpage{The joint lines}\label{newjoint}
+\begin{proof}[Proof of Theorem~\ref{mtop}]
+Align each block across the participants. In a block with $u$ participants keep the joint rows in which $u$ or $u-1$ tags are used, with distinct owners and distinct tag positions. The occupied slots must be distinct as well. This selection is nonempty since we can use all singletons. On the ordinary factors this uses the simultaneous choice of edges at roots from~\cite{many}.
+
+An ordinary private color gives at least $2P$ values, since the color can move at fixed edges. Consider a slot. If occupied, its owner can use all neighbors of the current tag. At higher rank $k$ this means at least $2k-1$ choices. A core value gives a singleton with unchanged tag. At ordinary rank there are two endpoints, with the root again giving a singleton. If the slot is empty, at most $u-2$ slots are occupied, so some participant has a singleton and can provide the same alternatives. All other factors can vary their unused labels at this slot. The resulting line has size at least $(2-1/h)P$.
+
+For a tag with an occupied slot, the owner has $2k$ choices at the fixed noncore endpoint at higher rank, or at least two by the ordinary edge property. An unused tag can instead receive a singleton from the unique blank participant. A singleton tag can be erased if all tags are in use. Otherwise it can be transferred to the blank participant. In each of these three cases the old and new patterns are disjoint and each has at least $P$ choices of labels at that position. In an ordinary blank block the hidden edge can be changed to one meeting the root without changing any other entry. Thus all tag lines have size at least $2P$.
+
+There are $c+\sum_i(2u_i-1)=c+2\sum_jb_j-\max_j b_j$ positions, where $u_i$ is the number of participants in block $i$. This proves the claimed lower bound.
+
+If only $j_*$ has higher rank, fix a sparse row in each ordinary marginal in turn as in~\eqref{wang}, discarding at most $2a_j-1$ positions per positive dimension and zero at dimension zero. The surviving lines retain at least $s$ values in the last factor. Their number is at most $a_{j_*}$. This gives the matching upper bound when $b_{j_*}$ is largest.
+\end{proof}
+
+\head{A large example.}
+The script \texttt{search/rank\_transfer.py} checks three copies at $k=3$ and $a=1$. The 46,834,832,448 selected rows have minimum tag line size 54 and minimum slot line size 45. It groups the rows by tag and slot occupations and sums products of the exact marginal completion counts.
+
+\secpage{An upper bound by grouping positions}\label{grouping}
+\begin{theorem}\label{thin}
+For positive ranks $k,\ell$ and $q\ge k\ell$ one has
+\[
+       \boxed{\quad\DS_q(F\otimes G)+1
+             \ \le\ (\DS_k(F)+1)(\DS_\ell(G)+1).\quad}
+\]
+In particular, when $a=b=1$ the maximum is exactly three throughout the range of Theorem~\ref{high}.
+\end{theorem}
+\begin{proof}
+Suppose a joint rank-$q$ witness has at least $(a+1)n$ positions. Choose $n$ disjoint groups of $a+1$ positions. Start with all rows and perform the following restriction for each group in turn.
+
+Take the first component of the current table on this group. It has a nonempty line of size at most $k$. Otherwise it witnesses $\DS_k(F)\ge a+1$, since repeated inputs cannot have independent moves. Mark the position of this line. Fix the first labels at the other $a$ positions of the group to those defining the line, keeping every current row that agrees. We retain at least one row. Among the remaining rows the marked first label takes at most $k$ values, a property preserved by every subsequent restriction.
+
+At the end, for every retained row, its entire original joint line at any marked position is retained. Indeed the restrictions only fixed entries at unmarked positions. At least $q+1$ pairs on the line and at most $k$ first labels give at least $\lceil(q+1)/k\rceil\ge\ell+1$ second labels. Taking just the second components on the marks now gives a rank-$\ell$ witness in $G$. Consequently $n\le b$. Setting $n=b+1$ rules out $(a+1)(b+1)$ positions.
+
+For the last assertion combine the bound with page~\pageref{block}.
+\end{proof}
+
+\head{Iteration.}
+If $q\ge\prod_j k_j$ then
+\[
+                 \DS_q\Big(\bigotimes_j F_j\Big)+1
+                       \le \prod_j(a_j+1).
+\]
+Indeed apply the theorem to any two groups at ranks equal to the respective products, then induct. Equality forces equality on each nonempty subproduct $I$ even at rank $\lfloor q/\prod_{j\notin I}k_j\rfloor$, by grouping $I$ against its complement and applying the same bound to both. In particular two positive-dimensional ordinary factors preclude equality, by the sharp two-factor bound in~\cite{ordinary}.
+
+\head{Verification.}
+The two-factor inequality is formalized in \texttt{lean/RankUpper.lean}. The script \texttt{lean/check\_rank.sh} compiles the proof from source and replays its export with the separate checker. The iteration is a written consequence.
+
+\secpage{A sharp obstruction for two slots}\label{obstruct}
+There is a limitation on changing the chain or allowing more complicated tag labels in Theorem~\ref{high}. The next argument makes no restriction on the alphabet size or on the information at the third position.
+
+\begin{theorem}\label{slots}
+Let $\DS_k(F),\DS_\ell(G)\le1$. In a three-position joint witness with positions $X,Y,Z$, write $d_F(x,Y)$ for the number of first labels at $Y$ occurring with first label $x$ at $X$. Use the analogous notation in the other marginal. If
+\[
+          |\{x:d_F(x,Y)>k\}|\le k,\qquad
+          |\{y:d_G(y,X)>\ell\}|\le\ell,
+\]
+then the smallest joint line has size at most $(2k-1)\ell$.
+\end{theorem}
+\begin{proof}
+Suppose every joint line has size $s$ or more with $s>(2k-1)\ell\ge k\ell$. Call $x$ ordinary if $d_F(x,Y)\le k$.
+
+Fix an occurring ordinary first label $x$ at $X$. In this slice the $Y,Z$ lines are intact. The second component has at least $\ell+1$ choices on every $Y$ line. If $x$ had at most $2k-1$ first neighbors at $Z$, there would also be at least $\ell+1$ second choices on every $Z$ line. This would give a rank-$\ell$ witness in $G$ on two positions. Thus $x$ has at least $2k$ first neighbors at $Z$.
+
+Each of those neighbors $z$ occurs with at least $2k$ first labels at $X$. Indeed take a joint row with $x,z$ and vary $Y$. Among at least $\ell+1$ second labels at $Y$ there is some $y$ with $d_G(y,X)\le\ell$. Along the $X$ line from this new row at least $2k$ first labels are needed, all with $z$.
+
+Assume that any ordinary $x$ occurs. In the first $X,Z$ projection retain the $Z$ vertices having at least one such neighbor, and their incident edges. Let there be $m$ retained $Z$ vertices, $n$ ordinary $X$ vertices and $c\le k$ other $X$ vertices of positive degree. The edge count $e$ satisfies
+\[
+                  e\ge 2km,\qquad e\ge 2kn+c .
+\]
+\clearpage
+The projection is $k$-degenerate and both sides have at least $k$ vertices. It follows that
+\[
+                         e\le k(m+n+c-k).
+\]
+To see this, delete vertices of degree at most $k$ until one side has exactly $k$ vertices. All edges left are bounded by $k$ times the size of the other side. This argument also applies if a side first reaches $k$ by losing isolated vertices.
+
+The three inequalities give $c\ge k$ from $2e\ge2k(m+n)$ and the upper bound. But at $c=k$ the term $+c$ yields a strict contradiction.
+
+Hence every occurring first label at $X$ is exceptional, so there are at most $k$ of them. Every $X$ line thus uses more than $\ell$ second labels. It follows that every second label at $Y$ is exceptional as well, so there are at most $\ell$ of those.
+
+In the second $X,Z$ projection each $Z$ vertex has more than $\ell$ neighbors. Some $X$ vertex therefore has at most $\ell$ neighbors, by $\ell$-degeneracy. Fix this second label at $X$. Both $Y,Z$ lines now use at most $\ell$ second labels, giving a two-position rank-$k$ witness in $F$, the final contradiction.
+\end{proof}
+
+\begin{corollary}\label{twoslots}
+Suppose in each marginal there are designated sets of at most the corresponding rank many labels on each of $X,Y$. Require every row to use a designated label on at least one of these two positions. Then
+\[
+                          s\le 2k\ell-\max(k,\ell).
+\]
+This is sharp for $k,\ell\ge2$.
+\end{corollary}
+\begin{proof}
+A nondesignated label forces the opposite slot into its designated set. Apply Theorem~\ref{slots} in both orders. The construction on page~\pageref{block} attains the result with the cores as designated sets.
+\end{proof}
+
+For $k=\ell=2$, reaching seven labels on every joint line therefore requires leaving this arrangement. More precisely, for each ordered pair of positions, at least one marginal has three labels with three or more neighbors in the indicated direction, using opposite directions in the two factors. The argument does not require the two classes to coincide.
+\secpage{How to test a proposed marginal}\label{weighted}
+Let $W$ be a joint witness of length $m$ and smallest line size $s$. Denote its first projection by $U$. For $u\in U$ let $d_i(u)$ be the number of first labels on its $i$-line in $U$.
+
+\begin{proposition}\label{screen}
+If $\DS_\ell(G)\le b$ with $b>0$, then
+\[
+                 \max_{u\in U}\sum_{i=1}^m \min(s,\ell d_i(u))
+                                        >(m-b)s .
+\]
+One may replace $U$ by any larger first trace.
+\end{proposition}
+\begin{proof}
+Weight each row in the second projection by the number of joint rows above it. In each of its lines select up to $\ell$ labels of largest weight. The sum of the missed weights over all lines is strictly less than $b|W|$. Indeed express the integer weights as a sum of indicator functions of nonempty nested level sets. On each line the missed weight is the sum over levels of the excess of the level's line size above $\ell$, truncated at zero. The strict fiber bound~\cite[Lemma D.1]{wang} applies to each level. If a level has $n$ rows its sum of excesses is at most $b(n-1)$. Repetition of an input cannot increase the dimension of a trace.
+
+Among all $m|W|$ row and position pairs there are therefore more than $(m-b)|W|$ hits. On a joint $i$-line above the marginal line through $u$, the selected second labels can hit at most $\ell d_i(u)$ distinct pairs. This number and $d_i(u)$ are constant bounds along the joint line, so the fraction hit is at most $\min(1,\ell d_i(u)/s)$. Averaging proves the claim. Adding first rows only increases the available line sizes.
+\end{proof}
+
+\head{A tempting weaker criterion.}
+Take $m=3$, $b=1$ and $s>(2k-1)\ell$. Each first label must belong to a row on a line of size at least $2k$ along one of the other positions. Otherwise fixing that label makes the two remaining positions a rank-$\ell$ witness in the second projection. The example on the next page shows that this criterion alone cannot rule out the first marginal. It also shows how Proposition~\ref{screen} can be strictly more informative on a proposed class.
+\secpage{A marginal in which every label has a long line}
+Use a graph with three groups $\{0,\ldots,4\}$, $\{5,\ldots,9\}$ and $\{10,\ldots,14\}$. Here is the full edge list, given as neighbors of larger index.
+\[
+ \begin{array}{c|l@{\qquad}c|l}
+ \toprule
+ 0&6,7,9,14& 5&10,11,14\\
+ 1&6,8,10,11&6&13\\
+ 2&6,8,9,14&7&11,12,13\\
+ 3&5,10,12,13&8&11,12\\
+ 4&9,10,12,14&9&13\\
+ \bottomrule
+ \end{array}
+\]
+The graph is four-regular. For each ordered incident pair $(u,v)$ form the row which writes $u$ on both positions outside the group of $u$ and $v$ at the remaining position. Number the positions $0,1,2$ in group order. There are $60$ rows and ten labels at each position.
+
+Each pair projection is two-degenerate. To verify this, use $L$ for the earlier position and $R$ for the later one. In the following orders each listed vertex has at most two remaining neighbors. At the end no edges remain.
+\begingroup\small
+\begin{align*}
+01:\quad & R10,L11,L13,R14,L5,R3,L10,R1,R11,L8,\\
+        & L12,R12,R4,L7,R13,L6,R0,L9,R2\\
+02:\quad & L5,R6,L7,R9,L13,R3,R7,L12,R8,L8,\\
+        & L11,R1,R5,L10,R4,L6,R0,L9,R2\\
+12:\quad & R0,R2,L3,L4,L14,R4,R5,L10,R1,L1,\\
+        & R3,L11,R8,L12,L2,R6,L0,R7,R9.
+\end{align*}
+\endgroup
+
+Thus the class has rank-two dimension one. Every label belongs to some four-entry line, by using it as $u$. In each row the three line sizes are $1,2,4$ in some order. The position of $v$ has four choices. With a fixed $u$ and $v$ at distinct positions, the remaining position can repeat $u$, and can repeat $v$ exactly when it is outside the group of $v$. This happens at one of the two remaining choices of which $u$ to vary.
+
+For $s=7$ and $\ell=2$ the score in Proposition~\ref{screen} is $2+4+7=13<14$. Therefore no partner of rank-two dimension one can give a seven-entry joint witness on these three first inputs. The script \texttt{search/rank\_barrier.py} checks the construction directly.
+\secpage{Checks and scope}\label{checks}
+The script \texttt{search/rank\_blocks.py} constructs the marginal rows and deletes lines of size at most $k$ from each pair projection. It also checks each line size in the full marginal and enumerates the joint rows of the specified types. Here $a=b=1$ for the first four examples. For the last three, $a=2,b=1$ and the ordinary system uses the six-edge graph on page 11 of~\cite{many}.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$k$ & $\ell$ & $q$ & $m$ & Joint rows & \multicolumn{2}{l}{Minimum line sizes}\\
+\midrule
+2&2&5&3&1,152&\multicolumn{2}{l}{$6,6,8$}\\
+2&3&8&3&6,480&\multicolumn{2}{l}{$9,9,12$}\\
+3&3&14&3&36,450&\multicolumn{2}{l}{$15,15,18$}\\
+3&4&19&3&120,960&\multicolumn{2}{l}{$20,20,24$}\\
+\midrule
+1&2&2&4&2,304&\multicolumn{2}{l}{$3,3,4,4$}\\
+1&3&4&4&19,440&\multicolumn{2}{l}{$5,5,6,6$}\\
+1&4&6&4&86,016&\multicolumn{2}{l}{$7,7,8,8$}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The constructions above are analytic. The checks test instances of the proofs. In the first four examples the upper bound for these particular classes comes from the charging argument on page~\pageref{combine}. The last three examples attain the unrestricted maximum by~\eqref{wang}.
+
+\head{Unresolved cases.}
+For two higher marginal ranks the size of the unrestricted maximum is still undetermined here in general. For $k=\ell=2$, $a=b=1$, Theorem~\ref{thin} settles the maximum at $q=4,5$. At $q=6$ Theorem~\ref{slots} excludes the two-slot arrangements of Corollary~\ref{twoslots}. The unrestricted choice between two and three remains. For one ordinary factor the upper bound can exceed the values reached here when $a>b+1$. At large $s$, Wang~\cite[Theorem 7.2]{wang} proves equality with the sum for $s\ge k\ell(a+b+1)$ and $s>k\ell$.
+\begingroup\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open problem: Direct Sums in Learning Theory}.
+\emph{Proceedings of COLT}, PMLR 247, 2024. See Question 6.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}.
+Preprint, December 2026. See Theorem 7.2 and Appendix D.
+\bibitem{ordinary} \emph{The maximum DS dimension of a product of two classes}. Companion draft, \texttt{sharp\_ds\_products.pdf}, 22 December 2026.
+\bibitem{many} \emph{Sharp bounds for the DS dimension of finite products}. Companion draft, \texttt{many\_ds\_products.pdf}, 22 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
+

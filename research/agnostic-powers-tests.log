@@ -1,0 +1,23 @@
+Three-symbol checks at 3 through 8 observations
+3 228/625 13/20 2 32 11 1
+4 1328/3125 2/3 9 129 30 33
+5 245/512 7/10 27 150 46 43
+6 543/1024 7/10 20 199 84 78
+7 2359/4096 7/10 3 225 124 102
+8 639/1024 3/4 68 191 128 102
+Intervals for the three-symbol lower bound
+9 9 2381/32768 653
+10 11 33889/524288 646
+12 13 239003/4194304 683
+14 16 1610437/33554432 671
+17 20 331807917/8589934592 656
+21 24 68257306641/2199023255552 651
+Binary endpoint comparisons
+4 7/81
+5 17/243
+6 17/243
+7 379/6561
+8 379/6561
+Checked the path rule, cubic identities and critical intervals on 2420 path laws
+Symmetric chains checked to r=12 and 10763 integer mass vectors tested
+All checks passed.

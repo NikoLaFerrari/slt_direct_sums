@@ -1,0 +1,19 @@
+\secpage{How to test a proposed marginal}\label{weighted}
+Let $W$ be a joint witness of length $m$ and smallest line size $s$. Denote its first projection by $U$. For $u\in U$ let $d_i(u)$ be the number of first labels on its $i$-line in $U$.
+
+\begin{proposition}\label{screen}
+If $\DS_\ell(G)\le b$ with $b>0$, then
+\[
+                 \max_{u\in U}\sum_{i=1}^m \min(s,\ell d_i(u))
+                                        >(m-b)s .
+\]
+One may replace $U$ by any larger first trace.
+\end{proposition}
+\begin{proof}
+Weight each row in the second projection by the number of joint rows above it. In each of its lines select up to $\ell$ labels of largest weight. The sum of the missed weights over all lines is strictly less than $b|W|$. Indeed express the integer weights as a sum of indicator functions of nonempty nested level sets. On each line the missed weight is the sum over levels of the excess of the level's line size above $\ell$, truncated at zero. The strict fiber bound~\cite[Lemma D.1]{wang} applies to each level. If a level has $n$ rows its sum of excesses is at most $b(n-1)$. Repetition of an input cannot increase the dimension of a trace.
+
+Among all $m|W|$ row and position pairs there are therefore more than $(m-b)|W|$ hits. On a joint $i$-line above the marginal line through $u$, the selected second labels can hit at most $\ell d_i(u)$ distinct pairs. This number and $d_i(u)$ are constant bounds along the joint line, so the fraction hit is at most $\min(1,\ell d_i(u)/s)$. Averaging proves the claim. Adding first rows only increases the available line sizes.
+\end{proof}
+
+\head{A tempting weaker criterion.}
+Take $m=3$, $b=1$ and $s>(2k-1)\ell$. Each first label must belong to a row on a line of size at least $2k$ along one of the other positions. Otherwise fixing that label makes the two remaining positions a rank-$\ell$ witness in the second projection. The example on the next page shows that this criterion alone cannot rule out the first marginal. It also shows how Proposition~\ref{screen} can be strictly more informative on a proposed class.

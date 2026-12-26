@@ -1,0 +1,12 @@
+from pathlib import Path
+src=Path('exlab4.py').read_text().replace('from exlab3','from excolor').replace('func=full7','func=full8')
+src=src.replace(" if 'h'in mode:",'''    cg=r['col']['sumg']; bgt=r['col']['B'](zz)
+    put(cg(zz,1),L*(z==zz))
+    put(-cg(zz,1),-n*(z==zz))
+    put(cg(zz,2)+4*bgt,eL*(z==zz))
+    put(cg(zz,3)+(4-zz)*bgt,Q*(z==zz))
+    put(sumg(zz,1)-cg(zz,1)-bgt,n*(z==zz))
+    put(-sumg(zz,1)+cg(zz,1)+bgt,-n*(z==zz))
+    put(cg(zz,2)+4*bgt-sumg(zz,2),-ip*(z==zz))
+ if 'h'in mode:''').replace(" print('Z',"," for aa in r['col']['g']:\n    if (q:=aa[-1](v))>1e-6:print('color',round(q,3),aa[:-1])\n print('Z',")
+Path('exlab5.py').write_text(src)

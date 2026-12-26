@@ -1,0 +1,32 @@
+\secpage{What all the pair widths determine}\label{pairwidth}
+Prescribe integers $a_i\ge1$ and symmetric integers $w_{ij}$ for $1\le i,j\le s$, including $i=j$, satisfying
+\[
+                        \max(a_i,a_j)\le w_{ij}\le a_i a_j .
+\]
+Write $w_{ii}$ for the desired square width. At multiplicities $n$ define $L(n)$ to be the maximum of one, the widths of all positions present and the prescribed widths of all pairs of distinct positions present. Put
+\[
+ U(n)=\max\left\{|W|:\ W\subseteq\prod_{j\in I}[a_{\tau(j)}],\
+      |\Proj_{\{j,k\}}W|\le w_{\tau(j)\tau(k)}
+                         \text{ for all distinct }j,k\right\}.
+\]
+This is a finite optimization. It makes no reference to concepts or decoders.
+
+\begin{theorem}\label{endpoints}
+For classes with the specified widths, $L(n)\le B(n)\le U(n)$ for every $n$. There is one family of classes attaining all lower bounds simultaneously, and another attaining all upper bounds simultaneously.
+\end{theorem}
+
+The inequalities are monotonicity and Lemma~\ref{projection}. For $U$ we may shift and then add every word satisfying the unary and pair restrictions of the shifted family. This cannot enlarge any of its unary or pair projections, so this gives an equivalent optimization.
+
+\head{All widths two.}
+When every $a_i=2$, form a graph on the positions with an edge exactly when the corresponding pair width equals four. In a shifted family the positions of letter two must form a clique. Conversely all cliques yield a family respecting the pair bounds, including the empty clique. Thus $U(n)$ counts cliques. For example, if the only permitted simultaneous twos are across two groups of sizes $r$ and $t$, the upper bound is $(1+r)(1+t)$.
+
+\head{A simultaneous formula.}
+Equivalently, on the types present take the graph whose distinct vertices $i,j$ are joined when $w_{ij}=4$. For each of its cliques $J$ count the nonempty choices of occurrences within each represented type. We get
+\[
+                   U(n)=\sum_{J\ \mathrm{clique}}\ \prod_{i\in J}
+                   \begin{cases}
+                      2^{n_i}-1& w_{ii}=4,\\
+                      n_i& w_{ii}<4 .
+                   \end{cases}
+\]
+The term for the empty clique is one. The next construction proves sharpness.

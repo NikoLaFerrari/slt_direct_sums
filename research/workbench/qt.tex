@@ -1,0 +1,21 @@
+\newpage
+\section*{A comparison between two values of the same tag}\label{pg:QT}
+
+\begin{theorem}
+If an eight-input product witness at marginal dimensions at most three uses at most four joint labels per input, each marginal has at least four inputs using three or more labels. This also holds after any of the erasures on page~\pageref{pg:erase}.
+\end{theorem}
+
+Consider a marginal with just three such inputs. The earlier bounds require five active bits. Every ternary tag in this marginal has at least two labels at which it must move, by counting its preimages among the joint symbols. Two ternary tags are excluded by page~\pageref{pg:fivebits}. A four-valued tag is injective, so by page~\pageref{pg:erase} there are at most two of them. The case left has two four-valued tags $A,B$ and one ternary tag $C$.
+
+\textbf{The comparison.}
+For a pair of bits $J$, let $E_{a,J}=\{(b,c): S_{abc}\text{ shatters }J\}$ and $W_a=\sum_J |E_{a,J}|$. For distinct $a,a'$ the union of their two edge sets lies in a forest on $B,C$. The intersection has size at most one. Indeed, if two common edges differ at $b$, projecting away $C$ produces a square on $A,B$ at each of whose corners $J$ is shattered. This gives dimension four. If they differ at $c$, project away $B$ instead. For alphabets of sizes $q_B,q_C$ this gives
+\[
+  |E_{a,J}|+|E_{a',J}|\le q_B+q_C,\qquad
+  W_a+W_{a'}\le 10(q_B+q_C).
+\]
+Here the latter bound is $70$.
+
+\textbf{Finite checks.}
+Choose a value of minimum cost $\tau$ over both four-valued tags, naming its tag $A$. This cost is at most two. Apply the local test on page~\pageref{pg:fiveplane} with four rows for $B$ and three columns for $C$. Require all moves on $B$ and moves on the two private labels of $C$. Of 154 masks, 126 have local refutations. All cost-zero masks are among them. For the five remaining cost-one masks, check full extensions requiring all moves on $A$ as well and cost at least one at every value of $A$ and $B$. Each fails.
+
+Hence each of the four values on $A$ costs at least two, and at least two values cost exactly two. Choose one of these with $W_a\le35$ by the comparison. Of the 23 cost-two masks still to check, 21 have local refutations with this bound. For masks $996159$ and $2045759$, check full extensions with costs at least two on $A,B$. Both fail. The extension tests are those of page~\pageref{pg:fiveplane}, using symmetry comparisons that preserve the required moves and the fixed first value. The 154 refutations total 527,169 variables and 3,693,283 clauses in their formulas. Use the same verifier with \texttt{--two-quaternary}. \hfill$\square$

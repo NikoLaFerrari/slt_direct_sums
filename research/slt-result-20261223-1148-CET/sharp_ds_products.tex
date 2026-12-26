@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={The maximum DS dimension of a product of two classes},
+pdfsubject={A sharp direct-sum theorem for ordinary DS dimension}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}The maximum DS dimension of a product}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 22 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries The maximum DS dimension\\[2pt]of a product of two classes\par}
+\vspace{4mm}
+
+We determine the possible ordinary Daniely--Shalev-Shwartz dimensions of a product when the two marginal dimensions are prescribed. The main step constructs finite classes attaining the upper bound of Wang~\cite[Theorem 6.2]{wang} in every positive dimension. In particular a class of dimension three can have a square of dimension eight.
+
+\head{The product.}
+For nonempty classes of total functions $F\subseteq Y^X$ and $G\subseteq V^U$ on nonempty domains, let $F\otimes G$ consist of the functions
+\[
+           (x,u)\longmapsto(f(x),g(u)),\qquad f\in F,\ g\in G.
+\]
+Write $M(a,b)$ for the largest $\DS(F\otimes G)$ when $\DS(F)=a$ and $\DS(G)=b$. We allow arbitrary alphabets.
+
+\begin{theorem}\label{main}
+For positive finite integers $a,b$,
+\[
+   \boxed{\quad M(a,b)=a+b+\min\{a,b\}-1.\quad}
+\]
+Every integer from $\max\{a,b,a+b-2\}$ to $M(a,b)$ occurs. All these values occur on finite domains with finite alphabets. If $a=b$ one can attain the maximum with $F=G$ on just $3a-1$ inputs.
+\end{theorem}
+
+This answers the extremal question for ordinary DS dimension in the product problem of Hanneke, Moran and Waknine~\cite[Open Question 6]{colt}. Wang proved both bounding inequalities, exhibited a five-input square in dimension two, and isolated the choice between seven and eight in dimension three~\cite[Sections 6--7]{wang}.
+
+\head{Idea of the construction.}
+A graph edge supplies a choice of endpoint on one of two inputs. A third input records the edge and which input is in use. The two factors can use opposite choices, giving three joint moves. We couple many such triples by a single additional input, called the color. To keep the dimension down we require each two-graph projection to admit a certain deletion order. To make the product work every complete edge tuple must have two colors.
+
+The key is a way of routing paths through disjoint copies of a table. It gives a second color to successively larger projections while preserving the existence of the deletion orders. The proof uses no computer search. A formal proof of Theorem~\ref{main} is included in \texttt{lean/Spectrum.lean}. The script \texttt{lean/check.sh} replays the proof with Lean 3.51.1 and its separate checker.
+
+\secpage{Definitions and the upper bound}\label{upper}
+A \emph{move} in a row of a finite table changes just one specified entry to obtain another row. A \emph{pseudocube} is a nonempty finite set of rows with a move at every input from every row. The ordinary dimension $\DS(H)$ is the supremum of the sizes of finite input sets on which the trace of $H$ contains a pseudocube. A pseudocube projects to one on every subset of its inputs. Also, fixing one input to any occurring value leaves one on the remaining inputs.
+
+For context and to fix the counting convention, we include the upper bound argument of Wang~\cite[Lemma D.1 and Theorem 6.2]{wang}.
+
+\begin{lemma}\label{density}
+Suppose a nonempty finite table $T$ of $N$ rows has dimension at most $a$, with $a\ge1$. Some row has moves at at most $2a-1$ inputs.
+\end{lemma}
+\begin{proof}
+All $\mathbb F_2$-valued functions on $T$ are spanned by functions of at most $a$ inputs. To see this, induct on the number of inputs. When there are more than $a$ inputs, consider a vector of row weights over $\mathbb F_2$ orthogonal to all functions on each one-input deletion. The weights sum to zero on every line, where a line fixes all entries except one. If the vector were nonzero, its support would be a pseudocube. Thus the functions on these deletions span, and induction applies to each deletion.
+
+Take a basis of such functions including the constant one, and choose a set of at most $a$ inputs for each basis element, empty for the constant. At most $|\proj_{-i}T|$ basis elements can avoid input $i$, since they factor through that deletion. Counting occurrences gives
+\[
+  \sum_i (N-|\proj_{-i}T|)=\sum_{\text{lines }L}(|L|-1)\le a(N-1).
+\]
+Each line of size $s\ge2$ accounts for $s\le2(s-1)$ moves, counting a row and an input only once. The average is strictly below $2a$.
+\end{proof}
+
+\head{Fixing a marginal row.}
+In an $m$-input product pseudocube take the first marginal table of participating rows. Repeated first inputs do not increase its dimension, since neither occurrence could change on its own in a pseudocube retaining both. Choose a row as in Lemma~\ref{density} and fix that entire first row. At each of its inactive inputs every joint move must keep the first row fixed. The second side in this fiber therefore projects to a pseudocube on at least $m-(2a-1)$ inputs. These second inputs are distinct because each moves separately. Hence
+\[
+                  m\le\min\{2a+b-1,\ a+2b-1\}
+\]
+by exchanging sides as well. This works even for infinite classes.
+
+\secpage{Edge tuples with a color}\label{systems}
+Use finite loopless multigraphs $G_i$ for $i\in[k]=\{1,\ldots,k\}$. The graph $G_i$ has edge set $E_i$ and a distinguished vertex $0$, its \emph{root}. Edges with the same endpoints can have different names. A \emph{cell} in the projection on $i,j$ is a pair of edges $(e,f)$.
+
+\head{Stability.}
+A nonempty set of cells is \emph{stable} if, for every $(e,f)$ in the set and each endpoint $x$ of $e$, there is another edge $e'\ne e$ at $x$ with $(e',f)$ in the set, and likewise at both endpoints of $f$. Equivalently, on fixing either edge, the graph of choices of the other edge has minimum degree two on its used vertices whenever nonempty. The tests include the roots.
+
+A relation \emph{peels} if it has no stable subset. One can check this by repeatedly deleting any failing cell. No deletion touches a stable subset. An elementary observation we will use frequently is that if a fiber lies in a graph together with a simple path attached only at its last vertex, no edge of the path can belong to a stable subset. Take the first used path edge from the free end.
+
+\head{A system of width $k$.}
+Let $Z$ be a set of at least two colors. Consider a finite relation
+\[
+           H\ \subseteq\ E_1\times\cdots\times E_k\times Z
+\]
+using every color. A color can be viewed as an edge of a further graph with two vertices and $|Z|$ parallel edges. Thus the stability test on pairs $(e,z)$ requires an alternative edge at each endpoint of $e$ with $z$ fixed, and a different color with $e$ fixed.
+
+We will impose the following conditions.
+\begin{description}\setlength{\itemsep}{3pt}
+\item[(R)] Fix the color and every edge except $e_i$. Whenever the fiber of choices for $e_i$ is nonempty, it uses the root and every used nonroot vertex has degree at least two.
+\item[(P)] The projection onto any two different entries peels. This includes the edge--color projections.
+\item[$(\mathrm C_r)$] For every $J\subseteq[k]$ with $|J|\le r$, each occurring tuple of edges on $J$ appears with at least two colors, allowing the other edges to vary.
+\end{description}
+Since we use at least two colors, the empty tuple makes \Cprop{0} automatic. At $r=k$ every full tuple has a color move. Notice that (R) exempts the root from the degree requirement and (P) gives no exemption.
+
+\begin{proposition}\label{exist}
+For every $k\ge0$ there is a system satisfying \textup{(R)}, \textup{(P)} and \Cprop{k}.
+\end{proposition}
+
+\secpage{From the system to a product}\label{product}
+Assume Proposition~\ref{exist} and take its relation $H$. For each row $(e_1,\ldots,e_k,z)$ choose a bit $b_i$ and one endpoint $x_i$ of $e_i$ independently for each $i$. Use the following three inputs per graph, followed by a color input and a constant.
+\[
+ \begin{aligned}
+           A_i&=(b_i,e_i), & X_{i,b_i}&=x_i, & X_{i,1-b_i}&=0,\\
+           Z_*&=z, & c&=0 .
+ \end{aligned}
+\]
+Call the resulting class $F_k$. Labels at distinct inputs may be placed in a common finite alphabet by taking a disjoint union. We call $A_i$ the tag and the two $X$ inputs its slots.
+
+\begin{lemma}\label{dimension}
+$\DS(F_k)=k+1$.
+\end{lemma}
+\begin{proof}
+Fix an edge tuple with two colors and fix the bits. The chosen slots and the color give a binary cube. For the upper bound, a pseudocube cannot use both slots of one graph. The possible pairs of slot values have at most one nonzero entry, so the bipartite graph on their labels is a forest. A two-input pseudocube would have minimum degree two. The constant also cannot occur.
+
+Suppose a pseudocube uses $k+2$ inputs. If it retains $Z_*$, it must retain at least one tag together with one of its slots. Otherwise it must retain at least two such pairs. Project to one pair and $Z_*$ in the first case, or to two pairs in the second.
+
+Within each retained pair the tag bit is forced to point to the retained slot, since otherwise this slot could not move at fixed tag. At every used edge and color, or pair of edges, all endpoint choices must occur. Indeed a slot move with the edge fixed has just one alternative, so one can change either endpoint independently. Tag moves now give the required alternative edge at every endpoint. In the first case the color moves give alternative colors as well. This is a stable subset forbidden by (P).
+\end{proof}
+
+\head{The square.}
+Pair all $3k$ tag and slot inputs with their counterparts. Add the pairs $(Z_*,c)$ and $(c,Z_*)$. Keep all pairs of rows with opposite bits at every graph. Every slot can move on the side using it. For a paired tag, if one side has a nonzero endpoint, change its edge at that endpoint by (R). If both endpoints are zero, flip both bits, preserving both slot values on each side. Each private color can change by \Cprop{k}. These are all $3k+2$ moves.
+
+Thus $\DS(F_k\otimes F_k)=3k+2$ by the upper bound. Putting $k=a-1$ gives $3a-1$ on a domain of that size.
+
+\secpage{How to increase the number of graphs}\label{induction}
+Here is the induction for Proposition~\ref{exist}. We first give the part that adds a graph. The rest of the proof will establish the following lemma.
+
+\begin{lemma}[Extending color choices]\label{lift}
+Let $0\le r<k$. From a system of width $k$ satisfying \textup{(R)}, \textup{(P)} and \Cprop{r}, one can construct a finite system of the same width satisfying \textup{(R)}, \textup{(P)} and \Cprop{r+1}.
+\end{lemma}
+
+\begin{proof}[Proof of Proposition~\ref{exist} from Lemma~\ref{lift}]
+For $k=0$ take two colors on the empty tuple. Suppose we have a system of width $k$ with \Cprop{k}. Make the color an ordinary edge entry, on the two-vertex graph with one parallel edge per old color. Designate one vertex as root. The full color condition says exactly that every nonempty fiber of this entry has at least two parallel edges. Thus (R) holds on all $k+1$ graphs. All pair projections peel by the old (P).
+
+Take two copies of this uncolored relation. In each graph identify just the two roots, keeping all other vertices and all edge names distinct. Give each copy its own new color. Condition (R) still holds. In an edge--edge projection, fixing either edge fixes the copy. A stable subset would therefore restrict to a stable subset in one of the copies. The edge--color projections peel because each edge has only one color. This gives (P) and \Cprop{0} at width $k+1$.
+
+Apply Lemma~\ref{lift} successively for $r=0,\ldots,k$ to finish the induction.
+\end{proof}
+
+\head{Why the weaker intermediate condition helps.}
+At width two, the first application gives two colors to each individual edge. The second keeps those choices and gives a second color to each pair of edges. For example, a row that keeps its first edge and replaces its second can use either of the two colors previously available on the first edge alone.
+
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Width & Conditions on colors & Dimension and square after completion\\
+\midrule
+0 & $\mathrm C_0$ & $1,\ 2$\\
+1 & $\mathrm C_0\ \to\ \mathrm C_1$ & $2,\ 5$\\
+2 & $\mathrm C_0\ \to\ \mathrm C_1\ \to\ \mathrm C_2$ & $3,\ 8$\\
+3 & $\mathrm C_0\ \to\ \mathrm C_1\ \to\ \mathrm C_2\ \to\ \mathrm C_3$ & $4,\ 11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secpage{Routing the paths}\label{route}
+We now construct the system in Lemma~\ref{lift}. Write $H_z$ for the old edge tuples at color $z$. List the distinct uncolored tuples in their union as
+\[
+                        u^1,\ldots,u^d .
+\]
+Use an index $A$ for each point of $(\Z/3\Z)^d$. For every $t\in[d]$ draw a directed arc of type $t$ from $A$ to $A+\delta_t$, where $\delta_t$ is the $t$th unit vector. The layer of $A$ is the sum of its entries modulo three. We use only the following facts.
+\begin{enumerate}
+\item Every arc goes from layer $h$ to layer $h+1$ modulo three.
+\item Each index has one outgoing and one incoming arc of every type. The incoming sources at an index are distinct.
+\item Two distinct indices have at most one common target. Indeed $A+\delta_t=B+\delta_s$ with $A\ne B$ determines $t,s$ uniquely from $B-A=\delta_t-\delta_s$. In this group $1\ne-1$.
+\end{enumerate}
+
+\head{One new graph for each old graph.}
+Take vertex-disjoint copies $G_i^A$ of $G_i$, with separate edge names and distinct old roots $o_{i,A}$. Call these the terminal graphs. Add a single new root $0_i$ outside all of them.
+
+For each index $B$, form a path $S_{i,B}$ from $0_i$ to $o_{i,B}$. In order $t=1,\ldots,d$, traverse the edge $u_i^t$ in the copy indexed by the source of the incoming arc of type $t$ at $B$. Use the actual edge of that copy. Orient each traversal arbitrarily. Insert one fresh edge before the first traversal, between successive traversals and after the last. Every fresh edge has its own name, even if its endpoints occur elsewhere.
+
+\begin{center}
+\begin{tikzpicture}[x=1.36cm,y=8mm]
+\foreach \x/\lab in {1/{B-\delta_1},3/{B-\delta_2},6/{B-\delta_d}}{
+ \fill[teal!8,rounded corners=3pt] (\x-.2,-.44) rectangle (\x+1.2,.98);
+ \draw[teal,very thick](\x,0)--(\x+1,0);
+ \node[teal,font=\small] at (\x+.5,.58){$\lab$};}
+\foreach \i/\j in {0/1,2/3,4/4.64,5.36/6,7/8}
+ \draw[copper,thick](\i,0)--(\j,0);
+\foreach \i in {0,1,2,3,4,6,7,8}\fill[navy](\i,0) circle(1.9pt);
+\node at (5,0){$\cdots$};
+\node[below] at (0,0){$0_i$};
+\node[below] at (8,0){$o_{i,B}$};
+\foreach \x/\lab in {1/1,3/2,6/d}
+ \node[below,font=\small] at (\x+.5,0){$u_i^{\lab}$};
+\node[teal,font=\small] at (2.2,-1){old edges in layer $h-1$};
+\node[copper,font=\small] at (6.2,-1){fresh connecting edges};
+\end{tikzpicture}
+\end{center}
+
+If $B$ has layer $h$, all interior vertices of this path lie in layer $h-1$. The path is simple because its old edges are in distinct copies. It meets $G_i^B$ only at the last vertex. Different paths can share old edges and vertices.
+
+\secpage{The new relation}\label{relation}
+Use the new colors $(A,z)$ for every index $A$ and old color $z$. At $(A,z)$ start with any tuple of $H_z$ in the terminal graphs of $A$. At each position $i$ independently either keep its edge or replace it by any edge of $S_{i,A}$. In set notation the new edge tuples are
+\[
+            H'_{(A,z)}
+             =\bigcup_{u\in H_z}
+                     \prod_{i=1}^{k} \big(\{u_i^A\}\cup S_{i,A}\big),
+\]
+where $u_i^A$ means the copy of the edge in $G_i^A$, and a path also denotes its edge set.
+
+\head{Checking (R).}
+Fix $(A,z)$ and all entries except the $i$th, with at least one extension. At every fixed entry we can tell whether it was replaced. Indeed the path and its own terminal graph have disjoint edges. The choices at the $i$th entry therefore consist of the entire path $S_{i,A}$ and a nonempty union of old fibers in $G_i^A$. The latter come from filling in the old edges hidden by replacements.
+
+Each such fiber uses the old root and has all required nonroot degrees. The last edge of the path raises the degree at the old root to at least two. The interior vertices of the path have degree two, and its initial vertex is the new root.
+
+\head{Checking \Cprop{r+1}.}
+Consider at most $r+1$ entries of an occurring tuple. Choose one realization by the rule above.
+\begin{itemize}
+\item If any selected entry was replaced, at most $r$ old entries were retained among those selected. By \Cprop{r} these old entries admit at least two old colors. At the same index $A$, use their respective completions and make the same selected replacements.
+\item If all selected entries were kept, take the full old tuple $u^t$ used in this realization. Let $A\to B$ be the arc of type $t$. For each $i$ the path $S_{i,B}$ traverses the actual edge $(u^t_i)^A$. Thus at $B$ we can realize the selected entries by replacements alone, using any old color.
+\end{itemize}
+
+\head{Checking (P) for an edge and the color.}
+In a putative stable subset, at fixed $(A,z)$ the possible edges lie on a path and in its own terminal graph. The path is attached only at its last vertex, so none of its edges can survive at this color. Once all such paths are excluded, each remaining edge determines its terminal index $A$. Both edge and color moves would stay within that index, contradicting the old edge--color test.
+
+\secpage{Why two edge entries still peel}\label{pair}
+Fix distinct $i,j$. Write $E_A,F_A$ for the terminal edge sets, $S_A,T_A$ for their paths and $W_A$ for the old projection on these two graphs in copy $A$. The new projection is contained in
+\[
+  \bigcup_A \left(
+       W_A\ \cup\ (S_A\times F_A)\ \cup\ (E_A\times T_A)\
+                         \cup\ (S_A\times T_A)\right).             \tag{1}
+\]
+We prove that even (1) peels. Suppose $D$ is a stable subset. All references to fixed edges below concern fibers of $D$.
+
+\head{1. Remove path pairs with a fresh edge.}
+If $f$ is a fresh connecting edge of $T_A$, it occurs on no other path or terminal graph. Its first fiber lies in $S_A\cup E_A$, so the attached path $S_A$ cannot contribute. Interchange the two graphs as well. This excludes every cell of a path product $S_A\times T_A$ with at least one fresh edge.
+
+\head{2. Remove pairs with one terminal edge and its own opposite path.}
+Fix $e\in E_A$ with $A$ in layer $h$. We claim that every possible second edge is on $T_A$ or in a terminal graph of layer $h$ or $h+1$. Here is the full list of possibilities in (1), with $C$ denoting a variable index.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Source & What $e$ forces & Location of $f$\\
+\midrule
+$W_C$ & $C=A$ & $F_A$, layer $h$\\
+$E_C\times T_C$ & $C=A$ & $T_A$\\
+$S_C\times F_C$ & $A\to C$ & $F_C$, layer $h+1$\\
+$S_C\times T_C$ & $A\to C$, $B\to C$ by step 1 & $F_B$, layer $h$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every interior vertex of $T_A$ is in layer $h-1$, distinct from both other layers. Its start is the new root, outside the terminal graphs. Hence $T_A$ is attached only at its last vertex in this fiber, and cannot contribute. The argument with the two graphs interchanged excludes $S_A\times F_A$ as well.
+
+\head{3. Exclude pairs from different terminal indices.}
+A remaining cell in $E_A\times F_B$ with $A\ne B$ must come from paths at a common target $C$. There is at most one such target. Each path uses just one edge from each incoming source. Thus there is at most one such cell for these fixed $A,B$. At a fixed $f\in F_B$ its first edge has no alternative, since different first terminal graphs have disjoint vertices.
+
+\head{4. Return to the old test.}
+For $A=B$, the two path edges at a common target come from the same incoming arc, hence the same old tuple. Their pair belongs to $W_A$. Only the disjoint $W_A$ remain, each of which peels. This contradiction proves (P) and finishes Lemma~\ref{lift}. \hfill$\square$
+
+\secpage{Unequal dimensions and the full interval}\label{interval}
+The square construction supplies every maximum for equal dimensions. We record how adjoining independent inputs affects a product.
+
+\begin{lemma}\label{free}
+Suppose both factors have a constant input. Adjoin $s$ new binary inputs to the first and $t$ to the second, allowing every bit pattern independently of the old function. The marginal dimensions increase by $s$ and $t$, and the product dimension increases by precisely $s+t$.
+\end{lemma}
+\begin{proof}
+For the marginal statements, project any witness to the old inputs for an upper bound and append independent bits to an old witness for equality. In the product the appended bits can be paired with the opposite constant inputs.
+
+For the converse, in a product witness remove every position using a new input that occurs just once on its side in that witness. This removes at most $s+t$ positions. At the remaining positions replace every occurrence of a new input by a constant input on that side. The images of the original witness rows form a pseudocube on the resulting list. Indeed a move at a surviving position could never have changed a repeated input, even if its other occurrence has now been deleted. Thus the original move still changes the surviving pair. In particular no pair in that list can be repeated.
+\end{proof}
+
+\head{From the sum to the maximum.}
+For $1\le u\le\min(a,b)$ take the square construction with marginal dimension $u$, and append $a-u$ and $b-u$ independent bits. The product dimension is
+\[
+                        3u-1+(a-u)+(b-u)=a+b+u-1.
+\]
+This proves the formula for $M(a,b)$ and attains all values from $a+b$ to the maximum.
+
+\head{The lower end.}
+As in Wang~\cite[Theorem 6.2]{wang}, the product can always keep one factor's witness with the other factor fixed. It can also fix one input of a witness on each side and use those two inputs as opposite anchors. This gives the lower bound $\max\{a,b,a+b-2\}$.
+
+Take all binary functions on exactly $a$ and $b$ inputs. In a product witness each position must have an input occurring just once on at least one side. If the length exceeds $\max\{a,b\}$ there is a repetition on each side, leaving at most $a-1$ and $b-1$ uniquely occurring inputs. This attains the lower bound. Adding just one constant input to the first class gives $a+b-1$. Indeed all $b$ second inputs can pair with this constant and $a-1$ first inputs can pair with one fixed second input. These pairs give a binary cube. A longer witness would require a repetition on the second side and could use at most $a$ uniquely occurring nonconstant inputs on the first. This proves Theorem~\ref{main}. \hfill$\square$
+
+\secpage{Specialization to eight inputs}\label{eight}
+For clarity, the following is a finite recipe for the case $a=b=3$. The choice of index set on page~\pageref{route} makes the general proof short. It can be much larger than necessary.
+
+\begin{enumerate}
+\item Begin with two colors on the empty tuple. Turning them into edges gives a graph with one root and one further vertex joined by two parallel edges. Take two copies meeting at the root and color them separately. Apply Lemma~\ref{lift} once. The result has one graph and a color, with at least two colors at every edge.
+\item Turn that color into the second graph of parallel edges. Again take two copies meeting only at the roots and use a new color for each. Apply Lemma~\ref{lift} twice. The result satisfies (R), (P) and $\mathrm C_2$.
+\item Use the eight inputs of page~\pageref{product} on both sides, paired as follows.
+\end{enumerate}
+\[
+\begin{array}{c|cccccccc}
+ &1&2&3&4&5&6&7&8\\\hline
+ F_2 & A_1& X_{1,0}&X_{1,1}& A_2&X_{2,0}&X_{2,1}&Z_*&c\\
+ F_2 & A_1& X_{1,0}&X_{1,1}& A_2&X_{2,0}&X_{2,1}&c&Z_*
+\end{array}
+\]
+If the final relation has $N$ colored tuples, the marginal has $16N$ functions and the indicated product witness has $64N^2$ rows. Each colored tuple contributes four choices of endpoints and four choices of bits. In the product only four joint bit assignments remain. Each participating marginal row has exactly five moves.
+
+\head{An independent finite check.}
+The separate note \texttt{explicit\_eight.pdf} gives a smaller example using 39 cyclic copies of a three-color table. Its marginal has 13,239,408 rows. All 35 four-input projections of the nonconstant inputs empty by direct deletion. The preceding proof works without this check.
+
+\head{Scope.}
+If one marginal dimension is zero its nonempty class has only one function, so the product has the other dimension. An infinite marginal dimension gives infinite product dimension. The construction concerns ordinary DS dimension with unrestricted finite alphabets for the examples. It makes no claim of optimal alphabet or witness size.
+
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open problem: Direct Sums in Learning Theory}.
+\emph{Proceedings of COLT}, PMLR 247, 2024. See Question 6.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}.
+Preprint, December 2026. See Theorems 6.1 and 6.2, Section 7 and Appendix D.
+\end{thebibliography}
+\endgroup
+\end{document}
+

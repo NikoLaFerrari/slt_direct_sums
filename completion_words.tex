@@ -1,0 +1,905 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={How many complete words are needed?},
+pdfsubject={A sharp transition in the partial-assignment product}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}How many complete words are needed?}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 26 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries How many complete words are needed\\[2pt]after one observation?\par}
+\vspace{2mm}
+{\large\color{navy}A sharp transition in the partial-assignment product\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Lr}{L_r}
+\newcommand{\Grp}{G^{\rm pr}_r}
+\newcommand{\Grd}{G^{\rm det}_r}
+\newcommand{\Gre}{G^{\rm ent}_r}
+A learner sees one partial assignment of names to $r$ tasks and must answer on a new set of tasks. One way to predict is to complete the observation to a word and read off the answers. An unrestricted learner can answer differently on different test sets, even giving different names to the same task.
+
+How many complete words are needed to supply all the answers of a successful learner? We ask this in a model of agnostic product risk from Question 3 of Hanneke, Moran and Waknine~\cite{colt}. Each test counts as a single prediction. One wrong name loses the entire test.
+
+\begin{theorem}\label{simple}
+Fix a finite number $m\ge2$ of names. Put $s=1/\sqrt m$ and use natural logs. The least exponential growth rate of the number of words needed to attain the optimal success exponent is
+\[
+           \boxed{\quad\lambda=\tfrac12\KL(\Ber(s)\Vert\Ber(s^2))>0.\quad}
+\]
+This holds even for deterministic learners answering each test separately. It also holds for learners randomly choosing a single completed word after training. The count is a worst case over observations. The same lower rate is necessary after all but an exponentially small fraction of uniformly labeled middle-sized observations (page~\pageref{typical}).
+\end{theorem}
+
+For randomized learners we determine the entire transition in a window of width $\sqrt r$ in the log count. The construction uses a proper learner, while the converse allows the choice among the words to depend on the test. The same threshold governs the product of the number of possible output functions and the words used per function. A linear entropy budget gives a piecewise linear limiting ratio. Unrestricted prediction achieves full relative accuracy using only logarithmically many private bits. All these comparisons apply to the distance of the agnostic excess risk from one for $r\ge5$.
+\secpage{The experiment and the product question}\label{model}
+The base class has one common input with the same answer for all hypotheses, and one input asking for the identity of the hypothesis, one of $m$ names. In the $r$-fold product a hypothesis is a word $w\in[m]^r$. An input is the set $S\subseteq[r]$ of positions asking for the identity. Its label is $w|_S$. This product occurs on the faster-growing side of an agnostic comparison between classes with identical one-task curves~\cite{powers}.
+
+A learner observes one labeled input $(S,x)$, then predicts the label on a test set $T$. In the realizable experiment $S,T$ are independent with a common law $\mu$, and both labels come from one fixed word $w$. The score is the probability of getting the whole test label right. We maximize the worst score over all $\mu,w$. In the agnostic experiment both records are independent draws from any common law on labeled sets. The learner's excess is the success probability of the best word less that of the learner.
+
+\head{Unrestricted private randomness.}
+Use the constants
+\[
+ a=1/m=s^2,\quad b=1-a,\quad \rho=(1+s)/2,\quad \gamma=-\log\rho .
+\]
+The optimal worst-case realizable success is
+\[
+       F_r=\min_\mu\E_{S,T\ {\rm iid}\ \mu}\,a^{|T\setminus S|}
+            \ \sim\ \frac{\rho}{\sqrt s}\,\rho^r .               \tag{1}
+\]
+Indeed the known names can be copied and all unknown ones guessed uniformly. Conversely a uniform hidden word independent of the inputs gives the matching upper bound on average. The equivalent in (1) follows from the middle-level optimum of~\cite{layers}. We will also see its constant in the local calculation on page~\pageref{local}.
+
+Without private randomness the best worst-case success is strictly smaller for every $r\ge1$ by~\cite{layers}. It has the same exponential rate by~\cite{sat}. The size of the relative loss in that comparison is an open question. Here we determine how complex the predictions must be to attain even the exponential rate.
+
+\secpage{Three ways of using the words}\label{rules}
+Fix an integer $L\ge1$. For each possible labeled observation $(S,x)$ allow a family of at most $L$ complete words, fixed before the test set is revealed. All possible answers on $T$ must be restrictions of words in that family. Different observations can have different families. Define three optimal worst-case realizable scores.
+\begin{itemize}
+\item $\Grp(L)$ uses a proper learner. It draws a word from the family after training and uses this one word on every test set.
+\item $G_r(L)$ allows an arbitrary probability distribution on answers at each $T$ under the same restriction. Equivalently the learner can choose a random index depending on $T$.
+\item $\Grd(L)$ allows a deterministic choice depending on $T$.
+\end{itemize}
+These classes have respective scores at most $F_r$ and the middle one contains the other two. They are compact finite-dimensional decision spaces, so the optimal scores exist. For realizable data change each word to agree with the observation on $S$. This only improves success and preserves the count. We can therefore work with completions throughout. For a deterministic learner the smallest count for a given observation is exactly the least number of full assignments whose restrictions include all the learner's answers.
+
+\head{Transfer to agnostic excess.}
+For each of the three classes, denote its score by $G$ and its minimax agnostic excess by $E$. Then
+\[
+                         1-E=G\qquad(F_r\le1/2).                \tag{2}
+\]
+Realizable data give $E\ge1-G$. For the reverse bound use a learner of score $G$, and let $p$ be the success of the best word under the agnostic law. With probability $p^2$ both labels agree with that word. Given this event of positive probability the two sets are independent with the same conditional law. The learner succeeds with probability at least $p^2G$ unconditionally. The excess is at most $p-p^2G\le1-G$, since $G\le1/2$. This includes every $r\ge5$ by~\cite{layers}. If labels may also contradict a common input, always answer that input correctly and handle an inconsistent observation arbitrarily. The same argument applies.
+
+\secpage{The transition in relative success}\label{transition}
+For $u\in[0,1]$ put
+\[
+ D(u)=u\log(u/a)+(1-u)\log((1-u)/b)
+\]
+with zero terms interpreted by continuity. Write
+\[
+ \lambda=D(s)/2,\qquad h=\log(1/s),\qquad
+ A=\log((1+s)/s),\qquad B=b A-h,\qquad
+ \sigma=\tfrac12\sqrt{s b}.
+\]
+In particular $\lambda=\tfrac12(sh-(1-s)\log(1+s))$. Let $\Phi$ be the standard normal distribution function.
+
+\begin{theorem}\label{window}
+Suppose $\log L_r=\lambda r+x\sqrt r+o(\sqrt r)$ for fixed $x\in\mathbb R$. Then
+\[
+  \lim_{r\to\infty}\frac{\Grp(L_r)}{F_r}
+       =\lim_{r\to\infty}\frac{G_r(L_r)}{F_r}=R_m(x),
+\]
+where
+\[
+      \boxed{\quad R_m(x)=\min_{z\in\mathbb R}
+             e^{2(1-s)z^2}\,
+                    \Phi\!\left(\frac{x-Bz}{A\sigma}\right).\quad} \tag{3}
+\]
+The function increases continuously and strictly from zero to one. The two endpoint limits apply when $(\log L_r-\lambda r)/\sqrt r$ tends to $-\infty$ or $+\infty$, respectively.
+\end{theorem}
+
+The minimizing $z$ is strictly positive and unique. An asymptotically sharp upper bound therefore comes from set sizes just \emph{above} the middle by order $\sqrt r$. In particular $R_m(0)<1/2$. At the central word count, using only the exact middle level for a converse would miss this change of input size.
+
+By (2) the same ratios compare one minus the minimax agnostic excess to its unrestricted randomized value. Theorem~\ref{window} makes no assertion of a sharp relative limit for $\Grd$. We give the exponential rate for that score next.
+
+\secpage{The rate for a general word count}\label{exponent}
+Let $H(t)=-t\log t-(1-t)\log(1-t)$ with $H(0)=H(1)=0$. For $0\le\theta,u\le1$ let $v=\theta+(1-\theta)u$ and define
+\[
+ \begin{split}
+      I(\theta,u)&=(1-\theta)D(u),\\
+      J(\theta,u)&=H(\theta)-v H(\theta/v),\\
+      E(\theta,u)&=I(\theta,u)+J(\theta,u).
+ \end{split}
+\]
+Use continuous extension at $v=0$. The variable $\theta$ is the observed fraction of coordinates, $u$ the fraction of unobserved ones guessed correctly, and $v$ the total fraction correct. For $\ell\ge0$ put
+\[
+        \Gamma_m(\ell)=\max_{0\le\theta\le1}
+                  \min_{\substack{a\le u\le1\\ I(\theta,u)\le\ell}}
+                             E(\theta,u).
+\]
+
+\begin{theorem}\label{rate}
+Let $(\log L_r)/r\to\ell\ge0$. For each of $\Grp(L_r),G_r(L_r),\Grd(L_r)$, denoted by $G$,
+\[
+                 \liminf_{r\to\infty} -r^{-1}\log G
+                                           \ \ge\ \Gamma_m(\ell).
+\]
+There is equality with a limit if $\ell>0$, or if $\ell=0$ and $L_r\ge r^{50}$ eventually. Furthermore $\Gamma_m(\ell)=\gamma$ exactly for $\ell\ge\lambda$.
+\end{theorem}
+
+Thus Theorem~\ref{simple} concerns arbitrary sequences of word counts, by passing to subsequences if necessary. At zero rate the lower bound on $-r^{-1}\log G$ includes a proper deterministic learner ($L_r=1$). The companion draft \emph{One complete word and slowly growing families of words} extends equality to $L_r\to\infty$ at zero rate. For one word it gives the strictly larger exponent $\log(2-1/m)$.
+
+A budget on the entropy of a proper learner gives a different law on page~\pageref{entropy}. Theorem~\ref{tworesources} on page~\pageref{combined} treats simultaneous bounds on the number of random choices and the words used in each outcome.
+\secpage{A converse from rare completions}\label{rare}
+For $0\le k\le e\le r$ define
+\[
+ P_{ke}=\binom{r-k}{e-k}a^{e-k}b^{r-e},\qquad
+ \omega_{ke}=\frac{\binom ek}{\binom rk},\qquad
+ g_{ke}=P_{ke}\omega_{ke}.
+\]
+Given a uniform hidden word and any fixed completion of its restriction to a $k$-set $S$, the set $U$ where the completion is correct has size $e$ with probability $P_{ke}$. Given the size, it is uniform among the $e$-sets containing $S$. An independent uniform $k$-set lies in a fixed $e$-set with probability $\omega_{ke}$. We will also use this experiment with a fixed hidden word and random uniform completion.
+
+\begin{lemma}\label{upper}
+For every $k$ and $0<\eps<1$ we have
+\[
+        (1-\eps)^2 G_r(L)\ \le\
+                 \sum_{e:\, L P_{ke}\ge\eps/(r+1)} g_{ke}.
+                                                               \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+Fix a rule with the stated count, copying the observation. Take the uniform law on $k$-sets and an independent uniform word. Call a training set bad for the word if any completion in its family gives a size outside the sum. The expected fraction of bad sets is at most $\eps$, by conditioning on each observed assignment and taking a union bound.
+
+For each word keep the scores on pairs of good sets with their original weights. This sum is at least the guaranteed score of the rule times the square of the good fraction, by testing the uniform law on good sets. Its expectation is therefore at least $(1-\eps)^2$ times the guaranteed score.
+
+For the other direction, a retained success requires a selected completion with size in the sum and $T\subseteq U$. Conditional on $S,T$ and the observed assignment, even a random choice depending on $T$ is independent of the hidden names outside $S$. The conditional distribution of $U$ depends only on $S$. Averaging over $T$ gives the right side. Optimize over rules.
+\end{proof}
+
+\secpage{The cost of a size pair}\label{sizes}
+When $k<r$ put $\theta=k/r$, $v=e/r$ and $u=(e-k)/(r-k)$. At $k=r$ use any $u$. Uniformly over pairs,
+\[
+       \log P_{ke}=-r I(\theta,u)+O(\log(r+1)),\quad
+       \log g_{ke}=-r E(\theta,u)+O(\log(r+1)).                  \tag{5}
+\]
+These follow by bounding $\binom nj$ between $e^{nH(j/n)}/(n+1)$ and $e^{nH(j/n)}$. The binomial probability at the integer mean is a largest atom. Also changing $k$ or $e$ by one within the triangle changes $rI,rE$ by only $O(\log(r+1))$. This follows by expanding them into sums of $t\log t$ for cell sizes and linear terms.
+
+\begin{proof}[Converse of Theorem~\ref{rate}]
+For fixed $\theta$ tending through integer approximations $k/r$, take $\eps=1/r$ in (4). A subsequential limit $u$ of indices of largest summands satisfies $I(\theta,u)\le\ell$ by (5). The $r+1$ possible summands change the exponential rate by $o(1)$. For $u<a$ moving to $a$ decreases $I$ and cannot increase $J$ as $v$ increases. Hence the lower bound on $-r^{-1}\log G$ at this $\theta$ is at least the indicated constrained minimum. Maximize over $\theta$.
+\end{proof}
+
+\head{Existence of the maximum.}
+For $\ell=0$ the minimized value is $J(\theta,a)$, including at $\theta=1$. At positive $\ell$, limits of feasible points are feasible. In the converse direction any feasible $u$ can be approximated arbitrarily closely by a point of strict feasibility by mixing it toward $a$. Such a point stays feasible at nearby $\theta$. These two observations give continuity of the minimized value. Compactness gives the maximum.
+
+\secpage{The unconstrained minimum in each row}\label{opt}
+For derivatives we regard $v$ as the second variable, with $u=(v-\theta)/(1-\theta)$. In the interior $\theta<v<1$ we have
+\[
+ \begin{array}{ll}
+ I_\theta=\log(a/u), & I_v=\log(ub/(a(1-u))),\\
+ E_\theta=\log(a/u^2), & E_v=\log((v-\theta)^2 b/(a v(1-v))).
+ \end{array}
+\]
+At fixed $0<\theta<1$ the last derivative increases strictly from $-\infty$ to $+\infty$, since
+\[
+                   E_{vv}=\frac{2}{v-\theta}+
+                             \frac{1}{1-v}-\frac1v>0.
+\]
+At its unique zero write $v=v_*(\theta)$ and $u=u_*(\theta)$. Rearranging gives
+\[
+            \frac{\theta}{1-\theta}=T(u_*),\qquad
+            T(u)=\frac{u(u-a)}{a(1-u)} .
+\]
+Thus $u_*$ increases from $a$ to one as $\theta$ increases. At $\theta=1/2$ we have $u_*=s$ and $v_*=\rho$. Write $E_*(\theta)=E(\theta,u_*(\theta))$. Its derivative is $E_\theta$ at that point of minimum in $v$. The derivative changes sign from positive to negative at $1/2$. Consequently
+\[
+               \max_\theta E_*(\theta)=E_*(1/2)
+                         =-\log\rho=\gamma,\qquad
+               I(1/2,s)=\lambda .
+\]
+This already gives $\Gamma_m(\ell)>\gamma$ when $\ell<\lambda$ by taking $\theta=1/2$. To get equality at $\lambda$ we need good choices for every other $\theta$. We will establish some uniform room in both inequalities away from the middle.
+
+\secpage{Choices away from the middle}\label{away}
+\begin{lemma}\label{slack}
+There is a constant $c_0>0$ depending only on $m$ such that for every $\theta$ one can choose $u\ge a$ with
+\[
+    I(\theta,u)\le\lambda-c_0|\theta-1/2|,\qquad
+    E(\theta,u)\le\gamma-c_0(\theta-1/2)^2.
+                                                               \tag{6}
+\]
+\end{lemma}
+
+\begin{proof}
+Up to $\theta=1/2$ take $u=u_*$. The cost $I$ there is $D(u)/(1+T(u))$. For $a<u\le s$ this is strictly increasing with strictly positive derivative. Indeed by strict convexity $D(u)<(u-a)D'(u)$, and
+\[
+           (u-a)T'(u)-T(u)=\frac{(u-a)^2}{a(1-u)^2}\le1 .
+\]
+The derivative in $\theta$ is therefore positive at $1/2$. The strict maximum of $E_*$ has second derivative $-4(1-s)$ there by the calculation on page~\pageref{local}.
+
+For $\theta\ge1/2$ take $u=s$ throughout. Then $I=(1-\theta)D(s)$. Along this line $v=s+(1-s)\theta$, the derivative of $E$ vanishes at $1/2$ and the second derivative is
+\[
+                     -\frac{1-s}{1-\theta}-\frac{(1-s)^2}{v}<0.
+\]
+This follows by differentiating $H(\theta)-vH(\theta/v)$ twice along the line. In both halves the estimates close to $1/2$ extend to the endpoints by continuity and strict inequalities away from the maximum.
+\end{proof}
+
+It follows that $\Gamma_m(\ell)=\gamma$ for $\ell\ge\lambda$. For later use, the derivative of $I$ along $v_*$ at $1/2$ is $B>0$, since $v_*'(1/2)=b$ as computed next. Along the line $u=s$ it is $-h+(1-s)A=-2\lambda<0$. Subtracting gives
+\[
+                         0<B<A s(1-s).                          \tag{7}
+\]
+
+\secpage{The central expansion}\label{local}
+Set $z=(k-r/2)/\sqrt r$ and $y=(e-\rho r)/\sqrt r$. Uniformly for $|z|,|y|\le C\sqrt{\log r}$ for any fixed $C$, as $r\to\infty$,
+\begin{align}
+  \log P_{ke}&=-\lambda r+(hz-Ay)\sqrt r+O(\log r),           \tag{8}\\
+  \frac{g_{ke}}{F_r}
+      &=\frac{1+o(1)}{\sigma\sqrt{2\pi r}}\,
+            \exp\left(2(1-s)z^2-\frac{(y-bz)^2}{2\sigma^2}\right).
+                                                                  \tag{9}
+\end{align}
+Indeed at $(\theta,v)=(1/2,\rho)$ the gradient of $I$ is $(-h,A)$, that of $E$ vanishes and the second derivatives of $E$ are
+\[
+        E_{\theta\theta}=\frac{4(1-s)}s,\qquad
+        E_{\theta v}=-\frac4s,\qquad E_{vv}=\frac4{s b}.
+\]
+These give $v_*'=-E_{\theta v}/E_{vv}=b$ and $E_*''=E_{\theta\theta}-E_{\theta v}^2/E_{vv}=-4(1-s)$. Completing the square gives the exponent in (9). The cubic Taylor remainder times $r$ is $O((\log r)^{3/2}/\sqrt r)$.
+
+By Stirling's formula the leading factors for $P_{ke}$ and $\omega_{ke}$ before their exponentials in (5) are respectively
+\[
+                \frac{1+o(1)}{\sqrt{\pi r s(1-s)}} ,
+                \qquad (1+o(1))\sqrt{\rho/s}.
+\]
+Their product divided by $\rho/\sqrt s$ is the prefactor in (9).
+
+For bounded $z$ the contribution to $\sum_e g_{ke}/F_r$ outside a sufficiently wide band $|y|\le C\sqrt{\log r}$ tends to zero. Indeed $E_{vv}\ge1$ throughout the interior by page~\pageref{opt}, and $v_*(\theta)=\rho+O(1/\sqrt r)$. Apply Taylor's inequality at that minimum and (5), taking $C$ large enough to dominate the logarithmic error and number of terms.
+
+\secpage{Why the worst size shifts}\label{normal}
+\begin{proof}[Upper bound in Theorem~\ref{window}]
+Fix a real $z_0$ and choose $k$ giving $z\to z_0$. Apply (4) with $\eps=1/r$. By (8) the retained terms in the central band satisfy
+\[
+                          y\le (x+h z_0)/A+o(1).
+\]
+Using (9), the tail bound on page~\pageref{local} and Gaussian Riemann sums gives
+\[
+   \limsup_{r\to\infty}G_r(L_r)/F_r
+        \le e^{2(1-s)z_0^2}\Phi\left(\frac{x-Bz_0}{A\sigma}\right).
+\]
+The Gaussian sums converge also on intervals growing to the whole line, by the monotone tails on either side of the mode. Take the infimum over $z_0$.
+\end{proof}
+
+\head{The minimizer.}
+Write $f_x(z)$ for the displayed upper bound as a function of $z$. Its log has second derivative at least
+\[
+          4(1-s)-B^2/(A^2\sigma^2)>0,
+\]
+by (7). Indeed $(\log\Phi)''(t)$ is the variance of a standard normal conditioned to be at most $t$, minus one. This follows by integration by parts for the first two moments. The log therefore grows at least quadratically as $|z|\to\infty$. Its derivative at zero is negative by $B>0$. There is a unique minimum and it occurs at a strictly positive $z$.
+
+These facts imply continuity of the minimum value in $x$, since the minimizers stay bounded on compact $x$-intervals by the uniform second derivative bound. It increases strictly by evaluating both functions at the minimizer for the larger $x$. Its limit at $-\infty$ is zero by $z=0$. At $+\infty$ use the same second derivative bound and the tangent at zero. The log there tends to zero, as does its derivative in $z$, so the minimum log tends to zero. Thus $R_m(x)\to1$. Once the matching lower bound is proved, monotonicity in $L$ gives the two infinite endpoints for the ratios.
+
+\secpage{A single random construction for all input laws}\label{construct}
+For each labeled observation, independently draw $L$ uniform completions with replacement. Fix the resulting table. The learner will choose one entry of the appropriate row uniformly, using a single completed word for all tests. We will show that some fixed table works simultaneously for every word and input law.
+
+Let $\mu$ now be a subprobability on the subsets of $[r]$. Denote its total mass on size $k$ by $p_k$. Put
+\[
+ q(U)=\sum_{T\subseteq U}\mu(T),\qquad
+ f_{k,e}(U)=\frac{1}{\omega_{ke}}\sum_{\substack{T\subseteq U\\ |T|=k}}\mu(T)
+                        \quad(|U|=e,\ k\le e).
+\]
+Write $\E_e$ for uniform averaging over all $e$-sets, so $\E_e f_{k,e}=p_k$ and $q=\sum_{l\le e}\omega_{le} f_{l,e}$ there. For a fixed number $K\ge2$ or a growing cutoff define
+\[
+       D_{ke}(\mu)=\E_e\left[f_{k,e}
+                    \min\left(K,\frac{q}{\omega_{ke}}\right)\right].
+\]
+In particular
+\[
+  D_{ke}(\mu)\ge\E_e[f_{k,e}\min(K,f_{k,e})]\ge p_k^2,            \tag{10}
+\]
+by $t\min(K,t)\ge2p_k t-p_k^2$ for $t\ge0$ and $p_k\le1$.
+
+\head{Where the product comes from.}
+For a fixed hidden word $w$, a completion of the observation on $S$ succeeds exactly on sets contained in its agreement set $U$. On averaging over the table entries the expected contribution to the score from $|S|=k, |U|=e$ is $g_{ke}\E_e[f_{k,e}q/\omega_{ke}]$. Indeed the uniform $e$-set conditioned to contain $S$ has density $\ind_{\{S\subseteq U\}}/\omega_{ke}$, and the size occurs with probability $P_{ke}$. Clipping the test mass at $K\omega_{ke}$ lowers that expectation to $g_{ke}D_{ke}(\mu)$. The clipping is used only in the analysis.
+
+\secpage{Uniform lower bounds for the table}\label{sampling}
+Fix $0<U_0\le1$, depending on $r$, and let $M=\lceil r^2/U_0\rceil$. Use subprobabilities whose masses are integral multiples of $1/M$ and at most $r^5 U_0$ each. Write $\mathcal C$ for the set of size pairs with
+\[
+                            L P_{ke}\ge K^2 r^{30}.
+\]
+\begin{lemma}\label{net}
+For all sufficiently large $r$ there is a table as on page~\pageref{construct} with the following simultaneous property. For every such subprobability and every word, the score contribution from each pair in $\mathcal C$ is at least
+\[
+                         g_{ke}(D_{ke}(\mu)-r^{-6}).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $\mu,w,k,e$. Write $U_j(S)$ for the agreement set for completion $j$ in the row at $(S,w|_S)$. The clipped contribution divided by $g_{ke}$ equals
+\[
+       \sum_{|S|=k}\sum_{j=1}^L
+       \frac{\mu(S)}{L P_{ke}}
+        \ind_{\{|U_j(S)|=e\}}\min(K,q(U_j(S))/\omega_{ke}).
+\]
+These terms are independent with sum of means $D_{ke}(\mu)$. Their sum of second moments is at most $K^2\sum_S\mu(S)^2/(L P_{ke})\le K^2 r^5 U_0/(L P_{ke})$.
+
+For independent nonnegative variables, a lower deviation by $t$ in their sum has probability at most $\exp(-t^2/(2V))$ where $V$ is the sum of second moments. Apply $e^{-y}\le1-y+y^2/2$ at nonnegative arguments and optimize the exponential Markov bound. Taking $t=r^{-6}$ gives probability at most $\exp(-r^{13}/(2U_0))$. The number of cases is at most
+\[
+                      (2^r+1)^M m^r (r+1)^2 ,
+\]
+using a blank symbol for missing mass. Its log is $O_m(r^3/U_0)$. A union bound proves the claim, since the unclipped contribution is no smaller.
+\end{proof}
+
+\secpage{From empirical laws to all laws}\label{empirical}
+Fix the table of Lemma~\ref{net}. First consider empirical probability laws on $M$ inputs. If a score for a word is at most $2U_0$, the mass in atoms larger than $r^5 U_0$ is at most $2r^{-5}$. Indeed repeating the training input as the test always succeeds, so the sum of squared atom masses is at most $2U_0$.
+
+Discard those large atoms. Then discard entire sizes with remaining mass $p_k<r^{-2}$. The resulting subprobability $\mu$ has total mass $1-O(1/r)$, and its score with the same word is no greater than the original. We may discard more entire sizes as needed. For every retained size the error $r^{-6}$ in Lemma~\ref{net} is at most $r^{-2}D_{ke}(\mu)$ by (10). Thus, for any choice of pairs in $\mathcal C$ on retained training sizes, we have
+\[
+     \text{original score}\ \ge\
+                 (1-r^{-2})\sum_{(k,e)\ {\rm chosen}}
+                              g_{ke}D_{ke}(\mu).                 \tag{11}
+\]
+It is important that the table itself needs no input law and makes no discards. Removing mass in the analysis only removes nonnegative summands.
+
+\head{Approximation.}
+Given an arbitrary probability law, draw $M$ inputs from it and take their empirical law. The expected empirical score against a fixed word is the true score times $1-1/M$ plus $1/M$. This follows by sampling two indices independently and separating the event that the indices agree. Thus any uniform empirical lower bound transfers to all laws with loss at most $1/M\le U_0/r^2$.
+
+We use (11) twice. A single size pair gives the full exponential rate. For the relative comparison in Theorem~\ref{window}, a large number of sizes might have positive mass. We will then need the cross terms coming from $q$ in $D_{ke}$.
+
+\secpage{Attaining the rate with a proper learner}\label{achrate}
+\begin{proof}[Achievability in Theorem~\ref{rate} for the two randomized scores]
+Take $K=2$. Assume $\ell>0$ or $L_r\ge r^{50}$ eventually as in the theorem. In the first case this polynomial inequality also holds eventually. For each $k$ there is a pair in $\mathcal C$, since $\max_e P_{ke}\ge1/(r+1)$. Put
+\[
+                  U_0=\min_k\max_{e:(k,e)\in\mathcal C}g_{ke}.
+\]
+We have $\limsup -r^{-1}\log U_0\le\Gamma_m(\ell)$. Indeed pass to any subsequence on which the minimizing $k/r$ has a limit $\theta$. If $\ell>0$, approximate the constrained minimizer for $\theta$ by a point of strict feasibility $I<\ell$. Round the corresponding $e=k+(r-k)u$ to the nearest integer. By (5) the pair belongs to $\mathcal C$ eventually and its rate tends to the corresponding $E(\theta,u)$. At $\theta=1$ the same conclusion follows from $I,J\to0$, regardless of rounding. Let the approximation error go to zero.
+
+For $\ell=0$ take an $e$ maximizing $P_{ke}$. Then $I\to0$ by (5), so any limit with $\theta<1$ has $u=a$. At $\theta=1$ the costs again vanish. This proves the claimed bound in both cases.
+
+Use Lemma~\ref{net} and page~\pageref{empirical}. For an empirical score at most $2U_0$ every retained size has a pair with $g_{ke}\ge U_0$. Use one such pair per size in (11). The score is at least
+\[
+          (1-r^{-2}) U_0\sum_k p_k^2\ge (1-o(1))U_0/(r+1).
+\]
+This also holds for larger scores. The loss of $U_0/r^2$ in passing to arbitrary laws is negligible. The chosen rule is proper, proving achievability for $\Grp$ and $G_r$.
+\end{proof}
+\secpage{Reducing the number of random choices}\label{det}
+The next argument preserves the family of words, while allowing each fixed function to answer different test sets differently. For a rule of score $G=G_r(L)$ copying the overlap, draw $d$ independent deterministic functions per observation. For each function, draw the answer at every test input independently from the original probabilities. After fixing the tables, select a uniform index among the $d$ functions. All answers still come from the original words.
+
+\begin{lemma}\label{derand}
+At fixed $m$ and all large $r$, some such tables give score at least $cG\min(1,d/r)$ for an absolute $c>0$. When $d/r\to\infty$ the score can be at least $(1-o(1))G$. The estimates are uniform in the word count $L$.
+\end{lemma}
+
+\begin{proof}\renewcommand{\qedsymbol}{}
+For a fixed word and input law, discard some atoms of the law, leaving mass $p$ and maximum remaining atom at most $u$. The retained score over the random tables is a sum of independent weighted indicators with weights at most $u^2/d$. Indeed each ordered pair of inputs and index uses a separate draw. The mean sum $v$ is at least $p^2G$ by normalizing the retained law. The sum of second moments is at most $v u^2/d$. By the tail bound on page~\pageref{sampling}, a loss of $\eta v$ has probability at most
+\[
+                        \exp(-\eta^2 v d/(2u^2)).
+\]
+
+First suppose $d\le r$. Take $t=c_1 Gd/r$ with $c_1$ sufficiently small and use empirical laws on $M'=\lceil4/t\rceil$ sets. A sum of squared atom masses at least $t$ already suffices. Otherwise discard atoms of mass above $4t$, leaving $p\ge3/4$. The chance of a score below $t$ is at most $\exp(-v d/(128 t^2))$ by taking $\eta=1/2$. This beats the count $2^{rM'}m^r$ since $Gd/t^2=r/(c_1 t)$ and $t\to0$. The passage to general laws on page~\pageref{empirical} loses at most $t/4$. For $d>r$ the same argument works at $t=c_1G$.
+\end{proof}
+\secpage{Random bits for unrestricted functions}\label{fewbits}
+\begin{proof}[Proof of Lemma~\ref{derand}, continued]
+Now let $d/r\to\infty$, put $\eta=(r/d)^{1/6}$ and use empirical laws of denominator $M'=\lceil1/(\eta G)\rceil$. If the sum of squared atom masses exceeds $G$ there is nothing to show. Otherwise discard atoms of mass above $u=G/\eta$, leaving $p\ge1-\eta$. The tail bound on page~\pageref{det} gives failure probability at most
+\[
+                 \exp\left(-\frac{\eta^4(1-\eta)^2d}{2G}\right)
+\]
+for a score below $(1-\eta)^3G$. The log of the number of cases is $O_m(r/(\eta G))$, and $\eta^5 d/r\to\infty$. The union bound therefore gives simultaneous success. Passing to all laws loses at most $\eta G$.
+\end{proof}
+
+Taking $d=1$ in the lemma and applying page~\pageref{achrate} completes Theorem~\ref{rate}. In particular, after some observations any deterministic learner attaining the optimal exponent needs at least $\exp(\lambda r-o(r))$ complete words to supply all its test answers. Conversely counts $\lceil e^{\lambda r}\rceil$ suffice. This proves Theorem~\ref{simple}.
+
+\begin{corollary}\label{coins}
+Unrestricted prediction can attain $(1-o(1))F_r$ success with at most $\log_2 r+O(\log\log r)$ private fair bits per observation. The same number of bits suffices for the limiting ratios in Theorem~\ref{window} if the learner can choose different answers on different test sets.
+\end{corollary}
+
+\begin{proof}
+Use $d=2^{\lceil\log_2(r\log r)\rceil}$ for large $r$. In the unrestricted case take $L=m^r$ to allow every answer. In the window use the given word count and apply the lemma to $G_r(L)$. Selecting the uniform index uses exactly $\log_2 d$ independent fair bits.
+\end{proof}
+
+This is an upper bound on the number of bits used, with no computational bound on storing the fixed tables. The linear entropy requirement on page~\pageref{entropy} concerns learners selecting a single full word.
+\secpage{A requirement after typical observations}\label{typical}
+The lower bound on the number of words can be localized. For one labeled observation $(S,x)$, let $L(S,x)$ be the fewest complete words needed to supply every possible answer of the rule on all tests, including its random outcomes. For deterministic rules this measures one output function.
+
+\begin{theorem}\label{usual}
+Consider any sequence of learners with guaranteed realizable success at least $\exp(-\gamma r-o(r))$. Draw $S$ uniformly from the $\lfloor r/2\rfloor$-sets and $x$ uniformly from its assignments. For each fixed $0<\delta<\lambda$ there is $c_\delta>0$ such that for all large $r$,
+\[
+                 \Prb\{\log L(S,x)\le(\lambda-\delta)r\}
+                            \ \le\ e^{-c_\delta r}.
+\]
+\end{theorem}
+
+\begin{proof}
+At every observation choose a smallest family supplying all answers. Copying the observed names in these words can only improve realizable success. Take a uniform hidden word, $k=\lfloor r/2\rfloor$ and let $q_r$ be the probability in the statement before any changes.
+
+For each hidden word keep only $k$-sets for which the displayed small-count event holds. Discard from these any set having a completion in its chosen family with $P_{ke}<e^{-(\lambda-\delta/2)r}$. On average over the hidden word the extra discarded fraction, measured on the entire level, is at most $(r+1)e^{-\delta r/2}$ by the union bound of Lemma~\ref{upper}. Let $p_r$ be the mean remaining fraction.
+
+Averaging the retained scores on both inputs as in that lemma now gives
+\[
+  p_r^2 e^{-\gamma r-o(r)}
+        \le \sum_{e:\,P_{ke}\ge e^{-(\lambda-\delta/2)r}}g_{ke}
+        \le e^{-(\gamma+c)r}
+\]
+for some $c>0$. The last step follows from (5) and the strict minimum at $(1/2,s)$, which is excluded by the cutoff. Thus $p_r$ is exponentially small, and $q_r\le p_r+(r+1)e^{-\delta r/2}$ proves the assertion.
+\end{proof}
+The same implication holds for an agnostic guarantee on the distance from one, since realizable laws are among the allowed tests.
+\secpage{Preparing the lower bound in the window}\label{band}
+We prove the remaining direction of Theorem~\ref{window}. Write
+\[
+           x_r=(\log L_r-\lambda r)/\sqrt r\longrightarrow x
+                        \in\mathbb R,
+\]
+and use $U_0=F_r$ in Lemma~\ref{net}. We will take $K$ to be a sufficiently large fixed power of $r$. Consider empirical scores at most $2F_r$ and keep the subprobability described on page~\pageref{empirical}.
+
+\head{Only a central range of training sizes matters.}
+For a large enough constant $C_1$ every retained $k$ has
+\[
+                         |z|\le C_1\sqrt{\log r}.
+\]
+Indeed use (6) and round $e$ as in the exponent proof. Outside this range (5) gives
+\[
+ \begin{split}
+ \log(L_r P_{ke})&\ge x_r\sqrt r+c_0 |z|\sqrt r-O(\log r),\\
+ \log(g_{ke}/F_r)&\ge c_0 z^2-O(\log r).
+ \end{split}
+\]
+The first quantity exceeds $\log(K^2 r^{30})$ eventually for any fixed power. The second exceeds $8\log r$ for $C_1$ large enough, independently of that power. By $p_k\ge r^{-2}$, (10) and (11) this contradicts the empirical score bound.
+
+Choose $C_2>10(1+C_1)(1+b+h/A)$ and use the agreement sizes with $|y|\le C_2\sqrt{\log r}$. Write $e_0$ for the least such size. By (9), for some fixed $D_0\ge1$ throughout both central ranges,
+\[
+                              g_{ke}\ge F_r r^{-D_0}.
+\]
+All these $e$ exceed all retained $k$ eventually, since $\rho>1/2$. Now fix
+\[
+                              K=r^{D_0+10}.
+\]
+The constants are chosen in this order to avoid any dependence of the two bands on the clipping threshold.
+
+\secpage{Groups of nearby sizes}\label{bins}
+Partition the integer sizes into consecutive intervals of width $\lfloor\sqrt r/\log r\rfloor$, separated by gaps of width $\lceil(\log r)^2\rceil$. Use a shift that loses only $o(1)$ mass in the gaps. Such a shift exists by averaging over a period. Discard these gaps, leaving mass $1-o(1)$. Write $\mathcal B_1,\ldots,\mathcal B_d$ for the nonempty groups of retained sizes in increasing order.
+
+Let $z_i$ be the value of $z$ at the least $k$ in group $i$. Use all agreement sizes starting at $e_0$ from page~\pageref{band} up to the largest integer $e_i$ satisfying
+\[
+          y=\frac{e_i-\rho r}{\sqrt r}
+                \le \frac{x_r+h z_i}{A}-\frac{(\log r)^2}{\sqrt r}.
+                                                               \tag{12}
+\]
+These endpoints are in the agreement band and are nondecreasing. All pairs so chosen are in $\mathcal C$, since by (8) their $\log(L_rP_{ke})$ is at least $A(\log r)^2-O(\log r)$.
+
+\begin{lemma}\label{binvalue}
+Uniformly over the groups,
+\[
+         \sum_{e=e_0}^{e_i}\min_{k\in\mathcal B_i}g_{ke}
+                             \ \ge\ F_r(R_m(x)-o(1)).           \tag{13}
+\]
+\end{lemma}
+\begin{proof}\renewcommand{\qedsymbol}{}
+At each $e$ the values of $g_{ke}$ within one group differ by a factor $1+o(1)$ uniformly, since the width in $z$ is at most $1/\log r$ and the derivative in $z$ of the exponent in (9) is $O(\sqrt{\log r})$. Thus use the value at $z_i$.
+
+On every subsequence on which $z_i$ has a finite limit $z_0$, the normalized sum tends to $f_x(z_0)$ from page~\pageref{normal}, by (9), (12) and Gaussian Riemann sums. In particular its limit is at least $R_m(x)$.
+\end{proof}
+
+\secpage{Comparing different agreement sizes}\label{nested}
+\begin{proof}[Proof of Lemma~\ref{binvalue}, continued]
+If $z_i\to-\infty$, the upper endpoint in (12) exceeds $b z_i+1$ eventually by $B>0$. Keep terms with $|y-bz_i|\le1/2$. Their sum divided by $F_r$ tends to infinity by (9). If $z_i\to+\infty$, take the interval of width one ending one unit below the endpoint in (12). The exponent in (9) there is
+\[
+      \left(2(1-s)-\frac{B^2}{2A^2\sigma^2}\right)z_i^2
+                                                     +O(|z_i|+1).
+\]
+Its quadratic coefficient is positive by (7). These intervals lie inside the chosen band by the size of $C_2$. Again the normalized sum tends to infinity. Every sequence of groups has a subsequence in one of these three cases. This proves the uniform claim.
+\end{proof}
+
+\head{A joint choice of all the uniform sets.}
+In one uniform random ordering of $[r]$ let $U_e$ be the set of its first $e$ elements. For $k\le e\le e'$ we have the exact identity
+\[
+       \E[f_{k,e}(U_e)\mid U_{e'}]= f_{k,e'}(U_{e'}).             \tag{14}
+\]
+Indeed if a $k$-set lies in $U_{e'}$, the chance it survives in $U_e$ is $\binom ek/\binom{e'}k=\omega_{ke}/\omega_{k,e'}$. Otherwise it cannot occur. This proves (14) by the definition on page~\pageref{construct}.
+
+Use this one ordering for all the groups and put
+\[
+            X_i(e)=\sum_{k\in\mathcal B_i} f_{k,e}(U_e),
+            \qquad X_i=X_i(e_i).
+\]
+Then $\sum_i\E X_i=1-o(1)$. The random variables $X_i$ need not be independent. Equation (14) allows us to compare information at the different values of $e_i$.
+
+\secpage{The cost within one group}\label{inside}
+For $t\ge0$ define the convex function
+\[
+            \varphi(t)=
+              \begin{cases}t^2,&t\le1,\\ 2t-1,&t\ge1.\end{cases}
+\]
+For $e_0\le e\le e_i$ we claim
+\[
+       \sum_{k\in\mathcal B_i}D_{ke}(\mu)
+                  \ \ge\ \E\varphi(X_i(e))\ \ge\ \E\varphi(X_i).
+                                                               \tag{15}
+\]
+The second inequality is Jensen's inequality using (14).
+
+To prove the first, fix $U_e$ and abbreviate $t_k=f_{k,e}(U_e)$ and $w_k=\omega_{ke}$. Retain just the test sizes in the same group, of cardinality $n_i$. We need
+\[
+         \sum_k t_k\min\left(K,\sum_l\frac{w_l}{w_k}t_l\right)
+                              \ \ge\ \varphi\left(\sum_k t_k\right),
+\]
+with both indices in that group. We have $K\ge4n_i^2$ eventually. If $t_*=\max_k t_k>K/(2n_i)$, the largest diagonal term by itself gives at least $t_*\min(K,t_*)\ge2n_i t_*$, which suffices.
+
+Otherwise replace the minimum in each row by the sum of the separate minima with cutoff $K/n_i$. This can only decrease the left side. Each diagonal then contributes $t_k^2$. For $k\ne l$ the two terms together contribute at least $2t_k t_l$. If neither is clipped this follows from $w_l/w_k+w_k/w_l\ge2$. If one is clipped then that term alone suffices since $K/n_i\ge2t_*$. Summing gives at least $(\sum_k t_k)^2$, as claimed.
+
+We may now combine (11), (13) and (15). For the selected pairs the empirical score is at least
+\[
+                         F_r(R_m(x)-o(1))\sum_i\E\varphi(X_i).
+                                                               \tag{16}
+\]
+Using only the group masses squared at this step could lose a factor growing with the number of groups.
+
+\secpage{Why mixing distant sizes cannot help}\label{outside}
+Take $i<j$. At the later endpoint $e_j$, for any $l\in\mathcal B_i$ and $k\in\mathcal B_j$ we have eventually
+\[
+                            \omega_{l,e_j}/\omega_{k,e_j}\ge K.
+\]
+Indeed $\omega_{t+1,e}/\omega_{t,e}=(e-t)/(r-t)$ tends uniformly to $s<1$ between the retained sizes. The gap of at least $(\log r)^2$ exceeds what is needed to beat the fixed power $K$.
+
+In the contribution for training size $k\in\mathcal B_j$ and agreement size $e_j$, keep test sizes in $\mathcal B_i$. The minimum inside $D_{k,e_j}$ is at least $K\min(1,X_i(e_j))$. By (11), the empirical bound $2F_r$ and the lower bound for $g$ on page~\pageref{band},
+\[
+                \E[X_j\min(1,X_i(e_j))]\le 3 r^{D_0}/K .
+\]
+This estimate uses the original (11) again, independently of (16). Since $e_j\ge e_i$, the concave function $\min(1,t)$ and (14) give, with $Y_i=\min(1,X_i)$,
+\[
+         \E[Y_iY_j]\le\E[X_j\min(1,X_i(e_j))]\le 3r^{-10}.
+\]
+The use of the later endpoint is essential. There the \emph{larger} training size still has enough available completions and the smaller test size makes the ratio of the two containment probabilities large.
+
+Finally put $p=\sum_i\E X_i=1-o(1)$ and $q=\sum_i\E Y_i$. Since $d\le r+1$ and $\varphi(X_i)=Y_i^2+2(X_i-Y_i)$,
+\[
+ \sum_i\E\varphi(X_i)
+       \ge \E\left(\sum_iY_i\right)^2+2(p-q)-o(1)
+       \ge (q-1)^2+2p-1-o(1)\ge1-o(1).
+\]
+Equation (16) gives the desired bound for all empirical scores, including those larger than $2F_r$. Page~\pageref{empirical} removes the restriction to empirical laws. Our learner is proper. This proves Theorem~\ref{window}.
+
+\secpage{A budget on private entropy}\label{entropy}
+Let $\Gre(H_r)$ be the optimal worst-case realizable success of a proper learner for which the conditional Shannon entropy of the selected word after each labeled observation is at most $H_r\ge0$ nats. The probabilities need not be equal.
+
+\begin{theorem}\label{budget}
+For $H_r/r\to\ell\ge0$,
+\[
+                   \lim_{r\to\infty}\frac{\Gre(H_r)}{F_r}
+                                    =\min(1,\ell/\lambda).
+\]
+The same limit holds for $(1-E)/F_r$ at minimax agnostic excess $E$.
+\end{theorem}
+
+\begin{proof}
+Copy the observed names, a deterministic transformation which cannot increase entropy. If $\ell\ge\lambda$ the unrestricted upper bound suffices. Otherwise fix $\ell<\xi<\lambda$. For each observation call a completion large if its probability is at least $e^{-\xi r}$. There are at most $e^{\xi r}$ large completions. The remaining probability mass is at most $H_r/(\xi r)$ by the defining sum for entropy.
+
+Take $k=\lfloor r/2\rfloor$ and repeat the proof on page~\pageref{rare} with only the large completions in the discard test, count $\lceil e^{\xi r}\rceil$ and $\eps=1/r$. Their contribution to the average retained score is $o(F_r)$ by (5), since at $\theta=1/2$ the unique minimizer has $I=\lambda>\xi$. For the remaining completions drop the two good-set restrictions entirely. Conditional on the training set and its observed names, each fixed completion has expected success $\sum_e g_{ke}$ against a uniform test of size $k$ and the uniform unseen names. Their total contribution is at most $H_r/(\xi r)$ times this sum, which is $F_r$ for large $r$ by~\cite{layers}. Dividing by the expected squared good fraction gives the upper limit $\ell/\xi$. Let $\xi$ increase to $\lambda$.
+
+For the lower bound mix one fixed completion per observation with the proper construction at $\log L_r=\lambda r+r^{3/4}+o(1)$. Use the construction with any fixed probability $t<\min(1,\ell/\lambda)$. The entropy is at most $\log 2+t\log L_r$, within budget eventually. Its relative score is at least $t-o(1)$ by Theorem~\ref{window}. Take the supremum, using the trivial zero bound at $\ell=0$. The transfer (2) also applies here.
+\end{proof}
+\secpage{Combining the two resources}\label{combined}
+A randomized learner can choose a deterministic prediction function after seeing the observation. Each possible function may itself use many different words for different test sets. The next comparison treats these two counts separately.
+
+Write $V_r(d,L)$ for the best worst-case success when each observation leads to a random choice among at most $d$ deterministic functions, and each individual function's answers can be supplied by at most $L$ complete words. The families of words may differ between functions. In particular
+\[
+             V_r(1,L)=\Grd(L),\qquad V_r(d,1)=\Grp(d).
+\]
+These restrictions are on the prediction functions actually output by the learning rule and the cost of randomizing among them. This is the same one-observation loss as before.
+
+\begin{theorem}\label{tworesources}
+In Theorem~\ref{rate} the conclusions for the exponential rate hold for $V_r(d_r,L_r)$ with the count there replaced throughout by $d_r L_r$. Furthermore if $d_r/r\to\infty$ and
+\[
+             \frac{\log(d_r L_r)-\lambda r}{\sqrt r}\to x
+                      \in[-\infty,+\infty],
+\]
+then $V_r(d_r,L_r)/F_r\to R_m(x)$ with the same conventions at the endpoints.
+\end{theorem}
+
+\begin{proof}
+The union of the families supplies every possible answer, so $V_r(d,L)\le G_r(dL)$. For the reverse comparison, start with the constructed proper table on $dL$ entries per observation, with uniform choice. Split its entries into $d$ groups of $L$. For each group make one deterministic function by independently choosing a uniform entry of that group for each test set. At prediction time choose a uniform group.
+
+Over the construction, the mean score is that of the original proper table. Lemma~\ref{derand} applies verbatim with this mean score in place of $G$. Its proof needs only independence across the observation, group and test indices and the lower bound on the overall mean for each law and word. The individual groups need not have the same probabilities. Thus the loss is at worst a polynomial factor for the exponent and vanishes in relative terms when $d/r\to\infty$.
+\end{proof}
+
+\secpage{Entropy when each function can use many words}\label{hybrid}
+For clarity, the construction for the $+\infty$ endpoint in Theorem~\ref{tworesources} can be made with all $d_rL_r$ entries. For each fixed finite $x$ the proof on pages~\pageref{band}--\pageref{outside} uses only the lower bounds on the number of entries times $P_{ke}$. These bounds still hold for the larger table. Hence the lower limit is at least $R_m(x)$ for every finite $x$. This argument also allows counts beyond the number of distinct words, since the table samples with replacement.
+
+Now allow any number of output functions of word count at most $L_r$. Require the entropy of their distribution at each observation to be at most $H_r$. Write $W_r$ for the resulting optimal worst-case success.
+
+\begin{corollary}\label{enttrade}
+Suppose $\log L_r/r\to\kappa$ and $H_r/r\to\ell$, both finite. If $0\le\kappa<\lambda$ then
+\[
+                     \lim_r W_r/F_r=\min(1,\ell/(\lambda-\kappa)).
+\]
+If $\kappa\ge\lambda$ and $\ell>0$ the limit is one.
+\end{corollary}
+
+\begin{proof}
+For $\kappa<\lambda$ and $\ell<\lambda-\kappa$ choose $\ell<\xi<\lambda-\kappa$. Repeat the upper bound on page~\pageref{entropy} with large \emph{functions} of probability at least $e^{-\xi r}$. Their answers together are covered by at most $e^{\xi r}L_r$ words. The small functions have total probability at most $H_r/(\xi r)$, and each has expected success at most $F_r$ on the same uniform experiment by conditioning on the observation and the test set. Let $\xi$ increase to $\lambda-\kappa$.
+
+For the lower bound put $d_r=\max(r^2,\lceil e^{\lambda r+r^{3/4}}/L_r\rceil)$. The preceding theorem gives relative success tending to one with entropy at most $\log d_r$, which divided by $r$ tends to $\max(0,\lambda-\kappa)$. Mix as on page~\pageref{entropy} if necessary. The stated bounds follow.
+\end{proof}
+For $\kappa\ge\lambda$ the case of zero entropy rate includes both deterministic prediction and the logarithmic randomization of Corollary~\ref{coins}. The finer budget matters there.
+
+\secpage{Reading the transition}\label{examples}
+For a binary task, $\lambda/\log 2$ is about $0.06379$. Thus in the leading term a proper learner needs about $0.06379r$ private bits for full relative success. For the precise relative success compare the log count to $\lambda r$ on the $\sqrt r$ scale, using the exact coefficient in the centering.
+\begin{center}
+\begin{tikzpicture}[x=5.75cm,y=4.6cm,font=\small]
+\foreach \y in {0,0.25,0.5,0.75,1}{
+    \draw[navy!16] (-1,\y)--(1,\y);
+    \node[anchor=east,text=navy] at (-1.015,\y) {\y};
+}
+\foreach \x in {-1,-0.5,0,0.5,1}{
+   \draw[navy!40] (\x,0)--(\x,-.018);
+   \node[anchor=north,text=navy] at (\x,-.02) {$\x$};
+}
+\draw[navy!42] (0,0)--(0,1.02);
+\draw[navy!45] (-1,1)--(-1,0)--(1,0);
+\draw[teal,line width=1.1pt] (-.93,.89)--(-.78,.89);
+\node[anchor=west,text=navy] at (-.76,.89) {$m=2$};
+\draw[copper,line width=1.1pt,dashed] (-.93,.77)--(-.78,.77);
+\node[anchor=west,text=navy] at (-.76,.77) {$m=10$};
+\node[anchor=west,text=navy] at (-1.03,1.09) {Relative success $R_m(x)$};
+\node[text=navy] at (0,-.21) {$x=(\log L_r-\lambda r)/\sqrt r$};
+\draw[teal,line width=1.1pt] plot coordinates {
+(-1.000,0.000025)
+(-0.980,0.000035)
+(-0.960,0.000049)
+(-0.940,0.000068)
+(-0.920,0.000094)
+(-0.900,0.000128)
+(-0.880,0.000175)
+(-0.860,0.000238)
+(-0.840,0.000321)
+(-0.820,0.000430)
+(-0.800,0.000573)
+(-0.780,0.000759)
+(-0.760,0.000998)
+(-0.740,0.001305)
+(-0.720,0.001697)
+(-0.700,0.002192)
+(-0.680,0.002815)
+(-0.660,0.003594)
+(-0.640,0.004560)
+(-0.620,0.005752)
+(-0.600,0.007212)
+(-0.580,0.008989)
+(-0.560,0.011138)
+(-0.540,0.013720)
+(-0.520,0.016802)
+(-0.500,0.020457)
+(-0.480,0.024763)
+(-0.460,0.029803)
+(-0.440,0.035665)
+(-0.420,0.042437)
+(-0.400,0.050210)
+(-0.380,0.059075)
+(-0.360,0.069119)
+(-0.340,0.080426)
+(-0.320,0.093072)
+(-0.300,0.107123)
+(-0.280,0.122636)
+(-0.260,0.139651)
+(-0.240,0.158194)
+(-0.220,0.178271)
+(-0.200,0.199870)
+(-0.180,0.222956)
+(-0.160,0.247473)
+(-0.140,0.273343)
+(-0.120,0.300466)
+(-0.100,0.328721)
+(-0.080,0.357966)
+(-0.060,0.388044)
+(-0.040,0.418782)
+(-0.020,0.449996)
+(0.000,0.481491)
+(0.020,0.513071)
+(0.040,0.544536)
+(0.060,0.575690)
+(0.080,0.606344)
+(0.100,0.636318)
+(0.120,0.665446)
+(0.140,0.693577)
+(0.160,0.720577)
+(0.180,0.746334)
+(0.200,0.770755)
+(0.220,0.793770)
+(0.240,0.815328)
+(0.260,0.835401)
+(0.280,0.853979)
+(0.300,0.871072)
+(0.320,0.886705)
+(0.340,0.900919)
+(0.360,0.913767)
+(0.380,0.925312)
+(0.400,0.935627)
+(0.420,0.944790)
+(0.440,0.952882)
+(0.460,0.959987)
+(0.480,0.966190)
+(0.500,0.971574)
+(0.520,0.976221)
+(0.540,0.980210)
+(0.560,0.983613)
+(0.580,0.986500)
+(0.600,0.988936)
+(0.620,0.990979)
+(0.640,0.992683)
+(0.660,0.994096)
+(0.680,0.995261)
+(0.700,0.996216)
+(0.720,0.996995)
+(0.740,0.997626)
+(0.760,0.998135)
+(0.780,0.998542)
+(0.800,0.998867)
+(0.820,0.999124)
+(0.840,0.999326)
+(0.860,0.999484)
+(0.880,0.999608)
+(0.900,0.999703)
+(0.920,0.999777)
+(0.940,0.999833)
+(0.960,0.999876)
+(0.980,0.999908)
+(1.000,0.999932)
+};
+\draw[copper,dashed,line width=1.1pt] plot coordinates {
+(-1.000,0.003511)
+(-0.980,0.004119)
+(-0.960,0.004820)
+(-0.940,0.005626)
+(-0.920,0.006549)
+(-0.900,0.007603)
+(-0.880,0.008803)
+(-0.860,0.010167)
+(-0.840,0.011711)
+(-0.820,0.013455)
+(-0.800,0.015419)
+(-0.780,0.017623)
+(-0.760,0.020091)
+(-0.740,0.022846)
+(-0.720,0.025912)
+(-0.700,0.029315)
+(-0.680,0.033080)
+(-0.660,0.037236)
+(-0.640,0.041807)
+(-0.620,0.046823)
+(-0.600,0.052309)
+(-0.580,0.058294)
+(-0.560,0.064803)
+(-0.540,0.071861)
+(-0.520,0.079495)
+(-0.500,0.087725)
+(-0.480,0.096575)
+(-0.460,0.106062)
+(-0.440,0.116203)
+(-0.420,0.127012)
+(-0.400,0.138501)
+(-0.380,0.150677)
+(-0.360,0.163543)
+(-0.340,0.177101)
+(-0.320,0.191345)
+(-0.300,0.206268)
+(-0.280,0.221857)
+(-0.260,0.238095)
+(-0.240,0.254961)
+(-0.220,0.272429)
+(-0.200,0.290468)
+(-0.180,0.309044)
+(-0.160,0.328117)
+(-0.140,0.347646)
+(-0.120,0.367583)
+(-0.100,0.387879)
+(-0.080,0.408481)
+(-0.060,0.429335)
+(-0.040,0.450382)
+(-0.020,0.471565)
+(0.000,0.492824)
+(0.020,0.514097)
+(0.040,0.535324)
+(0.060,0.556446)
+(0.080,0.577402)
+(0.100,0.598135)
+(0.120,0.618590)
+(0.140,0.638713)
+(0.160,0.658453)
+(0.180,0.677763)
+(0.200,0.696598)
+(0.220,0.714919)
+(0.240,0.732690)
+(0.260,0.749878)
+(0.280,0.766456)
+(0.300,0.782400)
+(0.320,0.797692)
+(0.340,0.812317)
+(0.360,0.826266)
+(0.380,0.839533)
+(0.400,0.852115)
+(0.420,0.864014)
+(0.440,0.875237)
+(0.460,0.885793)
+(0.480,0.895693)
+(0.500,0.904953)
+(0.520,0.913590)
+(0.540,0.921624)
+(0.560,0.929076)
+(0.580,0.935969)
+(0.600,0.942327)
+(0.620,0.948177)
+(0.640,0.953543)
+(0.660,0.958453)
+(0.680,0.962932)
+(0.700,0.967008)
+(0.720,0.970706)
+(0.740,0.974052)
+(0.760,0.977072)
+(0.780,0.979790)
+(0.800,0.982228)
+(0.820,0.984411)
+(0.840,0.986360)
+(0.860,0.988094)
+(0.880,0.989633)
+(0.900,0.990996)
+(0.920,0.992199)
+(0.940,0.993258)
+(0.960,0.994188)
+(0.980,0.995002)
+(1.000,0.995713)
+};
+\end{tikzpicture}
+\end{center}
+
+Here are numerical values from (3). The fourth column is the displacement coefficient of the worst input size at $x=0$.
+\[
+ \begin{array}{r|rr|r|r}
+    m &\lambda &\lambda/\log 2&z\ \text{at }x=0&R_m(0)\\ \hline
+    2&0.04421&0.06379&0.26336&0.48149\\
+    3&0.06226&0.08982&0.19384&0.48525\\
+    4&0.07192&0.10376&0.16308&0.48751\\
+   10&0.08810&0.12709&0.10431&0.49282\\
+  100&0.07224&0.10422&0.04218&0.49841
+ \end{array}
+\]
+For example, the binary converse at the center uses sizes near $r/2+0.26336\sqrt r$. An adversary can first select the hidden word and discard a small fraction of that level depending on the learner, as in Lemma~\ref{upper}. Uniformity of the final input law over the entire level is not assumed.
+\secpage{Checks, scope and references}\label{checks}
+\head{Finite calculations.}
+From the project root run
+\begin{verbatim}
+python3 -B search/completion_words.py
+\end{verbatim}
+The standard-library script checks size probabilities against independent sums by distance on a level. It uses exact fractions for the conditional expectations in (14), the clipped means in (10), and the inequalities within and across groups. It separately evaluates the normal expression by bisection on the log derivative. It includes a comparison of the central expansion to log binomial weights. These last numerical evaluations illustrate the results. The proofs use the analytic expressions.
+
+\head{The role of the word family.}
+In the unrestricted product problem the observed labels can be copied. Predicting on unobserved coordinates separately for different test sets may require many mutually inconsistent answers. The word count measures how many full assignments are needed to supply the answers after one fixed observation. It is not a bound on storage or running time. The use of random tables above proves existence, with no efficient generation algorithm required.
+
+A learner choosing one random completed word always gives consistent answers within a realization of its randomness. Its entropy threshold in Theorem~\ref{budget} is linear. Unrestricted learners can reach the same asymptotic relative success with only logarithmically many private bits by Corollary~\ref{coins}. We do not know the optimal number of bits for these learners. With zero private bits the unrestricted success ratio remains open. For a single deterministic word the exact order $\sqrt r\,(2-1/m)^{-r}$ is proved in the companion draft cited on page~\pageref{exponent}.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, Question 3.
+\bibitem{powers} \emph{Agnostic learning curves under powers}. Companion draft, pp.~14--17.
+\bibitem{layers} \emph{One sample in the partial-assignment product}. Companion draft, pp.~1--14 and 15--30.
+\bibitem{sat} \emph{Agnostic excess risk near one}. Companion draft, pp.~16--17.
+\end{thebibliography}
+\endgroup
+\end{document}

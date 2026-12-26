@@ -1,0 +1,24 @@
+\secpage{Scope, checks and sources}
+The two-factor question with finite label spaces and total concepts has a sharp answer when the two classes can be chosen separately. Requiring identical factors can change the necessary conditions. For a total three-label class with $B=3$ and $K=2$, the only square value left by the bounds in this note is six. Specifically, seven through nine are attainable. Six would require $\beta=2$ and $P=2$, and the class cannot be an independent erasure of the form on page~\pageref{erasure}.
+
+\head{Proof status.}
+The results in this note have written proofs. In the companion draft~\cite{axis} the Lean theorem \texttt{ds.diagonal\_tables} verifies the selection and table step given the diagonal coloring lemma. The independent theorem \texttt{ds.compression\_products} verifies the product inequalities for $B$ and $\beta$. Neither covers the erasure transfer.
+
+\head{Checks.}
+The program \texttt{search/erasure\_widths.py} independently counts erased words under repetitions, checks the two-parameter interval of Theorem~\ref{trade} against enumeration of rectangular patterns, and checks the arithmetic for constructing total pair and square examples. These checks do not build the large Ramsey hosts.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT, 2024.
+\bibitem{list} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24b.html}{List Sample Compression and Uniform Convergence}. COLT, 2024. Appendix C.
+\bibitem{cp} M.~Charikar and C.~Pabbaraju.
+\href{https://arxiv.org/abs/2211.04956}{A Characterization of List Learnability}. 2023.
+\bibitem{wang} M.~Wang. \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. Preprint, December 2026.
+\bibitem{axis} \emph{All product widths for list compression}. Companion draft, \texttt{compression\_by\_diagonals.pdf}.
+\bibitem{caps} \emph{Product bounds for list compression with arbitrary labels}. Companion draft, \texttt{compression\_products.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

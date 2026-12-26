@@ -1,0 +1,17 @@
+\clearpage
+With this partner both moves on pair two must come from the second side alone. Neither can leave that side blank, since then its slot on pair two cannot move on either side. Its marginal color move also stays on that pair. Hence the second-side rows on pair two give a three-input pseudocube, a contradiction. This is the argument of~\cite[page 11]{powers}, which works here irrespective of how the colors of the different pairs are identified.
+\end{proof}
+
+\section{Choosing the row for the upper bound}\label{choice}
+Consider an $n$-position pseudocube in $r$ copies with at least three moves at every participating marginal row. An actor will mean one factor with its current marginal row. Give each actor a support consisting of its color position, and also both positions of its pair when occupied. Count the slot even when its value is zero.
+
+Choose a joint row with the smallest number $b$ of blank actors. Among those minimize the number $b_o$ of blank actors whose color position belongs to some other support. A blank actor is private if its color position is in no other support. Change every private blank to a low color if necessary. At its color the move must be its own. Indeed an activation of another blank actor there would reduce $b$, and no occupied actor can change outside its support. The color changes preserve both minima.
+
+The supports cover all $n$ positions. Outside their union any move would have to activate a blank actor without releasing any pair, contradicting minimality. Write
+\[
+                      e=3r-2b-n\ge0
+\]
+for the number of repeated incidences, counting a position of multiplicity $m$ as $m-1$. A \emph{contact} from a blank actor is a uniquely queried tag of a pair incident to its current vertex color. It need not actually move. Each possible ordinary move of that actor is at a contact. Private blanks have at most $k+1$ contacts and all other blanks have at most $2k$.
+
+Join two actors if their supports intersect. Let $S$ count isolated occupied actors. Let $D$ count components of just two occupied actors meeting in exactly one position. Each of these $S+D$ components must receive a contact in its support union. Otherwise freeze every other actor. None of the frozen actors has any move there at its fixed row, so all moves there persist. This gives a three-position cube in one actor or a five-position cube in two, both impossible.
+

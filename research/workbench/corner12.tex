@@ -1,0 +1,20 @@
+\secpage{An optional bound on local covers}\label{sparse}
+For a partial class on $q$ labels, let $C(t)$ be the largest minimum number of total single-label maps needed on any $t$ inputs so that every partial concept agrees with one map wherever defined on those inputs. The partial examples above can satisfy
+\[
+             C(t)\le 1+(q-1)t+o(t).
+\]
+Here $q$ is the alphabet size of the class. We give the modification for completeness. It uses sparse selection as in~\cite{sparse}.
+
+\head{Preparing the stages.}
+Use the following version of the error graph in Section~\ref{upper}. Keep only inputs with labels different from one. All predictions into labels one are correct, so a sink in a nonempty such graph predicts every other input correctly. If there are no vertices, use the constant one predictor. Choose the directed girth also greater than a threshold $T$ below. Any sample of at most $T$ points thus uses the default or one of at most $(q-1)t$ sink rules on $t$ inputs.
+
+Fix a stage, let $e=2d+2$, and choose a tolerance $\eta>0$. Choose $T>e$ with $\eta(T+1/2-e)>1$ before constructing $D'$. Let $B$ be the number of positions of a single template on both tracks and $E$ the finite host from Section~\ref{host}. Each template in a copy of $J$ gives a marked $B$-set. Replace every point of $E$ by $N$ clones. A lift of a marked set chooses one clone for every point in it. Copy all data on distinct underlying points. Impose a fixed order on the clones.
+
+\head{Retaining a lower bound.}
+For each candidate width-$(|\ok|-1)$ decoder with the stated budgets, every transversal of the clone groups contains a lift on which it fails. Indeed pull the decoder back to $E$ along that transversal and apply Section~\ref{lower}. A width zero decoder here means the empty list. Thus at least $N^B$ distinct lifts defeat a given decoder, since each lift extends to $N^{|E|-B}$ transversals. There are at most $\exp(O(N^e))$ decoders on the finite tracks.
+
+Select lifts independently with probability $N^{e+1/2-B}$, choosing $T$ large enough that $B>e+1/2$. The probability of losing any decoder obstruction is at most
+\[
+                    \exp\big(O(N^e)-N^{e+1/2}\big)=o(1).
+\]
+We will keep only the partial concepts and restrictions from selected lifts. The upper schemes still apply to every pair of them.

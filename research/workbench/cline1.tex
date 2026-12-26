@@ -1,0 +1,44 @@
+{\color{navy}\LARGE\bfseries Independent cycles on a line\par}
+\vspace{2mm}
+In a six-input marginal of an eight-input product, suppose two inputs are private and four are shared. A candidate construction can assign a cycle of private label pairs to each word on the shared inputs. We show that certain small sets of cycles on individual lines are necessary, regardless of the total number of labels.
+
+\head{Definitions.}
+A word of a finite table has a \emph{move} at an input if another word differs only there. A nonempty table with all moves everywhere is a \emph{pseudocube}. The ordinary Daniely--Shalev-Shwartz dimension $\DS$ is the largest size of a projection containing a pseudocube. A line fixes all but one input.
+
+\begin{theorem}\label{simple}
+Let $a\ge3$ and let $H$ have dimension at most $a$ on inputs $p,q$ and a list $X$. Require at least $2a-1$ moves at every row. At each word $x$ on $X$ in the projection $S$ of $H$, let the graph of private label pairs at $p,q$ be a simple cycle $C_x$. Suppose $\DS(S)\le a-1$.
+
+If the cycles have lengths four or six, their edge indicators span a space of dimension at least five over $\F$.
+\end{theorem}
+
+In particular one cannot always use a six-cycle on the same two triples of private labels. The six Hamiltonian cycles of $K_{3,3}$ span a space of dimension four. They all use each private label, so the bound on $\DS(S)$ is automatic by fixing two choices of one private label in the projection omitting the other.
+
+\head{General test.}
+Theorem~\ref{local} on page~\pageref{test} applies to cycles of arbitrary lengths, including families obtained by subdividing edges. It uses only one-dimensional lines on $X$, a weight on each cycle and the rank of the cycle indicators. The obstruction for six-cycles goes beyond the graph test in \texttt{private\_cycles.pdf}.
+
+\secpage{A local obstruction with weights}\label{test}
+First assume the hypotheses of Theorem~\ref{simple} except the restriction on cycle lengths. Write $c_x$ for the binary edge indicator of $C_x$, using the common list of all label pairs. Let $r=\dim\langle c_x:x\in S\rangle$. Give each $C_x$ arbitrary nonnegative real weights summing to one on its edges. For a line $L$ in $S$ define
+\[
+  f(L)=\sum_{x\in L}
+           \ \sum_{e\in C_x\setminus\bigcup_{y\in L\setminus\{x\}}C_y}
+                                      w_x(e) .
+\]
+Thus $f(L)$ is the total weight of edges appearing at just one word on the line. An edge at $x$ counted in this sum has no move along the line in $H$.
+
+\begin{theorem}\label{local}
+We must have $r\ge3$. For every choice of weights there is a line of $t$ words in $S$ with
+\[
+       2\le t<r,\qquad
+       \{c_x:x\in L\}\ \text{linearly independent as a list},\qquad
+       f(L)<\frac{r-t}{r-1}.                                      \tag{1}
+\]
+\end{theorem}
+
+The same proof allows, over any field, any nonzero vectors $c_x$ supported on the private pairs at $x$, summing to zero at each private vertex. In this extension the supports may be proper subsets of the pairs at $x$. To count missing moves in $f(L)$ always use the full sets of pairs at each word, including for the weights.
+
+\head{Plan of proof.}
+Counting inputs in a function basis on $S$ limits how many moves can be lost when we insist on keeping a particular private pair. A second basis count uses vectors $c_x$ as coefficients. Without a line as in (1), too many linear dependencies occur on the lines for the two counts to agree.
+
+\head{Conventions.}
+Only nonempty tables are considered. For a table on a list of inputs, a function of $j$ inputs may ignore any of them. We count each nonempty line in its specified direction.
+

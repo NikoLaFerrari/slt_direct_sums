@@ -1,0 +1,31 @@
+\secpage{A local table and a moving background}\label{patch}
+A trace is a table on specified inputs with one row per distinct restriction. A move at an input changes just its entry, giving another row of the table. A pseudocube is a finite nonempty table with a move at every input from every row. The DS dimension is the supremum of the numbers of inputs on which the trace contains such a table. Projection preserves the pseudocube property at retained positions.
+
+\head{A local table.}
+Use the following subset of $\{0,1,2\}^3$ from~\cite[Section 6]{sparse}. Denote the coordinates by $C,L,R$ in that order. In each matrix the rows correspond to $C$, the columns to $L$ and a one means membership.
+\[
+ \begin{array}{ccc}
+ R=0 & R=1 & R=2\\[2pt]
+ \begin{pmatrix}{\color{copper}1}&0&0\\1&1&1\\0&1&1\end{pmatrix}&
+ \begin{pmatrix}1&1&1\\0&1&1\\1&0&1\end{pmatrix}&
+ \begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}
+ \end{array}
+\]
+Call this table $H$. Every move is available except $L$ at $000$, by inspection. We need the following stronger fact about the other 18 rows. Delete $000$ and allow the remaining table to ignore the requirement for a $C$ move at $100$. There is still no nonempty subtable satisfying the move requirements. Indeed deleting all rows missing a required move in simultaneous rounds gives the following sequence.
+\begin{center}
+\begin{tabular}{@{}cl@{\qquad}cl@{}}
+\toprule
+Round & Rows removed & Round & Rows removed\\\midrule
+1 & $001$ & 5 & $012,\ 100,\ 120,\ 122,\ 210$\\
+2 & $201$ & 6 & $011,\ 022,\ 110,\ 121$\\
+3 & $202,\ 221$ & 7 & $021,\ 111$\\
+4 & $102,\ 212,\ 220$ & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+A subtable satisfying the requirements cannot lose its first row in such a deletion. In particular $H$ has no pseudocube on its three inputs.
+
+\head{Backgrounds.}
+Take $m=2t+1$ inputs arranged on $\mathbb Z/m\mathbb Z$ and one additional constant input. There are $2m$ turns indexed cyclically by $s$. Turn $s$ has center $i=-s\bmod m$. Start at turn zero with the all-zero binary word $b_0$. To form $b_{s+1}$ toggle the bit of $b_s$ at $i-1$, leaving the other bits unchanged. Each bit toggles twice, so the background returns to $b_0$.
+
+At turn $s$ use the three positions $i-1,i,i+1$ for $L,C,R$. We call these the window. Moving to the next turn shifts the window one step to the left.

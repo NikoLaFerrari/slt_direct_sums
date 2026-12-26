@@ -1,0 +1,596 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Fixed samples and symmetric inputs},
+pdfsubject={The agnostic product of partial assignments}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Fixed samples and symmetric inputs}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 25 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Fixed samples and symmetric inputs\par}
+\vspace{2mm}
+{\large\color{navy}The agnostic product of partial assignments\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\detm}{\mathrm{det}}
+\newcommand{\rnd}{\mathrm{rnd}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+A test asks for the values of an unknown word on a subset of its $r$ coordinates. Each of $n$ training examples gives a proposed assignment on another subset. The proposals can conflict. The learner competes against the best fixed word and loses the entire prediction for one error.
+
+This is the harder product in a classification for Question 3 of Hanneke, Moran and Waknine~\cite{colt,powers}. We impose a symmetry assumption on the subset law. All sets of a given size have equal probability. Their conditional label laws can be completely different.
+
+\begin{theorem}\label{top}
+Fix $n\ge2$ and $2\le m\le\infty$ names per coordinate, allowing countably many. Let $E$ be the minimax expected excess risk in this experiment, with private randomness or with an ordered deterministic learner. Put $b=1-1/m$. Then
+\[
+  \boxed{\quad 1-E=C\beta^r(1+O(1/r)),\qquad
+   \beta=\left(\max_{0<q<1}\left[q+
+           \frac{1-q}{(1-bq^n)^{1/n}}\right]\right)^{-n}.\quad}
+\]
+The maximizer is unique and $C>1$ is given on page~\pageref{cov}. For all large $r$ a hardest law with private randomness is realizable and uniform on a single size $k=\theta_*r+O(1)$. Every minimizing subset law for the realizable benchmark has this form.
+\end{theorem}
+
+For two examples and infinitely many names the approximate values are
+\[
+        \theta_*=0.260465,\qquad \beta=0.776420,\qquad C=1.241400.
+\]
+We give the correction for rounding $k$ and prove the same exponential rate for inputs symmetric within $o(r)$ groups of coordinates. The optimized one-coordinate bound of~\cite{sat} is thus sharp under these restrictions. The unrestricted rate at fixed $n\ge2$ remains a separate problem.
+
+\secpage{The experiment and the scope of symmetry}\label{model}
+The alphabet $I$ has size $m$. A record is $(S,y)$ with $S\subseteq[r]$ and $y\in I^S$. For $v\in I^r$ write $p_v=P\{y=v|_S\}$. Draw independent records $(S_i,y_i)$ for $0\le i\le n$ from a common law $P$. The learner sees the ordered records with $i>0$ and the test set $S_0$. We study
+\[
+ E=\inf_A\sup_P\left(\sup_v p_v-
+    \Prb\{A((S_i,y_i)_{i=1}^n,S_0)=y_0\}\right).
+\]
+Learners can be improper. The deterministic and privately randomized values are denoted by $E^{\detm}$ and $E^{\rnd}$.
+
+\head{Inputs.}
+Fix a permutation group $\mathcal G$ on $[r]$. Require invariance of the marginal law $\mu$ of $S$ under $\mathcal G$. Such laws mix the uniform measures on the orbits of subsets. Theorem~\ref{top} uses the full symmetric group. We always allow arbitrary conditional laws of $y$ given $S$.
+
+\head{Connection with the original product.}
+Take one input with a common answer and one input asking for the identity of the hypothesis. In the $r$-fold product $S$ lists the coordinates that ask for the identity. Treating the common answers as implicit gives the experiment above. Allowing labels that contradict a common answer also gives the same bounds here. Mark those rows incorrect for all words, use any prediction on an inconsistent training sample and always supply the common answers. The proof uses the original set $S$ throughout, so marking such a row does not change the symmetry assumption.
+
+In the countable deterministic setting this class occurs in the classification of marginal curves with two distinct rates under powers~\cite{powers}. More, Das and Gupta~\cite{more} and Wang~\cite{wang} give related separations. The unrestricted reduction in~\cite{sat} allows all input laws. Here we retain the model while restricting the adversary. The resulting excess risks give lower bounds for the unrestricted ones.
+
+\secpage{Success when assignments agree}\label{benchmark}
+Put $a=1/m$ with $a=0$ at infinity, $0^0=1$, and $b=1-a$. Write
+\[
+ K(S_0,\ldots,S_n)=a^{|S_0\setminus\bigcup_{i=1}^n S_i|},
+ \qquad
+ F_{\mathcal G}=\min_{\mu\text{ invariant}}\E_{\mu^{n+1}} K.
+\]
+The minimum exists by compactness. Use $F$ for the current group, $F_{\sym}$ for full symmetry. The test matching the first training input guarantees success. Taking independent fair bits in each input is feasible for every group. Thus
+\[
+                 2^{-r}\le F\le (1-b\,2^{-n-1})^r.
+\]
+
+\head{The realizable value.}
+When all labels come from one word, copy the seen names and make uniform independent guesses on unseen coordinates. For countably many names simply use any completion. Success is at least $\E K$. Conversely take a minimizing input law and a uniform hidden word independent of the inputs. No predictor can beat the mean $F$ since the unseen names are independent uniform. At infinity use successively larger finite alphabets for this prior and take the limit with the input law fixed. This proves that $F$ is the optimal worst-case realizable success with private randomness, and
+\[
+              1-E^{\detm}\le 1-E^{\rnd}\le F .
+\]
+In the infinite case the copy rule itself can be deterministic.
+
+\head{What is required beyond coverage?}
+If the comparator makes errors, conditioning on a correct row can destroy symmetry of its input. Pages~\pageref{errors}--\pageref{loss} handle these errors using only the orbit of each input and an estimate conditional on one specified set. They give $1-E^{\rnd}=F$ for fixed $n$ and all large powers. For groups with few orbits of subsets the relative cost of a deterministic table is exponentially small.
+
+We first compute $F_{\sym}$. Pages~\pageref{levels}--\pageref{convex} reduce the exact finite optimization to polynomials in one variable. The saddle point and a lattice estimate will then locate the optimal levels.
+
+\secpage{A finite optimization over sizes}\label{levels}
+Let $G(k_0,\ldots,k_n)$ be the expectation of $K$ under independent uniform sets of the indicated sizes. Write $G(k^{n+1})$ when all sizes are $k$. Expanding the product of factors $1-b\,\one_{\{j\text{ unseen}\}}$ over the $k_0$ test coordinates gives
+\[
+ G(k_0,\ldots,k_n)
+    =\sum_{j=0}^{k_0}\binom{k_0}j(-b)^j
+             \prod_{i=1}^n\frac{\binom{r-j}{k_i}}{\binom r{k_i}} .
+\]
+Use zero for impossible binomial coefficients. This formula permits exact arithmetic even when the answer is small.
+
+For $0\le k<r$ define a polynomial
+\[
+ P_k(u)=\sum_{e\in\{0,1\}^{n+1}}
+       u^{|e|}(1-u)^{n+1-|e|}G(k+e_0,\ldots,k+e_n)
+\]
+where $|e|=\sum e_i$. It corresponds to drawing size $k+1$ with probability $u$ and size $k$ otherwise, independently at every draw.
+
+\begin{theorem}\label{finite}
+For every $r,n\ge1$ and every $m$,
+\[
+              F_{\sym}=\min_{0\le k<r}\min_{0\le u\le1}P_k(u).
+\]
+For a prescribed mean size $k+u$ the adjacent-size law is optimal.
+\end{theorem}
+
+For example, at $r=1$ the cost is $1-bu(1-u)^n$ and the minimizing probability is $u=1/(n+1)$. A nontrivial mixture can matter at finite powers. For one example the companion paper~\cite{one} determines all minimizing laws even without symmetry. Here the size reduction works at any number of examples. It takes advantage of the fact that averaging within a size has already been imposed.
+
+\secpage{Convexity in each draw}\label{convex}
+Fix a subset $A$ of the coordinates, take a uniform random ordering, let $U_j$ be the first $j$ coordinates and set $Z_j=|A\cap U_j|$. The sequence $f(j)=\E a^{Z_j}$ is convex. Indeed, with $I_l$ the indicator that the coordinate in position $l$ is in $A$, we have
+\[
+ f(j+2)-2f(j+1)+f(j)=b^2\E[a^{Z_j} I_{j+1} I_{j+2}]\ge0 .
+\]
+To see this, condition on $U_j$ and exchange the two next positions in one of the two middle terms. This also proves the formula at $a=0$.
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+For the test size, take $A$ to be the coordinates missed by all training sets. For a training size $k_i$, hold the test and all other training sets fixed. Take $A$ to be the part of the test still missed. The complement of the remaining training set is uniform of size $r-k_i$, so the conditional cost is $f(r-k_i)$. Thus $G$ is convex separately in every size.
+
+Interpolate linearly between consecutive integers. Apply Jensen's inequality to one independent size at a time. Replacing it by a draw on its two adjacent integers with the original mean never increases the cost. The sizes started with a common law and the final draws have a common law too. This proves the assertion.
+\end{proof}
+
+\head{When the mean is an interior integer.}
+Suppose an optimizer has integer mean $k$ with $1\le k\le r-2$. Replace all the training sizes first. The convex function of the last, test, size has a strict change of slope at $k$. Indeed all training sets can coincide with a fixed set of size $k$ with positive probability. The ordering can put $k-1$ of its members first and then two coordinates outside it. The displayed second difference at $j=k-1$ is positive on this event. Jensen's inequality is strict for any nonconstant size law of mean $k$. Consequently every such optimizer must already use just size $k$.
+
+\secpage{Choosing the column law}\label{tilt}
+Take $n\ge2$ for the asymptotic calculation. For $0<\theta<1$ choose $p\in(0,1)$, with $q=1-p$ and $D=1-bq^n$, so that
+\[
+             \theta=(1-\theta)p+\theta p/D .
+\]
+This choice exists uniquely. The function $p/D$ is increasing since
+$D-pD'=1-b(q^n+npq^{n-1})>0$ with the derivative in $p$. At the left endpoint $p/D$ tends to zero if $b<1$ and to $1/n$ if $b=1$. At the right endpoint it tends to one. In particular
+\[
+ \theta=\frac{pD}{D-bpq^n},\qquad
+ t=\frac{\theta q}{(1-\theta)p}=\frac D{1-bq^{n-1}}>1 .
+\]
+The two parameters $p,\theta$ are smooth increasing functions of each other with positive derivatives. For example $p/D-p<1$ and the derivative of the defining right side in $p$ is positive.
+
+\head{One coordinate.}
+Define $R_\theta$ on the bits $(X,Y_1,\ldots,Y_n)$ as follows. The test bit $X$ has probability $\theta$ of being one. Conditional on $X=0$, draw the training bits independently with parameter $p$. Conditional on $X=1$, multiply those same joint probabilities by
+\[
+              \frac{1-b\,\one_{\{Y_1=\cdots=Y_n=0\}}}{D}.
+\]
+The normalization follows from the definition of $D$. Given $X=1$, each training bit has mean $p/D$. Thus the choice of $p$ ensures that all $n+1$ bit means are exactly $\theta$.
+
+Write $\Sigma_\theta$ for the covariance matrix. The support includes the origin, the $n$ training unit vectors and the sum of the test unit vector with the first training unit vector, even at $b=1$. Hence its differences generate the full integer lattice, and $\Sigma_\theta$ is positive definite.
+\secpage{Exact probabilities for neighboring levels}\label{change}
+Use natural logarithms and define
+\[
+ \begin{split}
+ \KL(\theta\Vert p)
+       &=\theta\log(\theta/p)+(1-\theta)\log((1-\theta)/q),\\
+ \phi(\theta)&=\theta\log D+n\KL(\theta\Vert p).
+ \end{split}
+\]
+Let $L$ be the vector of row sums in $r$ independent columns with distribution $R_\theta$. Let $B_\theta(j)$ be the binomial mass with $r$ trials and parameter $\theta$.
+
+\begin{lemma}\label{lr}
+For $k=r\theta$ and integers $k_i$ in $[0,r]$,
+\[
+ G(k_0,\ldots,k_n)
+   =e^{r\phi(\theta)} D^{k_0-k} t^{\sum_{i=1}^n(k_i-k)}
+           \frac{\Prb_{R_\theta}\{L=(k_i)_{i=0}^n\}}
+                        {\prod_{i=0}^n B_\theta(k_i)} .
+\]
+\end{lemma}
+\begin{proof}
+Start with independent entries of parameters $\theta$ for the test and $p$ for the training. The column change of measure multiplies each table probability by $K D^{-k_0}$ when the test size is $k_0$. Under the starting law the conditional sets given all row sizes are independent uniform. Thus the numerator probability is
+\[
+             G(k_0,\ldots,k_n) D^{-k_0}
+                     B_\theta(k_0)\prod_{i=1}^n B_p(k_i).
+\]
+For each training row the ratio $B_\theta(k_i)/B_p(k_i)$ is
+$e^{r\KL(\theta\Vert p)}t^{k_i-k}$. Substitution gives the identity.
+\end{proof}
+
+The numerator and denominator in the lemma now describe totals with the same means. Neither carries an exponential cost at bounded distances from the mean. Retaining their ratio is important for the leading constant. The factors $D$ and $t$ will decide between a mixture and an individual level.
+
+\secpage{The unique optimal density}\label{opt}
+When differentiating $\phi$, dependence through $p$ cancels. Indeed $\theta D'/D+n(p-\theta)/(pq)=0$, with $D'$ in $p$. Hence
+\[
+             \phi'(\theta)=\log D+n\log t.
+\]
+It has the sign of
+\[
+  D^{1+1/n}-(1-bq^{n-1})
+     =bq^{n-1}\left(1-q L(bq^n)\right),
+ \quad L(x)=\frac{1-(1-x)^{1+1/n}}x .
+\]
+The function $L(x)=(1+1/n)\int_0^1(1-sx)^{1/n}\,ds$ is decreasing and strictly concave on $(0,1)$. Differentiating twice shows $qL(bq^n)$ is strictly concave too. It starts at zero and ends above one if $b<1$. If $b=1$ it ends at one with left derivative $1-n<0$ since $L'(1)=-1$.
+
+It follows that there is a unique interior root $q_*$ of
+\[
+             (1-bq^n)^{1+1/n}=1-bq^{n-1}
+\]
+and the crossing of $qL(bq^n)$ there is upward with positive derivative. As $\theta$ increases, $q$ decreases. Thus $\phi$ decreases up to the corresponding $\theta_*$, then increases, with $A=\phi''(\theta_*)>0$.
+
+\head{Evaluating the exponent.}
+The derivative in $q$ of $\lambda(q)=q+(1-q)D^{-1/n}$ equals $1-(1-bq^{n-1})D^{-1-1/n}$. This proves that $q_*$ uniquely maximizes $\lambda$. Its value exceeds one. At the maximizer $t=D^{-1/n}$ and $\theta_*=pt/(q+pt)$. In general $\KL(\theta\Vert p)=\theta\log t-\log(q+pt)$. Consequently
+\[
+            \phi(\theta_*)=-n\log\lambda(q_*)=\log\beta <0.
+\]
+This is the single-coordinate expression in the block formula of~\cite[pp.~18--20]{sat}. Here it arose from balancing the means of all rows in a changed probability distribution.
+
+\secpage{The leading constant}\label{cov}
+Put $d=n+1$, $v=\theta(1-\theta)$, and define
+\[
+       C(\theta)=\frac{v^{d/2}}{\sqrt{\det\Sigma_\theta}},
+                    \qquad C=C(\theta_*).
+\]
+All variances equal $v$. A test and a training bit have correlation $\rho$, while different training bits have correlation $\tau$, where
+\[
+          \rho=p(1/D-1),\qquad
+          \tau=-\frac{\theta\rho}{1-\theta}.
+\]
+Indeed $\E XY_i=\theta p/D$ and $\E Y_iY_j=p\theta$ for distinct training bits. Also $\theta=p+\theta\rho$.
+
+On training vectors summing to zero the correlation matrix acts by $1-\tau$. In the other two dimensions the matrix is
+\[
+        \begin{pmatrix}1&\sqrt n\,\rho\\
+                       \sqrt n\,\rho&1+(n-1)\tau\end{pmatrix}.
+\]
+Thus
+\[
+ C(\theta)=\left[(1-\tau)^{n-1}
+           (1+(n-1)\tau-n\rho^2)\right]^{-1/2}.
+\]
+This is smooth and strictly greater than one by the determinant bound for a positive definite correlation matrix with nonzero off-diagonal entries.
+
+\begin{center}\small
+\begin{tabular}{ccrrrr}
+\toprule
+$n$ & $m$ & $q_*$ & $\theta_*$ & $\beta$ & $C$\\ \midrule
+2&2& .714393& .316585& .915155& 1.011222\\
+2&3& .738566& .307354& .879519& 1.027058\\
+2&$\infty$& .839287& .260465& .776420& 1.241400\\
+3&2& .783226& .232725& .940137& 1.008098\\
+3&3& .799412& .223771& .915499& 1.018967\\
+3&$\infty$& .858586& .187014& .848982& 1.124177\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries are numerical illustrations obtained from the unique root on page~\pageref{opt}. No numerical comparisons enter the proof.
+
+\secpage{A lattice estimate with its first correction}\label{lattice}
+Let $Z$ be the centered vector of bits under $R_\theta$. For a vector $u$ put
+\[
+ \kappa_3(u)=\E(u^\top Z)^3,\qquad
+ \kappa_4(u)=\E(u^\top Z)^4-3(u^\top\Sigma_\theta u)^2.
+\]
+For $U$ centered Gaussian with covariance $\Sigma_\theta^{-1}$ define
+\[
+       J(\theta)=\E\left[\kappa_4(U)/24-\kappa_3(U)^2/72\right],
+       \qquad B(\theta)=J(\theta)-d(1-1/v)/12 .
+\]
+
+\begin{lemma}\label{local}
+Uniformly on compact subintervals of $0<\theta=k/r<1$ and for bounded integer offsets $e_i$, the probability ratio in Lemma~\ref{lr} at $k_i=k+e_i$ equals $C(\theta)(1+O(1/r))$. At zero offsets it is
+\[
+                 C(\theta)\big(1+B(\theta)/r+O(r^{-2})\big).
+\]
+\end{lemma}
+
+\begin{proof}\renewcommand{\qedsymbol}{}
+The numerator is an integral over $[-\pi,\pi]^d$ of the $r$-th power of the centered characteristic function times $e^{-i u^\top e}$, with factor $(2\pi)^{-d}$. Off any neighborhood of zero the modulus of that characteristic function is uniformly below one. Equality would require equal phases on all points of the support, excluded by the lattice property on page~\pageref{tilt} and compactness. Near zero its modulus is at most $e^{-c\|u\|^2}$ uniformly, by positive definiteness.
+
+Change variables to $w=\sqrt r\,u$ and restrict to $\|w\|\le r^{1/20}$, losing a quantity smaller than every inverse power of $r$. Write $\psi$ for the centered characteristic function. On this ball the expansion begins with
+\[
+ r\log\psi(w/\sqrt r)
+ =-\tfrac12 w^\top\Sigma_\theta w
+   -\frac{i\kappa_3(w)}{6\sqrt r}+\frac{\kappa_4(w)}{24r}
+      +O(\|w\|^5/r^{3/2}).
+\]
+\end{proof}
+\secpage{Finishing the estimate and locating the minimum}\label{locate}
+\begin{proof}[Proof of Lemma~\ref{local}, continued]
+Retain also the degree-five term, imaginary and odd, leaving an error bounded by $C_1\|w\|^6/r^2$. All these bounds are uniform because the law has bounded support. Expand the exponential after separating the Gaussian factor, including the phase from the offsets. Terms of order $r^{-1/2}$ and $r^{-3/2}$ are odd and integrate to zero. On the chosen ball all discarded terms are bounded in modulus by $C_2 r^{-2}(1+\|w\|^{12})$ times the Gaussian factor. This follows by the fourth-order remainder bound for the exponential, since the nonquadratic exponent there is uniformly small.
+
+At zero offsets the order $1/r$ terms are $\kappa_4(w)/24-\kappa_3(w)^2/72$ times $1/r$. Integration gives
+\[
+      (2\pi r)^{-d/2}(\det\Sigma_\theta)^{-1/2}
+                     (1+J(\theta)/r+O(r^{-2})).
+\]
+For bounded offsets the relative correction is $O(1/r)$. For the denominator use the same argument with independent bits, or Stirling's formula. At the mean the one-row correction is $(1-1/v)/(12r)$. This proves both formulas.
+\end{proof}
+
+\head{Localizing the best adjacent pair.}
+Taking a single size nearest to $r\theta_*$ gives $F_{\sym}\le C\beta^r(1+O(1/r))$. In a minimizing pair take a size $l$ having probability at least $1/2$. Then
+\[
+      F_{\sym}\ge 2^{-d}G(l^d)\ge 2^{-d}/\binom rl ,
+\]
+where the second inequality uses a match with the first training set. Since $\binom rl\le e^{r H(l/r)}$ for binary entropy $H(x)=-x\log x-(1-x)\log(1-x)$, the densities stay in a compact subinterval of $(0,1)$. Now Lemmas~\ref{lr} and~\ref{local} and strict optimality of $\theta_*$ imply $l/r\to\theta_*$. Both sizes in any minimizing pair therefore have densities tending to $\theta_*$.
+
+\secpage{Why one size wins}\label{endpoint}
+For $k/r=\theta\to\theta_*$, Lemmas~\ref{lr} and~\ref{local} give a polynomial identity with coefficientwise errors,
+\[
+ \frac{P_k(u)}{e^{r\phi(\theta)} C(\theta)}
+     =(1-u+uD)(1-u+ut)^n+O(1/r).
+\]
+In particular there is uniform convergence on $[0,1]$ of the polynomials and of their first derivatives to the corresponding expressions at $\theta_*$.
+
+At the limit $D t^n=1$, $D<1<t$. The log of the limiting polynomial is a strictly concave function vanishing at both endpoints. Consequently the polynomial is strictly larger than one in the interior, with positive derivative at zero and negative derivative at one. On small fixed endpoint neighborhoods the derivative signs persist. On the remaining closed interval the gap above the endpoint minimum persists. Hence every such sequence of polynomials eventually has all its minima at endpoints.
+
+Together with the localization on page~\pageref{locate} this proves that for all large $r$ the only optimal means are integers. The strict convexity argument on page~\pageref{convex} now forces every minimizing law to be supported on a single size.
+
+\head{How far from the optimum?}
+For a minimizing size $k$ write $\Delta=k/r-\theta_*$. By Lemma~\ref{local} and the nearest-integer upper bound,
+\[
+       r(\phi(\theta_*+\Delta)-\phi(\theta_*))
+          \le \log C-\log C(\theta_*+\Delta)+O(1/r).
+\]
+The left side is at least $c r\Delta^2$ near the optimum, while the right side is at most $c'|\Delta|+O(1/r)$. Thus $k-r\theta_*=O(1)$. We have proved
+\[
+           F_{\sym}=C\beta^r(1+O(1/r)).
+\]
+The comparison to agnostic learning remains to be made. We first keep the next term, which explains how close sizes can exchange places as $r$ changes.
+
+\secpage{The rounding correction}\label{round}
+Recall $A=\phi''(\theta_*)>0$. Put
+\[
+    s=-\frac{(\log C)'(\theta_*)}{A},\qquad
+    z_r=r\theta_*+s,\qquad
+    B_*=B(\theta_*).
+\]
+Here the derivative is that of $\theta\mapsto\log C(\theta)$.
+
+\begin{theorem}\label{fine}
+For fixed $n\ge2$ and $2\le m\le\infty$,
+\[
+ \log\frac{F_{\sym}}{C\beta^r}
+   =\frac{1}{r}\left(B_*-\frac{As^2}{2}
+                  +\frac A2\,\dist(z_r,\Z)^2\right)+O(r^{-2}).
+\]
+Each minimizing size is a nearest integer to $z_r$ except possibly when $z_r$ is within $O(1/r)$ of a half-integer. In this case only the two surrounding integers can minimize.
+\end{theorem}
+\begin{proof}
+For bounded $k-r\theta_*$ expand $r\phi(k/r)$ to second order and $\log C(k/r)$ to first order. The correction $B(k/r)/r$ in the log can be replaced by $B_*/r$ with an error $O(r^{-2})$, by smoothness. Completing the square gives
+\[
+ \log\frac{G(k^d)}{C\beta^r}
+       =\frac1r\left(B_*-\frac{A s^2}{2}
+                            +\frac A2(k-z_r)^2\right)+O(r^{-2}).
+\]
+All candidates for the minimum have bounded offsets by page~\pageref{endpoint}. Comparing to the nearest integer proves the formula. The two nearest surrounding integers differ in squared distance by twice the distance to the intervening half-integer. All other candidates have a gap bounded below by a positive constant.
+\end{proof}
+
+In particular the best size can be displaced from the scalar optimum even before rounding. For $n=2$ the shifts at $m=2,3,\infty$ are approximately $-0.005303,-0.004597,0.141399$ respectively.
+
+\secpage{An oscillating term with two examples}\label{example}
+Let $n=2$ and $m=\infty$. The equation on page~\pageref{opt} reduces to
+$(1-q)(1+q)^3=1$ and thus to $q^3+2q^2-2=0$ at the interior root. The cubic is irreducible over the rationals by the rational root test. The optimum density is
+\[
+               \theta_*=\frac{1-q_*^2}{1+q_*-q_*^2}.
+\]
+It is irrational since a rational value would imply a nonzero polynomial of degree at most two for $q_*$. Hence the fractional parts of $r\theta_*+s$ are dense on the circle, also after removal of any finite prefix. Indeed the pigeonhole principle gives positive multiples of $\theta_*$ arbitrarily close to zero modulo one. Repeated steps of such a size in either orientation give arbitrarily fine nets.
+
+\begin{corollary}
+In this case the set of subsequential limits of $r\log(F_{\sym}/(C\beta^r))$ is exactly
+\[
+                 [\,B_*-As^2/2,\ B_*-As^2/2+A/8\,].
+\]
+The same interval holds with $1-E^{\rnd}$ or $1-E^{\detm}$ in place of $F_{\sym}$.
+\end{corollary}
+The first claim follows from Theorem~\ref{fine}, the others from pages~\pageref{errors}--\pageref{loss} below.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$r$ & $k$ & $G(k^3)/(C\beta^r)$ & $r\log(G(k^3)/(C\beta^r))$ & prediction\\ \midrule
+23&6&.993622&$-.147155$&$-.147325$\\
+50&13&.997384&$-.130981$&$-.130566$\\
+100&26&.998833&$-.116718$&$-.116346$\\
+200&52&.999587&$-.082611$&$-.082277$\\
+500&130&1.000129&$.064700$&$.064948$\\
+1000&261&1.000091&$.091036$&$.091088$\\
+2000&521&.999916&$-.168709$&$-.168728$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For illustration the table uses the best individual size among the five integers centered at the rounded prediction, evaluated by exact inclusion-exclusion. The last column uses the main term of Theorem~\ref{fine} after multiplication by $r$. No finite threshold for the single-size conclusion is inferred from this comparison.
+
+\secpage{Arbitrary errors at symmetric inputs}\label{errors}
+The next argument applies to every permutation group $\mathcal G$ and every $n\ge1$. Write $d=n+1$. Index the orbits of subsets by $j$, let $w_j$ be their probabilities and write $G_{\boldsymbol j}$ for the conditional mean of $K$ under independent uniform inputs on a specified tuple of orbits $\boldsymbol j=(j_0,\ldots,j_n)$.
+
+Fix a comparator $v$. Let $c(S)$ be the conditional probability of its being correct given $S$ and $e_j$ the average of $1-c(S)$ on orbit $j$. Its overall error is $\eps=\sum w_j e_j$. We may ignore orbits of zero probability. Use the copy and completion rule whenever the training records are consistent with a word, predicting arbitrarily on inconsistent samples.
+
+\head{A joint symmetry identity.}
+For each position $i$, the conditional mean of $K$ given the orbits and any one specified set $S_i$ in its orbit is $G_{\boldsymbol j}$. Indeed a simultaneous permutation mapping that set to another in its orbit preserves $K$ and the remaining uniform laws. Thus the mean of $K(1-c(S_i))$ given the orbits is $G_{\boldsymbol j}e_{j_i}$.
+
+The probability of learner success contributed by tuples correct for $v$ is at least the mean of $K\prod_i c(S_i)$. Given the orbits this is at least
+\[
+ G_{\boldsymbol j}\Big(1-\sum_i e_{j_i}\Big)_+
+       \ \ge\ G_{\boldsymbol j}\prod_i(1-d e_{j_i})_+ .
+\]
+The product is bounded by the smallest factor. Multiply the weights by $(1-d e_j)_+$ and normalize. The mass retained is at least $(1-d\eps)_+$ and the normalized law is still invariant. Therefore success is at least $F(1-d\eps)_+^d$. If no mass remains this bound is zero.
+
+Since $(1-d\eps)_+^d\ge1-d^2\eps$, it follows that
+\[
+                 F\le d^{-2}\quad\Longrightarrow\quad
+                      1-E^{\rnd}=F .
+\]
+At infinity this holds with deterministic prediction too. For fixed $n$ the condition holds eventually for every group, by page~\pageref{benchmark}.
+
+\secpage{A deterministic completion table}\label{table}
+We prove a uniform estimate for the cost of determinism, including a single observation.
+
+\begin{theorem}\label{detvalue}
+Fix $n\ge1$ and $2\le m\le\infty$. Let $\mathcal G$ vary with $r$ with $M=e^{o(r)}$ orbits on subsets of $[r]$. Then
+\[
+               1-E^{\detm}=F_{\mathcal G}(1+O(e^{-c r}))
+\]
+for some $c>0$. The deterministic realizable success has the same estimate.
+\end{theorem}
+
+It suffices to treat a fixed finite $m$. Put $\eta=F^{1/16}$. Call an orbit large if its cardinality is at least $F^{-3/4}$. For each consistent ordered labeled sample and test set make independent uniform guesses on unobserved coordinates, once and for all, and always copy seen names. For a fixed word $v$ and tuple of sets, let $H$ indicate correct prediction under the labels of $v$. Distinct ordered set tuples access independent table entries for this word, and the mean of $H$ at each tuple is $K$.
+
+\head{The two estimates required.}
+For every $v$ and every tuple of large orbits we choose one table satisfying
+\[
+ \begin{split}
+ \E[H\mid\boldsymbol j]&\ge(1-\eta)G_{\boldsymbol j}-\eta F,\\
+ \E[H\mid\boldsymbol j,S_i]&\le G_{\boldsymbol j}+\eta
+             \qquad(0\le i\le n,\ S_i\text{ any set in its orbit}).
+ \end{split}
+\]
+The expectations in the display average only over uniform sets, for the fixed table.
+
+There are at least $F^{-3d/4}$ ordered tuples in the first average, and at least $F^{-3n/4}$ in each of the second averages. The distinction between the two sample counts matters for $n=1$. The first estimate needs accuracy relative to the small success probability. In the second one an absolute error suffices since the estimate will only be charged against the comparator's errors.
+
+\secpage{Simultaneous control and the small orbits}\label{tails}
+For independent indicators of mean $\mu$ on average, the probability of a downward deviation $z$ in their average over $N$ trials is bounded by $\exp(-Nz^2/(2\mu))$ for $0<z\le\mu$. The upper tail at absolute deviation $z$ is at most $\exp(-2Nz^2)$. These follow from the exponential moment bound for Bernoulli sums. For the lower tail use $1+x\le e^x$ on each factor and optimize. For the upper tail bound the second derivative of each log moment generating function by $1/4$, the variance bound under any exponential tilt.
+
+For the first estimate on page~\pageref{table} take $z=\eta(G_{\boldsymbol j}+F)$, with failure impossible if $z$ exceeds the mean. For the second use the conditional mean identity on page~\pageref{errors}. The two failure probabilities are bounded by
+\[
+     \exp(-c_1 F^{-3d/4}\eta^2 F),\qquad
+     \exp(-2 F^{-3n/4}\eta^2).
+\]
+Since $n\ge1$, the magnitudes of both exponents exceed a positive multiple of $F^{-3/8}$ for large $r$. There are at most $m^r M^d(1+d2^r)$ choices to check. Page~\pageref{benchmark} and the union bound give one table working for all of them.
+
+\head{Inputs in small orbits.}
+Fix a comparator with error $\eps<F$, since otherwise its excess is already at most $1-F$. Let $w$ be the total probability of small orbits. If $w\ge\eta$, use the event that the test and first training sets agree in a small orbit and all records are correct for the comparator. By the copy rule and Cauchy--Schwarz this contributes at least
+\[
+ (1-\eps)^{n-1}\sum_{S\text{ in small orbits}}(\mu(S)c(S))^2
+       \ \ge\ (1-\eps)^{n-1}\frac{(w-\eps)^2}{M F^{-3/4}} .
+\]
+This is at least a constant times $F^{7/8}/M$, which exceeds $F$ for large $r$. Thus only laws having $w<\eta$ require the table estimates.
+
+\secpage{The deterministic error bound}\label{loss}
+\begin{proof}[Conclusion of Theorem~\ref{detvalue}]
+For a tuple of large orbits, abbreviate $u=\sum_i e_{j_i}$ and $g=G_{\boldsymbol j}$. Under the labels of the comparator, the table is correct with indicator $H$. Restrict to all records correct for the comparator. The success contributed conditionally on the orbits is at least
+\[
+ \E[H\prod_i c(S_i)\mid\boldsymbol j]
+     \ge (1-\eta)g-\eta F-(g+\eta)u.
+\]
+Indeed each subtracted expectation of $H(1-c(S_i))$ is at most $(g+\eta)e_{j_i}$ by conditioning first on that particular input. This step allows arbitrary concentration of incorrect labels within an orbit.
+
+Put $h_j=(1-2d e_j)_+$ for large orbits and $h_j=0$ on small ones. The conditional success on any tuple is at least
+\[
+         (1-\eta)g\prod_i h_{j_i} -\eta F-\eta u.
+\]
+If one factor vanishes, use nonnegativity. Otherwise $\prod_i h_{j_i}\le1-2u$ and $2(1-\eta)\ge1$.
+
+Average over the independent orbits, keeping the weights $w_j h_j$. Their mass is at least $1-w-2d\eps$ and their normalization is invariant. Thus total success is at least
+\[
+           (1-\eta)(1-w-2d\eps)_+^d F-\eta F-d\eta\eps
+                       \ge (1-O(\eta))F
+\]
+since $w<\eta$ and $\eps<F$. Together with the other cases this bounds every comparator's excess by $1-(1-O(\eta))F$. The table is independent of the comparator and law. Page~\pageref{benchmark} gives the converse and the realizable conclusion.
+\end{proof}
+
+Full symmetry has just $r+1$ orbits. This completes the proof of Theorem~\ref{top} and transfers the correction on page~\pageref{round} to both agnostic values. For $n=1$ the same comparison transfers the exact randomized benchmark of~\cite{one} up to exponentially small relative error under input symmetry.
+
+\secpage{Symmetry within groups of coordinates}\label{block}
+Partition the coordinates into $l$ parts of positive sizes $r_j$, with $l=o(r)$. Require invariance under all permutations acting separately within the parts. The distribution of the vector of subset sizes in the parts is completely arbitrary. For example, an input can be dense in one part exactly when it is sparse in another.
+
+\begin{theorem}\label{blocks}
+For fixed $n\ge2$ and $2\le m\le\infty$ the benchmark for this symmetry group satisfies
+\[
+           c_0^l\left(\prod_{j=1}^l(r_j+1)\right)^{-n}\beta^r
+               \le F_{\mathcal G}\le F_{\sym}
+\]
+for a constant $0<c_0\le1$ depending only on $n,m$. In particular
+\[
+        \lim_{r\to\infty}(1-E^{\detm})^{1/r}
+       =\lim_{r\to\infty}(1-E^{\rnd})^{1/r}
+       =\lim_{r\to\infty}F_{\mathcal G}^{1/r}=\beta .
+\]
+\end{theorem}
+
+\begin{proof}
+A uniform set of specified size in every part has independent uniform restrictions. For $n+1$ such draws of the same size vector, $K$ factors across the parts. The fully symmetric benchmark on $h$ coordinates is at least $c_0\beta^h$ for every $h\ge1$ by page~\pageref{endpoint} and positivity at each finite $h$. This gives the lower bound $c_0^l\beta^r$ conditional on the common size vector.
+
+There are $M=\prod_j(r_j+1)$ possible vectors. If their masses are $w_i$, the probability of a common vector is $\sum_i w_i^{n+1}\ge M^{-n}$. This proves the claimed lower bound. Full symmetry is allowed and gives the upper bound. Concavity of the logarithm gives $\log M\le l\log(1+r/l)=o(r)$. Apply Theorem~\ref{detvalue} and page~\pageref{errors}.
+\end{proof}
+The conclusion is uniform over partitions with a given bound $l\le l_r=o(r)$. It determines the exponential rate. The leading constant for such a class of laws need not follow from the common-vector estimate.
+
+\secpage{Unknown partitions and mixtures}\label{mixtures}
+Even the partition itself can be unknown. For each $r$ fix two bounds $l_r=o(r)$ and $\log L_r=o(r)$. Consider all input laws that are mixtures of at most $L_r$ laws as on page~\pageref{block}, each using at most $l_r$ parts and possibly its own partition.
+
+\begin{corollary}\label{mixed}
+The two limits for agnostic excess in Theorem~\ref{blocks} still equal $\beta$ for this entire family. One deterministic learner at each $r$ works for all these laws.
+\end{corollary}
+\begin{proof}
+There are at most $r^r$ partitions. This factor in the union bound of page~\pageref{tails} is harmless, since its log is $r\log r$ and both failure exponents there have exponentially growing magnitude, uniformly by page~\pageref{benchmark}. Thus one table works for every partition. At infinity use the same copy rule everywhere.
+
+For one comparator put $s_A$ for the learner's success. Each of the individual component experiments, with any conditional label law, satisfies
+\[
+             \eps+s_A\ \ge\ \beta^r e^{-o(r)}
+\]
+uniformly by the lower bound on page~\pageref{block} and the preceding error estimates. Represent each draw by an independent component choice with probabilities $w_i$ and a draw from that component. Use the actual conditional label law in every component. Restrict both the test error and the learner success to the event that the $n+1$ component indices all agree. There the bound applies component by component. Hence the lower bound on $\eps+s_A$ for the mixture is at least
+\[
+           \Big(\sum_i w_i^{n+1}\Big)\beta^r e^{-o(r)}
+                      \ge L_r^{-n}\beta^r e^{-o(r)} .
+\]
+This holds for every comparator. The converse follows by allowing full symmetry.
+\end{proof}
+The learner need not decide which partition generated an input. In particular no side information about the latent component is being used in this argument.
+
+\secpage{The unrestricted question}\label{open}
+For unrestricted input laws and fixed $n\ge2$, the exponential rate of $1-E^{\detm}$ is given in~\cite[pp.~18--20]{sat} by
+\[
+      \alpha=\inf_{h\ge1,\,B}\Phi_h(B)^{-n/h},\qquad
+      \Phi_h(B)=\sum_{x:B(x)>0} B(x)
+              \left(\E_{Y_1,\dots,Y_n\ {\rm iid}\ B}
+                     K(x,Y_1,\ldots,Y_n)\right)^{-1/n}.
+\]
+Here $B$ ranges over probability vectors on the subsets of $[h]$. The single-coordinate choice gives $\alpha\le\beta$. The preceding results identify classes of laws that cannot improve this exponent. An argument for arbitrary inputs must still account for dependencies repeated in many small groups of coordinates.
+
+\head{Two different symmetries.}
+A fixed law $B$ on $h$ coordinates can be used to form a distribution on $r=jh$ coordinates by specifying counts of the $2^h$ possible blocks in a row and permuting the $j$ blocks. This was the construction giving the upper bound in the formula for $\alpha$. It has polynomially many orbits of subsets for fixed $h$. It could still improve on $\beta$. Theorem~\ref{detvalue} handles deterministic prediction for that law, but does not calculate the corresponding $F_{\mathcal G}$.
+
+In Theorem~\ref{blocks} each coordinate within a large part may be permuted independently of the permutations on the other parts. Permuting blocks as whole units generally forces the same permutation on several such parts. The conditional independence used in the proof is then lost.
+
+\head{At one observation.}
+For a fixed finite $m$ the symmetric value from~\cite{one} and Theorem~\ref{detvalue} give
+\[
+       1-E^{\detm}\sim
+       \frac{m^{1/4}+m^{-1/4}}{2}
+           \left(\frac{1+1/\sqrt m}{2}\right)^r .
+\]
+This last deterministic equivalent assumes symmetry. Without symmetry the realizable value with private randomness is known exactly, and the relative cost of deterministic prediction remains to be determined.
+\secpage{Checks and sources}\label{checks}
+\head{Reproducing the calculations.}
+From the project directory run
+\begin{verbatim}
+python3 -B search/symmetric_assignment.py
+\end{verbatim}
+The program checks the conditional formula by enumerating sets, tests discrete convexity in both types of argument and computes probabilities of all small vectors of row totals before and after the change of law. These tests use integers and fractions, including at the infinite alphabet. A second part computes the numerical examples and compares the correction to exact values for selected sizes. The local estimate and all limiting claims have written proofs.
+
+\head{Computing the cumulants.}
+For independent centered column vectors $Z,Z'$ let
+$Q=Z^\top\Sigma_\theta^{-1}Z$, $Q'=(Z')^\top\Sigma_\theta^{-1}Z'$ and $V=Z^\top\Sigma_\theta^{-1}Z'$. The Gaussian moments in Lemma~\ref{local} can be evaluated by
+\[
+ \E\kappa_4(U)=3\E Q^2-3d(d+2),\qquad
+ \E\kappa_3(U)^2=\E[9QQ'V+6V^3].
+\]
+The first uses the fourth moment of a centered normal and the second moment of the squared norm of $d$ independent standard normals. For the second, condition on $Z,Z'$ and extract the coefficient of $x^3y^3$ in $\exp((Qx^2+2Vxy+Q'y^2)/2)$, multiplying by $(3!)^2$.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, Question 3.
+\bibitem{more} M.~More, A.~Das and D.~Gupta.
+\href{https://arxiv.org/abs/2608.06951}{A Rate Separation for Agnostic Direct Sums}. 2026.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint, Theorems 3.1 and 3.2.
+\bibitem{powers} \emph{Agnostic learning curves under powers}. Companion draft, pp.~14--17.
+\bibitem{sat} \emph{Agnostic excess risk near one}. Companion draft, pp.~3, 10--11 and 18--20.
+\bibitem{one} \emph{One sample in the partial-assignment product}. Companion draft, pp.~1--3 and 15.
+\end{thebibliography}
+\endgroup
+\end{document}
+

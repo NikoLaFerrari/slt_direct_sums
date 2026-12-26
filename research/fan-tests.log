@@ -1,0 +1,10 @@
+221 functions on 20 inputs, square present, 1140 empty triple cores
+907200 local move checks with 4 spares
+Previous positive gains at 14 [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13] new dimension 33
+270 functions on 24 inputs, square present, 2024 empty triple cores
+9123840 local move checks with 5 spares
+Previous positive gains at 17 [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] new dimension 40
+12852 induced vertex and edge deletion checks
+1296 marked rows on all two-copy simple cycles, four-color inequality
+24696 integer rounding checks
+All checks passed.

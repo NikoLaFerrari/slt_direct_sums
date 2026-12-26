@@ -1,0 +1,21 @@
+\secpage{Combining blocks without overshooting}\label{combine}
+We can put several classes on disjoint parts of a single domain and choose functions independently on the parts. At any fixed rank the dimension of this class is the sum of the dimensions. Project a witness onto the parts for the upper bound. Combine marginal witnesses by taking all choices on the disjoint sets for the lower bound. An additional constant input contributes zero.
+
+\begin{proof}[Proof of Theorem~\ref{high}]
+Take $t$ independent copies of $B_k$ in the first factor and $t$ of $B_\ell$ in the second. Adjoin $a-t$ independent inputs with $s$ labels to the first and $b-t$ to the second, and a constant input to each. Since $s>k\ell$, the extra inputs contribute one each at the prescribed marginal ranks. The marginal dimensions are exactly $a,b$.
+
+The $t$ aligned blocks give $3t$ positions by page~\pageref{block}. Query each extra input against the opposite constant to get another $a+b-2t$. All these choices can be made independently. This gives $a+b+t$.
+
+It is important that a different way of pairing inputs cannot increase the dimension. Take any rank-$q$ product witness and assign two units per position. A factor participates at a position if its output changes between two rows of some line along that position. At least one factor participates. Give one unit to each if both participate and both units to the sole participant otherwise. Each input that receives a unit occurs at just one position on that side.
+
+Consider one $B_k$ block. If $h$ inputs receive units and $p$ of these are sole participants, the block receives $h+p$ units. We have $p\le1$. Indeed the sole-participant positions, projected to this block, form a rank-$q$ pseudocube since the opposite label is constant on each of their joint lines. The block has dimension one even at rank $k\le q$.
+
+If $h=3$, every position of this block holds the other two inputs fixed on each line. By Lemma~\ref{blockdim} this gives at most $2k$ labels, fewer than $s$ since $s>k\ell$ and $\ell\ge2$. Hence $p=0$. In all cases a block receives at most three units, and the same proof applies to $B_\ell$.
+
+Every extra input receives at most two units and a constant receives none. Consequently
+\[
+                         2m\le 6t+2(a+b-2t).
+\]
+This matches the construction. At equal ranks and dimensions we may use the same class on both sides.
+\end{proof}
+

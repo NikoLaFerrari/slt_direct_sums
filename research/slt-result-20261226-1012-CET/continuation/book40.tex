@@ -1,0 +1,546 @@
+\pg{log}{Research log}{How the results developed}
+\hd{20--21 December 2026 \enspace The first restrictions}
+The initial question was whether two dimension-three classes could reach eight positions. Small alphabets, even subsets, volume estimates and symmetry supplied obstructions to specific constructions. Local models with tags, slots and private inputs explained why a construction could have all but a few required moves. The \paper{ds_product_witnesses}{research notebook} retains the search record.
+
+\hd{22 December \enspace The construction}
+A switch at the root of a graph allowed the two marginals to exchange roles. Paths between disjoint copies supplied the missing color moves while the unwanted projections still peeled. This gave eight and then the full ordinary product interval. The explicit example and general proofs supply separate ways to check the conclusion. The line-sum argument was refined to distinguish connected tables from those covered by minimal pseudocubes.
+
+\hd{22--23 December \enspace Related product questions}
+The project moved to fixed-class powers, higher list ranks, graph dimension, local covers and compression. The width-three example led to the general criterion on projections of a finite word set. A second proof simplified the coloring step. Further work treated finite alphabets and decoders whose query menus must be separate. The four-color example supplied the missing dimension at the twelfth power.
+
+\hd{24 December \enspace Covering and consolidation}
+The graph covering formula gave new limiting rates, including $27/11$ for the doubled matching, and examples with $P_{14}=33$ and $P_{17}=40$. The formal exports and finite eight-input tests were replayed. A single master source now produces the overview and the collected edition, including the earlier notes with their historical context. The no-record model yielded a new lower bound, a sharp power law and a classification of pair widths. Its key palette step has an independent Lean replay. Binary partitions of marks then yielded the largest products at prescribed pair widths and the exact maximum after erasure, with a fourth-power gap at 43.
+
+The triangle lemma and a recursion by minimum degree completed the spectra through power 17. Counting trees around the marked spares gave a general covering bound in terms of girth. The rank-two pilots recovered six choices per line and left the case of seven unresolved.
+
+\band{\small\textbf{Editorial convention.} A new result goes into the relevant section with its assumptions and proof status. A corrected or superseded claim is flagged in the current text. The log records the change and the catalogue points to the supporting argument.}
+\seealso{\go{contents}{Reading guide}\enspace /\enspace\go{open}{Open directions}\enspace /\enspace\go{catmain}{Catalogue}}
+
+\pg{logrisk}{Research log}{The learning curves and graph products}
+\hd{24 December \enspace Question 1}
+Sorting each training column leaves an exact conditional distribution on its possible orders. Quantile rounding bounds the relative risk of using those orders in a deterministic rule. The resulting comparison covers all countable label spaces in the stated Borel model. On finite alphabets the exceptional classes have at most $|Y|^2$ distinguishable targets. Maximal agreement sets give a finite allocation problem, including the sharp factor of two.
+
+\hd{24 December \enspace Question 6}
+The first upper bound at one graph dimension used a balanced cut across laminar groups. An initial random construction approached $2b$ positions. On small instances the missing patterns suggested following the number of selected indices in a prefix. A walk that predicts by its current sign attains $2b+1$ exactly. Pairing adjacent positions and repeating the final one gives the fixed-class theorem in terms of the star number.
+
+\hd{How to check these results}
+{\footnotesize\begin{verbatim}
+python3 -B search/fixed_marginal.py
+python3 -B search/graph_pairs.py
+bash lean/check_graph_pair.sh research/workbench/certlean/bin
+\end{verbatim}}
+The first script verifies 46 schedules covering 996,628 histories and checks 243 allocation problems by matching. The second checks 699,050 words of lengths up to 19, missing patterns, repeated coordinates and explicit finite witnesses. The Lean proof and the separate checker cover the finite union formulation at dimensions $1,b$ for every $b$.
+
+\band[oat]{\small The standalone papers spell out the conventions for each proof. The numerical checks are independent of the mathematical arguments except where examples are explicitly encoded by finite data.}
+\seealso{\paper{fixed_marginal}{Fixed marginals}\enspace /\enspace\paper{graph_pairs}{Graph products}\enspace /\enspace\go{open}{Next questions}}
+
+\pg{loguc}{Research log}{Question 2 and a correction}
+\hd{24 December \enspace Exact values of the uniform curve}
+The first observation can detect whether a binary class has an infinite star. Correctness on an arbitrarily large set of individual observations is a different property, which every infinite class acquires in the square. A two-input example separates identical marginal curves at the second power. Its two distances from one decrease exponentially at different rates.
+
+Ramsey homogeneity then converted exact deviation one at general sample sizes into a question about words encoding the gaps between selected observations. Three one-task gap lengths, with two isolation numbers, give the formula for all powers. Binary label reversal restricts the answer to four sequences at each positive finite initial length.
+
+\hd{24 December \enspace Rates at larger sample sizes}
+Requiring a random part of a shattered list to be correct leaves an average number of active positions controlled by the star number. This gives the logarithmic terms in the upper bound. Reallocating the spare factors in the chain construction attains the upper estimate at prescribed star number. A class allowing either a free cube or a single extra input gives the other endpoint.
+
+\band[oat]{\textbf{Correction to the limit proof.} The old proof on page 3 of \paper{graph_powers}{Graph dimension of powers} kept one position too many when joining two restricted lists. The revision repeats one list of length $G_t-1$ on disjoint groups, giving $G_r\ge\fl{r/t}(G_t-1)$. This proves the claimed limit for finite star number. The earlier stronger joining inequality is withdrawn.}
+
+\hd{Finite checks}
+{\footnotesize\begin{verbatim}
+python3 -B search/uniform_saturation.py
+python3 -B search/uniform_powers.py
+\end{verbatim}}
+The two scripts check 2,142 products of gap patterns, 148,990 parameter choices, 131,072 counting identities and 117,810 empirical law comparisons. The proofs are written arguments.
+\seealso{\paper{uniform_saturation}{Exact thresholds}\enspace /\enspace\paper{uniform_powers}{Rates}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logagn}{Research log}{Question 3 and the role of one observation}
+\hd{24 December \enspace Which class pairs can separate?}
+Wang's agnostic theorem yields an effective change of sample size for classes containing an agreement between two distinct concepts. When every input identifies the target, powers leave the order unchanged. This gives the sharp ratio across two products with identical single-task curves once a separating example is known.
+
+The first sample distinguishes the cases for every finite alphabet. For countably infinite labels, exact equality is possible. The task was to find the smallest possible pair and then determine all pairs in opposite regimes.
+
+\hd{The two small games}
+Following a correct label at a second input gives an arrow between the corresponding label vertices. The constraints on those arrows restrict the possible labelings to one varying partition or two exceptional games. Rational optimization of the two-sample risks separates both games from every identifying class. The matching distributions and prediction rules are in \paper{agnostic_boundary}{Agnostic risk with one or two examples}.
+
+\hd{Completing the classification}
+Predicting a mode after discarding observations outside the informative part can leave a deterministic learner with no data. Comparing with uniform filling and estimating the improvement when exactly one name is present gives the exact curves. A pair with three concepts on each side realizes the largest order of separation. Two cannot. For the resulting partial assignments, symmetric chains give a sharp one-sample bound at large alphabet size.
+
+\hd{Verification}
+{\footnotesize\begin{verbatim}
+python3 -B search/agnostic_powers.py
+\end{verbatim}}
+The script recomputes the mode-risk tables by multinomial counts and by order of first appearances. It checks the three-row rule on 2,420 rational laws and the weighted chain inequality on 10,763 integer mass vectors. The exact numerical comparisons in the proofs use rational arithmetic. The general theorems are written proofs, without a Lean verification.
+\seealso{\paper{agnostic_powers}{Agnostic learning curves under powers}\enspace /\enspace\go{agn}{Overview}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logsep}{Research log}{A separation for Question 2}
+\hd{24 December \enspace From exact values to different rates}
+The earlier binary example separated the exact uniform convergence values of two squares. Their rates remained of the same order. The new \go{ucsep}{four-label construction} has equal marginal curves and genuinely different rates as the number of copies grows.
+
+The added predictors vary on an infinite set of inputs. Their successes are disjoint from all successes of the original class. This permits an estimate of the additional expected deviation in terms of the probability of those observations. The derivative of the original objective in the opposite direction then rules out even an arbitrarily small positive gain at the level of the supremum.
+
+\hd{What was checked}
+{\footnotesize\begin{verbatim}
+python3 -B search/uniform_counterexample.py
+\end{verbatim}}
+The script differentiates finite multinomial sums and compares the answers with the one-draw formula for 272 combinations of laws and sample sizes. It checks 2,197 triples of centered counts, 11,025 rounding cases and 665 instances of the sparse benchmark. It also checks the pair condition for graph shattering on finite truncations with one to four ordinary inputs.
+
+\band[oat]{The simultaneous quantifier over all sample sizes relies on the written perturbation argument. The finite computations do not establish an explicit dimension at which the two marginal curves coincide.}
+
+\hd{Remaining distinctions}
+The construction uses at least four labels. A binary class of fixed finite dimension has a rate formula, with constants allowed to depend on dimension. The \go{logthree}{subsequent ternary proof} settles the first remaining alphabet. The uniformity of the constants in the binary result is still open here.
+\seealso{\paper{uniform_counterexample}{Four-label paper}\enspace /\enspace\go{ucgain}{Perturbation argument}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logthree}{Research log}{The smallest alphabet in Question 2}
+\hd{24 December \enspace A three-label construction}
+Replacing a free ternary choice by several binary queries leaves the third label available to separate the observations used by the shared predictors from those used by the added ones. A comparison family gives the first value one in the countable examples. On finite domains the first value must be handled separately. A quadratic optimality argument excludes every new row from the relevant minimizing distributions.
+
+\hd{Checking the large-sample argument}
+The maximum and minimum within one group can both occur at rare alternatives. An argument that controls the probability of this event merely by an exponential in the number of groups loses uniformity when $n$ is arbitrarily large. The proof bounds a single group by conditioning on two binomial splits and then controls the sum using the second moments of the group totals. These estimates are detailed on pages 25--27 of the new paper.
+
+\hd{Finite verification}
+{\footnotesize\begin{verbatim}
+python3 -B search/ternary_separation.py
+\end{verbatim}}
+The script compares 950 observation rows across four pairs of finite examples. It checks 2,160 nested cost inequalities, 128 derivative identities, and 37,856 configurations from 117 exact conditional probability laws. The arithmetic uses integers and rational numbers.
+
+\band[oat]{The new result determines the smallest alphabet for an unbounded ratio for one fixed pair with identical marginal curves and finite graph dimension. The examples on finite domains can exhibit the separation up to any prescribed power, with the domain and classes chosen for that range.}
+
+There is no claim of a numerical threshold or of a formal verification of the full probability argument.
+\seealso{\paper{ternary_separation}{Three-label paper}\enspace /\enspace\go{ucthree}{Main theorem}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logsat}{Research log}{Agnostic excess close to one}
+\hd{24 December \enspace A more precise question}
+The classification of equal agnostic curves reduces their two possible product experiments to prediction of one name and prediction of a partial assignment. For the latter, as the number of copies grows faster than the sample size, the risk is of constant order. The new paper measures the distance from one.
+
+\hd{A correction during the derivation}
+A proposed induction on the number of coordinates would have given the same explicit exponential base from the one-bit optimization at every fixed sample size. The required comparison of geometric means has the wrong direction. The result here keeps the optimization over arbitrary block lengths. The proposed one-coordinate formula is an upper bound and equality holds at one observation.
+
+\hd{Two independent steps}
+Controlling the training count after weighting by prediction success gives an explicit equivalent when $1\ll r/n\ll\sqrt n$. The reduction of agnostic excess to coverage uses it only where $n$ is at least exponential in $r/n$. A separate finite-table argument handles smaller $n$. Together they give the reduction throughout $r/n\to\infty$ for $n\ge2$.
+
+\hd{Checks}
+{\footnotesize\begin{verbatim}
+python3 -B search/agnostic_saturation.py
+\end{verbatim}}
+The script checks 720 ordered-sample calculations, 432 laws on uniform levels, 81 block inequalities, 12,264 record-deletion inequalities, 64 count comparisons and 28,884 compatible additions across 9,065 samples in small binary experiments.
+
+These are written probability arguments supported by finite tests. The one-coordinate inequality for $n\ge2$ remains a research question.
+\seealso{\paper{agnostic_saturation}{Agnostic excess risk near one}\enspace /\enspace\go{agnsat}{Main estimate}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logosc}{Research log}{A nonconvergent answer to Question 1}
+\hd{24 December \enspace The fixed-alphabet restriction}
+In the finite-alphabet result a single correction factor suffices asymptotically. The new construction gives a negative answer to the corresponding convergence question on an infinite discrete space. Different components have different agreement probabilities approaching the same number. On successively longer sample scales they give temporary increases in the normalized randomized risk.
+
+\hd{Why the deterministic curve stays fixed}
+A graph with one more edge than vertices forces one target to miss twice on a large test atom. A fractional choice of endpoints can spread out the cost. The resulting difference between deterministic and randomized risk leaves room to add the components while preserving every deterministic marginal value.
+
+\hd{The converse}
+With a uniform bound on the expected number of remaining targets at some sample size, successive changes of the normalized values vanish. Small groups give summable bounds after fixing their size and a first moment estimate handles the tail. A nontrivial partition of the test complement also gives a strict improvement over the factor of two.
+
+\hd{Checks}
+{\footnotesize\begin{verbatim}
+python3 -B search/fixed_oscillation.py
+\end{verbatim}}
+Checked 41 colorings and 3,649 assignments on the two cycles. The finite calculations verify 74,160 conditional choices against the best success under the uniform prior, 1,800 individual target losses and 120 rational bounds on approximations by exponentials. The limit arguments are written proofs.
+\seealso{\paper{fixed_oscillation}{Oscillation at a fixed input law}\enspace /\enspace\go{osc}{Example}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logamb}{Research log}{A sharp ratio for Question 2}
+\hd{24 December \enspace Which classes can share a curve?}
+Once the ternary example was available the main risk to an upper bound was a pair for which one product had bounded dimension, while the other grew at least linearly. This can only arise if the curve fails to distinguish classes in which every two functions disagree everywhere. We can rule it out under the finite-law convention.
+
+\hd{How much data suffice}
+Use the first two expected deviations and the upper limit of the normalized large-sample values. The test involves exact comparisons. It gives no universal precision for estimating these three statistics from empirical measurements. The maximal ratio of product rates is now determined up to absolute factors for every sample size and number of tasks.
+
+\hd{Reproducing the numerical inequalities}
+{\footnotesize\begin{verbatim}
+python3 -B search/uniform_ambiguity.py
+\end{verbatim}}
+For two observations the program bounds cubic averages by subdividing ordered simplices, using 13 and 50 terminal pieces. The Gaussian upper bound uses 926 intervals for the mass parameter and enclosures of the normal integral and logarithm. Four lower bounds use integrals over cones in three or four dimensions, reduced to bounded boxes. All inequalities in these calculations use integer or rational arithmetic.
+
+The script also checks 308,643 finite examples of the projection argument for two partitions. This is a consistency check. The general argument, the limiting probability estimates and the proof for a single agreeing pair are written proofs.
+\seealso{\paper{uniform_ambiguity}{Full paper}\enspace /\enspace\go{uamb}{Rate comparison}\enspace /\enspace\go{utest}{Test}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logols}{Research log}{One observation in Question 3}
+\hd{24 December \enspace A direct optimization over all input laws}
+The one-sample exponential estimate used the geometric mean of the two scores obtained by switching the roles of the training and test sets. This gives the correct base. To determine the exact minimum, we kept the full cost of switching between different sizes and normalized the matrix separately on each pair of levels.
+
+\hd{How the positivity proof works}
+For a pair of sizes the covariance of two membership bits is related to the mean intersection. This gives a matrix of dimension $r-1$. Its differential equation supplies the key strict positivity. The full matrix argument removes two coordinates whenever a transposition changes an eigenvector.
+
+\hd{Which learners attain the answer?}
+With private randomness and realizable examples one can attain the exact minimum by uniform guessing. For deterministic rules, varying the sets' probabilities leads to constant row sums for every word. A test on disjoint subsets rules this out for three or more names. This separates the models even after the leading exponential rate is fixed.
+
+\hd{Checks}
+{\footnotesize\begin{verbatim}
+python3 -B search/one_sample_layers.py
+\end{verbatim}}
+Checked 22,221 scalar inequalities, 136 covariance matrices and 40 full normalized matrices using rational arithmetic. The program also checks 672 direct subset sums. The proofs of positivity, the optimal law and the deterministic separation are independent of these computations.
+\seealso{\paper{one_sample_layers}{Full paper}\enspace /\enspace\go{olaw}{Optimal laws}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{loggconst}{Research log}{A lower bound for two graph dimensions}
+\hd{24 December \enspace A small example}
+A search over two binary families of VC dimension two gave eight positions with all unions. The full lists appear on page 5 of \paper{graph_constants}{Graph dimension of products}. Counting the available traces outside a fixed member gives an upper bound of eleven. This is separate from the exact ordinary DS calculation for the dimension-three square.
+
+\hd{A change of construction}
+The high-dimensional argument first solves an average problem at every density, with an arbitrarily small allowance for exceptional blocks. A probabilistic choice of a fixed number of permutations lets the construction handle all targets. The key dimension estimate for the resulting union of families uses disjoint overloaded blocks.
+
+\hd{Two lower bounds}
+Paying twice per run of consecutive ones gives a proof of the coefficient $3\sqrt3$ with no search. Allowing three short tables of costs improves it to $28/5$. These constructions give limiting lower bounds. They need no claim about the first dimension at which a given coefficient is reached.
+
+\hd{Checks}
+{\footnotesize\begin{verbatim}
+python3 -B search/graph_constants.py
+\end{verbatim}}
+The script checks both small set systems, the two upper bound calculations and the $893$ missing patterns required of the local tables. The means for each pair of block rules give two individual inequalities and one determinant inequality on an interval of densities. Integer polynomial coefficients certify all three signs throughout the four intervals. The averaging theorem, its use of concentration and its limiting steps are written proofs.
+\seealso{\paper{graph_constants}{Full paper}\enspace /\enspace\go{gconst}{Bounds}\enspace /\enspace\go{gblocks}{Construction}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{loggun}{Research log}{Multiple deletions in the graph problem}
+\hd{24 December \enspace A lower bound beyond the leading term}
+For unequal dimensions the single-deletion walk had already determined the maximum to leading order when the ratio tends to zero. A new construction gives a square-root lower bound for the excess in a range where the smaller dimension still grows quickly.
+
+\hd{Where the coefficient comes from}
+The scores at different deletion budgets can use a common prediction. The probability of a match changes at exactly these times, and the proof separates the accumulated bias from the fluctuation. The bias accounts for reflection at the previous score. The fluctuation is small enough to use independent rows for the resulting path calculation. A direct argument with geometric and Bernoulli increments gives the limiting coefficient.
+
+\hd{Uniformity over all targets}
+A short initial part of each table handles sparse targets without having to know their density. This permits a common partition into groups. Several independently permuted families can use the same groups and still admit a simultaneous missing pattern on any sufficiently large set.
+
+\hd{Checks}
+{\footnotesize\begin{verbatim}
+python3 -B search/graph_unequal.py
+\end{verbatim}}
+Checked $91{,}332$ forcing patterns and the same number of deletion recursions on $1{,}473$ tables. The path test compares $15{,}690$ arrays with direct enumeration. Exact arithmetic verifies $510$ instances of the stationary update and $49$ prefix distributions. The asymptotic proof is independent of the tests.
+\seealso{\paper{graph_unequal}{Full paper}\enspace /\enspace\go{gunequal}{Theorem}\enspace /\enspace\go{gpath}{Paths}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logogap}{Research log}{A quantitative one-sample comparison}
+\hd{25 December \enspace A choice of the input law}
+A learner would need the same row sum for every set and every word to attain the one-sample realizable success of a learner with private randomness. Choosing each set with probability proportional to the reciprocal of its row sum turns any variance of these sums into an explicit loss.
+
+\hd{A calculation at disjoint sets}
+For $m\ge3$ the test on disjoint sets works even without assuming exact equality. Its centered product functions are mutually orthogonal under the uniform hidden word. A lower bound on each inner product gives a quantitative result by summing the squared projections.
+
+\hd{The binary exceptions}
+For odd task counts $r=2n-1\ge7$, the relevant row sum is
+\[
+           2^{2-n}\sum_{j=0}^{n-1}\binom{n-1}j\binom nj\,2^{n-1-j}.
+\]
+The integer sum has exponent zero at two when $n$ is odd and $3\nu_2(n)-1$ when $n$ is even. This leaves $n=4,8$ for the later \go{obinary}{matrix argument}. The calculation uses a coefficient identity and a congruence valid modulo every power of two.
+
+\hd{Checks}
+{\footnotesize\begin{verbatim}
+python3 -B search/one_sample_layers.py
+\end{verbatim}}
+In addition to the earlier checks, the script verifies $512$ coefficient and divisibility identities, $15$ variance comparisons and $1{,}842$ choices of inverse row weights. The proofs apply to arbitrary finite deterministic prediction tables under their stated hypotheses.
+\seealso{\paper{one_sample_layers}{Updated paper}\enspace /\enspace\go{ogap}{Quantitative bound}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logmix}{Research log}{A discrete law and a mixed law in Question 1}
+\hd{25 December \enspace A direct comparison of sample sizes}
+A countable input support permits a finite set of atoms containing nearly all the mass. Conditional on continued ambiguity, the mass seen in a large sample is close to the largest pair agreement, outside events negligible on the risk scale. Reusing these inputs gives a way to simulate one more observation. This proves an interval theorem without controlling the expected number of candidates.
+
+\hd{A single step can change the limit set}
+With a continuous component, an observation can supply one equation in a vector space of arbitrarily large dimension. An all-interval training history can switch from nearly useless for a test to nearly sufficient in one step. The construction arranges two such changes one sample apart.
+
+\hd{Why the deterministic marginal stays the same}
+The graph and vector contributions come from disjoint events. For the deterministic lower bound the hardest type can depend on the vector. Summing the success bounds over the finitely many possible types controls this dependence. The additional components are placed with a margin of order $1/n$ below the normalized deterministic curve. Their approximation error is of order $1/n^2$.
+
+\hd{Checks}
+{\footnotesize\begin{verbatim}
+python3 -B search/fixed_limit_sets.py
+\end{verbatim}}
+Checked $31{,}408$ atomic histories, $41$ graph parameters and $50{,}138$ arrays of linear measurements. The script also checks $6{,}387$ posterior bounds, $12$ full-rank estimates and $1{,}260$ comparisons between consecutive roots. The proofs of the limits and of the exact common curve are independent of these calculations.
+\seealso{\paper{fixed_limit_sets}{Full paper}\enspace /\enspace\go{atomlaw}{Atomic laws}\enspace /\enspace\go{mixlaw}{Mixed law}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logct}{Research log}{A sharp spread for three candidates}
+\hd{25 December \enspace A comparison at two sample sizes}
+A pair or a triple of almost coincident targets has a minimum combined cost much earlier. This observation lets the earlier randomized optimum bound the later one. With at most three candidates the gain in normalized randomized risk is at most a factor of $3/2$. This gives the sharp answer at a geometric curve.
+
+\hd{A second source of oscillation}
+An input of mass equal to the largest pair agreement can leave the learner with a unique ordered history. The largest remaining test atom may then force a whole error on a particular target. The argument for $9/5$ combines a weighted matching with an induction on paths in a sparse incidence graph.
+
+\hd{Examples with the same deterministic risk}
+In the geometric case, connect roots of long cycles by a path of ordinary pairs. This fixes the deterministic risk, while each fixed component becomes easy away from the cycles. In the examples approaching $9/5$, three roots share an extra ambiguity. This changes their deterministic coefficient over time. In both cases separate triangles of triples let the randomized coefficient increase without changing the deterministic curve at any sample size.
+
+\hd{Checks}
+{\footnotesize\begin{verbatim}
+python3 -B search/three_candidates.py
+\end{verbatim}}
+The initial proof established the sharp spread. The refined argument classifies every interval. The extended tests include $62{,}320$ path and branch comparisons, $696{,}316$ subsets in the triple families, $1{,}149$ residual transfer checks, $3{,}330$ subset comparisons for the four distinguished targets and $5{,}555$ endpoint comparisons. The general theorems are written proofs.
+\seealso{\paper{three_candidates}{Full paper}\enspace /\enspace\go{cthree}{Statement}\enspace /\enspace\go{ctproof}{Proof ideas}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logpac}{Research log}{The sharp realizable PAC comparison}
+\hd{25 December \enspace A distribution-free learning curve}
+The question on page 2 immediately before numbered Question 1 permits arbitrary dependence across tasks. Condition on an example that can be copied into every column. In the limit a deterministic learner can use private randomness except when this example constitutes the whole training history. This identifies the leading constants and reduces the sharp comparison to two hypotheses.
+
+\hd{A failed shortcut}
+Adding the worst singleton biases and subtracting the overlap savings of a word of all ones gives no guarantee for a mixed hidden word. We replaced this argument by treating each tested pair separately. The probability of guessing the missing bit after one observation now depends on the known bit. The proof checks each possible value of the pair.
+
+\hd{Reproducing the two certificates}
+{\footnotesize\begin{verbatim}
+python3 -B search/pac_two.py
+python3 -B search/pac_blocks.py
+\end{verbatim}}
+The first program isolates the simultaneous solution and bounds the global risk of its rule. It performed $97{,}682$ subdivisions over three types of hidden word. The resulting two-task ratio belongs to $(0.5322712829541502,0.5322712829541503)$.
+
+The second checks $62$ polynomials at three tasks, six at four and seven at five. After $3{,}434$ subdivisions the checks used nonnegative coefficients on $3{,}439$ boxes and a separate analytic estimate on $70$ boxes near equality. Both programs use the Python standard library. The reductions from arbitrary classes, from the counts to the inequalities and from blocks to larger products remain written arguments.
+\seealso{\paper{pac_constants}{Full paper}\enspace /\enspace\go{pac}{Main theorem}\enspace /\enspace\go{pacbits}{Exceptional case}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logjoint}{Research log}{Proportional growth and the matching rule}
+\hd{25 December \enspace A common limit argument}
+Fix one record in each block. Let one block at a time receive a fresh observation. Independent Poisson counts permit averaging the resulting learning risks and signed uniform deviations. The upper comparison takes separate arguments for the realizable, agnostic and empirical experiments. For the two-input example, deleting a single rate from a proposed optimal list forces all the positive rates to coincide on each effective test.
+
+\hd{A sharper comparison in Question 3}
+Taking a largest consistent subset was useful when excess tended to one. For the new result, erase both ends of each greedy conflict pair. A good test that would survive insertion follows the same restricted law as the surviving good training observations. This leads to an exact equality at positive ratios. The numerical proof uses $q_{1/2}(1)>0.2032$. Rounding this to $0.203$ would lose the required margin at $40$ examples.
+
+\hd{Checks}
+{\footnotesize\begin{verbatim}
+python3 -B search/proportional_growth.py
+python3 -B search/assignment_limit.py
+python3 -B search/assignment_checks.py
+python3 -B search/conflict_matching.py
+\end{verbatim}}
+The first program checked $300$ Bayes comparisons, $2{,}624$ signed-score comparisons, $47{,}988$ record translations and $168$ order bounds. The second performed $2{,}460$ numerical evaluations for illustration. The third checked $7{,}917$ first and second differences and $13{,}398$ factorial moments with exact arithmetic. The fourth verified the rational margins, $86{,}870$ small conflict graphs, $384{,}381$ insertions and $446{,}370$ proposed sets of conditioned records. The limit theorems and the independence argument are written proofs.
+\seealso{\go{catprop}{All three papers}\enspace /\enspace\go{propgrowth}{General theorem}\enspace /\enspace\go{noiseeq}{Noise}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logbinary}{Research log}{25 December 2026 / Binary separation}
+\hd{Question 2}
+The \go{ubinary}{sharp binary ratio} resolves the dependence on dimension left by the two-value rate formula. The upper bound compares stars. The lower bound needs exact equality at every sample size for one pair of finite classes. The \go{ubtable}{construction} distinguishes every column on the ordinary and ordered inputs alone. Only the second table has additional equality tests in each of the independent index coordinates.
+
+\hd{An important distinction in the proof}
+The law maximizing the full deviation can already use the ordered inputs. Every added column is still present when the external tests are removed. A change of column involving that family has very small probability, but this alone does not suffice for unbounded sample size. The \go{ublarge}{binomial split} supplies a further point probability factor.
+
+\hd{Finite checks}
+\begin{verbatim}
+python3 -B search/binary_separation.py
+\end{verbatim}
+The program tested $882$ allowed row replacements, $357{,}936$ pairs and triples distinguishing possible competitors, $1{,}386$ full sample count vectors in $13$ derivative comparisons, $6{,}075$ entries of covariance identities and $3{,}375$ triples of line intercepts. An eight-task design gives all $65{,}536$ error patterns on sixteen positions using only equality queries and filler. The first table gives just one pattern there. This small example tests the mechanism. It is below the asymptotic range where the proof gives equality of the marginal curves.
+
+\hd{Revision of the three-label paper}
+The conditioning on page 29 of \paper{ternary_separation}{Three labels suffice} now explicitly bounds the slot total $T_j-\mu_j$ as well as the signed cells. Signed counts alone allow cancellation. The binomial second moment gives the additional bound, and the total is fixed by the conditioning. The same condition is included on page 32 of the binary paper. Both analytic proofs remain open to independent review.
+\seealso{\paper{binary_separation}{The binary paper}\enspace /\enspace\go{catuc}{All uniform convergence papers}\enspace /\enspace\go{open}{Open directions}}
+
+\pg{loggauss}{Research log}{25 December 2026 / Leading constants}
+\hd{Question 2 and a consequence for Question 3}
+The \go{ugamma}{limit by Gaussian experiments} holds whenever $r\to\infty$ and $r/n\to0$, including infinite values. One observation gives the anchor for combining experiments. A \go{uparity}{four-predictor example} has a factor $\sqrt 2$ at identical pointwise marginal deviations, with both classes of dimension two.
+
+The smallest leading value at a prescribed binary dimension is determined by the \go{uminimum}{one-free-bit problem}. The same reduction at positive ratios gives a minimum for all four limiting curves at prescribed Natarajan dimension, including agnostic excess. The \go{upairs}{pair theorem} evaluates the leading deviation under permutation symmetry. Arbitrary joint laws may do better.
+
+\hd{Exact tests and numerical bounds}
+\begin{verbatim}
+python3 -B search/gaussian_powers.py
+python3 -B search/pair_tests.py
+\end{verbatim}
+The first program checked $2{,}040$ one-observation expectations on three inputs, all fifteen complement closures, $251$ pairs of neighboring records, $18{,}432$ translations of input and label tuples, $11{,}520$ block covariance identities and $635{,}942$ short equality lists.
+
+The second checked $8{,}544$ panels for a feasible matrix construction, the scalar degree maxima, $2{,}500$ intervals in the comparison between two words, and $23$ Gaussian integrals with $20{,}000$ midpoint panels each. Including discretization and tail errors it gives
+\[
+                   0.42178497 < c_{\rm pair} < 0.42193790.
+\]
+The checks use integer or outward-rounded interval arithmetic. The Gaussian comparison, limits, and proof that near-optimal symmetric laws concentrate on pair tests are written arguments. The constants for arbitrary laws remain distinct questions.
+\seealso{\paper{gaussian_powers}{General limit}\enspace /\enspace\paper{pair_tests}{Pair theorem}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logcov}{Research log}{25 December 2026 / The coverage exponent}
+\hd{Question 3 with a fixed number of observations}
+For \go{asymsets}{symmetric inputs} at $n\ge2$ the coverage optimization reduces to two adjacent sizes and eventually uses one. A \go{asaddle}{lattice calculation} gives the leading constant and an oscillating correction. The deterministic estimate includes $n=1$. The symmetry is on the subsets alone. Incorrect labels may concentrate on particular inputs within a size.
+
+The \go{atc}{entropy estimate} allows arbitrary laws. Its exponent is sharp under a sublinear dependence condition, including both fixed-size samples with arbitrary positive weights and prefixes of independent random priorities. The \go{acoupling}{coupling} uses a conditional copy of the test after retaining some of its active coordinates. It also gives a way to think about the remaining unrestricted problem. Local curvature at the proposed optimum gets exponentially small in high orders.
+
+\hd{Reproducing the tests}
+\begin{verbatim}
+python3 -B search/symmetric_assignment.py
+python3 -B search/coverage_entropy.py
+\end{verbatim}
+The first script checked $3{,}768$ conditional kernels by enumeration, $103{,}488$ second differences and $7{,}212$ probabilities after changing the column law. These checks use exact fractions. It compared $36$ numerical predictions for the correction with nearby individual levels.
+
+The second script built $60$ rational couplings through $156$ steps. The final supports contain $22{,}820$ tuples in total. The checks include preservation of all marginals, the posterior identity, the absence of forbidden tuples and $84$ weighted samples. Comparisons involving logarithms and the $2{,}500$ curvature entries use floating point. The theorems have written proofs.
+
+\band[oat]{The unrestricted one-coordinate exponent for $n\ge2$ remains a conjecture here. Neither a calculation at one level nor the positive Hessian in each fixed block proves the required global comparison.}
+\seealso{\paper{symmetric_assignment}{Symmetric inputs}\enspace /\enspace\paper{coverage_entropy}{Entropy bound}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logblocks}{Research log}{25 December 2026 / Grouping the tasks}
+\hd{A finite optimization and a general transfer}
+The \go{ablock}{two-coordinate theorem} determines the maximum at length two for every fixed sample size $n\ge2$. The \go{arepeat}{repetition test} restricts exact attainment at all lengths. The \go{agroups}{additivity estimate} extends finite block results to many groups with sublinear total correlation between them, including the case of arbitrary dependence inside pairs.
+
+\hd{A test for coupling arguments}
+With two training examples and countably many names, consider the row law on three tasks with the following masses. The middle column gives the mass of each singleton. All pairs have mass zero.
+\[
+ \begin{array}{c|ccc}
+       &\varnothing&\{i\}&[3]\\ \hline
+   404989\,\mu&128800&76500&46689
+ \end{array}
+\]
+Measure cost by the divergence of a coupling with certain coverage from independent rows of law $\mu$. The conjectured three-coordinate allowance is between $0.759$ and $0.760$. Retaining each test bit with a common probability, drawing the first training row from that posterior and the second from the posterior given the uncovered part always costs more than $0.780$. The best coupling costs between $0.70995$ and $0.70996$. Thus the example separates the two proof strategies and satisfies the conjecture.
+
+\hd{Exact checks}
+\begin{verbatim}
+python3 -B search/coverage_blocks.py
+\end{verbatim}
+The script verifies the $82$ positive joint probabilities, the marginals, and the cost by rational logarithm bounds. Three polynomial certificates cover the entire retention interval. It also checks $2{,}304$ small determinant and derivative calculations. The general theorems use analytic proofs. Neither a finite search nor a strict local minimum resolves the unrestricted comparison with one coordinate.
+\seealso{\paper{coverage_blocks}{Finite blocks and the example}\enspace /\enspace\paper{coverage_groups}{Transfer to many tasks}}
+
+\pg{loggrid}{Research log}{25 December 2026 / Two graph budgets}
+\hd{Upgrading the construction in Question 6}
+The \go{gblocks}{one-sided proof} has a family of small sets available for any residual errors. With two general families a bad block can violate either budget. A single cap on each side does not supply a proof for a union over layouts.
+
+The \go{growcol}{grid} gives every block a row budget on the first side and a column budget on the second. A whole cell can be moved to one side when the other must shed work. This gives an \go{ggrid}{exact characterization} of the limiting region. The \go{gsix}{two six-position rules} give a lower ratio of $6.2514629\ldots$ at equal dimensions. A square realizes it.
+
+\hd{Reproducing the certificate}
+\begin{verbatim}
+python3 -B search/graph_grid.py
+\end{verbatim}
+The script compares the printed mask lists with four cost strings. At each of the $252$ nonempty restrictions it enumerates both the attained and the absent patterns. It calculates all union costs in two ways and checks the polynomial and integer comparisons. A separate test checks the reassignment on $65{,}536$ binary grids and $6{,}561$ fractional cases. The concentration bounds and the grid theorem have written proofs.
+
+\band[oat]{The known range here is $6.251<\gamma<8.383$. The construction uses large blocks and permutations. Its limiting coefficient does not improve the finite interval $8\le M(2,2)\le11$.}
+\seealso{\paper{graph_grid}{Graph dimension via two cost tables}\enspace /\enspace\go{gconst}{Upper bound}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logperiod}{Research log}{25 December 2026 / The unequal case}
+\hd{Extending the range in Question 6}
+For $a/b\to0$, the \go{gunequal}{unequal-dimension bound} with coefficient $2\sqrt2-o(1)$ now holds when $a^2/b\to\infty$. Previously, with $\lambda=a/b$, we assumed $b\lambda^{7/2}/\log(1/\lambda)\to\infty$. For example $a=\lceil b^{3/5}\rceil$ is in the new range.
+
+The improvements work together. A tail bound on the number of deletions allows fewer layouts. A periodic prediction table makes one final edit cheap. This edit places the group in a fixed walk family common to every layout, reducing the price of taking a union.
+
+\hd{Exact finite tests}
+\begin{verbatim}
+python3 -B search/graph_periodic.py
+\end{verbatim}
+The script makes $21{,}504$ comparisons with deletion enumeration and $37{,}376$ tests on adjacent targets. It checks $31{,}168$ changes in words with the prefix and all extensions of $5{,}500$ prescriptions. Other checks cover the fixed-weight sampling law, $65{,}534$ walk corrections and $630$ unions of small families.
+
+\band[oat]{These tests verify finite steps of the argument. The path estimate and the probability bounds are written proofs. The question of the optimal growth threshold and the logarithmic gap in the upper bound remain open.}
+\seealso{\paper{graph_periodic}{Periodic scores in graph products}\enspace /\enspace\go{gperiod}{Tables}\enspace /\enspace\go{gcommon}{Union}}
+
+\pg{logscore}{Research log}{25 December 2026 / Two deletions}
+The \go{gtwo}{one-table maximum} is $2b+2$. The upper proof keeps different target prefixes available at the same time and exploits shared predictions. A \go{gbalance}{different argument} bounds the excess independently of $b$ for every fixed number of deletions.
+
+\hd{Why the single table matters}
+At $b=2,3$ a family on $2b+3$ positions with all $\sum_{j=0}^b\binom{2b+3}j$ rows permitted by Sauer's bound can cover with two deletions. The families have 29 and 130 rows. Every set of size $b+1$ misses just one pattern. The earlier smaller examples in \paper{graph_pairs}{Graph dimension with one factor fixed} already give these lengths. The new examples also rule out a proof using maximum size alone.
+
+Three deletions give a separate distinction. A table on 15 positions at cap five covers by changing at most three ones to zeros. This exceeds the simple walk construction by two positions.
+
+\hd{Replay}
+{\small\begin{verbatim}
+bash lean/check_two_deletions.sh research/workbench/certlean/bin
+python3 -B search/score_limits.py
+\end{verbatim}}
+The Lean replay checked 476 declarations. The script checks unions and projections for seven examples. It compares minimum scores with direct enumeration and tests the invariant through length five, including 33,867 tables and 1,065,509 word prefixes. The general balancing argument is a written proof.
+
+\band[oat]{An exploratory program in the morning checkpoint for a different game let a positive score gap contribute its full value in place of a single match. The published recursion and these checks use increments in $\{0,1\}$. No proof depends on that game.}
+\seealso{\paper{score_limits}{How far can one prediction table go?}\enspace /\enspace\go{checks}{Lean register}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logodd}{Research log}{25 December 2026 / Forced deletions}
+The \go{gforced}{one-deletion theorem} applies to every family of VC dimension at most $d$ on $2d+1$ positions. Every such cover has a target with just one possible deletion. With maximum size at least $d+1$ different positions can be forced, and this is sharp.
+
+\hd{Two levels of verification}
+The \go{gshort}{choice dichotomy}, a certificate using only small overlaps and the two-family obstruction have formal proofs. The \go{goblocks}{product and group consequences} are written arguments. In particular every cover at marginal dimensions $1,d$ on $2d+1$ positions with $d\le5$ forces some first-component position for some target.
+{\small\begin{verbatim}
+bash lean/check_odd_choices.sh research/workbench/certlean/bin
+python3 -B search/odd_choices.py
+\end{verbatim}}
+The Lean checker replayed 510 declarations. The direct computation through the two levels of triples on five positions considered $2^{30}$ assignments by eliminating partial choices as soon as the two-position rule failed. Exactly 625,696 full assignments satisfied both rules, with 206,420 agreements on larger overlaps. The test also checks the walk through $d=8$.
+
+\hd{The limitation of a counting argument}
+When a group can always be avoided, the assignments on it partition exactly according to which side of a cut is shattered. Two different cuts can have incompatible missing patterns where they overlap. The proof for a small number of nonsingleton groups uses a separate agreement argument to address this point.
+\seealso{\paper{odd_choices}{Forced deletions in union covers}\enspace /\enspace\go{gtwo}{The two-deletion table limit}\enspace /\enspace\go{checks}{Lean register}}
+
+\pg{logmsg}{Research log}{26 December 2026 / Posterior rules}
+The \go{amsg}{summary obstruction} strengthens the \go{logblocks}{earlier test} of one family of thinning probabilities. It allows arbitrary dependence in the first two rows and all deterministic summaries. The three-task example has masses $128800,76500,46689$ divided by $404989$ on the empty set, each singleton and the full set respectively. The pairs have zero mass.
+\begin{verbatim}
+python3 -B search/coverage_messages.py
+\end{verbatim}
+The script verifies the unrestricted optimum using the conditional product law in \paper{coverage_blocks}{Two-coordinate blocks}. It then checks all $4{,}096$ residual tables and $262{,}144$ union tables. With integer upper bounds for square roots and rational bounds for logarithms it proves costs above $0.7639$ and $0.7840$ respectively.
+
+\hd{A separate ten-task calculation}
+The \go{amsgprod}{nearby product examples} use a written second-order argument. With the normalization in the paper the two coefficients for the sum of squares are in
+\[
+           (-0.000033943,-0.000033942),\qquad
+           (-0.033220398,-0.033220397).
+\]
+The script certifies both signs with fractions. The proof uses the signs at zero and continuity on the finite block. It needs no numerical optimization or rounding of the perturbation size.
+
+\band[oat]{Both examples separate coupling strategies. In each, the unrestricted cost lies strictly below the single-coordinate allowance. Whether every law admits such an upper bound is still open.}
+\seealso{\paper{coverage_messages}{Posterior couplings in the coverage problem}\enspace /\enspace\go{amsg}{Three tasks}\enspace /\enspace\go{amsgprod}{Many copies}}
+
+\pg{logobinary}{Research log}{26 December 2026 / Two binary sizes}
+The arithmetic condition on \tpage{logogap} left the seven-task and fifteen-task cases of a deterministic \go{odet}{one-sample learner}. Their expected row sums are integers. The \go{obinary}{signed matrix} gives another test. Its mean pairing with a success matrix is smaller than the pairing under the necessary positivity and row sum conditions.
+
+\hd{What was checked}
+\begin{verbatim}
+python3 -B search/one_sample_layers.py
+\end{verbatim}
+The extended checks used $96$ and $322{,}560$ matchings with specified distances in the two sizes. They reproduce the signed inner products and the mean for each matrix. They also enumerate the partitions of $35$ and $6{,}435$ into component sizes obeying the numerical conditions for the two possible degrees or a small denominator. There are respectively one and $32$ possible partitions under this test. The written proof uses a shorter modular argument.
+
+For the quantitative loss a Schur complement produces a negative direction if the matrix fails positive semidefiniteness. The script tests $1{,}753$ matrices exactly. In $642$ cases the elimination leaves a negative diagonal and in $60$ it leaves a nonzero cross term with zero diagonal. The remaining $1{,}051$ pass positivity.
+
+\band[oat]{The root and matrix arguments are written proofs. The finite calculations are independent checks of ingredients. The result concerns one observation in the partial-assignment product. A general deterministic gap for many observations would require a further argument.}
+\seealso{\paper{one_sample_layers}{Full proof, pp.\ 23--30}\enspace /\enspace\go{oroots}{Degree obstruction}\enspace /\enspace\go{open}{Remaining questions}}
+
+\pg{logwords}{Research log}{26 December 2026 / Complete words}
+A \go{owords}{deterministic rule} can attain the optimal exponential rate with one sample, yet nearly every uniformly labeled middle-sized observation requires exponentially many words to supply all the answers of such a rule. The exponent is one half the divergence between two Bernoulli laws. For two names it is about $0.04421$ in natural logs.
+
+\hd{Sharper results with randomization}
+In the transition region the ratio to unrestricted randomized success converges to the \go{owindow}{normal expression}. A test size slightly above the middle changes this constant. The proof for arbitrary laws uses a \go{oclip}{joint ordering of all the coordinates} and lower bounds on the scores after clipping large summands. A separate calculation gives the tradeoff between the word count of each output function and the \go{obits}{private randomness} used to choose it.
+
+\hd{Checks}
+\begin{verbatim}
+python3 -B search/completion_words.py
+\end{verbatim}
+Rational checks cover 608 level scores, 1,793 conditional expectations in the ordering, 164 clipped means, 3,615 comparisons within groups and 25,000 between groups. The script separately evaluates the normal expression by bisection and compares the central expansion to log binomial weights. The values in the plot are illustrative.
+
+\band[oat]{The rate and limiting constants are written proofs. The existence argument can require very large tables. The precise asymptotic loss with no private randomness remains open.}
+\seealso{\paper{completion_words}{Full proof}\enspace /\enspace\go{owords}{Word counts}\enspace /\enspace\go{obits}{Private bits}}
+
+\pg{logexact}{Research log}{26 December 2026 / Exact attainment}
+The \go{oseed}{denominator obstruction} in the one-observation agnostic example applies even when the learner may answer each test set separately. The least number of uniform seed outcomes is determined at even sizes and at many odd sizes. For binary labels the exact requirement is linear at large task counts, while the logarithmic construction suffices to attain a fraction tending to one.
+
+\hd{Two additional arguments}
+The \go{oproper}{proper learner} must satisfy a stronger equation for each pair of sets, since the same completed word answers all tests. This leads to sharp support and entropy requirements. The \go{oslack}{mixed-law argument} uses a quantitative gap between level means. It permits approximations on smaller levels and a limited loss on pairs from the two middle levels at odd sizes.
+
+\hd{Checks}
+\begin{verbatim}
+python3 -B search/exact_completion.py
+\end{verbatim}
+The script verifies 2,144 denominator cases, 324 central distributions, 198 level comparisons and 4,704 pairs of different central sizes with one set fixed. It also checks the numerical inequalities at the cutoffs. The analytic proofs use these cutoffs as sufficient conditions.
+
+\band[oat]{The optimal unrestricted seed at the other odd sizes and the asymptotic relative performance of deterministic learners remain open here. The guarantees apply to this product class with one observation.}
+\seealso{\paper{exact_completion}{Full proof}\enspace /\enspace\go{oseed}{Uniform seeds}\enspace /\enspace\go{obits}{Approximate success}}
+
+\pg{logpost}{Research log}{26 December 2026 / Randomized messages}
+A \go{aposterior}{posterior construction} can always preserve the required three row laws. A new counterexample shows that such constructions cannot prove the one-coordinate bound for all input laws, even allowing arbitrary initial dependence and unlimited additional randomness.
+
+\hd{A different test of the construction}
+A randomized summary changes the \go{logmsg}{earlier entropy formula} by a conditional information term. The new proof uses only a statistic of the three rows. On the example, the unrestricted cost lies strictly below the proposed bound. The posterior cost lies strictly above. Taking a marginal on one block preserves the randomized posterior property, so the gap survives sending a single shared message over many copies.
+
+\hd{Checks}
+\begin{verbatim}
+python3 -B search/posterior_limit.py
+\end{verbatim}
+The script uses rational interval arithmetic, with integer square roots and seven covered bit triples. The second moments of the two one-coordinate statistics are below $0.033$ and $0.338$. The factor in the \go{amplify}{absolute moment} lies between $1.00674$ and $1.00676$. The proof gives an explicit perturbation range $0<t\le2^{-5000}$. These constants are sufficient, with no claim of a minimal example.
+
+\band[oat]{For the original coverage question the bound still holds in the example. Any proof valid on every input law must allow a more general joint distribution of the three rows.}
+\seealso{\paper{posterior_limit}{Full proof}\enspace /\enspace\go{amsg}{The initial strategy}\enspace /\enspace\go{acoupling}{The unrestricted rate}}
+
+\pg{logsmall}{Research log}{26 December 2026 / Small word counts}
+The \go{osingle}{one-word bound} gives the precise order for deterministic proper learners in the partial-assignment product. The ratio of the two leading constants tends to one as the number of names tends to infinity. For two names it is about $0.6624$ and the leading constant remains open.
+
+\hd{From one word to a growing family}
+An ordering with a uniform bound on the number of \go{opriority}{possible first answers} gives the one-word construction. For \go{oslow}{any diverging subexponential count}, a different method gives the exact success exponent using balanced guesses. This removes the earlier requirement of at least $r^{50}$ words at zero log count per task. The exponent at a fixed count greater than one is unresolved here.
+
+\hd{Checks}
+\begin{verbatim}
+python3 -B search/small_word_counts.py
+\end{verbatim}
+The script verifies 35,989 chain coefficients, 164 binomial tilts and the correspondence between outputs and closed sets for all 40,320 orders and eight truths on a binary three-cube. It also checks 720 comparisons in the random ordering, 7,723 cases for unique supersets and 1,099 graphs.
+
+\band[oat]{These are finite checks of ingredients. The uniform estimates for random priorities and default words and the counting proof for slowly growing families are written arguments. The constructions prove existence and can require exponential storage.}
+\seealso{\paper{small_word_counts}{Full proof}\enspace /\enspace\go{owords}{The word restriction}\enspace /\enspace\go{logwords}{Earlier transition result}}
+
+\pg{logproj}{Research log}{26 December 2026 / Unequal graph dimensions}
+The \go{gproj}{projection argument} improves the coefficient on $\sqrt{ab\log(b/a)}$ in the upper bound for $M(a,b)-2b$ from $2$ to $\sqrt2$. It also bounds the fraction of patterns that can occur beyond this threshold. For the \go{gunequal}{periodic construction} the first family can use just $a$ positions at a time. The upper bound allows arbitrary first families at VC budget $a$.
+
+\hd{The key check}
+A newly erased set $Q$ can overlap a shattered set $J$. In the proof one fixes their union and the outside pattern. Even in the overlap case the number of additions available in the second family is at least the largest number of ones on $J$ in the fiber. The program compares the direct and projected counts, including the free positions in $Q\cap J$.
+
+\begin{verbatim}
+python3 -B search/graph_projections.py
+\end{verbatim}
+The counts agreed on 1,156,120 tests, including 620,161 with overlap. The script checked 1,642,602 fiber inequalities, 41,178 restricted traces, 98,824 growth transitions and 16,793,532 fixed-set inequalities. It verifies the three finite comparisons on page 14 of the paper in rational arithmetic.
+
+\band[oat]{The tests cover finite ingredients. The general growth, projection and limit arguments are written proofs. There remains a logarithm under a square root between the known bounds in the range $a/b\to0$, $a/\sqrt b\to\infty$.}
+\seealso{\paper{graph_projections}{Full proof}\enspace /\enspace\go{gstep}{The count}\enspace /\enspace\go{ghard}{Disjoint blocks}\enspace /\enspace\go{open}{Next questions}}

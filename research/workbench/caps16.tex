@@ -1,0 +1,14 @@
+\secpage{Upper bounds for every mixture}
+Fix the multiplicities $n$ and write $R=\sum_i n_i$. For local covers take any restriction on $t$ product inputs. Separate it by the tuple of tracks or other pieces in each coordinate. A product concept applies only to one such tuple, so the cover size is the maximum over the separate restrictions.
+
+Locate the last finite stage $j$ with $T_j<t$, if one exists. On tracks from strictly earlier stages enumerate their concepts, fewer than $t$ in total. Later tracks have single-label covers of polynomial size by enumerating the bounded messages. If no such $j$ exists this holds on every finite track. A track at stage $j$ itself has a polynomial single-label cover in the compression case. In the local cover case use its whole alphabet $u_i$. On a $J_{h_i}$ piece use the linear single-label cover, and on a free piece use the $k_i$ labels. Since every $u\ge k$, the resulting list width is at most $\max_{u\in\mathcal U} u^n$. The product of cover sizes is polynomial for fixed $R$. This proves the claimed formula for $P$.
+
+For record compression retain a product record to identify all pieces, assuming the sample is nonempty. Use full lists on the $J_{h_i}$ and free pieces. Apply the bounded exact schemes wherever possible on finite stages. If any such tracks remain, let $j$ be the latest stage among them. For $j<R$, the finitely many tracks in question can be handled in the state since $R$ is fixed. Otherwise use one remaining track at stage $j$ to transmit the index of a tuple of consistent concepts for all remaining coordinates from strictly earlier stages. This uses actual product records by lifting each chosen projected record.
+
+Use full lists on the remaining tracks of stage $j$. For a compression stage $v$, the width is at most $v^n$ since $v\ge h$. For a local cover stage $u$, let $n'$ count coordinates using its full lists and $n''=n-n'$. The width is at most
+\[
+           u^{n'}h^{n''}\le
+             \left(\max_{v\in\mathcal V}v^{n'}\right) h^{n''}
+                        \le\max_{v\in\mathcal V}v^n .
+\]
+This bound also covers the case with no remaining finite tracks. The numbers of records and states are bounded for fixed $R$. This proves Theorem~\ref{rates}. \hfill$\square$

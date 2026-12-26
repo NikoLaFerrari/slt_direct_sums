@@ -1,0 +1,25 @@
+\secpage{A fixed finite alphabet at the maximum rate}\label{match}
+The obstruction for a fixed finite class depends on the number of inputs or functions. A fixed finite \emph{alphabet} is compatible with the full rate.
+
+\begin{theorem}\label{matchthm}
+For every $d\ge2$ there is a countable class on countably many inputs with a finite alphabet, a constant input and dimension $d$, for which
+\[
+           (2d-1)r-2(d-1)\ \le\ P_r\ \le\ (2d-1)r-(d-1)
+                           \qquad(r\ge 2).
+\]
+Thus $\rho=2d-1$. For $d=2$ seven labels suffice and this construction has $P_r=3r-2$ for all $r\ge2$. In particular $P_2=4$ and $P_3=7$.
+\end{theorem}
+
+\head{Finite data.}
+Use the graph system from~\cite[Proposition 3]{many} of width $k=d-1$. Recall the properties we need. Its nonempty relation consists of tuples $(e_1,\ldots,e_k,z)$ of named edges of rooted finite loopless graphs and a color $z$. Every edge tuple in the relation admits at least two colors. With all entries but $e_i$ fixed, the available edges of graph $i$ meet the root, and every nonroot vertex they use has at least two incident available edges.
+
+Project the relation onto two different entries, one or both of which are edges. Replace each edge entry by its name and one endpoint, allowing both choices. The resulting table contains no pseudocube on all its inputs. This is condition (P) in~\cite{many}. Indeed a pseudocube would force both endpoints for each edge, and at either endpoint an alternative edge. It would also require alternative colors if the color were present.
+
+\head{The new class.}
+Use a color input, a constant input and a block of disjoint ordered pairs of inputs for each graph. The two inputs of a pair are a tag and a slot. Use countably many pairs in every block. Start with one tuple in the relation. At the color input output $z$. In each block independently either leave it blank or choose one pair. At that pair output $e_i$ at the tag and either endpoint at the slot, writing a blank for the root. All unused inputs are blank.
+
+Each tag has its own slot. Neither entry needs to record a position, so the alphabet is finite even with infinitely many pairs. We may reuse labels for different purposes at different inputs.
+
+\head{Finite versions.}
+Taking only $t\ge1$ pairs per block suffices for the stated lower bound up through $r=t+1$. We will also use this restriction in the dimension-two example.
+

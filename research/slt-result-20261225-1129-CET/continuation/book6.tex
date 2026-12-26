@@ -1,0 +1,23 @@
+\pg{bounds}{Ordinary DS dimension}{Why no product can exceed the bound}
+The following argument is due to Wang. It explains both the upper bound and the unusually high activity an extremal example needs.
+
+\hd{A row with few moves}
+Let $T$ be a table of $N$ rows with $\DS(T)\le a$, $a\ge1$. Over $\FF_2$, functions of at most $a$ inputs span all functions on $T$. To see this, induct on the number of inputs. Above $a$, a vector orthogonal to all functions omitting any one input would have sum zero on every line. Its nonempty support would therefore have every move. This contradicts the dimension bound. The functions on the one-input deletions span, and the induction hypothesis applies to each deletion.
+
+Take a basis of such functions including the constant one. Assign each basis element at most $a$ inputs on which it depends, assigning none to the constant. At most $|\pi_{-i}T|$ basis elements can avoid input $i$, since they factor through the projection deleting $i$. Double counting gives
+\[
+           \sum_i (N-|\pi_{-i}T|)=\sum_{\text{lines }L} (|L|-1)
+                         \le a(N-1).
+\]
+A line of length $s\ge2$ accounts for $s\le2(s-1)$ moves. Thus the average number of moves per row is strictly below $2a$. Some row has at most $2a-1$.
+
+\hd{Freeze that row}
+In a product witness, project the participating joint rows onto factor $j$. Repeated marginal inputs cannot move independently. Its table therefore has dimension at most $d_j$. Fix a row with at most $2d_j-1$ moves. Every joint move elsewhere keeps that entire marginal row. Deleting its movable positions leaves a witness on the other factors.
+
+Leave a largest factor $j_*$ to the end and repeat. This proves
+\[
+       m\le d_{j_*}+\sum_{j\ne j_*}(2d_j-1)=r+2S-K_* .
+\]
+\band{\small At $(3,3)$, an eight-position witness needs \textbf{at least five moves at every participating marginal row}. Fixing a row with four or fewer would leave at least four positions in the other factor.}
+\seealso{\sourcewang, Lemma D.1 and Theorem 6.2\enspace /\enspace \paper{many_ds_products}{Finite products, p.\ 2}}
+

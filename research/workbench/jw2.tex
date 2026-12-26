@@ -1,0 +1,20 @@
+\secpage{Definitions and product facts}
+Let $H$ be a class of partial functions on an input set $X$ with labels in $Y$. Assume some concept has at least one defined value. An independent product of classes has tuple inputs and tuple labels. A tuple of independently chosen concepts is defined at a tuple of inputs if every component is defined there.
+
+A realizable sample is a finite set of labeled inputs agreeing everywhere with a single concept defined on those inputs. A compression message consists of a state from a fixed finite set and an ordered sequence of at most $d$ actual sample records, with repeats allowed. For every realizable sample some message must yield lists covering all its labels at their respective inputs. The decoder sees only the message and a query.
+
+\begin{itemize}
+\item $B$ is the least uniform positive list bound for some $d$ and decoder.
+\item $\beta$ chooses $d$ and a list bound once. For every $t$ one may choose a new finite state set and decoder working on all samples of size at most $t$. Minimize the list bound.
+\item $P$ is the least list bound for which, on every set of $t$ inputs, a polynomial number of list predictors suffice to cover the class. Each concept needs a single predictor covering its defined values on that set. The polynomial is uniform in the set.
+\item $K$ is the least positive rank with finite list DS dimension, using the characterization of realizable list learnability~\cite{cp,hmw}. A rank-$k$ witness is a finite nonempty table of distinct traces on fully defined inputs in which every nonempty line has at least $k+1$ members. A line fixes all entries except one. Dimension is the supremum of the numbers of inputs.
+\end{itemize}
+
+Assume finite alphabets for the joint problem. On inputs of several types $1,\ldots,s$, write $n\in\N^s$ for multiplicities of independent factors, $I_n$ for their positions, $\tau(j)$ for the type of $j$, and $n(S)$ for multiplicities on $S\subseteq I_n$. Give the empty product width one. Use $u^n=\prod_i u_i^{n_i}$ and write $e_i$ for unit vectors.
+
+The following product facts come from~\cite{wang,caps}. Put $k_i=K(H_i)$ and $h_i=\beta(H_i)$. Then $K\le P\le B$, $K\le\beta\le B$ and
+\[
+ K(n)=k^n,\qquad \beta(n)=h^n,\qquad B(n+t)\ge B(n)h^t .
+\]
+In fact the two formulas involving $\beta$ hold on arbitrary alphabets.
+

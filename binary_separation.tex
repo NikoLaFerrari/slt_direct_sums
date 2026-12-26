@@ -1,0 +1,1021 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Identical binary curves and powers},
+pdfsubject={A sharp dimension-dependent answer to Question 2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Identical binary curves and powers}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 25 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries Identical binary curves and the\\[2pt]largest ambiguity under powers\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\sN}{\mathbb N}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\GD}{\operatorname{Gdim}}
+\newcommand{\starno}{\mathfrak s}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Bfam}{\mathcal B}
+\newcommand{\W}{\mathcal W}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\gap}{\mathsf D}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+The entire worst-case uniform convergence curve of a binary class determines the rate under powers up to factors depending on dimension~\cite{binary}. Can those factors be made absolute? We give a negative answer and determine the optimal dependence. This concerns Question 2 of Hanneke, Moran and Waknine~\cite{colt}.
+
+\head{Notation.}
+Use success sets $A_f=\{(x,y):f(x)=y\}$. With $P_n$ the empirical law of $n$ independent draws, put
+\[
+ U_n(C)=\sup_P \E \sup_{f\in C}|P_n(A_f)-P(A_f)|,\qquad
+ D(C)=\GD(C).
+\]
+Graph dimension is VC dimension of the success sets. In $C^r$ each coordinate of a tuple has its own concept. A success requires all answers correct. The law of labeled tuples is unrestricted. Write $\log$ for base two and $\ln$ for natural logarithms.
+
+\begin{theorem}\label{topbinary}
+Over binary classes $F,G$ of dimension $D\ge2$ with $U_j(F)=U_j(G)$ for every $j\ge1$, the largest possible ratio $U_n(G^r)/U_n(F^r)$ has order
+\[
+ \boxed{\quad \sqrt{\min\!\left\{D,\ \log(2r),\
+                           \max\!\left(1,\frac{n}{rD}\right)\right\}} .\quad}
+\]
+All comparison constants are absolute. For each $D$ one pair of finite classes on a common finite domain attains this order simultaneously for all $r,n\ge1$.
+\end{theorem}
+
+For example, at $r=2^D$ and $n=rD^2$ the factor can be of order $\sqrt D$. The dimension may even be supplied to the estimator. Allowing a best intermediate estimate instead of comparing the two extremes takes the square root of this factor.
+
+The upper bound uses the usual measurable formulation, or equivalently the supremum over finite laws~\cite{binary}. Every lower bound in this paper uses finite spaces. The thresholds in the construction are existential. The last page describes the scope of the finite checks.
+\secpage{The upper bound and the construction target}
+We recall the results on dimensions and star numbers used for the upper bound. The star number $s(C)$ is the largest size of a list with a reference labeling realized by the class and a separate predictor making each single error there. It can be infinite. For a binary class of dimension $D\ge2$, put
+\[
+             s=s(C),\qquad \Delta=(1-U_1(C))^{-1}.
+\]
+Infinite values are allowed. The estimates in~\cite{binary} give $s\asymp\Delta$ and
+\begin{equation}\label{starbounds}
+ cr\max\{D,\log(2+\min(r,s))\}
+ \le D(C^r)
+ \le CrD\log(2+\min(r,s/D)).
+\end{equation}
+The assumptions hold because two distinct concepts agree somewhere whenever $D\ge2$. The classical VC bounds~\cite{wang,binary} give
+\begin{equation}\label{vc}
+             U_n(C)\asymp\min\{1,\sqrt{D(C)/n}\}
+\end{equation}
+in positive dimension. All constants here are absolute.
+
+For two classes in Theorem~\ref{topbinary}, the logarithmic terms with $s$ in the two lower bounds are comparable. Hence the ratio of product dimensions is at most a constant times $\min\{D,\log(2r)\}$. The denominator dimension is at least $crD$. Applying~\eqref{vc} gives the claimed upper bound including the term in $n$. The same order of uncertainty applies if only the curve is given and the smaller dimension is at least two, since equal curves imply comparable dimensions by taking $n$ large. A multiplicative estimate can use the geometric mean of the infimum and supremum for the given information.
+
+\head{The lower bound target.}
+For all sufficiently large $D$ we construct two binary classes with the following simultaneous properties.
+\begin{align}
+  D(\F)&=D(\G)=D,\qquad U_n(\F)=U_n(\G)\quad(n\ge1),\label{target1}\\
+  D(\F^r)&\asymp rD,\qquad
+  D(\G^r)\asymp rD\min\{D,\log(2r)\}\quad(r\ge1).\label{target2}
+\end{align}
+They have $\exp(O(D))$ inputs. Together with~\eqref{vc}, these properties suffice. Bounded dimensions can then use identical classes, with the absolute comparison constant decreased as needed.
+
+\secpage{Two families of columns}\label{definition}
+Fix integers $m\ge4,d\ge4,k\ge2$ and an even integer $M\ge4$. Each class will be given as a table of bits, with a column for each predictor. For a labeled input the observation row is the corresponding row of this table if the label is $1$, or its complement if the label is $0$. The columns are common to both tables.
+\begin{itemize}
+\item $\A$ has a word $a\in[m]^d$, a tag $t\in\{00,10,11\}$ and an index vector $u\in[M]^k$. All choices are independent.
+\item $\Bfam$ has the fixed word $a^*=(1,\ldots,1)$, tag $01$ and an arbitrary index vector $u\in[M]^k$.
+\end{itemize}
+Call the following set of indices $S$ and write $R=[M]^k\setminus S$.
+\[
+      S=[M/2]^2\times\{1\}^{k-2},\qquad
+      \Bfam_S=\{B_u:u\in S\},\qquad \Bfam_R=\{B_u:u\in R\}.
+\]
+In particular $R$ contains the whole box $\{M/2+1,\ldots,M\}^k$.
+
+\head{Ordinary and ordered inputs.}
+At $(j,i)\in[d]\times[m]$ every column predicts $\ind_{\{a_j=i\}}$. These are the ordinary inputs, with $m$ alternatives in each of $d$ slots. The ordered inputs consist of the two tag bits and $k$ chains of $M-1$ inputs each. At tag input $i$ a column predicts $t_i$. At position $i$ of chain $\ell$ it predicts
+\[
+                       \ind_{\{i<u_\ell\}} .
+\]
+Thus $\A$ has all prefixes on each chain, including the two-bit tag chain, independently of its ordinary word.
+
+\head{Role of the ordered inputs.}
+A column of $\Bfam$ can be distinguished from every column of $\A$ by a tag bit, and distinct columns of $\Bfam$ differ on a chain. These distinctions will matter even for sample sizes much greater than the number of inputs. At a nearly optimal law we will show that every one of these inputs has enough probability to control a change of maximizer.
+
+\secpage{The extra inputs}\label{extra}
+Both tables have the following additional inputs, called external. The symbol $0_*$ denotes one constant input. In the table $s\in S$, $\ell\in[k]$, $i\in[M]$.
+\[
+\begin{array}{@{}lccc@{}}
+ \toprule
+ \text{Input}&\A& B_u\ (u\in S)& B_u\ (u\in R)\\
+ \midrule
+ 0_* &0&0&0\\
+ z_s &0&\ind_{\{u=s\}}&1\\
+ p_{\ell i}&0&0&\ind_{\{u_\ell\le i\}}\\
+ q_{\ell i}&0&0&\ind_{\{u_\ell\ge i\}}\\
+ w_{\ell i}\text{ in }\F&0&0&0\\
+ w_{\ell i}\text{ in }\G&0&0&\ind_{\{u_\ell=i\}}\\
+ \bottomrule
+\end{array}
+\]
+The two tables differ only in the last test. All observation rows of $\F$ are available in $\G$ because of $0_*$. Conversely every observation using only ordinary or ordered inputs occurs in both. The classes need not be nested as sets of functions.
+
+\begin{theorem}\label{invisible}
+Take $M=2^{\lfloor10^{-12}d\rfloor}$. For every sufficiently large fixed $m$ there exist $\theta>0$ and $d_0$ such that whenever $d\ge d_0$ and $2\le k\le\theta d$,
+\[
+ U_1(\F)=U_1(\G),\qquad
+ U_n(\F)=U_n(\G)=U_n(\mathcal C_0)\quad(n\ge2).
+\]
+Here $\mathcal C_0$ uses all columns and replaces every external input by $0_*$.
+\end{theorem}
+
+\head{Plan of proof.}
+We calculate the dimensions first, then deal separately with the first observation. For $n\ge2$ we will show that no maximizing law for $\G$ uses a nonconstant external input. This uses the perturbation argument from~\cite{three}, including its sign estimates, reproduced with the adaptations needed here. A new part of the proof concerns very large $n$. It combines a Gaussian comparison on the ordered inputs with a bound on the chance that two competing predictors have nearly equal scores.
+
+The small exponent in $M$ leaves room for uniform probability bounds. It has no claimed optimality.
+\secpage{The two dimensions}\label{dimcalc}
+A graph-shattered list is a set of labeled observations on which all success patterns occur. In a binary class the labels on such a list may be freely changed, since this complements individual observation rows. No input can occur twice.
+
+\begin{proposition}\label{dimclaim}
+For the stated $M$, all large $d$ and $2\le k\le d/100$, the marginal dimensions of both tables equal $d+k+1$. Uniformly for $r\ge1$ and fixed $m$,
+\begin{align*}
+           D(\F^r)&\asymp rd,\\
+           D(\G^r)&\ge c\max\{rd,rk\log(2+\min(r,M))\}.
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+Already $\A$ shatters one input per ordinary slot and per chain, counting the tag as one chain. If a shattered list contains an ordinary input, there can be no external input on it, since output one there forces $a=a^*$. At most one ordinary input per slot and one per ordinary chain of prefixes are possible. Both tag bits cannot be included because tag $01$ fixes the ordinary word.
+
+On $L$ nonordinary inputs, let $l_j$ count the tests involving index coordinate $j$, including its chain, its comparisons and its equality tests. Then $\sum l_j\le L$. In $\Bfam_R$ there are at most $\prod_j(2l_j+1)$ patterns. Each coordinate has at most $2l_j$ changes in its natural order. In $\Bfam_S$ the $z_s$ queries can contribute a further factor $L+1$. In $\A$ the corresponding bound is three times the product. Hence there are at most
+\[
+                      (L+5)(1+2L/k)^k
+\]
+patterns overall. At $L=d$ this is less than $2^d$ for large $d$ since $x\ln(1+2d/x)$ increases with $x>0$. This proves the marginal assertion.
+
+Using $0_*$ as a correct input for all idle coordinates, concatenate disjoint shattered lists for each of the $r$ tasks. This gives the lower bound $r(d+k+1)$ for both products. By the same reasoning we may concatenate lists shattered in disjoint groups of tasks.
+
+\secpage{Few choices in the first power class}
+Consider a shattered list of $L$ labeled tuples in $\F^r$. First choose in every task whether the concept belongs to $\A$, $\Bfam_S$ or $\Bfam_R$. In $\A$ also fix the tag and word. In $\Bfam_S$ fix the entire column. There are at most
+\[
+                    \big(3m^d+|S|+1\big)^r
+\]
+such choices. This leaves only constant predictions and threshold tests of at most $rk$ individual parameters. In particular every $w$ test is constant. We may allow all parameters to range freely over $[M]$ for an upper bound.
+
+For each choice, the remaining class of success patterns on the $L$ positions has VC dimension at most $2rk$. Indeed correctness at a position means satisfying all its bounds on all parameters, with a possible constant failure. On a shattered sublist the all-correct pattern is possible. Any position which can fail alone must supply a uniquely strongest bound on at least one side of one parameter. There are only $2rk$ such sides. If $L\ge 2rk$, the VC counting lemma now gives
+\[
+             2^L\le (3m^d+|S|+1)^r
+                        \left(\frac{eL}{2rk}\right)^{2rk}.
+\]
+Here and below $e$ denotes the base of natural logarithms. With $\log M\le d$ this gives $L\le C_m rd$. For instance, for large $L/(2rk)$ the last factor is at most $2^{L/2}$, and bounded $L/(2rk)$ is already sufficient.
+
+\head{Why the other product can be larger.}
+In $\G$ restrict to $B_u$ with all entries in the upper half of $[M]$. Use only $w$ queries with labels zero and the filler $0_*$ with label zero. For each of $k$ disjoint groups of inputs, a single task can make a mistake at exactly one selected input, independently over the groups. We show next that $t$ tasks can make all error patterns on order $t\log t$ positions for each group whenever $t$ is at most $M/2$.
+
+\secpage{Independent choices of single errors}\label{hall}
+Fix one of the $k$ index coordinates. Let $t\le M/2$ be large, $b=\lfloor t/2\rfloor$, $v=\lfloor(\log t)/2\rfloor$. Use $b$ blocks of $v$ positions. For each task and block independently, choose a uniform subset of the block. We require that for any list of desired subsets, one per block, the blocks admit an injection to tasks matching all choices.
+
+By Hall's marriage theorem and a union bound, the probability of failure is at most
+\[
+ \sum_{j=1}^b\binom bj2^{jv}\binom t{j-1}(1-2^{-v})^{j(t-j+1)}
+             \le\sum_{j=1}^b t^{3j}e^{-j\sqrt t/2}=o(1).
+\]
+Indeed a failure gives $j$ blocks with prescribed subsets for which the matching tasks all lie in a set of size $j-1$. Fix a successful array.
+
+Give each block its own index value in the upper half, reserving one further value. In a given task put the equality query for the block value at the selected positions in that block, and $0_*$ elsewhere. Given the desired errors, each assigned task takes the value of its matched block. Unassigned tasks take the reserved value. This gives exactly the desired errors. The choice can be repeated independently for every index coordinate, yielding $kbv$ shattered positions.
+
+Take $t=\min(r,M/2)$ and concatenate $\lfloor r/t\rfloor$ copies of this construction. The linear bound covers small $t$. This completes Proposition~\ref{dimclaim}.
+\end{proof}
+
+\head{Deducing Theorem~\ref{topbinary}.}
+Assume Theorem~\ref{invisible} and fix one admissible $m$. For a large desired dimension $D$ take $k=\lfloor cD\rfloor$, $d=D-k-1$ for a sufficiently small absolute $c>0$. Then $k\le\min(\theta,1/100)d$ and $\log M\asymp d\asymp k\asymp D$. Proposition~\ref{dimclaim} gives both lower bounds in~\eqref{target2} and the upper bound for $\F$. The number of inputs is $\exp(O(D))$, bounding the star number of $\G$. Thus~\eqref{starbounds} gives its matching upper bound. This proves~\eqref{target1}--\eqref{target2} and the main theorem.
+
+\secpage{One observation for a finite class}\label{one}
+Regard a labeled observation as a row of zeros and ones, one column per hypothesis, with one for a correct prediction. Duplicate rows can be identified, since only their total probabilities matter. For a row $z$ and column $h$, let $D_h(z)$ be the set of rows with the same bit as $z$ at $h$. For a law $p$ on the finite row set the greatest absolute deviation at $z$ equals
+\[
+                       1-\min_h p(D_h(z)).
+\]
+Consequently the deficit $c=1-U_1$ is the minimum over laws of
+\[
+                  \sum_z p_z \min_h p(D_h(z)).
+\]
+
+\begin{lemma}\label{equil}
+Take a minimizing law. For each active row $z$ (one with positive mass) select a minimizing column $h_z$ and put $S_z=D_{h_z}(z)$. Then
+\begin{equation}\label{eq}
+             p(S_z)+\sum_{y:z\in S_y}p_y=2c
+                     \qquad\text{for every active }z .
+\end{equation}
+If $c<1/4$, a column can be selected on at most one side, meaning all rows selecting it have the same bit there. The mass of rows selecting a given column is at most $2c$. If only $s$ distinct columns are present on the support then $c\ge1/s$.
+\end{lemma}
+
+\begin{proof}
+Fix these selections and choose arbitrary columns for inactive rows. The resulting quadratic $\sum_z p_z p(S_z)$ majorizes the minimized expression for every law and agrees at the chosen one. Hence the law minimizes this quadratic as well. On its support the gradient is constant, by transferring a small mass in either direction between active rows. The weighted average of the gradient is twice the value by homogeneity, proving~\eqref{eq}.
+
+When $2c<1/2$ each selected side has mass less than $1/2$. Distinct opposite sides of one column partition the support, so only one can be selected. Identical columns on the support may be treated as one. If the total mass selecting column $h$ is $u_h$, every selected side for that column contains these rows. Thus $u_h\le2c$ and $c\ge\sum_h u_h^2\ge1/s$.
+\end{proof}
+
+
+In particular every individual active row has mass at most $c$, since its own mass occurs twice in~\eqref{eq}. The calculation is unchanged if two rows with the same bits are kept separate. We use both features on the next page.
+\secpage{Replacing every new observation at sample size one}
+Take a minimizing law for $c=1-U_1(\G)$ as on page~\pageref{one}. Both deficits are at most $1/|S|=4/M^2$ by placing equal probability on the observations $(z_s,1)$, $s\in S$. Each can be isolated on this list by $B_s$. The number of labeled rows other than those at $z_s$ is $O(dm+kM)$. Their total mass is therefore $o(1)$ as $d\to\infty$ with fixed $m$, $k\le d$.
+
+Simultaneously complement all the labels if necessary so that the mass of $(z_s,1)$ rows is at least that of $(z_s,0)$ rows. Such a change preserves all same-bit relations. Except for at most one $s$ per column, on rows $(z_s,1)$ all columns of $\A,\Bfam_S$ have bit zero and all columns of $\Bfam_R$ have bit one. Each exceptional row has mass at most $c$. Every selected side in~\eqref{eq} has mass at most $2c$. Thus for large $d$ the only possible selections are
+\[
+        \text{side one in }\A,\Bfam_S,\qquad
+        \text{side zero in }\Bfam_R .
+\]
+In particular every active $(z_s,1)$ selects $B_s$ on side one.
+
+An observation $(w_{\ell i},0)$ would be on all these selected sides, so its incoming mass in~\eqref{eq} would exceed $2c$. It cannot be active. A row $(w_{\ell i},1)$ can select only a column $B_u$ with $u\in R$ and $u_\ell\ne i$, on its zero side. Replace the row by
+\[
+  (p_{\ell i},1)\quad\text{if }u_\ell>i,\qquad
+  (q_{\ell i},1)\quad\text{if }u_\ell<i .
+\]
+This keeps its selected bit and only changes zeros to ones in $\Bfam_R$. It therefore increases the mass of no selected side.
+
+Do all replacements at once. The deficit with these selections, grouping identical rows afterwards if desired, is at most $c$. All remaining rows are in $\F$. Conversely every row of $\F$ is available in $\G$. This proves $U_1(\F)=U_1(\G)$ with exact equality.
+
+\secpage{A maximizer using an external input}\label{arg}
+We now prove Theorem~\ref{invisible} for $n\ge2$. Use $S_h(z)=\ind_{\{z\in A_h\}}$ for the success bit of a column $h$. In the rest of the proof all scores use the table $\G$. For a law $P$ let $N$ be the count vector of $n$ draws. Define
+\begin{align*}
+ X_\sigma &=\max_{h\in\A}\sigma (N-nP)S_h,\qquad
+ X=\max_{\sigma=\pm1}X_\sigma,\\
+ Y&=\max_{h\in\Bfam}|(N-nP)S_h|,\qquad
+ T=\max(X,Y),\qquad V=\max_P \E X=nU_n(\A).
+\end{align*}
+The notation $NS_h$ means the count of successes. We will also use these functionals on $n-1$ draws, retaining the centering at $nP$. Put
+\[
+                 \lambda=n/d,\qquad L=\min\{n,\sqrt{nd}\}.
+\]
+On a uniform law on $d$ shattered observations the expected total variation gives $V\ge L/10$. For $n\le d$ use unseen mass. For $n\ge d$ the centered count $W$ at a point has variance $v\ge n/(2d)$ and $\E W^4\le v+3v^2\le5v^2$, so $\E|W|\ge\sqrt{v/5}$.
+
+\head{Contradiction setup.}
+It suffices to rule out sequences with $d\to\infty$, fixed sufficiently large $m$, $2\le k=o(d)$ and $n=n(d)\ge2$, on which a maximizer of $\E T$ puts positive mass on an external observation. A maximizer exists by continuity on a finite simplex. If no uniform $\theta,d_0$ as in the theorem were possible, one could take $d\ge j$ and $2\le k\le d/j$ at a failure for each $j$. If a maximizer uses no external observations its value is available in $\mathcal C_0$, and every row of $\mathcal C_0$ occurs in $\F$.
+
+Pass to a subsequence in one of the following regimes.
+\[
+    \mathrm{I}:\lambda\to0,\qquad
+    \mathrm{II}:\lambda\to\lambda_0\in(0,\infty),\qquad
+    \mathrm{III}:\lambda\to\infty.
+\]
+In regime I also assume $n$ fixed or $n\to\infty$. In all three regimes we have $\E T\ge V$ at the maximizing law.
+
+\secpage{Signed counts and elementary estimates}\label{counts}
+Let $C_{ji}^+,C_{ji}^-$ be the centered counts of labels $1,0$ at the ordinary input $(j,i)$, with population means in counts $\mu_{ji}^+,\mu_{ji}^-$. Write
+\[
+        Z_{ji}=C_{ji}^+-C_{ji}^-,\quad
+        \mu_{ji}=\mu_{ji}^++\mu_{ji}^-,\quad \mu_j=\sum_i\mu_{ji}.
+\]
+Define the same signed difference on every ordered input. Let $B_0$ be the centered count of all observations of label $0$, and let $H_\sigma$ sum over the $k+1$ ordered chains the maximum prefix sum of the signed differences multiplied by $\sigma$. Include the empty prefix. Then
+\begin{equation}\label{X}
+              X_\sigma=\sigma B_0+\sum_{j=1}^d \max_i \sigma Z_{ji}
+                             +H_\sigma .
+\end{equation}
+For $g_{j,\sigma}=\E\max_i \sigma Z_{ji}$, convexity and the sum of variances give $0\le g_{j,\sigma}\le\min(2\mu_j,\sqrt{\mu_j})$.
+
+\head{Contributions of the other inputs.}
+Uniformly over the laws,
+\begin{equation}\label{costY}
+                        \E Y+\E H_++\E H_-\le C\sqrt{kn}.
+\end{equation}
+For $\Bfam$ the ordinary part is fixed. Within each of $\Bfam_S,\Bfam_R$, the other success bits split into $O(k)$ disjoint groups of observations, each with a fixed set, a prefix or suffix, or a singleton or its complement, within each label. For a group of mass $p$ the expected supremum of absolute centered counts is at most $C\sqrt{np}$. For singletons use the sum of variances. For prefixes use Jensen with an independent sample, swap the paired observations by independent fair signs and sort each sample in the prefix order. The two maximal absolute partial sums of signs have conditional second moments bounded by four times their lengths. Summing by Cauchy--Schwarz proves~\eqref{costY}.
+
+Each maximum changes by at most one if one draw is replaced, so each variance for $X_\sigma,X,Y,T$ is at most $n$. In particular
+\begin{equation}\label{aver}
+              \E X=\max_\sigma\sum_j g_{j,\sigma}+O(\sqrt{kn}).
+\end{equation}
+
+\secpage{Moving mass into a slot}\label{derive}
+Fix an external observation $z_*$ of positive mass. Denote by $z_i$ the observation of label $1$ at alternative $i$ of slot $j$. We transfer a small mass $\delta$ from $z_*$ to the uniform law on the $z_i$. Both labels are possible in the construction. Write $\partial$ for the right derivative in this direction. At a maximizer one must have
+\begin{equation}\label{forbid}
+                          \partial \E T\le0 .
+\end{equation}
+Use signed columns $f=\sigma S_h$ with both signs available and put
+\[
+           a_f=f(z_*)-\frac1m\sum_i f(z_i).
+\]
+For a count vector $v$, write $\psi(v)=\max_f(v-nP)f$ and $f_v$ for a maximizing signed column, taking one with largest $a_f$ at a tie. Use $e_z$ for one occurrence of $z$. Let $N'$ count $n-1$ draws and $W$ be an independent observation, so $N=N'+e_W$.
+
+\begin{lemma}\label{pert}
+The exact directional derivative satisfies
+\[
+ \frac{\partial \E T}{n}
+   =\E\Big(\frac1m\sum_i\psi(N'+e_{z_i})-\psi(N'+e_{z_*})\Big)
+                       +\E a_{f_N}.
+\]
+\end{lemma}
+\begin{proof}
+Differentiate the sample probabilities one draw at a time, giving the first term. For fixed counts the centering terms have derivatives $na_f$ for the signed columns. A maximum of finitely many affine functions has right derivative given by the largest derivative among maximizers. This proves the formula including ties.
+\end{proof}
+
+\head{Use in the three regimes.}
+In regime I one sign in $\A$ dominates at the full sample, and inserting a new ordinary outcome at a lightly used slot has a large expected benefit. For the other regimes we will use a local improvement relative to $f_{N'}$. Its size is of order $1/\sqrt\lambda$ when $\lambda$ grows, so we must control the probability of a change between certain competing columns at precisely that scale.
+\secpage{Regime I. A sparse benchmark}\label{sparse}
+At each ordinary slot put equal probability on the first $m-1$ observations of label $1$, with the same total at every slot. On occupied slots take the most frequent alternative, on empty ones use the last alternative. A sample mistake can be charged to a pair of different observed alternatives in one slot. The expected number of these pairs is $\binom n2(1-1/(m-1))/d$. The mean success count of the selected word under the population is at most $n^2/((m-1)d)$. It follows that
+\begin{equation}\label{bench}
+      V\ge n-\gamma_m(n)n^2/d,\qquad
+      \gamma_m(n)=\frac{1-1/n}{2}+\frac{1+1/n}{2(m-1)} .
+\end{equation}
+
+
+\head{Vanishing mass off the ordinary inputs.}
+At a maximizing law in regime I let $q$ denote the mass of all nonordinary observations, including the ordered inputs. We claim $q=o(1)$ for $k=o(d)$. For a given predictor the cost from the ideal score $n$ is either the number of sample mistakes plus the mean success count, or the number of sample successes plus the mean mistake count. Thus
+\[
+            n-T=\min_{h,\sigma}\{\text{total cost of }h,\sigma\}.
+\]
+All costs add over disjoint groups of observations. If every choice pays at least a given cost within a group, that lower bound may be summed before minimizing.
+
+First consider a group of mean count $u$ on which the success rows for each predictor form a prefix, a suffix, the empty set or the full set in one ordering. At least half the conditional mass is at sites with at least $1/4$ of the mass weakly to either side. Each such middle site is included only by sets of conditional mass at least $1/4$ and excluded only by sets whose complements have mass at least $1/4$. Thus every sign and column costs at least
+\[
+                    \min(N_{\rm mid},u/4)
+\]
+where $N_{\rm mid}$ is the number of middle observations. Its expectation is at least $c\min(u,u^2)$. For $u\le1$ use the probability of at least one such observation. For $u\ge1$ use the binomial second moment to get a fixed positive probability of at least $u/4$. The same lower bound applies if a single atom has conditional mass at least $1/4$, using that atom alone.
+\secpage{Groups of equality tests}\label{offmass}
+Split the nonordinary observations by label and by type, using one group for each chain, each family of comparisons of one coordinate in one direction, each family of equality tests of one coordinate, and the inputs $z_s$ as one further family. Keep the two tag sites and $0_*$ separate. There are $O(k)$ groups.
+
+The ordered and comparison groups satisfy the bound on page~\pageref{sparse}. So do groups with a heavy atom as defined there. If their total mass is $\delta$, the expected cost is at least
+\[
+      c\sum \frac{u^2}{1+u}\ \ge\
+                \frac{c(n\delta)^2}{Ck+n\delta}.
+\]
+Since $n-\E T=O(n^2/d)$ and $k+n=o(d)$, we have $\delta=o(1)$.
+
+For the equality groups $w_{\ell i}$ left over, suppose some one label has total mass bounded below by $\delta_0>0$. No atom has conditional mass at least $1/4$. Take first label $1$. Every column succeeds on at most one index per group. The negative sign pays at least $3n\delta_0/4$ in mean mistakes. The positive sign pays at least the number of observations outside a most frequent index in each such group, summed over these groups. Denote the latter sum by $J$. Then $J\le n$, and $n-T\ge (3\delta_0/4)J$. For label $0$ interchange the two signs.
+
+Conditional on a group count $l$, pair the draws arbitrarily in their order of arrival. Each disjoint pair has distinct indices with probability at least $3/4$, forcing at least one observation outside any chosen index. For a binomial count of mean $u$ and $n\ge2$,
+\[
+              \E\lfloor l/2\rfloor\ge c\min(u,u^2).
+\]
+For $u\ge2$ use $(u-1)/2$. For $u\le2$ split the $n$ trials into two nearly equal halves and require a hit in each. Summing as above gives a contradiction.
+
+Finally, on the $z_s$ inputs within a single label the predictions are constant or singleton tests. If the total mass for this label is bounded below, conditioning on all draws being in the group rules out $\E T/n\to1$ for bounded $n\ge2$ by the distinct-pair and population costs. Indeed with fixed positive probability two indices differ, so any singleton or its complement must either split the sample or pay at least $3u/4$ in its population cost. A constant also pays at least $\min(n,u)$. For growing $n$ its centered contribution is $O(\sqrt n)$ in expectation, while the rest contributes at most its sample count or its mean. This proves $q=o(1)$.
+\secpage{Only one sign can approach the ideal}\label{twocost}
+For a law $P$ put
+\[
+              \alpha=\min_{f\in\A}P(A_f),\qquad
+              \beta=1-\max_{f\in\A}P(A_f).
+\]
+The two signs satisfy $X_+\le n(1-\alpha)$ and $X_-\le n(1-\beta)$.
+
+\begin{lemma}\label{oneway}
+There are absolute constants $\rho>0$ and $m_0$ such that for every fixed $m\ge m_0$, along any sequence $d\to\infty$, $n\ge2$, $n/d\to0$, with $q=o(1)$ and
+\begin{equation}\label{small}
+       n-\E\max(X,Y)\le\big(\gamma_m(n)+o(1)\big)n^2/d ,
+\end{equation}
+one has $\max\{\alpha,\beta\}\ge\rho$ eventually.
+\end{lemma}
+
+\begin{proof}
+If this fails, take a diagonal sequence with $m\to\infty$, $d\to\infty$, $n/d\to0$, the error in~\eqref{small} tending to zero, $q\to0$ and $\alpha,\beta\to0$. Indeed a failure for progressively smaller $\rho$ and larger lower bounds on $m$ allows selection of one sufficiently advanced index from each failing sequence. Pass to a subsequence where $n$ is fixed or tends to infinity.
+
+Choose words with success mass $\alpha$ and $1-\beta$ respectively. On ordinary observations of total mass at least $1-q-\alpha-\beta=1-o(1)$ the first word is incorrect and the second correct. Within a slot where the two alternatives of these words are different, just two observation types can distinguish them this way. Call these $a,b$ for that slot.
+\begin{itemize}
+\item Type $a$ is label $1$ at the second word's alternative. Its success set in the slot is that singleton.
+\item Type $b$ is label $0$ at the first word's alternative. Its success set excludes only the first word's alternative.
+\end{itemize}
+The two success sets are nested, the first contained in the second. Every predictor in the full class has success bits $00,01$ or $11$ on these two observations, since even a column of $\Bfam$ uses an ordinary word. In slots without a distinction use two zero masses. Let $a_j,b_j$ denote the two population means in counts, summing to $(1-o(1))n$ over the slots.
+\secpage{Costs of the nested observations}\label{nested}
+For any predictor the cost from the ideal $n$ is either the number of sample mistakes plus the mean success count or the number of sample successes plus the mean mistake count. Thus
+\begin{equation}\label{minmass}
+       n-\max(X,Y)\ \ge\ \sum_{j=1}^d
+            \big(\min(N_{ja},a_j)+\min(N_{jb},b_j)\big).
+\end{equation}
+For a binomial count of mean $u\le1$ the mean of this minimum is at least $u(1-e^{-u})$. For $u\ge1$ it is at least $u-\sqrt u/2\ge u/2$ by centering and the variance bound. It follows from~\eqref{small} that total mean over individual types with $u>\sqrt\lambda$ is $O(n\sqrt\lambda)=o(n)$. On all remaining types the cost in expectation is at least $(1-o(1))u^2$ per type.
+
+If $n$ is fixed, Cauchy--Schwarz on at most $2d$ types gives an expected cost at least $(1-o(1))n^2/(2d)$. This contradicts $\gamma_m(n)\to(1-1/n)/2$.
+
+\head{Growing $n$.}
+Now $\gamma_m(n)\to1/2$ and we must use nesting. Choose a sequence $K_0\to\infty$ so slowly that $K_0\lambda\to0$ and $K_0/\sqrt n\to0$. Keep only slots with $a_j+b_j\le K_0\lambda$. Their total mean is $(1-o(1))n$. Indeed the previous minimum bound controls the sum of squares over types with $u\le1$ by $O(n\lambda)$ and the total mass in counts over $u>1$ by $O(n\lambda)$. Thus types above $K_0\lambda/2$ have total mean $O(n/K_0+n\lambda)$, and discarding the other type in their slots costs at most this much again.
+
+In each retained slot with a sample observation of type $a$ and none of type $b$, the cost for the positive sign is at least $a_j+b_j$. To be correct on $a$ the concept must also accept $b$, and a sample mistake already costs one, at least $a_j+b_j$. For the negative sign the cost is at least $a_j$. With just $b$ present among the two types the roles reverse. With both present,~\eqref{minmass} accounts for both means.
+
+
+\secpage{Finishing the bound on the signs}
+Write $I_{ja},I_{jb}$ for the events of seeing at least one observation of the indicated type. Sum below only over retained slots. The preceding argument gives the pointwise lower bound
+\begin{align*}
+ n-\max(X,Y)&\ge
+    \sum_j(a_j\ind_{I_{ja}}+b_j\ind_{I_{jb}})+\min\{S_a,S_b\},\\
+ S_a&=\sum_j b_j\ind_{I_{ja}\setminus I_{jb}},\qquad
+ S_b=\sum_j a_j\ind_{I_{jb}\setminus I_{ja}}.
+\end{align*}
+Indeed we minimize the cost over the two signs just once for the whole sample.
+
+Uniformly on these slots, $\Prb(I_{ja})\ge(1-o(1))a_j$ and
+$\Prb(I_{ja}\setminus I_{jb})\ge(1-o(1))a_j$. For the latter it suffices to count exactly one occurrence of $a$ and none of $b$, of probability
+\[
+           a_j\left(1-\frac{a_j+b_j}{n}\right)^{n-1}.
+\]
+The analogous statements hold for $b$. Each of $S_a,S_b$ changes by at most $2K_0\lambda$ when one draw changes. Thus its mean absolute fluctuation is at most $2K_0\lambda\sqrt n=o(n^2/d)$. The expected minimum of these two sums is at least the minimum of their means minus the sum of those fluctuation bounds.
+
+Putting the estimates together yields
+\[
+ n-\E\max(X,Y)
+ \ \ge\ (1-o(1))\sum_j(a_j^2+b_j^2+a_jb_j)-o(n^2/d)
+ \ \ge\ (3/4-o(1))\frac{n^2}{d}.
+\]
+The last step uses $a^2+b^2+ab\ge3(a+b)^2/4$ and the retained total. This contradicts~\eqref{small} also for growing $n$, proving Lemma~\ref{oneway}.
+\end{proof}
+
+From now on choose $m$ fixed, sufficiently large that Lemma~\ref{oneway} applies and $1/m<\rho/2$. We may take $\rho<1/4$. The other two regimes will work for any such fixed $m$.
+
+
+\secpage{Transferring mass in regime I}\label{orient}
+Apply Lemma~\ref{oneway} at the maximizing law using~\eqref{bench} and page~\pageref{offmass}. By complementing every label if necessary, take $\beta\ge\rho$. This change reverses every success bit and therefore preserves $T$ on a full sample. The direction using label $1$ in the new representation corresponds to a feasible direction using label $0$ in the original problem.
+
+Write $b$ for the common success bit of $\A$ at $z_*$. We have $X_-\le(1-\rho)n$. Also $X/n\to1$ in probability. Indeed $\E T/n\to1$, and every column of $\Bfam$ has an ordinary word available in $\A$, so $T-X$ is bounded above by the nonordinary count plus its mean, with expectation $2nq=o(n)$.
+
+For growing $n$ we also have $Y/n\to0$ in probability, since the $\Bfam$ columns agree on ordinary inputs and the nonordinary contribution is bounded as before. Thus $X_+$ wins with probability tending to one, even after removing a draw or inserting any one draw instead. Choose $j$ with $\mu_j\le n/d$. With probability tending to one this slot is empty in $N'$ and all its signed counts are $o(1)$. Inserting any proposed $z_i$ increases the positive maximum of $\A$ by at least $1-o(1)$ there. Inserting $z_*$ increases that maximum by $b$.
+
+The difference in the two inserted maxima is bounded by one in absolute value. Since $a_f=b-1/m$ for every positive column of $\A$, Lemma~\ref{pert} gives
+\[
+                \frac{\partial \E T}{n}\ge
+                    1-b+b-1/m-o(1)>0 .
+\]
+This contradicts~\eqref{forbid}.
+
+\head{The issue at fixed sample size.}
+A single external insertion can bring one of the $\Bfam$ columns close to the ideal even if it is unlikely to win on a full independent sample. We give a separate estimate allowing that possibility.
+
+\secpage{The last sparse case}
+Let $n\ge2$ now be fixed. Denote by $p$ the mass of ordinary observations on which the common ordinary word of $\Bfam$ succeeds. For $0<s<1$, the event $Y\ge n-s$ requires either success on every draw with success mass at most $s/n$, or failure on every draw with failure mass at most $s/n$. On the event of no nonordinary draws this implies
+\[
+      \Prb(Y\ge n-s,\ \text{all draws ordinary})
+                       \le 2(s/n)^n .
+\]
+Indeed in the first case $p\le s/n$ and in the second $1-q-p\le s/n$. Since $q\to0$ and $X_+\to n$ in probability, taking $s$ arbitrarily small shows that the full sample maximizer is positive in $\A$ with probability tending to one. Hence $\E a_{f_N}=b-1/m+o(1)$.
+
+Removing one draw gives a positive maximum in $\A$ of at least $n-1-o(1)$ in probability at $N'$. Use the same light slot as on page~\pageref{orient}. Inserting $z_i$ gives $\psi(N'+e_{z_i})\ge n-o(1)$ in probability. Thus if $b=1$, the upper bound $n$ for the other insertion already suffices to contradict~\eqref{forbid}.
+
+If $b=0$, the maximum for $\A$ after inserting $z_*$ is at most $\max(n-1,(1-\rho)n)$. Set $s=\rho<1/4$. For $\Bfam$ to get within $s$ of $n$ after that insertion, the same argument with the $n-1$ independent draws gives probability at most
+\[
+                       2(s/n)^{n-1}+o(1)\le1/4+o(1).
+\]
+The term $o(1)$ allows nonordinary draws in $N'$. Therefore
+\[
+       \frac{\partial \E T}{n}\ \ge\ 3\rho/4-1/m-o(1)>0
+\]
+by Lemma~\ref{pert}. The choice $1/m<\rho/2$ was made on page~\pageref{twocost} and the two pages following it. This excludes regime I.
+
+\secpage{The two nonsparse regimes}\label{nonsparse}
+Here $n\to\infty$ and $\lambda$ stays bounded below. By~\eqref{costY}, $\E X\ge V-O(\sqrt{kn})=V-o(L)$ at our maximizing law.
+
+\begin{lemma}\label{regular}
+Suppose $\E X\ge V-o(L)$. Passing to a further subsequence, for some $\eta>0$ and $M_0<\infty$ there are at least $\eta d$ slots with the following properties.
+\begin{itemize}
+\item In regime II, $\mu_j\le M_0$ and at least two different alternatives have $\mu_{ji}\ge\eta$.
+\item In regime III, $\mu_j\le M_0\lambda$ and at least three different alternatives have $\mu_{ji}\ge\eta\lambda$.
+\end{itemize}
+\end{lemma}
+Call these slots regular. They are selected from the law before sampling. The quantities $\mu_{ji}$ here combine the means of both labels at alternative $i$.
+
+\head{Moderate sample sizes.}
+In regime II the total of the $g_{j,\sigma}$ from slots with $\mu_j\le u$ is at most $2ud$ for each sign. Slots with $\mu_j>M_0$ contribute at most $n/\sqrt{M_0}$. These bounds follow from page~\pageref{counts}. Since $V\ge c L\asymp d$ and $\E X\ge V-o(L)$, some compact interval $[u,M_0]$ inside $(0,\infty)$ contains the means of a positive fraction of slots.
+
+When the $2m$ means in one slot converge to finite limits, the counts in that slot converge to independent Poisson variables of those means. This follows by the multinomial probability formula. The expected maxima for either sign converge by bounded second moments. By a subsequence argument the approximations by their Poisson counterparts are uniform on compact sets. We use this to rule out the possibility that almost every slot with bounded total mean has just one significant alternative, even if both labels at that alternative are frequent.
+
+
+\secpage{Splitting a signed Poisson variable}
+Suppose there is just one active alternative. In the Poisson limit its signed count is
+\[
+          Z=P_a-P_b-(a-b),\qquad
+             P_a\sim\Poi(a),\quad P_b\sim\Poi(b)
+\]
+with independent counts. The two sign maxima have the same expectation $f(a,b)=\E Z_+$ since all other entries are zero and $\E Z=0$. If $a+b>0$, interchange the labels first if needed so that $a>0$, preserving that common expectation.
+
+\head{Strict improvement.}
+Transfer a small positive-label mean $\delta$ from this alternative to a second one. The new positive maximum is
+\[
+        \max\{Z_\delta,P_\delta-\delta,0\},\qquad
+        Z_\delta=P_{a-\delta}-P_b-(a-\delta-b),
+\]
+with all counts independent. A third alternative gives the zero entry. The left derivative in $a$ of $f$ is
+\[
+    \partial_a^- f(a,b)=\E\big[(Z+1)_+-Z_+\big]-\Prb(Z\ge0)
+               =\E\big[(1+Z)\ind_{\{-1<Z<0\}}\big].
+\]
+This follows by differentiating the Poisson probabilities, using the left derivative at a tie. Termwise differentiation is justified locally at $a>0$ by the factorial tails. The displayed value is strictly below $\Prb(Z\le0)$ since $Z$ is centered and nonconstant.
+
+The gain beyond $f(a-\delta,b)$ from just $P_\delta=1$ is
+$\delta e^{-\delta}\E(1-\delta-(Z_\delta)_+)_+$. Dividing by $\delta$ gives a limit at least $\Prb(Z\le0)$. Thus the split improves the positive expectation strictly. By continuity and a finite cover, a positive uniform margin is available for $a+b\in[u,M_0]$, allowing a label swap and a split depending on the two means.
+
+\head{Proof of Lemma~\ref{regular} in regime II.}
+If the conclusion fails even on subsequences, the second largest alternative mean tends to zero outside $o(d)$ slots on each bounded range, in the sense that any fixed positive threshold is exceeded on only $o(d)$ slots. Hence $\sum_j|g_{j,+}-g_{j,-}|=o(d)$ by the Poisson approximation, continuity and the tail bound $2n/\sqrt{M_0}$ as $M_0$ increases. But the strict improvement persists near the one-alternative vectors on the fixed compact interval of page~\pageref{nonsparse}. Splitting on a positive fraction of slots increases the positive sum by at least $c'd$, with the total probability preserved in each. Equation~\eqref{aver} then contradicts the definition of $V$.
+
+
+\secpage{Three significant alternatives at large sample sizes}
+\head{Proof of Lemma~\ref{regular} in regime III.}
+Put $a_{ji}=\mu_{ji}/\lambda$, $a_j=(a_{j1},\ldots,a_{jm})$, $b_j=\sum_i a_{ji}$. We have $\sum_j b_j\le d$. Uniformly for bounded $b_j$ and either sign,
+\[
+       g_{j,\sigma}/\sqrt\lambda=F(a_j)+o(1),\qquad
+       F(a)=\E\max_i \sqrt{a_i}\,G_i
+\]
+where the $G_i$ are independent standard normal variables. Indeed along a converging sequence of rescaled means the normalized signed counts converge to independent centered normals with these variances. The covariance matrix equals $\operatorname{diag}(a_j)-uu^\top/d$ with $u_i=(\mu_{ji}^+-\mu_{ji}^-)/\lambda$. For any fixed linear combination the individual centered summands have magnitude $O(1/\sqrt\lambda)$, so the triangular-array central limit theorem applies, with variance convergence handling degenerate limits. Uniformity of the expectations follows by bounded second moments and compactness.
+
+For $b_j>M_0$ both the normalized expectation and $F(a_j)$ are at most $\sqrt{b_j}$. Their sum over such slots is $O(d/\sqrt{M_0})$. Consequently~\eqref{aver} gives
+\[
+             \frac{\E X}{d\sqrt\lambda}=
+                        \frac1d\sum_j F(a_j)+o(1).
+\]
+For a centered normal triple with joint sign symmetry the expected maximum equals half the expected range, hence one fourth the expected sum of its three pairwise absolute differences. Thus when at most two alternatives are active,
+\[
+        F(a)\le \frac{\sqrt{2/\pi}}4(1+\sqrt2)\sqrt{\textstyle\sum_i a_i}.
+\]
+Indeed use the two active entries and zero, and $\sqrt{x}+\sqrt{y}\le\sqrt{2(x+y)}$. At three equal entries of variance $1/3$ and zeros elsewhere, using just those three entries gives a lower bound $\sqrt{2/\pi}\sqrt6/4$, strictly larger at total variance one.
+
+If the regularity assertion failed even on subsequences, continuity on bounded sets, the tail bound and $\sum_j\sqrt{b_j}\le d$ would give an asymptotic upper bound of $\sqrt{2/\pi}(1+\sqrt2)/4$ for the normalized expectation. The uniform law on three ordinary alternatives of label $1$ in each slot achieves at least the larger constant in the limit. This contradicts near-optimality.
+
+\secpage{A local derivative bound}\label{derive2}
+For $v=N'$ use $\phi_\sigma(v)=X_\sigma(v)$, with the centering at $nP$. Let
+\[
+ B=\phi_+(N')-\phi_-(N'),\qquad f'=f_{N'},\qquad
+ \sigma'=\text{sign of }f'.
+\]
+Call a signed column close if its score at $N'$ is at least $\psi(N')-2$. Let $\mathcal E$ be the event that there are two distinct close signed columns, at least one from $\Bfam$. Put $z=(Z_{ji})_{i\in[m]}$ at $N'$ and
+\[
+ G_\sigma(z)=\frac1m\sum_i\left(
+       \max_l \sigma(z_l+\ind_{\{i=l\}})-\max_l\sigma z_l
+                       \right)-\sigma/m .
+\]
+Then $G_\sigma\ge(1-g)_+/m$ where $g$ is the gap between the largest two entries of $\sigma z$. For the positive sign, increase a maximizing entry and then consider a second largest one. For the negative sign only increasing a unique smallest entry can reduce the maximum of the negatives.
+
+\begin{lemma}\label{localder}
+For any proposed slot,
+\begin{equation}\label{pertineq}
+ \frac{\partial \E T}{n}\ge
+ \E\left[\ind_{\{f'\ {\rm from}\ \A\}}G_{\sigma'}(z)\right]
+                   -4\Prb(|B|\le2)-4\Prb(\mathcal E).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Inserting $z_i$, keep $f'$ or, when it is from $\A$, reoptimize within its sign and family. The average extra gain in the latter case is $G_{\sigma'}(z)$, since $f'$ succeeds at just one of these alternatives up to its sign. For insertion of $z_*$ reoptimization gains at most two beyond $f'$. Every new maximizer must have been close at $N'$. Outside the two exceptional events it is either $f'$ or from the same sign of $\A$, with the same external bit. Thus the gain vanishes there. Also $a_{f_N}-a_{f'}$ vanishes there, and is bounded below by $-2$ otherwise. The increments for $f'$ cancel $a_{f'}$ in Lemma~\ref{pert}. This proves~\eqref{pertineq}.
+\end{proof}
+
+\secpage{What remains at the two sample scales}\label{path}
+At $N'$ the difference $X-Y$ has mean at least $L/20$ for all large $d$, by~\eqref{costY}, $k=o(d)$ and the bound on $V$. Removing one draw costs at most two in this difference. Its change upon replacing one draw is also at most two. The bounded differences inequality gives
+\begin{equation}\label{rare}
+       \Prb(Y\ge X-2)\le \exp\big(-10^{-5} L^2/n\big)
+\end{equation}
+eventually. This controls $\mathcal E$ in regime II and in part of regime III.
+
+\begin{lemma}\label{switch}
+In regime II, $\Prb(\mathcal E)=o(1)$. In regime III,
+\[
+                     \Prb(\mathcal E)=o(1/\sqrt\lambda).
+\]
+\end{lemma}
+
+\head{Range of the elementary estimate.}
+Equation~\eqref{rare} proves Lemma~\ref{switch} except possibly on a subsequence in regime III with
+\begin{equation}\label{huge}
+                  \lambda\ge\exp(10^{-8}d).
+\end{equation}
+We will prove this remaining assertion starting on page~\pageref{gauss}. There is an important distinction between how often $\Bfam$ wins and how often two different columns can nearly win together. For arbitrarily large $n$ we need the sharper estimate only for the second event.
+
+\head{The sign and the gain.}
+We next bound the other error in~\eqref{pertineq}, using the sign analysis of~\cite{three}. The argument has been arranged so that the ordered inputs may be conditioned on throughout. We then find a slot giving an expected gain bounded below in regime II and at least a constant times $1/\sqrt\lambda$ in regime III. In particular we need this gain when the maximizing family is actually $\A$. The proof will force that condition simultaneously with two nearly equal leading alternatives.
+
+After these steps only the proof of Lemma~\ref{switch} under~\eqref{huge} will remain.
+
+\secpage{A tool for sums of independent variables}\label{tensor}
+We give the elementary concentration estimate used below, also used in~\cite{four}. Suppose that $s$ independent variables are uniform on respective ordered sets of $J\ge2$ real numbers with successive gaps greater than $h>0$. For any interval of length $h$ their sum obeys
+\begin{equation}\label{grid}
+                    \Prb\{\text{sum in interval}\}
+                              \le C/(J\sqrt{s}).
+\end{equation}
+The same holds for any independent finite-support laws giving probability at most $1/J$ to each closed interval of length $h$. Indeed a uniform quantile can be drawn as $(U+I)/J$ for a uniform $U$ on $(0,1)$ and an independent uniform index $I\in\{0,\ldots,J-1\}$. Conditional on $U$ the $J$ values have successive gaps greater than $h$ almost surely. Otherwise a closed interval of length $h$ contains adjacent quantile values and has mass strictly greater than $1/J$, since the quantiles avoid cumulative mass boundaries almost surely.
+
+\head{Proof of~\eqref{grid}.}
+The grid points giving a sum in a prescribed interval form an antichain in coordinate order. The grid partitions into saturated chains symmetric about its middle rank. Induct on the number of factors. Each old chain times the new chain forms a rectangle. Take its bottom row and remaining right column, then repeat with the smaller rectangle left over, whose middle rank has not changed. Each chain meets a prescribed middle level exactly once, so the antichain is bounded in size by that level.
+
+Divided by $J^s$, the size of the level is a point probability for a sum of uniform grid indices. For $s=1$ the result holds directly. For $s\ge2$ Fourier inversion bounds this probability by
+\[
+       \frac1\pi\int_0^\pi
+              \left|\frac{\sin(Ju/2)}{J\sin(u/2)}\right|^s\,du.
+\]
+For $u\le\pi/J$ the modulus is at most $\exp(-cJ^2u^2)$. Square it and write the result as $\E\cos((I-I')u)$ for two independent indices. Use $1-\cos t\ge 2t^2/\pi^2$ for $|t|\le\pi$ with $\E(I-I')^2=(J^2-1)/6$. For $u>\pi/J$ use $\pi/(Ju)$. Integration gives~\eqref{grid}.
+
+We can also condition independent variables to use such laws with probabilities uniformly bounded below. With probability at least $1-e^{-cs}$ a positive fraction do so by the elementary binomial tail bound. Condition further on the remaining values and apply~\eqref{grid} to the selected fraction.
+
+
+\secpage{The sign difference as a sum}\label{signsize}
+Return to the maximizer of $\E T$ in regimes II and III. Use the $n-1$ observations of Lemma~\ref{pert}, still subtracting the population counts for $n$ draws. Let $T_j$ be the sample total at slot $j$. For $z=(Z_{ji})_{i\in[m]}$ put
+\[
+          B_j=T_j-\mu_j-\sum_i z_i+\max_i z_i+\min_i z_i .
+\]
+This is the contribution of slot $j$ to $B$ by~\eqref{X}, using that twice its centered count for label $0$ equals $T_j-\mu_j-\sum_i z_i$. The remaining term in $B$ is a function of the nonordinary data only. It is twice the centered count of nonordinary observations with label $0$, plus $H_+-H_-$.
+
+\begin{lemma}\label{B}
+In regime II, $\Prb(|B|\le2)=o(1)$. In regime III,
+\[
+   \Prb(|B|\le2)=o(1/\sqrt\lambda),\qquad
+   \Prb(|B-B_j|\le A\sqrt\lambda)=o(1)
+\]
+for each regular slot $j$ chosen from the law and each fixed $A$.
+\end{lemma}
+
+\head{Conditioning.}
+The labels and alternatives in separate slots are independent given their totals and the nonordinary data. For regime II we show that a positive fraction of slots then allow two separated values of $B_j$ with fixed positive probabilities. For regime III a finer grid at scale $\sqrt\lambda$ is needed.
+
+\head{Why the exceptional probabilities matter.}
+In regime III, an exponentially small bound in $d$ alone need not be $o(1/\sqrt\lambda)$. We will control the concentration of a single slot in terms of its observed total. The second moments of the totals will then suffice to combine estimates at the required scale. A difficulty is that the two extreme entries of $z$ could belong to alternatives of very small probability. We handle this without a lower bound on the masses of those alternatives.
+\secpage{Variation of the signs in regime II}
+\head{Proof of Lemma~\ref{B} for bounded $\lambda$.}
+On the compact set of regular mean vectors from Lemma~\ref{regular}, consider the following property. There is a fixed total $k$ at which two allocations of the observations in a slot have positive conditional probabilities and yield different values of $B_j$. We prove this pointwise before using compactness.
+
+Call an outcome positive or negative according to its contribution to the signed count. If two distinct alternatives have positive-mean outcomes of the same sign, use a large fixed total $k$. Give all $k$ to the first of these outcomes, or divide them as evenly as possible between the two. The term $T_j-\mu_j-\sum_i z_i$ is unchanged. The two values of $\max z_i+\min z_i$ differ by at least $\lfloor k/2\rfloor-4M_0$, since the centering at any entry has magnitude at most $M_0$. Choose $k$ large enough.
+
+Otherwise there are exactly two alternatives of positive mean, with opposite signs and one positive-mean outcome in each. Let their means be $a,b$ respectively, with the first sign positive. For $k>2M_0+2$, placing all $k$ in the first gives entries $(k-a,b,0,\ldots,0)$ and placing all in the second gives $(-a,-k+b,0,\ldots,0)$. The contribution $-\sum_i z_i+\max z_i+\min z_i$ takes values $-b$ and $a$. These are distinct.
+
+The inequalities persist on neighborhoods, including small perturbations by additional nonzero means in the second case. Conditional on $T_j=k$, the probability of each indicated allocation is continuous in the mean vector since total mean is bounded below. A finite subcover therefore gives a finite list of totals and positive uniform lower bounds on the two conditional probabilities and on the gap between the two values. Choose one such total per regular slot.
+
+The probability of its chosen total is bounded below uniformly, by the Poisson approximation. The number of regular slots attaining their totals has mean at least $c d$ and variance $O(n)$ by bounded differences, so at least $c'd$ do so with probability tending to one. Given these totals and the nonordinary observations, each such slot has a conditional law with a fair two-point component of probability bounded below and gap bounded away from zero. By~\eqref{grid}, using finitely many intervals of a fixed smaller length to cover $[-2,2]$, the conditional probability of a tie within two tends to zero. This proves the first assertion of Lemma~\ref{B}.
+\secpage{Concentration in one regular slot}\label{reserve}
+Work in regime III. Fix one regular slot, omit $j$ in the notation, and write $\mu$ for its total mean and $T$ for its sample count. There are at least three alternatives each having an outcome of mean at least $\eta\lambda/2$. Call any such outcome strong. Conditional on $T$, the counts split according to a multinomial with cell probabilities equal to their means divided by $\mu$.
+
+\begin{lemma}\label{local}
+For $\mu/2\le T\le2\mu$, the conditional probability of $B_j$ lying in any given closed interval of length four is at most
+\[
+           \frac{C}{\sqrt\lambda}
+                  \left(1+\frac{|T-\mu|}{\sqrt\lambda}\right).
+\]
+Constants may depend on $m,\eta,M_0$ from Lemma~\ref{regular}.
+\end{lemma}
+
+\begin{proof}
+Sum over the finitely many ordered pairs of distinct indices $l,u$ which could attain the minimum and maximum of $z$. In case of ties any such pair will do. If this pair gives the extremes, then
+\begin{equation}\label{localform}
+                   B_j=T-\mu-\sum_{i\ne l,u}z_i.
+\end{equation}
+Use $\nu$ for the largest of the four individual cell means at $l,u$.
+
+\head{At least one strong extreme.}
+If $\nu\ge\eta\lambda/2$, choose a cell of mean $\nu$ and a strong cell at another alternative outside $\{l,u\}$. Condition on the other counts. The total of the pair is at least $c\lambda$ except with conditional probability $O(1/\lambda)$ given $T$, by the binomial mean and variance. The split between these two cells is binomial with both proportions bounded below. The expression on the right of~\eqref{localform} changes by one in magnitude per split step, so the interval restricts the split to at most five counts. This gives $O(1/\sqrt\lambda)$ as required.
+
+\head{Both extremes have small means.}
+Suppose $\nu<\eta\lambda/2$. Choose three strong cells $a,b,c$ at distinct alternatives outside $\{l,u\}$, with $b,c$ of the same sign. This is possible by the pigeonhole principle. Pair a cell of mean $\nu$ at an extreme with $a$, and pair $b$ with $c$. The first pair can have a zero-probability extreme cell. We retain this possibility in the argument.
+
+
+\secpage{When both extreme alternatives are small}
+Condition on all other counts and on the two pair totals. Except with probability $O(1/\lambda)$ given $T$, both totals are at least $c_0\lambda$ for some $c_0>0$ because both pairs contain a strong cell. The two splits are conditionally independent. Let $J$ count the chosen extreme cell in the first split and write $\bar J$ for its conditional mean.
+
+The right side of~\eqref{localform} is independent of the second split, because the two cells in it have the same sign and both are outside the extreme alternatives. It is affine in $J$ with coefficient $1$ or $-1$. Thus the allowed $J$ lie in a set $\mathcal J$ of at most five integers. Put $D=|z_l|+|z_u|$. For $l,u$ to be the extremes, the signed count at the alternative of $b$ must have absolute value at most $D$. Given $J$, the second split has largest point probability $O(1/\sqrt\lambda)$, and each step of this split changes that signed count by one. The conditional probability of the required event is at most
+\begin{equation}\label{conditional}
+         \frac{C}{\sqrt\lambda}
+                \E[(1+D)\ind_{\{J\in\mathcal J\}}\mid\text{pair totals, other counts}].
+\end{equation}
+
+Write $D_0$ for the expression $D$ with $J$ replaced by $\bar J$. Then $D\le D_0+|J-\bar J|$. For the binomial first split on the good totals,
+\[
+  \sup_k\Prb(J=k)\le \frac{C}{\sqrt{1+\nu}},\qquad
+  \sup_k |k-\bar J|\Prb(J=k)\le C.
+\]
+These are conditional probabilities. The variance is comparable to $\nu$ when positive, so the first inequality follows by Stirling's bounds, using one for small $\nu$. For the second, a binomial mode is within one of the mean and all probabilities between $k$ and that mode are at least the probability of $k$. The degenerate case is immediate.
+
+Finally
+\[
+     \E[D_0\mid T]\le\E[D\mid T]
+                      \le C\big(\sqrt\nu+\nu |T-\mu|/\lambda\big).
+\]
+The first step is conditional Jensen. For the second, an extreme cell of original mean $v\le\nu$ now has mean $Tv/\mu$ and variance at most $2v$. Averaging~\eqref{conditional} gives Lemma~\ref{local}, since $|\mathcal J|\le5$ and $\nu\le M_0\lambda$.
+\end{proof}
+
+
+\secpage{Combining the slots at large sample sizes}\label{assemble}
+\head{Completion of Lemma~\ref{B}.}
+Take any deterministic set $\mathcal S$ of at least $c d$ regular slots and condition on all totals and all nonordinary observations. Define
+\[
+   W^2=\frac1{|\mathcal S|}\sum_{j\in\mathcal S}
+               \left(1+\frac{|T_j-\mu_j|}{\sqrt\lambda}\right)^2 .
+\]
+Then $\E W^2=O(1)$ by the binomial second moments, since the total count law uses $n-1$ draws and the means $\mu_j$ use $n$. At least half the slots in $\mathcal S$ have their parenthesized quantity at most $2W$.
+
+Except on an event of probability $O(1/\lambda)$, $W\le c_1\sqrt\lambda$ with $c_1>0$ sufficiently small and fixed. On this event of small $W$ the selected half have $\mu_j/2\le T_j\le2\mu_j$. By Lemma~\ref{local}, their conditional laws give every interval of length four mass at most $C W/\sqrt\lambda$. For small enough $c_1$ they qualify for~\eqref{grid} with
+\[
+                   J=\left\lfloor\sqrt\lambda/(CW)\right\rfloor\ge2.
+\]
+The slot contributions are independent conditional on the totals. Thus the conditional mass in any interval of length four for their sum, including any independent remaining slots or fixed shifts, is at most $C' W/\sqrt{d\lambda}$.
+
+Averaging and adding back the bad event gives
+\[
+                  O\big(1/\sqrt{d\lambda}+1/\lambda\big)
+                                   =o(1/\sqrt\lambda)
+\]
+for the probability in a fixed interval of length four. This applies to $B$ and also to $B-B_j$ with any one regular slot omitted. Covering a window of width $2A\sqrt\lambda$ by $O_A(\sqrt\lambda)$ intervals gives $o(1)$ for the latter as claimed.
+
+\head{Use of the estimate.}
+The sign error in~\eqref{pertineq} is now negligible at the scale $1/\sqrt\lambda$ in regime III. In regime II it is negligible at constant scale. The remaining step is to show a positive expected $G_\sigma$ of the appropriate size for the actual maximizing sign.
+\secpage{A derivative bounded away from zero in regime II}
+Recall that $\lambda\to\lambda_0\in(0,\infty)$. Choose one slot with $\mu_j\le n/d$ and pass to a subsequence so that its $2m$ cell means converge. Write $a_i^+,a_i^-$ for the limits and $a_i=a_i^+-a_i^-$.
+
+\head{Rounding the signed centers.}
+There are integers $k_i$ with
+\[
+  \max_i(k_i-a_i)-\min_i(k_i-a_i)\le1-1/m
+\]
+such that $k_i$ is possible as the difference of two independent Poisson counts with means $a_i^+,a_i^-$. To see this, put the fractional parts of the $a_i$ on a circle of circumference one. Remove a largest gap, of length at least $1/m$. Lift the remaining points to an interval of length at most $1-1/m$, using either the original fraction or that fraction shifted down by one, keeping zero at zero if present. Subtract the lifted point from $a_i$ to get $k_i$.
+
+Each chosen integer is the floor or ceiling of $a_i$ and an integer mean is left unchanged. If one Poisson count has mean zero, the integer is on the allowed side of zero. If both have mean zero it is zero, and if both are positive any integer is possible.
+
+\head{Conclusion for bounded $\lambda$.}
+The limiting joint probability of this vector of differences is positive. More explicitly, choose one allocation of the $2m$ Poisson counts realizing it with positive probability. The sample of $n-1$ draws in Lemma~\ref{pert} attains that allocation with probability bounded below, by the multinomial convergence on page~\pageref{nonsparse}. Its centering uses the means for $n$ draws, which have the same limits.
+
+On this event the range of $z$ is at most $1-1/(2m)$ eventually. Both signs therefore give $G_\sigma(z)\ge 1/(2m^2)$. By~\eqref{rare}, $f'$ comes from $\A$ with probability tending to one. Equation~\eqref{pertineq} and Lemmas~\ref{B} and~\ref{switch} give a lower bound $\partial\E T\ge c n$ contrary to~\eqref{forbid}. This excludes regime II.
+\secpage{Choosing the active sign in regime III}\label{tielaw}
+Fix a regular slot $j$. Choose three strong cells in three distinct alternatives and call their signs $s_1,s_2,s_3\in\{-1,1\}$. If the signs are mixed, order them so that $s_1$ and $s_2$ are opposite. Condition on all other counts, including those in the slot, so the total of these three is fixed. Write $\mu_i'$ for their three means, $L_i$ for their random counts, $T'$ for their fixed total, and $z_i$ for the three affected signed counts. Thus
+\[
+              z_i=s_i(L_i-\mu_i')+b_i ,
+\]
+where $b_i$ are the centered contributions of the other cells in these alternatives, now fixed. In particular
+\begin{equation}\label{linear}
+         s_1 z_1+s_2 z_2+s_3 z_3=F,\qquad
+             F=T'-\sum_i\mu_i'+\sum_i s_i b_i .
+\end{equation}
+
+\head{Typical conditioning data.}
+For a sufficiently large fixed $C_0$ the following quantities all have absolute value at most $C_0\sqrt\lambda$ with probability at least $3/4$.
+\[
+       T_j-\mu_j,\quad T'-\sum_i\mu_i',\quad F,\quad b_i,\quad
+                    z_l\ \text{at every other alternative of the slot}.
+\]
+This follows from the count variances and $m$ fixed. The difference of centering at $n$ and $n-1$ is at most one per cell. By Lemma~\ref{B}, for any fixed sufficiently large $C_1$ we can also require
+\[
+                           |B-B_j|>C_1\sqrt\lambda
+\]
+and still retain probability at least $2/3$ for all large $d$. These conditions involve only the fixed data.
+
+\head{Choice of two entries.}
+Put $A=4C_0+10$. If $B-B_j$ is positive, choose $L_1$ so that
+\[
+                 A\sqrt\lambda\le z_1\le(A+1)\sqrt\lambda .
+\]
+Choose $L_2$ so that $|z_2-z_1|\le1/2$ by integer rounding. If the other sum is negative use the reflected interval for $z_1$ and the same rounding rule. The third count is determined by $T'$.
+\secpage{The last derivative}\label{endproof}
+In the equal-sign case, equation~\eqref{linear} gives $z_3=s_3 F-z_1-z_2$. In the mixed case it gives $|z_3|\le |F|+1/2$. Consequently $z_1,z_2$ are the top two signed entries if $B-B_j>0$, and the bottom two otherwise. All centered entries in the slot, and $T_j-\mu_j$, are bounded in magnitude by a fixed multiple of $\sqrt\lambda$ for the chosen counts. Take $C_1$ sufficiently large in terms of $m,M_0,C_0,A$. Then $B$ has the required sign and $G_{\sigma'}(z)\ge1/(2m)$.
+
+\head{Probability of the selected counts.}
+There are at least $c\sqrt\lambda$ integer choices of $L_1$. With the corresponding $L_2,L_3$ every count differs from its conditional mean $T'\mu_i'/\sum_l\mu_l'$ by $O(\sqrt\lambda)$. All three means are between positive multiples of $\lambda$. Hence these choices are feasible for large $d$ and each has conditional probability at least $c'/\lambda$.
+
+For detail, if $w_i$ are the empirical proportions and $p_i=\mu_i'/\sum_l\mu_l'$ the conditional proportions, Stirling's bounds give a prefactor at least $c''/T'$ in the multinomial probability. Its negative exponential term has exponent in magnitude at most
+\[
+              T'\sum_i w_i\log_e(w_i/p_i)
+                   \le T'\sum_i(w_i-p_i)^2/p_i=O(1).
+\]
+
+\head{Keeping the maximizing family.}
+In the conditioning data also require $X-Y\ge L/100$ evaluated with the three counts replaced by their conditional means. This event has probability tending to one. Indeed $X-Y$ is at least $L/40$ with probability tending to one by the same argument as~\eqref{rare}. The replacement changes the difference by $O(\sqrt\lambda)$ in mean absolute value, by the conditional count variances. We have $L=d\sqrt\lambda$. Thus the joint requirements on the data have probability at least $1/2$. For every selected allocation the change from those means is again $O(\sqrt\lambda)$, so $f'$ comes from $\A$ and has the chosen sign.
+
+This proves that the positive term in~\eqref{pertineq} is at least $c/\sqrt\lambda$. Lemmas~\ref{B} and~\ref{switch} then give a derivative at least $c'n/\sqrt\lambda=c'L$ contrary to~\eqref{forbid}. This excludes regime III subject only to the large-sample part of Lemma~\ref{switch}, which we now prove.
+\secpage{Very large samples and the Gaussian problem}\label{gauss}
+Assume~\eqref{huge}. We first show that each ordered input, including each bit of the tag, has probability at least $M^{-4}$ at the maximizing law for $T$. Throughout this part the ordered chains refer to the $k$ chains of length $M-1$ and the tag chain of length two in $\A$.
+
+For a finite probability vector $P$ let $g_z$ be independent standard normals. Write
+\[
+ V_z=\sqrt{P_z}g_z-P_z\sum_w\sqrt{P_w}g_w,\qquad
+ \W(P)=\E\max_{h\in\A}\left|\sum_z V_z S_h(z)\right|,\qquad
+ W^*=\max_P\W(P).
+\]
+Here $V_z$ denotes a Gaussian variable, distinct from the scalar benchmark $V$. We call the vector $(V_z)$ a Gaussian bridge. Its covariance is $\operatorname{diag}(P)-PP^\top$.
+
+\begin{lemma}\label{nearW}
+At the maximizing law for $T$,
+\[
+                 \W(P)\ge W^*-o(M^{-10}),\qquad W^*\asymp\sqrt d.
+\]
+\end{lemma}
+\begin{proof}
+First, uniformly in $P$,
+\begin{equation}\label{gausc}
+        |\E X/\sqrt n-\W(P)|\le C(1+\ln J)^{3/2}n^{-1/6},
+                \qquad J=2|\A|.
+\end{equation}
+Use the $J$ signed columns. Replace the maximum by
+$F(x)=b^{-1}\ln\sum_{j=1}^J\exp(bx_j)$ at $b=n^{1/6}$, with error at most $b^{-1}\ln J$. Its third directional derivative along $v$ is $b^2$ times the third centered moment of the $v_j$ with the exponential weights, bounded in absolute value by $8b^2\norm{v}_\infty^3$. Replace the $n$ independent centered observation vectors, each divided by $\sqrt n$, by independent centered Gaussian vectors with matching covariances. The first two Taylor terms cancel at each replacement. The expected cubed maximum norm before division by $\sqrt n$ is at most one for an observation, and $O((1+\ln J)^{3/2})$ for a Gaussian vector by the normal tail bound and a union bound. Summing the remainders proves~\eqref{gausc}.
+
+\secpage{Probability on a whole chain}\label{whole}
+We have $\ln J=O_m(d^2)$, so~\eqref{gausc} is $o(M^{-10})$ under~\eqref{huge}. At the maximizing law,
+\[
+  0\le V-\E X\le \E(Y-X)_+\le \sqrt{\E Y^2}\sqrt{\Prb(Y\ge X)} .
+\]
+By~\eqref{costY} and bounded differences, $\E Y^2=O(kn)$ and $\Prb(Y\ge X)\le e^{-10^{-5}d}$ as in~\eqref{rare}, now on $n$ draws. Upon division by $\sqrt n$ this error is also $o(M^{-10})$. Finally~\eqref{aver} and $\sum_j\sqrt{\mu_j}\le\sqrt{dn}$ give $V\le C\sqrt{dn}$ and we already have $V\ge L/10$. This proves Lemma~\ref{nearW}.
+\end{proof}
+
+\begin{lemma}\label{chainmass}
+At the same law, each ordered chain has total probability $p$ satisfying $c/d\le p\le C/d$ for absolute $c,C>0$.
+\end{lemma}
+
+\begin{proof}
+Write $P_o,P_i$ for the conditional laws outside and inside the chain. For any column its bridge score on the mixture is distributed jointly over columns as
+\[
+    \sqrt{1-p}\,V_o S_h +\sqrt p\,V_i S_h
+            +\sqrt{p(1-p)}\,Z(P_i-P_o)S_h ,
+\]
+where $V_o,V_i$ are independent bridges at the conditional laws and $Z$ is an independent standard normal. This follows by covariance, with the absent component omitted at an endpoint. The expected maximum absolute inside score is bounded by an absolute constant, by the maximal inequality for Gaussian partial sums in prefix order, plus the fixed label term and the centering term. Thus
+\[
+            \W(P)\le\sqrt{1-p}\,\W(P_o)+C_1\sqrt p.
+\]
+In particular $p=1$ is impossible for large $d$. Comparing with Lemma~\ref{nearW} and using $1-\sqrt{1-p}\ge p/2$ gives $p\le C/d$.
+
+\secpage{Why each chain is used}\label{inside}
+For the lower bound replace the chain component by equal mass on the two labels at a single site, giving the chain new mass $w=\delta/d$. The outside law is $P_o$. In the mixture formula drop the last term by conditional Jensen. Select a maximizing outside column and sign. Its choice of prefix on this chain is free. The two possible predictions at the new site give opposite centered inside scores, each normal of variance $1/4$. Thus
+\[
+                 W^*\ge\sqrt{1-w}\,\W(P_o)+\sqrt{w/(2\pi)} .
+\]
+Since $\W(P_o)\le W^*\le C\sqrt d$, fixing $\delta>0$ sufficiently small gives $W^*\ge\W(P_o)+c'/\sqrt d$. The upper bound for $\W(P)$ on page~\pageref{whole} now proves $p\ge c/d$.
+\end{proof}
+
+\head{A sign estimate for the outside law.}
+To obtain a lower bound at individual sites, we will compare with splitting one large site into two. A new prefix could raise the positive maximum even if it leaves the negative one unchanged. We need some chance for the positive sign to win under the outside law. Denote by $D_o$ the difference of the two signed maxima of $\A$ in the Gaussian bridge on $P_o$, positive maximum minus negative maximum.
+
+\begin{lemma}\label{outsign}
+For every fixed $A>0$, $\Prb(D_o>A)$ is bounded below by a positive constant along our subsequence, uniformly in the chosen ordered chain.
+\end{lemma}
+
+\begin{proof}
+The ordinary slots selected in Lemma~\ref{regular} remain regular on the outside law. At least $\eta d$ slots have total probability between positive multiples of $1/d$, with three distinct alternatives each containing a labeled cell of probability at least $c/d$. A cell means one labeled observation. All assertions hold also for the outside law of any ordered chain, since normalizing changes probabilities by a common factor $1+O(1/d)$.
+
+Condition on all ordinary slot totals of the bridge and all other data outside the ordinary slots. In a slot with probability vector $v$ of total $a>0$, given bridge total $t$, the cell vector has mean $tv/a$ and covariance $\operatorname{diag}(v)-vv^\top/a$. These residual vectors are independent across slots by the Gaussian covariance formula.
+
+\secpage{Sign variation after conditioning}\label{resvar}
+In the notation of page~\pageref{signsize}, replace $T_j-\mu_j$ by the bridge total $t$ and $z_i$ by the signed bridge counts. The slot's contribution to $D_o$ is
+\[
+                    t-\sum_i z_i+\max_i z_i+\min_i z_i .
+\]
+Rescale all entries by $\sqrt d$. In every regular slot with $|t|\sqrt d\le C_0$ the conditional variance of the rescaled contribution is bounded below by a positive constant. Its conditional third absolute moment is bounded above. Indeed the rescaled parameters range over a compact set, and the moments are continuous there, including at a zero cell probability.
+
+To see strict positivity, take three positive cells in distinct alternatives with the first two of the same sign. The conditional Gaussian support includes movement in the three counts in the direction $(1,1,-2)$. Up to a common reversal this gives signed increments $(1,1,-2)$ or $(1,1,2)$, and zeros elsewhere. In either case minus the sum of the increments plus their maximum and minimum is nonzero. Here $m\ge4$. Hence the function has nonzero limiting slope along this ray and is nonconstant on the support.
+
+With probability at least $3/4$, at least half the regular slots meet the total bound when $C_0$ is fixed large. This follows by second moments and Markov's inequality. Condition further on the residuals in all slots except those meeting the bound among the regular slots. The conditional mean of $D_o$ has bounded second moment. Indeed $\E D_o=0$ by sign symmetry and $\E D_o^2\le C$ by the independent-coordinate variance inequality, since replacing $g_z$ changes $D_o$ by at most $2\sqrt{(P_o)_z}$ times the change in $g_z$. Conditional Jensen gives the assertion.
+
+Thus with probability at least $1/2$ the conditional mean is bounded in absolute value by a fixed constant and a positive fraction of the independent slots remain. The sum of their unscaled centered contributions has variance between positive constants and sum of third absolute moments $O(d^{-1/2})$. The triangular-array central limit theorem, or the Berry--Esseen inequality, gives a fixed positive lower bound for exceeding any fixed level, uniformly for these conditioning data. This proves Lemma~\ref{outsign}.
+\end{proof}
+
+\secpage{Splitting a large site}\label{split}
+\begin{lemma}\label{site}
+At the maximizing law every ordered input has probability at least $M^{-4}$.
+\end{lemma}
+
+\begin{proof}
+Suppose some site on one chain has mass below $M^{-4}$. Move its mass to another site of this chain, preserving labels. This changes $\W$ by at most $C M^{-2}$. To see this, realize the old and new Gaussian sums using common independent normals for the unmoved portions and at most two further normals of variances summing to less than $M^{-4}$ for the moved portions. The change in the raw sums is bounded by the sum of their absolute values. The change in the coefficient of the total normal in centering is at most $M^{-4}$.
+
+The altered law has the same chain mass $p$ and outside law $P_o$. There is now a vacant site. Permute the occupied sites of the chain in the domain while preserving their order, so a vacant site is next to a largest site. This leaves the available prefix patterns on the support unchanged, including on the tag chain since we study $\A$. Let this largest mass be $s^2$. By Lemma~\ref{chainmass},
+\[
+                            s\ge\sqrt{c/(dM)} .
+\]
+Split this site into two consecutive sites of equal mass with the same conditional labels. Every old prefix is available. Conditionally on the old bridge data, allowing a prefix cutting between the two sites adds a new choice. Its score is the average of the scores at the two neighboring old prefixes, plus an independent centered normal of variance $s^2/4$. Indeed each labeled count splits into half its value and a centered residual, with opposite residuals in the two new cells. Centering by the total normal does not affect the residual.
+
+We will show that with probability at least $c'/M$ before the split, both neighboring prefixes are within $3s$ of a positive maximum that also wins over the negative sign. Here the remaining choices are optimized independently of this prefix. On that event the conditional expected gain from splitting is at least $s\,\E(Z/2-3)_+$ for a standard normal $Z$. On all other events the maximum cannot decrease.
+
+\secpage{Two prefixes close to a maximum}
+First use independent normals of variances equal to the individual cell masses on this chain, before centering. The signed differences at the sites are independent normals whose variances are the site masses. Require that the difference at the largest site have magnitude at most $s$, that no earlier partial sum exceed the one just before that site by more than $s$, and that no later partial sum exceed the one just after it by more than $s$.
+
+These requirements involve disjoint sets of variables, using reversed increments for the earlier sites. The first has constant probability. For each of the other two, embed the independent normal sums at their cumulative variances in a Brownian motion. By reflection the probability is at least
+\[
+           2\Phi(s/\sqrt p)-1\ge c_1 s/\sqrt p\ge c_1/\sqrt M,
+\]
+where $\Phi$ is the standard normal distribution function. Thus the joint probability is at least $c_2/M$. Both neighboring sums are within $2s$ of the largest prefix sum.
+
+We may in addition require the following all to be bounded in absolute value by a fixed constant $A_0$.
+\begin{itemize}
+\item the sum $b$ of the chain's cell variables,
+\item the sum over its label $0$ cells,
+\item all its signed prefix sums.
+\end{itemize}
+Indeed the variables have variances at most $p\le C/d$. A union bound over $M+2$ Gaussian tails, using $\ln M\le d$, costs at most $c_2/(2M)$ for large enough fixed $A_0$.
+
+\head{Returning to the bridge.}
+For the chain cells alone the bridge law has density relative to the independent law equal to
+\[
+             (1-p)^{-1/2}\exp\left(-\frac{b^2}{2(1-p)}\right).
+\]
+This follows by conditioning the sum of all the independent normals to be zero. Equivalently it follows from the rank-one covariance correction. Zero masses can be omitted. On our event the density is bounded below by a positive constant, so the probability is still at least $c_3/M$. All prefix statements now concern the actual bridge variables.
+
+\secpage{Using the favorable sign}\label{fullevent}
+Condition on the bridge data on the chain. The outside variables have the joint representation
+\[
+                       \sqrt{1-p}\,V_o-b P_o ,
+\]
+where $V_o$ is an independent bridge at $P_o$. Thus the difference of the two full signed maxima is at least
+\[
+                       \sqrt{1-p}\,D_o-2|b|-4A_0 .
+\]
+The term $2|b|$ allows the shift of the outside scores, and the magnitude of the inside score of each column is at most $2A_0$. Lemma~\ref{outsign} applied at a fixed sufficiently large level gives positive conditional probability bounded below for the positive sign to win. Because the chain prefix in $\A$ is chosen independently of every outside choice, the two neighboring prefixes are within $2s$ of that positive maximum with the remaining choices optimized.
+
+This establishes the event asserted on page~\pageref{split}. The gain is at least
+\[
+              c_4 s/M\ \ge\ c_5/(\sqrt d\,M^{3/2}).
+\]
+It dominates both the possible loss $O(M^{-2})$ from moving the small site and the tolerance $o(M^{-10})$ of Lemma~\ref{nearW}, because $M$ grows exponentially in $d$. This contradicts the definition of $W^*$ and proves Lemma~\ref{site}.
+\end{proof}
+
+\head{What the individual probabilities give us.}
+We can select a labeled cell at each ordered input with probability at least $M^{-4}/2$. Also fix one regular ordinary slot and three distinct alternatives in it, each with a labeled cell of probability at least $c/d$. Let $\mathcal L$ be this list of cells, one per ordered site and three in the chosen slot. For large $d$,
+\begin{equation}\label{protected}
+       |\mathcal L|\le kM+5,\qquad P_z\ge M^{-4}/2\quad(z\in\mathcal L).
+\end{equation}
+We will use two cells of this list to distinguish nearly maximizing signed columns. The two cells can be determined after seeing the sample, by taking a union bound over all pairs. There is no union bound over the $M^k$ index vectors.
+
+\secpage{How to identify a possible change of maximizer}\label{slope}
+Return to the $n-1$ observations $N'$ and the event $\mathcal E$ of page~\pageref{derive2}. Suppose two close signed columns include a member of $\Bfam$. If they are opposite signs of the same column then $\psi(N')\le2$. This event has probability $O(1/\lambda)$. Indeed
+\[
+  2\psi(N')\ge X_++X_-\ge
+       \sum_j\big(\max_i Z_{ji}-\min_i Z_{ji}\big)
+\]
+by~\eqref{X}. Use two fixed regular slots. In each choose one strong labeled cell at each of three distinct alternatives. Condition on the combined count of cells one and three in each slot and all remaining counts. Except with probability $O(1/\lambda)$ both totals are at least $c\lambda$ by second moments. The two splits are conditionally independent binomials with proportions bounded away from zero and one, so each has largest point probability $O(1/\sqrt\lambda)$. The signed difference between alternatives one and two in each slot changes in unit steps in that split and has to have magnitude at most four. This gives the bound.
+
+Otherwise let the two columns before signing be $h,h'$. They disagree on at least one ordered input. For $\A$ versus $\Bfam$ use the tag, and within $\Bfam$ use the injective system of chain cuts. At one of the three selected ordinary alternatives they agree, since at most two alternatives can be marked by the two words. Thus on $\mathcal L$ one success bit agrees and another differs. For equal signs the signed difference of the columns takes two distinct values. For opposite signs use that the sum of the unsigned bits is one at a disagreement and either zero or two at an agreement.
+
+\head{Reduction to a split.}
+There is therefore a pair $x,y\in\mathcal L$ on which the two signed columns $f,f'$ have different slopes $f(x)-f(y)$ and $f'(x)-f'(y)$. Fix any candidate pair. Reveal each of the $n-1$ draws, merging $x,y$ into a common symbol. Conditional on the resulting data the count $J$ at $x$ is binomial with parameters $l$, the merged count, and $\pi=P_x/(P_x+P_y)$.
+
+\secpage{A rare tie costs a point probability}\label{rarepoint}
+For fixed merged data every signed score is affine in $J$ with slope $-1,0$ or $1$. For each slope keep the largest intercept. If two close columns have different slopes, two resulting lines differ by at most two. This allows at most fifteen integer values of $J$ altogether.
+
+Let $F=X-Y$ at $N'$ and $\overline F$ be its conditional mean given the merged data. As a function of the merged draws $\overline F$ has changes at most two, by using the same conditional draws at unchanged positions. Its mean is at least $L/20$ as on page~\pageref{path}. Therefore
+\[
+             \Prb(\overline F<L/40)\le e^{-10^{-5}d}.
+\]
+Except with probability at most $\exp(-c nM^{-4})$, the merged count is at least half its mean, by the binomial tail bound. On this good event the conditional binomial variance is at least $c'nM^{-4}$ by~\eqref{protected}. The largest probability of any value of $J$ is at most $CM^2/\sqrt n$ by Stirling's bounds. This applies also to each of two independent binomial summands obtained by splitting $l$ into nearly equal halves.
+
+When $\overline F\ge L/40$, the event $F\le2$ implies
+\[
+                       |J-l\pi|\ge L/400
+\]
+for large $d$. Indeed $F$ is $2$-Lipschitz in $J$, so at a prescribed $J=j$ the difference from $\overline F$ is at most $2|j-l\pi|+2\sqrt n$. For any such integer $j$, the probability of $J=j$ is at most
+\[
+                C e^{-10^{-7}d} M^2/\sqrt n .
+\]
+One of the two independent halves must deviate from its mean by at least $L/800$. Apply Hoeffding's inequality to that half, using $L^2=nd$, and the largest point probability bound to the other, summing over the two choices.
+
+On $\overline F<L/40$ and a good merged count, use just the largest point probability for each of the fifteen values. The merged data giving this case already have exponentially small probability. This proves the required joint estimate for a fixed pair.
+
+\secpage{Conclusion for arbitrary sample sizes}
+A pair of close columns as in $\mathcal E$ always has $F=X-Y\le2$. Combining the estimates on pages~\pageref{slope}--\pageref{rarepoint} gives
+\[
+ \Prb(\mathcal E)\ \le\ O(1/\lambda)
+    + C(kM+5)^2\left(e^{-c nM^{-4}}+
+                       e^{-10^{-7}d}M^2/\sqrt n\right).
+\]
+Since $\lambda\ge\exp(10^{-8}d)$, $\ln M\le 10^{-12}d$ and $k\le d$, this is $o(1/\sqrt\lambda)$. For the first exponential this remains true without any upper bound on $n$, since $nM^{-4}\ge n^{1/2}$ eventually. This completes Lemma~\ref{switch}.
+
+\head{Closing the argument.}
+For clarity the proofs used the following implications.
+\begin{itemize}
+\item In the sparse regime the benchmark and cost bounds show that at least one sign is separated from the ideal. A transfer contradicts optimality on page~\pageref{orient} and the following page.
+\item In the other regimes regular slots exist by Lemma~\ref{regular}. The estimates for the sign of $\A$ give Lemma~\ref{B}. The estimates for close competitors from $\Bfam$ give Lemma~\ref{switch}, including the very large sample case proved independently of the transfer.
+\item With those estimates the transfer contradicts optimality by page~\pageref{endproof}. All three contradictions assume positive probability at an external observation.
+\end{itemize}
+The subsequence argument of page~\pageref{arg} proves Theorem~\ref{invisible} for every $n\ge2$ simultaneously. Page~\pageref{one} and the replacement on the next page give the equality for $n=1$. The argument on page~\pageref{hall} now completes Theorem~\ref{topbinary}.
+
+\head{Quantifiers.}
+The integer $m$ can be fixed first, then $\theta$ and $d_0$ exist. The explicit choice of $M$ does not give a computationally useful value of $d_0$. No passage from approximate equality at finitely many $n$ to exact equality of the curves has been used.
+\secpage{Scope, comparisons and checks}
+\head{A binary pair with variable dimension.}
+Theorem~\ref{topbinary} quantifies the failure of absolute constants in Question 2. A curve-only rate formula with factors allowed to depend on a fixed binary dimension remains available by~\cite{binary}. A single fixed binary pair of equal finite dimension cannot have a product rate ratio tending to infinity. For three labels this last phenomenon occurs even with fixed classes~\cite{three}.
+
+\head{Why the finite construction needs several tests.}
+The single-index tests on $S$ force a common orientation at the first sample. The comparison tests on $R$ then replace each new equality test in a minimizing law. For larger samples the ordinary slots supply the strict derivative. The independent ordered inputs make different added predictors distinguishable even at laws supported away from all external inputs. This last distinction is needed for simultaneous equality through arbitrarily large samples.
+
+\head{Finite checks.}
+The script \texttt{search/binary\_separation.py} checks the two tables, replacement of individual rows, shattering and product counts on small examples. It tests the directional derivative with ties, the choice of cells separating competitors, and the covariance and slope identities used in the large-sample argument. It does not certify the existence thresholds or the limiting probability estimates. Those parts are analytic and have not been independently reviewed.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, PMLR 247. Question 2.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint, Theorem 4.1.
+\bibitem{binary} Companion paper. \emph{Uniform convergence of powers and the star number}. December 2026. File \texttt{uniform\_powers.pdf}.
+\bibitem{three} Companion paper. \emph{Three labels suffice to hide the uniform convergence rate of a product}. December 2026. File \texttt{ternary\_separation.pdf}.
+\bibitem{four} Companion paper. \emph{Identical uniform convergence curves and different product rates}. December 2026. File \texttt{uniform\_counterexample.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

@@ -1,0 +1,23 @@
+\newpage
+\section*{Cycles at two private inputs}\label{pg:pnet}
+
+\begin{theorem}
+Let $a\ge3$. A finite table of dimension at most $a$ with at least $2a-1$ moves per row, including moves at $p,q$, has cycle rank at least four in every component of the bipartite graph of labels at $p,q$. No component can consist of internally disjoint paths joining the same two endpoints, regardless of their number or lengths.
+\end{theorem}
+
+For $a=3$ this applies to either marginal with two private inputs opposite constants in an eight-input witness. This strengthens the preceding three-path result.
+
+\paragraph{The cycle map.}
+Let $X$ be the remaining inputs, $S_e$ the layer on $X$ at edge $e$ and $G_x$ the graph of edges carrying $x$. Write $\rho$ for cycle rank. At each $x$ take a binary cycle vector on $G_x$. Record on each edge the sums of its coefficients over $x$ with prescribed labels on at most $a-2$ inputs. This is injective. If all records vanish, the resulting array annihilates all functions of $a$ inputs, using evenness at vertices when either $p$ or $q$ is omitted. Thus the array is zero.
+
+Write $R_j$ for the rank of functions of at most $j$ inputs over $\mathbb F_2$, $\ell_e=R_{a-2}(S_e)$ and $\tau_e=|S_e|-R_{a-1}(S_e)$. Records off any spanning tree determine the rest by taking vertex sums. Counting the $2a-3$ required moves on $X$ in each layer gives the second inequality below.
+\[
+        \sum_x\rho(G_x)\le \sum_{e\ \text{off the tree}}\ell_e,\qquad
+        \ell_e-|S_e|/2\le\min\{\tau_e-1,(\ell_e-1)/3\}.
+\]
+
+\paragraph{Deleting one label.}
+If deletion of a vertex $r$ gives a forest, the record bound can use just the edges at $r$, saving $R_{a-2}(\bigcup_{e\ni r} S_e)$ since their records sum to zero. Also $\rho(G_x)\ge\deg_{G_x}(r)/2$ by minimum degree two. Thus at least four incident edges must have $\tau_e>0$. None can reach a degree-two vertex, where both layers coincide and have dimension at most $a-1$. This excludes all parallel paths.
+
+For cycle rank at most three it remains after suppressing degree-two vertices to exclude $K_4$ and a four-cycle with two opposite edges doubled. Pages 6--9 of \texttt{private\_cycles.pdf} use a weighted average over spanning trees. The graph test on page 7 also applies beyond these cases.
+

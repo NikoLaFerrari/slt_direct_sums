@@ -1,0 +1,17 @@
+\pg{diagonal}{List compression}{Turning words into classes}
+The difficult implication of the profile theorem is sufficiency. It must keep lists small for independent choices of concepts, while defeating every smaller decoder with any fixed record and state budgets. This page outlines the shorter proof.
+
+\hd{Two different colorings}
+For $q$ marks, a finite lemma produces two systems of ordered $q$-tuples and a fixed coloring of their Cartesian product. On any designated pair of tuples, each color class is functional in one direction. For every competing coloring with a prescribed finite number of colors there is a pair of designated tuples whose $q$ diagonal pairs are all the same competing color. The size of the first palette depends only on $q$.
+
+\hd{Keeping the list small}
+A track is a separate domain at a finite stage. For the set $S$ of tracks used, the hidden value of each occurrence is a whole projected word from $\pi_S D$. Its visible label is one letter. A public symbol at the query lets the decoder impose a functional relation on each pair of hidden values.
+
+Orient every pair from a determining occurrence to the determined one. A vertex of largest outdegree in this tournament reaches every vertex in at most two steps. If it failed to reach $v$, then $v$ would beat it and all its out-neighbors. Thus one hidden value determines the tuple. There are at most $|\pi_S D|$ visible answers, even with repeated tracks.
+
+\hd{Why all the words are needed}
+The competing coloring collects a decoder's answers for finitely many record layouts. A finite ordered host makes these answers depend only on the indicated local data. After the decoder fixes a bounded message, a site and a block beyond the recorded positions remain available. On the selected diagonal all the answers there agree. The required visible labels run through the whole diagram $D$. One list must therefore have size at least $|D|$.
+
+The companion paper proves the coloring and ordered-host steps. Lean checks the simultaneous selection and decoder table step assuming the coloring lemma.
+\seealso{\paper{compression_by_diagonals}{Diagonal proof, pp.\ 3--10}\enspace /\enspace \paper{three_corners}{An alternative coloring route}}
+

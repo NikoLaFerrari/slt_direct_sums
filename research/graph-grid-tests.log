@@ -1,0 +1,13 @@
+All 12 printed mask lists agree with the cost strings.
+  Maximum trace sizes at thresholds 1 to 6 [1, 3, 7, 12, 17, 21]
+  Maximum trace sizes at thresholds 1 to 6 [1, 3, 7, 15, 20, 26]
+  Maximum trace sizes at thresholds 1 to 6 [1, 3, 7, 14, 21, 27]
+  Maximum trace sizes at thresholds 1 to 6 [1, 3, 7, 15, 21, 28]
+  Pair 0 cost counts (1, 12, 46, 5) totals by size (0, 8, 27, 40, 30, 12, 2)
+  Derivative coefficients [8, 14, 12, 0, 0, 0] split numerator 33776966594
+  Pair 1 cost counts (1, 12, 38, 13) totals by size (0, 12, 36, 41, 28, 9, 1)
+  Derivative coefficients [12, 12, -21, -11, -11, -3] split numerator 33774358479
+Lower bound 105577726806/16888483297 approximately 6.25146290222251
+Binary 3 by 3 grids repaired 65536
+Fractional handoff instances 6561
+All finite checks passed.

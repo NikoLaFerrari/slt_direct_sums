@@ -1,0 +1,29 @@
+\secpage{More than two factors}\label{many}
+For $r$ nonempty factors prescribe positive ranks $k_j$ and finite dimensions $a_j=\DS_{k_j}(F_j)$. Use
+\[
+ P=\prod_j k_j,\qquad
+ b_j=\begin{cases}
+       a_j,&k_j\ge2,\\
+       (a_j-1)_+,&k_j=1 ,
+      \end{cases}
+ \quad c=\#\{j:k_j=1,\ a_j>0\}.
+\]
+Suppose at least one $k_j$ is greater than one. Put $h=\min_{j:k_j>1} k_j$.
+
+\begin{theorem}\label{mtop}
+When $P<s\le(2-1/h)P$ finite examples give
+\[
+       \DS_{s-1}\Big(\bigotimes_j F_j\Big)
+                       \ \ge\ c+2\sum_j b_j-\max_j b_j .
+\]
+When all ranks coincide and the dimensions are equal, identical factors suffice. If there is exactly one higher rank, at index $j_*$, and $b_{j_*}=\max_j b_j$, this is the unrestricted maximum.
+\end{theorem}
+
+For example, at a common rank $k\ge2$ and dimension $a$ the construction gives at least $(2r-1)a$ positions. For $r=3$ and $k=2$ this gives five positions from three dimension-one factors even at product rank eleven.
+
+\head{The modified graph.}
+Prepend two new groups $B,C$ of $k$ vertices to the graph on page~\pageref{chain} and join $B$ completely to $C$ and $C$ completely to $X_0$. The new core is $B$. The same order of deletion, starting with $B,C$, still gives at most $k$ later neighbors per vertex. Now every vertex on the $X$ side outside the core has degree $2k$, including the old $X_0$. On the $Z$ side every vertex has degree at least $2k-1$. The vertices of $C$ are precisely the ones meeting the core and they meet all of it.
+
+\head{Inputs in a block.}
+For a block with $u$ participants take $u$ tag inputs and $u-1$ slots. For a participant of rank $k\ge2$, each unused tag has $k$ possible blank values and each unused slot has $k$ possible core labels. All these choices are independent. In addition to leaving the entire block unused, a row may use one tag alone or one tag with one slot.
+

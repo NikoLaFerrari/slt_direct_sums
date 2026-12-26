@@ -1,0 +1,19 @@
+\secpage{Necessity of the formulas}\label{grid}
+For $W=P$ or $B$ put
+\[
+           \mathcal A_W=\{a\in\mathbb N_{\ge1}^l:
+                         a^n\le W(n)\text{ for every }n\}.
+\]
+It contains the all-ones vector and is finite by testing unit vectors. For $B$ the rate theorem of~\cite[Theorem 2]{sparse} gives $Q(n)=\max_{a\in\mathcal A_B}a^n$.
+
+\head{Local covers.}
+For clarity, we give the corresponding argument for $P$. The finite-grid inequality of Wang~\cite[Lemma C.3]{wang} says that, when $a,b\ge2$,
+\[
+ \min\{C_F(U,a-1),C_G(V,b-1)\}
+ \le |U||V|\binom{ab-1}{a} C_{F\otimes G}(U\times V,ab-1).
+\]
+Here $U,V$ are finite nonempty input sets. To see it, fix a cover on the grid. For each second concept intersect the compatible first labels over all its defined columns, separately at each first input and for each table. If some second concept with nonempty support leaves lists of size at most $a-1$ everywhere, these cover the first class. Otherwise, each such second concept admits a table, first input and $a$-set all of whose labels survived. The second labels paired with that whole set give a width-$(b-1)$ predictor. The $a$-set occurs inside the first projection of some table entry, giving the displayed count. A side with no defined values is immediate.
+
+Write $p_i(D,t)$ for the least width with $C_{H_i}(t,p_i(D,t))\le(t+1)^D$. The vectors $p(D,t)$ take finitely many values. As $D$ increases the sets of vectors dominated by some $p(D,t)$ decrease, so eventually stabilize to a fixed nonempty set $\mathcal U_0$.
+
+For every fixed $n$, multiplying the local covers gives $P(n)\le\max_{a\in\mathcal U_0}a^n$. Conversely, for $a\in\mathcal U_0$ and arbitrarily large $D$ there is a common $t$ with all widths $a_i-1$ for $a_i>1$ requiring more than $(t+1)^D$ predictors on suitable restrictions of size at most $t$. Iterating the grid inequality on the indicated factors loses only a fixed polynomial in $t$. Thus $P(n)\ge a^n$. Factors with $a_i=1$ are omitted by projection.

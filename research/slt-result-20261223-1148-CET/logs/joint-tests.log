@@ -1,0 +1,11 @@
+a=3, h=2, excluded cube widths [13]
+a=4, h=3, excluded cube widths [37, 38, 41]
+a=5, h=4, excluded cube widths [81, 82, 83, 86, 87]
+a=6, h=5, excluded cube widths [151, 152, 153, 154, 157, 158, 159]
+a=7, h=6, excluded cube widths [253, 254, 255, 256, 257, 260, 261, 262, 263, 269]
+2730 candidate cube widths tested by exhaustive side optimization
+211355 systems of pair tables tested in four and five positions
+914 coordinate restrictions of the sharp examples
+59049 partial orientations checked by an exact subset sum
+174 nonempty downsets of the mixed 2 by 3 by 3 box
+All checks passed.

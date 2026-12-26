@@ -1,0 +1,14 @@
+\secpage{Decoding independent choices}\label{upper}
+Enumerate disjoint stages for all nonempty projections of the diagrams of $\calD$, each with arbitrarily large budgets. A concept has support in a single track of a single template at its stage. Put the tracks of each type in its class. The lower bound $B(n)\ge V(n)$ follows from Section~\ref{lower} and monotonicity.
+
+\head{Sending a table.}
+Within a nonempty one-track sample draw an arc from $x$ to $y\ne x$ for a wrong prediction $\lambda(x,y)$. Either a sink with its observed label predicts the whole sample correctly, or the errors contain a cycle projecting to a closed directed walk of blocks. That walk contains a cycle. Distances from a vertex around this cycle start at zero, increase by at most one per step and reach at least the girth minus one at its predecessor. At the first appearance of any $c\le M$, the reverse distance exceeds $c$ by the girth bound. Thus two actual records can send any index in $[M]$ by their published distance color.
+
+\head{Selecting a stage.}
+For a nonempty sample one full record identifies all stages and tracks. Use one consistent template and concept for each coordinate throughout the encoding. If every projected sample has a sink, decode all exactly. Otherwise choose the latest stage with a cyclic projection. Later projections have sinks. Use the cyclic projection to send one earlier concept index for each earlier projection. This leaves only the coordinates at the selected stage uncertain.
+
+\head{Repeated tracks.}
+Use that same cyclic projection repeatedly to send one table per pair of positions at the selected stage. For copies of the same track use the functional tables on observed letters of Section~\ref{symbols}. Within each represented track orient each pair from a determining coordinate to a determined one at the query. A vertex of largest outdegree reaches every vertex in at most two steps, since otherwise a vertex would beat it and all its out-neighbors. Thus one representative letter determines the entire track group.
+
+\head{Different tracks.}
+For each pair of representatives use the reconstructed table of pairs of marks. Keep the observed words that admit \emph{simultaneous} marks for these representatives satisfying all those tables. Every training tuple survives, since the template choices were made once per coordinate. By Theorem~\ref{count} the number of possibilities is at most $|\Proj_S D|$ for the represented tracks $S$ of the stage diagram. This is at most $V(n)$, and each possibility determines all other letters. The number of records and layouts is bounded for this product. Use empty lists for malformed data and clip extraneous lists to the bound.

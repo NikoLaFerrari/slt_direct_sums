@@ -1,0 +1,126 @@
+\secpage{Moves forced at zero}\label{lower}
+Choose $R=X$ or $Y$. Project $F_n$ onto $R,A,B,Z$, with words $(r,a,b,z)$. In addition to the free inputs (1), mark some tag moves as available. For each defect at $A$ having $r\ne0$ and the other ordinary label zero, mark the following moves whenever the indicated words exist in the projection.
+\begin{description}
+\item[Level 0.] Mark $A$ at $(r,a,b,z)$.
+\item[Level 1.] Also mark $A$ at $(0,a,b,z)$.
+\item[Level 2.] At both ordinary values mark $A$ with \emph{every} value of $a$ at the same $b,z$.
+\end{description}
+Use the same rules with $A,B$ exchanged. Use the deletion rule of page~\pageref{dim} with marked moves counted like free moves.
+
+\begin{lemma}\label{marks}
+Under the initial hypothesis of Theorem~\ref{no}, a nonempty result at level 1 forces $\DS(K)\ge4$. Under both additional hypotheses this is true at level 2.
+\end{lemma}
+\begin{proof}\renewcommand{\qedsymbol}{}
+Choose a physical slot $P$ used by role $R$ in some copy. Keep all lifts of the surviving base words, at all $t$ with $p_R(t)=P$ and all $u\in U_t$ from Lemma~\ref{survival}. Project to $P,A,B,Z$. This is a nonempty set. Ordinary base moves keep $t,u$ unchanged, even if a different value of the omitted role is needed to realize the new projected word.
+
+A free move in (1) can only be at a tag, since $A,B$ together determine $u$. Its difference must fix the other tag. Each tag subgroup in the table on page~\pageref{groups} is trivial or a single direction from the repair list. Thus if the move is free, that whole direction fixes the other retained labels and every nonidentity choice changes the moving label. Lemma~\ref{survival} supplies such a move within the copy.
+
+For a marked $A$ move, use the originating defect in the same copy at the same $u$. This is possible by Lemma~\ref{survival}, including when our current projected word uses the lowered value $0$ or another value of $a$. Let the defect move go to copy $s$.
+\end{proof}
+\vspace{-1em}
+\emph{The proof continues on page~\pageref{outcome}.}
+
+\secpage{Transferring the move to other rows}\label{outcome}
+\emph{Proof of Lemma~\ref{marks}, continued.}
+The nonzero $R$ label in slot $P$ is preserved, so $p_R(s)=P$. All other slots are zero before and after the move. The other role still has zero. The local word in $H_n$ can therefore differ only at $A$. Since this was a defect, even its local $A$ label is unchanged. The two copies use the same local word, hence the same $u$. Only the additional information at $A$ changes.
+
+Consequently $s$ also contains the current projected word at $u$, whatever its hidden ordinary label. The actual $B,Z$ labels agree across the copies. The actual ordinary value agrees if it is positive by the defect move, and also if it is zero, since there is just one zero. For the original $a$ the additional information at $A$ still changes. This proves transfer at level 1.
+
+At level 2 take a defect move that displaces the other role. The assigned sets of slots differ. Since the displayed triple at $A,B,Z$ determines that set, and $B,Z$ agree, the $A$ display must change for every alternative $a$ under consideration. This proves transfer at level 2. A marked $B$ move is identical with the inputs interchanged. Every move stays over a surviving base word, which proves the lemma. \hfill$\square$
+
+\head{Results.}
+The entries count base words left at the end of the successive deletion tests, each run started afresh.
+\begin{center}
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+$n$ & Role kept & Initial & Level 0 & Level 1 & Level 2\\\midrule
+156&$X$&75&0&73&74\\
+156&$Y$&77&0&36&77\\
+164&$X$&77&0&0&75\\
+164&$Y$&80&0&0&75\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This proves Theorem~\ref{no}. For example the first level 1 run goes directly from 75 to 73 and stops. In contrast, the third level 1 run goes through
+\[
+           77,73,69,66,63,60,55,47,38,30,21,12,4,0.
+\]
+At level 2 that run goes through $77,76,75$ and stops. Thus testing only the original defect misses a real obstruction, and testing at zero with the original tag still does not detect every obstruction.
+
+\secpage{Combining witnesses from pairs of copies}\label{pairs}
+The test at level 2 assumes displacements and a rule for reading the occupied slots. We can remove both assumptions for the second example. The key is to analyze \emph{two} copies together and let a single move link different pairs.
+
+Let $T$ be a table on $k$ inputs. In each of finitely many copies, replace the labels at each input by an arbitrary injective map specific to that copy and input. Write $c(v)$ for the image of $v$ in copy $c$. Assume there is at least one copy.
+
+Choose a word $v_*$ and input $i_*$. In every copy require that $c(v_*)$ can move at $i_*$ to $c'(v_*)$ in some copy $c'$. Independently, choose a family of pairs of copies covering all copies. For each pair $c,d$, mark a symbol $(j,a)$ when its two images differ. Call the set of marks $M_{cd}$.
+
+\begin{lemma}\label{anchor}
+For each chosen pair, run deletion on $T$, allowing two additional kinds of moves.
+\begin{enumerate}
+\item At a word $v$ with exactly one marked symbol for $M_{cd}$, count a move at that symbol's input.
+\item At $v_*$ count a move at $i_*$.
+\end{enumerate}
+If every run has a nonempty result, the union of the copies contains a pseudocube on all $k$ inputs.
+\end{lemma}
+\begin{proof}
+For each pair keep the images in both copies of all words surviving its run. Ordinary moves stay in a copy. A move of the first kind goes between the copies at the very same word. If some run leaves out $v_*$, this pair alone therefore supplies a pseudocube. Otherwise every copy still has the image of $v_*$, since the pairs cover all copies. Thus the second kind of move is available in the union of all the kept images as well.
+\end{proof}
+
+All prescribed moves differ at the indicated input even if there are additional coincidences among images of distinct words. This argument needs neither a common group action on the copies nor a uniform set of marks across the pairs.
+
+\secpage{Just two missing moves suffice}\label{two}
+\begin{theorem}\label{stronger}
+In the placement model on page~\pageref{slots} for $H_{164}$, assume just that the $A$ move is available in $K$ at every record above each of
+\[
+                            01112,\qquad 03102 .
+\]
+Then $\DS(K)\ge4$. Each move may keep or change the assignment and may depend on the complete record.
+\end{theorem}
+\begin{proof}
+Both listed words are defects at $A$, with zero $X$ and positive $Y$. Fix a physical slot $P$ used by $Y$ and project to $P,A,B,Z$. Use the 80 words of $T=\proj_{Y,A,B,Z}F_{164}$. Each $(t,u)$ with $p_Y(t)=P$ and $u\in U_t$ gives an entire injectively relabeled copy of $T$, by Lemma~\ref{survival}.
+
+A move at either defect keeps $Y$ at $P$ and keeps $X$ zero. The local word in $H_{164}$ is unchanged because there was no local $A$ move. Thus the destination gives another copy in our family. In particular only the image at $A$ changes on the observed word.
+
+Use the moves from $01112$ to pair each copy with one such destination. The images of $Y=1,B=1,Z=2$ agree in the pair, as do the zeros at $Y$. The images of $A=1$ differ. Independently the move at $03102$ transfers to $v_*=0102$ in $T$, since replacing $Y=3$ by the common zero preserves agreement. This supplies $i_*=A$.
+
+The remaining symbols with unspecified agreement in a pair are
+\[
+       (Y,2),(Y,3),(A,0),(A,2),(B,0),(B,2),(Z,0),(Z,3).
+\]
+Run Lemma~\ref{anchor} for every subset of these eight symbols, including $(A,1)$ as a mark in all runs. All 256 results contain $0102$, with sizes between 24 and 77. These numbers follow by the deletion rule on page~\pageref{dim} with exactly the two additions in Lemma~\ref{anchor} in place of (1). The lemma proves the theorem.
+\end{proof}
+
+Without the move at $0102$, 28 of these runs empty out. The extra move links different pairs even if no single assignment of marks is common to all of them. The calculation puts no bound on the number of copies or their label alphabets.
+
+
+\secpage{Verification and scope}\label{repro}
+Run the following from the project directory with Python 3.10 or later, without the optimization flag \code{-O}. The checker uses only the standard library and local scripts.
+\begin{verbatim}
+python search/private_input.py
+python search/private_input.py --test
+\end{verbatim}
+The first command expands the boxes, checks the repairs and the two tag subgroups, and prints the projection histories. It also checks the 320 individual omissions of page~\pageref{rigid} and the three levels of moves for both choices of visible role. It tests all 256 agreement patterns on page~\pageref{two} using the common counting functions in \code{search/three\_tags.py}.
+
+The optional test builds all the actual labels and rows for the following six examples. It checks the activity at every row and calls \code{search/construct.py} for an independent dimension check.
+\begin{center}
+\small
+\begin{tabular}{@{}rcrcl@{}}
+\toprule
+$n$ & Group & Rows & $\DS$ & Alphabet sizes\\\midrule
+156 & $\mathbb Z_2$ & 1,248 & 3 & $13,11,12,12,14$\\
+ & $\mathbb Z_3$ & 4,212 & 3 & $28,22,27,27,39$\\
+ & $S_3$ & 33,696 & 3 & $109,79,108,108,258$\\
+\addlinespace
+164 & $\mathbb Z_2$ & 1,312 & 3 & $11,10,16,12,17$\\
+ & $\mathbb Z_3$ & 4,428 & 3 & $22,20,45,27,55$\\
+ & $S_3$ & 35,424 & 3 & $79,74,288,108,433$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the two binary parameter groups the test compares the compact and explicit computations on all 31 nonempty input subsets. It compares the marked tests against page~\pageref{outcome}. It also explicitly constructs each pair of copies on page~\pageref{two} and checks the same survivors by successive deletions in the order $Z,Y,B,A$, allowing just the move linking the pairs.
+
+\head{Scope.}
+Theorem~\ref{stronger} rules out even a mixture of local repairs and displacements for the specified second table and placement model. One possible change is to use different base tables in different copies. The proof would then require common projected words in the copies it connects. No argument here imposes such a structure on arbitrary product witnesses.
+\end{document}

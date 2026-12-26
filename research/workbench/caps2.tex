@@ -1,0 +1,22 @@
+\secpage{Compression with a bound on sample size}\label{conventions}
+A partial concept on $X$ assigns labels on some subset of $X$. A sample is a finite set of records $(x,y)$ whose labels all agree with a single concept defined on those inputs. Repeated observations can be discarded. We assume each class has a concept with at least one defined value. In $F\otimes G$ the two concepts are chosen independently. The label at $(x,z)$ is $(f(x),g(z))$ if both are defined, and undefined otherwise.
+
+For a sample size bound $n$, write $\cb_{d,n}(H)$ for the least positive list width attainable using an ordered sequence of at most $d$ actual sample records, with repetitions allowed, and a state from any fixed finite set. The decoder sees these and one query input. Every sample of size at most $n$ must admit some message whose lists include all its labels. Set a width to infinity if no finite width works. Thus
+\[
+           \cb(H)=\inf_{d\ge0}\sup_{n\ge1}\cb_{d,n}(H).
+\]
+For $B(H)$ the decoder and state set are chosen once for all sample sizes. The empty sample imposes no condition. A width may be enlarged freely.
+
+\begin{lemma}[Finite obstructions]\label{compact}
+For fixed record, state and list bounds, failure of a scheme is witnessed on a finite universe $E$ of labeled records. This also holds with a bound on sample size.
+\end{lemma}
+\begin{proof}
+Use Boolean variables for membership of each label at each message and query. Enforce the width by excluding every set of one more than the allowed number of labels. For each sample require that one of its finitely many messages works at every sample point. All these conditions involve finitely many variables individually. If every finite universe admitted a decoder, every finite subsystem could be satisfied. Propositional compactness gives a simultaneous decoder, as in~\cite[Lemma C.2]{wang}.
+\end{proof}
+
+\head{Projection and combination.}
+Fixing one valid record on the unused side and adjoining it at every point proves monotonicity under adding a factor. For an upper bound, compress the two projections separately. Each chosen projected record can be sent by retaining a whole product record that projects to it. Include the layout of those choices in the finite state. The product of the two predicted lists works. This proves submultiplicativity of both $B$ and $\cb$.
+
+\head{Constants.}
+The number of auxiliary states, record budget and decoder may all depend on the class and the number of factors. Only $\cb$ additionally lets the state space and decoder depend on a bound on sample size.
+

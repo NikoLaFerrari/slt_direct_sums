@@ -1,0 +1,28 @@
+\secpage{Accounting for a single failed pair}\label{loss}
+For each $i$, choose independently a uniform letter in $[d_{ik}]$ at each $k\ne i$. Let $g_i$ be the probability that all pairs among those positions are allowed. Set $g_i=0$ if any of these intervals is empty. The number of words with top letter at $i$ is at most
+\[
+                         h^{r-1}g_i\prod_{k\ne i}p_{ik}.
+\]
+This follows just by restricting each of the other letters and testing its pairs with the others.
+
+Now choose a uniform base word $X\in[h]^r$. For $i<j$ consider the event $E_{ij}$ in which
+\begin{enumerate}
+\item the pair at $i,j$ is missing,
+\item each other $X_k$ belongs to $[\min(d_{ik},d_{jk})]$, and
+\item all pairs among these other letters are allowed.
+\end{enumerate}
+Every pair between one of $i,j$ and one of the other positions is allowed by downward closure, since it is allowed even with a top letter at $i$ or $j$. Thus exactly one pair fails. All $E_{ij}$ are disjoint and every one gives a missing word.
+
+The probability of the last test conditional on the first two is at least $g_i$ and at least $g_j$ whenever the conditioning event has positive probability. Indeed delete position $j$ from the experiment defining $g_i$ and shorten the other intervals. Deleting a test and decreasing letters can only help. For a coupling use the same uniform $U$ on $(0,1)$ for letters $\ceil{d U}$ at each length $d$, independently for different positions. The same argument works starting from $g_j$. Consequently
+\[
+ \Pr(E_{ij})\ \ge\ \frac{M_{ij}}{h^2}\,g_i g_j
+                                  \prod_{k\ne i,j}\min(p_{ik},p_{jk}).
+\]
+Using~\eqref{st}, adding the top words and subtracting these missing base words gives
+\[
+ \frac{|W|-h^r}{h^{r-1}}\le
+   \underbrace{\sum_i g_i\prod_{k\ne i}p_{ik}
+    -\sum_{i<j}\delta_{ij}g_i g_j\prod_{k\ne i,j}\min(p_{ik},p_{jk})}_{F(p,g)}.
+\]
+We have used just a subset of the missing words. In the next step it is important to retain the minimum in each product.
+

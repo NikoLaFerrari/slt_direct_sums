@@ -1,0 +1,73 @@
+\secpage{Exactly how the product peels}\label{depth}
+Delete simultaneously from the full Cartesian product on the eight inputs of page~\pageref{test}. The first round leaves exactly the pairs with opposite bits at each switch and with both second-graph edges on $P$. Indeed a private move requires two colors at its cell. All six shared moves already work for opposite bits.
+
+In what remains the two parts separate. The first switches with their private colors form a pseudocube on five inputs. Each side uses a row $(e,x,z)$ of the table from the $Q_z$, and one retains opposite bits. All moves follow from the rooted degree condition and the two colors per edge. The second switches use any two path edges with endpoints and opposite bits. These choices are independent, by $Q_z\times P$ on page~\pageref{build}. At all subsequent rounds only the second part suffers deletions.
+
+\head{A grid of endpoint choices.}
+Write $M=2L-1$. Number the path incidences $0,\ldots,M$, listing each successive edge with its lower endpoint first. A pair gives $(r,s)$. The two choices of opposite bits behave identically. At each slot the move exchanges $2a$ with $2a+1$ in the appropriate coordinate. For the shared tag $B$ one may change either or both coordinates by exchanging $2a+1$ with $2a+2$ where available. At $(0,0)$ both bits may instead flip. These are all the moves.
+
+\begin{lemma}
+After the first round, the pair $(r,s)$ is removed in further round
+\[
+           1+\min\{M-|r-s|,\ 2M-r-s\}.
+\]
+\end{lemma}
+\begin{proof}
+The minimum is the grid distance to the nearest of $(M,0),(0,M),(M,M)$. Precisely these three corners lack a move initially. At positive distance every direction has a move reducing distance by at most one, since a single-coordinate tag move is available except at $(0,0)$, where the bits can flip.
+
+Choose a nearest corner. If a slot move takes a step toward it, that move is unique. Otherwise all possible tag moves step closer in one or both coordinates. Indeed a coordinate already at its target endpoint has no such step, and $(0,0)$ has a slot step toward a nearest corner. Thus some direction has only moves to smaller distances. Induction on rounds proves the claim.
+\end{proof}
+The maximum distance is $M$. The total is $1+(M+1)=2L+1$ rounds.
+
+\begin{center}
+\begin{tikzpicture}[x=4.8mm,y=-4.8mm]
+\foreach \r in {0,...,5}{
+ \foreach \s in {0,...,5}{
+  \pgfmathtruncatemacro{\dnum}{1+min(5-abs(\r-\s),10-\r-\s)}
+  \pgfmathtruncatemacro{\strength}{13*\dnum-7}
+  \fill[teal!\strength] (\s,\r) rectangle +(1,1);
+  \node[font=\small] at (\s+.5,\r+.5){\dnum};
+ }}
+\draw[white,thin] (0,0) grid[step=4.8mm] (6,6);
+\node[anchor=west,text width=9.4cm,align=left,font=\small] at (7,3)
+ {At $L=3$ each cell shows its deletion round after the first pass. Incidences increase from 0 to 5 across and down. The three corners labeled 1 are the starting points.};
+\end{tikzpicture}
+\end{center}
+
+\secpage{The full product dimension}\label{exact}
+We now allow arbitrary lists of input pairs, including repeated use of an input on one side.
+
+\begin{lemma}\label{minimum}
+In a product pseudocube of length $d$, if the second dimension is at most $b$, every participating first row has at least $d-b$ moves in the first marginal trace.
+\end{lemma}
+\begin{proof}
+Fix the whole first row. The second side must still move at every inactive direction of that row. Projecting the fiber to those directions gives the bound.
+\end{proof}
+
+\head{No trace of $H_L$ can have five moves everywhere.}
+A constant or repeated input cannot move in that trace. Restrict to the distinct nonconstant inputs used just once. All their original moves persist. If there are five such inputs or fewer, five moves everywhere would force a pseudocube on five inputs or be impossible outright.
+
+With six, one whole switch triple remains. One of its two slots is inactive at every row, so all three other inputs and the tag of this switch must move everywhere. Fix the two slots at any occurring pair of values. This would leave a pseudocube on four inputs.
+
+With all seven, both unused slots are inactive. Every row must therefore move at the color. This restricts the second edge to $P$. Take a furthest used edge. Its higher endpoint must occur by the slot move. The tag cannot change at this nonzero endpoint, a contradiction.
+
+\head{Achieving seven.}
+Use the two first switches and the two private inputs as in the five-input pseudocube of page~\pageref{depth}. Take the second edge on each side to be the first edge of $P$. Use opposite second bits and let the two endpoints vary independently. This gives a product with a binary square on $Y_0,Y_1$.
+
+Thus $\DS(H_L\otimes H_L)=7$. In fact the maximum against any partner of dimension $b\ge2$ is $b+4$. The upper bound follows from Lemma~\ref{minimum}. For $b=2$ take just the first switch of the partner with its color, restricted to the $Q_z$, and a constant. This has dimension two by the argument of page~\pageref{test}, using the two colors above an edge for the lower bound. One independent path endpoint on the first side gives six. Append $b-2$ independent bits on the partner side, paired with constants.
+
+\secpage{Why one more input cannot repair the family}\label{extension}
+Take any nonempty table obtained from $H_L$ by deleting rows and appending one new input $C$. Allow multiple completions of any retained row. Assume five moves at every resulting row.
+
+\head{An occurrence in the copy of $R$.}
+Fix the color, both slot assignments and a value of $C$ occurring at a cell of the first term on page~\pageref{build}. The private move is impossible since the second edge specifies the color. All four switch moves and the move at $C$ are therefore compulsory.
+
+At fixed $C$, both endpoints can change. Thus each present cell occurs at all four corners. At every nonroot vertex of the local copies of the complete graphs, the corresponding change of edge must stay within the same copy of $R$. Indeed, at fixed color the only extra paths attach at local vertex 0. A tag cannot flip its bit at a nonzero endpoint. The retained cells of $R$ are therefore rooted stable. The single-omission test of page~\pageref{pattern} forces the entire pattern.
+
+Apply this at the original $C$ value and at an alternative. In the projection onto $A,X_i,Y_j$ the pattern includes all incidences of the first complete graph times the two second vertices numbered $0,1$. Indeed each row of $R$ uses both second vertices. This is a pseudocube on three inputs. Its two copies at $C$ give dimension at least four.
+
+\head{An occurrence on a first path.}
+A cell of $S_z\times b_z(D)$ again has no private move. Both endpoint changes and all changes required at nonroot vertices are compulsory. Following the first path away from the global root forces an occurrence in $R$ at the far end. This is the preceding case.
+
+\head{Only the second path remains.}
+Choose the largest incidence number $r$ in use, as on page~\pageref{depth}. If it is odd the second tag cannot move. If it is even the assigned second slot cannot move. Both available first-switch moves, the moves at $Z,C$ and the remaining second-switch move are compulsory. Fix the second triple there and then the first slots at values with one positive, possible by the first slot move. This gives a pseudocube on $A,Z,C$. The remaining second move, unique at the fixed triple, copies this pseudocube to another value of one input. Again the dimension is at least four. This completes Theorem~\ref{bounded}.

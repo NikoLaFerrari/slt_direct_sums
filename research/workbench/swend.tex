@@ -1,0 +1,93 @@
+\secpage{Two pairs of slots and a private input}\label{switch}
+Take a nonempty finite table $T$ of five-tuples $(a,x,b,y,z)$. Denote its four-input projection omitting $z$ by $W$. Define a class $H$ on seven inputs. For each row and each $i,j\in\{0,1\}$ use
+\[
+\begin{aligned}
+ A&=(i,a),& X_i&=x,& X_{1-i}&=0,\\
+ B&=(j,b),& Y_j&=y,& Y_{1-j}&=0,\\
+ Z&=z.
+\end{aligned}
+\]
+Again allow a constant input for pairing. The tags identify $i,j$, so $|H|=4|T|$.
+
+\head{Move conditions on $T$.}
+Require moves at $x,y,z$ everywhere, at $a$ when $x\ne0$, and at $b$ when $y\ne0$. At zero the corresponding tag can change by flipping its slot. Therefore every row of $H$ has exactly five moves, namely $A,B,X_i,Y_j,Z$.
+
+\begin{theorem}\label{product}
+Under these move conditions, the product $H\otimes H$ contains a pseudocube on eight inputs. Its full core on the indicated inputs has $4|T|^2$ rows.
+\end{theorem}
+\begin{proof}
+Pair the first six inputs with themselves. Pair $Z$ on each side with the constant on the other side. Use any two rows of $T$, with the four choices of $(i,j)$ on the first side and $(1-i,1-j)$ on the second.
+
+Each of the four slots moves on the side using it. Each private input can move. To change $A$, use a local $a$ move on either side if one exists. If neither exists, both $x$ values are zero, so flip the first slot choices on both sides. The same proof works for $B$. Any pair outside the selected set leaves a slot unused on both sides and has no move there.
+\end{proof}
+
+All that remains for this approach to eight is to ensure $\DS(H)\le3$. We give an exact test. This reduction is specific to the indicated construction.
+
+\secpage{An exact test for the dimension}\label{test}
+Make two bipartite graphs $G,K$ with edges $e=(a,x)$ and $f=(b,y)$ occurring in $T$. In each graph the zero on the slot side is the root. Write $(e,f,z)$ for a row of $T$.
+
+For a nonroot vertex $v$ of $K$, let $P_v$ be the set of triples $(a,x,z)$ obtained from rows with $v$ on the edge $f$. Thus we fix either $b$ or a nonzero $y$. For a nonroot vertex $u$ of $G$ define $Q_u$ on $b,y,z$ symmetrically.
+
+\begin{theorem}\label{equiv}
+For any nonempty $T$, the expanded class $H$ has dimension at most three if and only if $W$, every $P_v$ and every $Q_u$ peel.
+\end{theorem}
+\begin{proof}
+A pseudocube cannot use both slots of a pair, since their graph is a forest. By symmetry between slot indices, only four-input subsets of $A,X_0,B,Y_0,Z$ need checking.
+
+On $A,X_0,B,Y_0$ all rows of a pseudocube would need $i=j=0$, since the tags fix the slots in use during each ordinary move. This is precisely the test on $W$.
+
+On $A,X_0,B,Z$ one needs $i=0$. Fixing the value of $B$ in a pseudocube leaves a pseudocube on $A,X_0,Z$, so $P_b$ contains one. Conversely a pseudocube in $P_b$ occurs with both $B=(0,b)$ and $B=(1,b)$, since the $Y$ slots are invisible.
+
+On $A,X_0,Y_0,Z$ again $i=0$. In a pseudocube some $Y_0$ value is nonzero. Fix it to obtain a pseudocube in the corresponding $P_y$. Conversely, at this $y$ each triple of $P_y$ also occurs with $Y_0=0$ by choosing $j=1$. Thus a pseudocube in $P_y$ lifts to four inputs.
+
+Interchanging the two pairs of slots gives the other two tests, on the $Q_u$. Every larger pseudocube projects to one on four inputs.
+\end{proof}
+
+\secpage{Restrictions on a proposed coloring}\label{local}
+Suppose $T$ satisfies the move conditions and passes Theorem~\ref{equiv}. Every $P_v$ and $Q_u$ satisfies both hypotheses on page~\pageref{rank}. The same is true if we fix an entire opposite edge. Indeed the required moves keep that edge fixed, and the resulting table is contained in the test at its nonroot tag endpoint.
+
+Write $G_f$ for the graph of all $e$ with $(e,f)\in W$ and $G_{f,z}$ for those with $(e,f,z)\in T$. The conclusions hold in both orientations.
+
+\begin{corollary}\label{filter}
+For every occurring $f$, the graph $G_f$ is connected, contains the root, and has cycle rank at least three. In fact
+\[
+ 3\ \le\ |\{z:G_{f,z}\ne\varnothing\}|
+      \ \le\ \sum_z \rho(G_{f,z})\ \le\ \rho(G_f).
+\]
+If two edges $f,f'$ meet at a nonroot vertex, the cycle spaces in different colors are still independent after taking their union in each color.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{cycles} to the fixed edge and then to $P_v$ at the common vertex. Restricting independent spaces preserves independence.
+\end{proof}
+
+\head{A further test using only $W$.}
+For $t\in W$ consider all subsets $R\subset W$ containing $t$ in which $x,y$ always move, $a$ moves at $x\ne0$, and $b$ at $y\ne0$. Let $D_t$ be their intersection. At every nonroot vertex $v$ of $K$, the edges $e$ occurring in $D_t$ opposite $v$ must form a forest.
+
+Indeed $t$ occurs at two different colors. Each corresponding color layer is one of the eligible subsets $R$. A cycle opposite $v$ in $D_t$ would thus occur in two colors in $P_v$, contradicting independence. To compute $D_t$, forbid one row at a time and iteratively remove rows lacking any required move. The forbidden row is forced if and only if $t$ no longer survives. The same test applies at vertices of $G$.
+
+\secpage{A four-input table before coloring}\label{small}
+Use tags $a,b\in\{0,1\}$ and $x,y\in\{0,1,2\}$. Define $h$ by the left matrix below, with row $a$ and column $x$. Keep $(a,x,b,y)$ if the right matrix has a one at row $h(a,x)$ and column $h(b,y)$. Indices start at zero.
+\[
+ h=\begin{pmatrix}0&2&3\\1&2&3\end{pmatrix},
+ \qquad
+ M=\begin{pmatrix}
+ 0&1&1&1\\
+ 1&1&0&1\\
+ 1&0&1&1\\
+ 1&1&1&0
+ \end{pmatrix}.
+\]
+This gives a table $W$ of 27 rows. At positive $x$ both $a$ values occur, and likewise at positive $y$ both $b$ values occur. At fixed $a,b,y$ each occurring $x$ has an alternative because the three $h$ values in a row of $h$ are distinct and each column of $M$ omits at most one of them. Symmetry gives the $y$ moves.
+
+The table peels. With singleton deletions in the repeated order $a,x,b,y$, the successive sizes are
+\[
+                27,\ 24,\ 24,\ 20,\ 16,\ 16,\ 8,\ 8,\ 0.
+\]
+Without $Z$, expanding the two pairs gives a 108-row class of dimension three. The absence of a four-input witness follows from the test on $W$. For dimension at least three, its projection on $A,B,X_0$ at $i=0$ contains a full binary cube by fixing $j=0$ and varying $a,b$ and $x\in\{1,2\}$. Each choice admits some $y$. Pairing opposite slots on both sides gives $4\cdot27^2=2{,}916$ joint rows with all six moves.
+
+\head{Why adding colors fails.}
+At any fixed $f=(b,y)$ the graph $G_f$ has cycle rank one. Removing one of the four $h$ types from the complete bipartite graph on the two tags and three slot labels leaves either a four-cycle or a four-cycle with one pendant edge. Corollary~\ref{filter} therefore rules out every coloring, including all nonempty subsets of $W$ as the uncolored projection.
+
+\head{Checks.}
+Run \code{python search/switch\_graphs.py --test} for the two paired cores and independent projection tests. Use \code{--full} with a JSON list of rows $[a,x,b,y,z]$ to test another proposed construction.
+\end{document}

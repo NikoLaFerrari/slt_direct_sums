@@ -1,0 +1,757 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={One sample in the partial-assignment product},
+pdfsubject={Uniform middle levels, randomized risk and a deterministic gap}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}One sample in the partial-assignment product}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 26 December 2026}\par\vspace{4mm}
+{\color{navy}\LARGE\bfseries One sample in the partial-assignment product\par}
+\vspace{4mm}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+In an experiment associated with Question 3 of Hanneke, Moran and Waknine~\cite{colt}, an example reveals some of the coordinates of a word. The test asks for the values on an independent set of coordinates. The two sets have the same distribution, which is arbitrary. Which law makes one example least useful?
+
+Write $[r]=\{1,\ldots,r\}$ and, for $0\le a\le1/2$, define
+\[
+  F_r(a)=\min_{\mu\text{ on }2^{[r]}}\E_{X,Y\ {\rm iid}\ \mu}\,a^{|X\setminus Y|},
+  \qquad 0^0=1 .
+\]
+For $m$ possible names per coordinate take $a=1/m$. A test with $j$ unobserved names can be guessed correctly with probability $a^j$.
+
+\begin{theorem}\label{top}
+Let $r\ge1$ and let $m\ge2$ be a finite integer. The minimizing law for $F_r(1/m)$ is uniform on one middle level of the Boolean lattice, with exactly these exceptions
+\[
+            r=1,\qquad r=3,\qquad (r,m)=(5,2).
+\]
+In each exception take the equal mixture of the two uniform middle levels. These are all the minimizers, allowing either middle level when $r$ is odd and there is no exception.
+\end{theorem}
+For example, at $r=5$ with two names the optimal value is $151/320$. Either middle level alone gives $19/40$.
+
+We normalize an intersection matrix separately on each pair of levels and prove positivity by a differential equation and transpositions. The second part of the paper shows a strict cost of determinism at every finite $m\ge2$ and every $r\ge1$. The last two binary sizes require a separate argument about integer Gram matrices.
+\secpage{How this enters the agnostic question}\label{learning}
+A hypothesis is a word $v$ of length $r$ over $m$ names. At $S\subseteq[r]$ its prediction is $v|_S$. An arbitrary observation consists of $S$ and an assignment of names on $S$. A single mismatch loses the entire prediction. This is the product experiment for a class with some constant inputs and some inputs that identify the hypothesis. It is the growing product in the equal-curve classification of~\cite{agn}. We allow an improper learner and distinguish private randomization from determinism.
+
+\head{Realizable laws.}
+With one training sample, reuse all observed names and guess independent uniform names for new coordinates. For any law $\mu$ of the input sets this has success $\E a^{|X\setminus Y|}$ under every word. Conversely draw a hidden word uniformly, independently of the sets. Its unseen names are still independent and uniform given the sample. This upper bounds every rule's average success by the same quantity. The exact randomized minimax success is therefore $F_r(a)$.
+
+\head{Agnostic laws.}
+Write $E^{\rm rand}$ for minimax expected excess risk with one example and private randomization. Realizable laws give $E^{\rm rand}\ge1-F_r(a)$. For the other direction take a comparator with success $p$. When both observations are correct, training and test sets are independent with the same conditional law. The completion rule has success at least $p^2F_r(a)$ on the original experiment. Hence
+\[
+ 1-F_r(a)\le E^{\rm rand}\le\max_{0\le p\le1}\{p-p^2 F_r(a)\}.
+\]
+\begin{corollary}\label{agn}
+If $F_r(a)\le1/2$, in particular whenever $r\ge5$, then
+\[
+                        E^{\rm rand}=1-F_r(a).
+\]
+\end{corollary}
+The last step uses monotonicity of the displayed quadratic. For countably many names, take $a=0$. A learner always succeeds on covered sets. For the converse use a uniform prior on more and more names and the minimizing input law for $a=0$. This gives the same statements by a finite sum limit.
+
+\secpage{Evaluating the answer}\label{answer}
+For independent uniform sets of sizes $k,l$, write
+\[
+   e_{kl}=\E\frac{a^{|X\setminus Y|}+a^{|Y\setminus X|}}2 .
+\]
+For $k\le l$ this equals
+\[
+    \frac{1+a^{l-k}}2\sum_{j=0}^k
+     \frac{\binom{k}{j}\binom{r-k}{l-k+j}}{\binom rl}\,a^j ,
+\]
+where a binomial coefficient outside its natural range is zero. Symmetry gives $e_{kl}=e_{lk}=e_{r-l,r-k}$. Set $h=\fl{r/2}$ and
+\[
+   b=e_{hh}=\frac{1}{\binom rh}\sum_{j=0}^h\binom hj\binom{r-h}j\,a^j .
+\]
+\begin{theorem}\label{value}
+For all real $0\le a\le1/2$,
+\[
+             \boxed{\quad F_r(a)=\min\left\{b,\frac{b+e_{h,r-h}}2\right\}.\quad}
+\]
+For $0<a\le1/2$ the second option is strictly better exactly for $r=1,3$ and for $r=5$ with $a>\sqrt2-1$. There is a tie between distinct middle levels at $r=5$, $a=\sqrt2-1$, in which case every mixture of the two uniform middle levels is optimal.
+\end{theorem}
+The upper bound follows by the stated choices of levels. For the lower bound we construct a positive semidefinite minorant. Using only the symmetric geometric mean of the two scores would lose the exact finite answer, since it discards all the cost of changing level.
+
+\head{At $a=0$.}
+For $r\ge2$ the formula gives $1/\binom rh$, the reciprocal of the width of the Boolean lattice. For $r=1$ it gives $3/4$. Continuity at zero follows from convergence of the objective uniformly in $\mu$ for each fixed $r$. We work with $a>0$ until the end of the proof.
+
+\secpage{An intersection matrix normalized by levels}\label{normal}
+Fix $t>1$. Write $H_r(k,l)=\E t^J$ for $J=|X\cap Y|$ with $X,Y$ independent uniform sets of sizes $k,l$. On all subsets define
+\[
+           B_r(X,Y)=\frac{t^{|X\cap Y|}}{H_r(|X|,|Y|)} .
+\]
+The mean of any row over any level is one. Let $\ind$ denote the all-ones vector indexed by subsets.
+\begin{theorem}\label{psd}
+For every $r\ge0$,
+\[
+                        B_r\succeq \ind\ind^{\mathsf T}.
+\]
+Equality in the quadratic form comparison holds precisely on the vectors constant on each level.
+\end{theorem}
+Here $\succeq$ denotes the positive semidefinite order. In the case $r=0$ the matrix has one entry. On vectors constant on each level the assertion follows from the row means. We need positivity on the orthogonal complement.
+
+\head{A consequence for the optimization.}
+Take $t=1/a$ in Theorem~\ref{psd}. For $k=|X|$, $l=|Y|$ the symmetrized score equals $e_{kl}B_r(X,Y)$. Suppose for some $c>0$, $d\ge0$ and real numbers $v_0,\dots,v_r$ we have
+\begin{equation}\label{scalar}
+                         e_{kl}\ge c+d\,v_k v_l
+                         \qquad(0\le k,l\le r).
+\end{equation}
+Put $q_X=v_{|X|}\mu(X)$. Since $B_r$ is entrywise positive, the expected score is at least
+\[
+            c\,\mu^{\mathsf T}B_r\mu+d\,q^{\mathsf T}B_r q
+             \ \ge\ c+d\Big(\sum_X q_X\Big)^2\ \ge\ c .
+\]
+Equality forces uniformity within each occupied level. It also requires equality in~\eqref{scalar} for every occupied pair, including repeated levels. When $d>0$ it forces $\sum_X q_X=0$.
+
+\secpage{A differential equation for intersection sizes}\label{riccati}
+Assume $r\ge2$ and $1\le k,l<r$. Tilt the uniform law of the pair $(X,Y)$ of sizes $k,l$ by $t^J$, dividing by $H_r(k,l)$. Denote expectation under this law by $\E_t$. Two quantities depending on $k,l,t$ are
+\[
+          M_{kl}=\E_t J,\qquad W_{kl}=M_{kl}-kl/r .
+\]
+We show that $W$ is positive definite on the $r-1$ internal levels.
+
+\head{The tilted law.}
+The probability at $j$ is proportional to $\binom{k}{j}\binom{r-k}{l-j}t^j$. Comparing successive terms and summing gives
+\[
+            \E_t[J(r-k-l+J)] = t\,\E_t[(k-J)(l-J)] .
+\]
+In particular, suppressing the subscripts on $M$,
+\[
+            \E_t J^2=\left(k+l+\frac r{t-1}\right)M-\frac{tkl}{t-1}.
+\]
+Run the parameter $s=-\log t$ from $-\infty$ towards $0$. Differentiation of the weights gives $M'=-\Var_t J$. Substitution of the last display and $M=W_{kl}+kl/r$ yields
+\[
+ W'_{kl}=
+ W_{kl}^2+\left(\frac{2kl}{r}-k-l-\frac r{t-1}\right)W_{kl}
+             +\frac{k(r-k)l(r-l)}{r^2}.
+\]
+In matrix notation put
+\[
+    A=\diag(k),\qquad D=A+\frac{r}{2(t-1)}I,\qquad w_k=k(r-k)/r .
+\]
+Using $\circ$ for entrywise multiplication, the equation becomes
+\begin{equation}\label{ode}
+         W'+DW+WD=W\circ W+\frac2r AWA+ww^{\mathsf T}.
+\end{equation}
+The direction of the parameter change makes all three terms on the right positive semidefinite whenever $W$ is.
+
+\secpage{Positivity from the far endpoint}\label{flow}
+\begin{lemma}\label{cov}
+For $r\ge2$, $t>1$, the matrix $W$ of the preceding page is positive definite.
+\end{lemma}
+\begin{proof}
+As $s\to-\infty$, the tilted law concentrates on $J=\min(k,l)$, so
+\[
+            W_{kl}\longrightarrow\min(k,l)-kl/r .
+\]
+The limit is the Gram matrix of the vectors
+\[
+      \ind_{\{1,\ldots,k\}}-(k/r)\ind,\qquad 1\le k<r,
+\]
+in $\mathbb R^r$. These are linearly independent by taking successive coordinate differences. It follows that $W(s_0)$ is positive definite for all sufficiently negative $s_0$.
+
+On any compact interval $[s_0,s_1]$ with $s_1<0$, let $L$ be the positive diagonal matrix with $L'=DL$ and $L(s_0)=I$. Its entries are exponentials of integrals of the diagonal entries of $D$. As long as $W$ is positive semidefinite, equation~\eqref{ode} gives
+\[
+              (LWL)'=L\big(W\circ W+(2/r)AWA+ww^{\mathsf T}\big)L
+                        \succeq 0 .
+\]
+Here the entrywise product of two positive semidefinite matrices is positive semidefinite, since for two Gram matrices it is the Gram matrix of the tensor products of corresponding vectors.
+
+If there were a first loss of positive definiteness on this interval, integration up to that point would give $LWL\succeq W(s_0)\succ0$, a contradiction. This proves the lemma.
+\end{proof}
+
+\head{Why the endpoint is useful.}
+At large $t$ one set is almost contained in the other, giving an explicit positive definite limit. Integrating from this end preserves a strict inequality even when $t$ is very close to one. The argument needs only the internal levels, since an empty or full set has constant intersection size with any fixed level.
+
+\secpage{How to remove two coordinates}\label{ratio}
+With $1\le k,l<r$, consider the matrix
+\[
+           R_{kl}=(t-1)\frac{H_{r-2}(k-1,l-1)}{H_r(k,l)} .
+\]
+\begin{lemma}\label{ratioclaim}
+For $r\ge2$ and $t>1$, $R$ is positive definite.
+\end{lemma}
+\begin{proof}
+Let $X_i,Y_i$ be the membership bits of the two sets. The law tilted by $t^J$ is invariant under a common permutation of the coordinates. Consequently
+\[
+       \E_t X_1Y_1=\frac{M_{kl}}r,\qquad
+       \E_t X_1Y_2=\frac{kl-M_{kl}}{r(r-1)} .
+\]
+Subtract and use symmetry to obtain
+\[
+             \E_t (X_1-X_2)(Y_1-Y_2)=\frac{2 W_{kl}}{r-1}.
+\]
+We can also condition on the four bits under the original uniform law. Only the patterns $10,01$ on each set matter. Each specified pattern on $X$ has probability $p_k=k(r-k)/(r(r-1))$, and similarly for $Y$. The two equal-pattern cases have sign $+1$ and contribute a factor $t$ to the tilt. The two opposite cases have sign $-1$ and contribute a factor one. The remaining sets have sizes $k-1,l-1$. Thus
+\[
+             \E_t (X_1-X_2)(Y_1-Y_2)=2p_k p_l\, R_{kl}.
+\]
+Now $R$ is a positive diagonal rescaling of $W$ times the positive constant $1/(r-1)$. Apply Lemma~\ref{cov}.
+\end{proof}
+
+This identity relates the effect of exchanging two coordinates to the same matrix on a smaller cube. It avoids having to compute all eigenvalues of the matrices on the separate levels.
+
+\secpage{A transposition detects every obstruction}\label{transpose}
+\begin{proof}[Proof of Theorem~\ref{psd}]
+Use induction on $r$. For $r=0,1$ every level has one point, so $B_r=\ind\ind^{\mathsf T}$. For $r\ge2$ the span of the level indicators is invariant under $B_r$, which acts there as $\ind\ind^{\mathsf T}$. Its orthogonal complement is invariant too. If the restriction to this complement is not positive definite, take a nonzero eigenvector $f$ there with eigenvalue $\lambda\le0$.
+
+Some transposition $\tau$ changes $f$, since transpositions generate all permutations and $f$ is not constant on levels. The matrix commutes with $\tau$, so $f-\tau f$ is a nonzero eigenvector for $\lambda$ and changes sign under $\tau$. By renaming, let $\tau$ swap coordinates one and two. The vector vanishes on prefixes $00,11$ and equals $g(U)$ and $-g(U)$ on $10,01$ respectively, with $U$ a subset of the remaining $r-2$ coordinates.
+
+In the quadratic form the two equal prefixes give a multiplier $t$ on the intersection kernel and the two opposite ones give $-1$. The form is therefore
+\[
+  2\sum_{U,V}g(U)g(V) B_{r-2}(U,V) R_{|U|+1,|V|+1}.
+\]
+By Lemma~\ref{ratioclaim}, $R\succeq\delta I$ for some $\delta>0$. Repeating an index for each subset on its level preserves the semidefinite order. Taking the entrywise product with $B_{r-2}\succeq0$ preserves it again. The form is thus at least
+\[
+      2\delta\sum_{j=0}^{r-2}\sum_{|U|=|V|=j} g(U)g(V)B_{r-2}(U,V).
+\]
+Each diagonal block is positive definite. Indeed it is a positive multiple of a principal submatrix of the tensor power of
+$\left(\begin{smallmatrix}1&1\\1&t\end{smallmatrix}\right)$, which is positive definite for $t>1$. The sum is strictly positive, contradicting $\lambda\le0$. This proves the claimed comparison and its equality statement.
+\end{proof}
+
+\secpage{Which pair of levels is cheapest?}\label{balance}
+It remains to prove the scalar inequality~\eqref{scalar}. Recall that $0<a\le1/2$ and $t=1/a\ge2$. For a fixed gap $g=l-k\ge0$, let $b_g$ be the minimum of $e_{k,k+g}$ over feasible $k$, so $b_0=b$ as shown below.
+
+\head{Balancing at fixed gap.}
+The variable $Z=|X\setminus Y|$ is the intersection size of independent sets of sizes $k$ and $u=r-l$. Their sum of sizes is $r-g$. Successive probabilities satisfy
+\[
+             \frac{\Prob(Z=j+1)}{\Prob(Z=j)}
+                   =\frac{(k-j)(u-j)}{(j+1)(g+j+1)} .
+\]
+Moving $k,u$ toward each other at fixed sum increases each ratio and can only increase the upper support endpoint. The new probabilities divided by the old ones are increasing on the old support. Thus their difference changes sign at most once from negative to positive, including any extra upper endpoint. Since $a^j$ decreases strictly, $\E a^Z$ decreases strictly at each proper balancing step. Now $e_{kl}=(1+a^g)\E a^Z/2$, so the minimum is attained exactly at the balanced choices
+\[
+                k=\fl{(r-g)/2}\quad\text{or}\quad k=\ce{(r-g)/2}.
+\]
+In particular $b_0=b$, and a noncentral diagonal entry is strictly larger.
+
+\head{The extreme gap.}
+For $r\ge5$ we have $b_r=(1+a^r)/2\ge1/2>b$. To see this, $b$ is the expected product of a sample without replacement of $h$ numbers out of $h$ ones and $r-h$ copies of $a$. It is at most the $h$th power of their mean. Averaging any two population entries preserves their sum and increases their product, so it cannot decrease this expected product. Repeatedly averaging the largest and smallest entries gives the claim by convergence to the common mean. The bound is at most $(7/10)^2$ for $r=5$ and $(3/4)^h$ for $r\ge6$.
+
+\secpage{Closing a gap of at least two}\label{gap}
+For $1\le g<r$ take $k=\ce{(r-g)/2}$ and $l=k+g$. We compare $e_{kl}$ with $e_{k,l-1}$. Grow a uniform $(l-1)$-set by one uniform unused element, independently of a uniform $k$-set. Under the tilt on the initial pair we get
+\[
+          \frac{H_r(k,l)}{H_r(k,l-1)}
+              =1+(t-1)\frac{k-M_{k,l-1}}{r-l+1}.
+\]
+Here $M$ is the tilted mean on page~\pageref{riccati}, with the same definition when one set is empty.
+
+Given the $k$-set, the tilted $(l-1)$-set has probability proportional to the product of its element weights. These weights are $t$ inside the $k$-set and one outside. For a specified element of the $k$-set the odds of inclusion are at most $t(l-1)/(r-l+1)$. Indeed from each set containing that element exchange it with each unused element. Each new weight is at least $1/t$ times the old one and each resulting set has $l-1$ preimages. The empty case is immediate. Consequently
+\[
+          \frac{k-M_{k,l-1}}{r-l+1}\ \ge\ \frac{k}{r+(t-1)(l-1)} .
+\]
+
+Since $e_{kl}=a^k(1+a^g)H_r(k,l)/2$, it suffices that the ratio of the two $H$'s be at least $1+(t-1)/(1+t^g)$. By the bound just proved, a sufficient condition is
+\begin{equation}\label{gapcond}
+        k(t^{g-1}-1)\ \ge\ g-1+\frac{r-k-l+1}{t}.
+\end{equation}
+The last numerator is zero or one. For $g\ge3$, $k\ge1$ suffices by $t\ge2$. For $g=2$, $k\ge2$ suffices. Thus for $r\ge5$ and $2\le g<r$,
+\[
+                     b_g=e_{kl}\ge e_{k,l-1}\ge b_{g-1}.
+\]
+For $g=1$ the same argument works at every even $r\ge2$, since $r-k-l+1=0$.
+
+\secpage{Adjacent middle levels in odd dimension}\label{odd}
+Write $r=2h+1$. The ratio formula on the preceding page gives $b_1\ge b$ if and only if
+\[
+           h-M_{h,h}\ge\frac{a(h+1)}{1+a}.
+\]
+This left side is the mean of $j=h-J$ under weights $\binom hj\binom{h+1}j a^j$. Put $Z(a)=\sum_j\binom hj\binom{h+1}j a^j$. Thus we need $(1+a)Z'-(h+1)Z\ge0$. Comparing coefficients and dividing by $h+1$ gives the equivalent test
+\[
+           P_h(a):=\sum_{j=0}^h\binom hj^2
+                         \left(\frac{h+1}{j+1}-2\right)a^j\ge0.
+\]
+At $h=3,4,5$ its values at $a=1/2$ are respectively $3/8,39/16,287/32$. The coefficients start positive and change sign only once, so it remains positive at all smaller positive $a$. Indeed decreasing $a$ multiplies the later, negative contributions by smaller factors.
+
+For $h\ge6$ let $L$ have weights proportional to $\binom hj^2 a^j$. Consecutive weights give
+\[
+                        \E L^2=a\,\E(h-L)^2 .
+\]
+Thus $(1-a)(\E L)^2\le a(h^2-2h\E L)$ by nonnegative variance, which implies $\E L\le h\sqrt a/(1+\sqrt a)$. Since $h\ge6>(1+\sqrt a)/(1-\sqrt a)$, we have $\E L<(h-1)/2$. Convexity yields
+\[
+               \E\frac{h+1}{L+1}\ge\frac{h+1}{\E L+1}>2 .
+\]
+This proves $b_1>b$ for every odd $r\ge7$. Together with pages~\pageref{balance}--\pageref{gap} it gives $e_{kl}\ge b$ for every $r\ge6$. At these sizes use $c=b,d=0$ in~\eqref{scalar}.
+
+\secpage{The small even cases and five coordinates}\label{small}
+\head{Two and four coordinates.}
+At $r=2,4$ the pair of extreme levels may cost less than $b$. Every other entry is at least $b$. For $g=1$ this follows from~\eqref{gapcond}. At $r=4$ the remaining internal gaps are $g=2,3$. Directly,
+\[
+           b_2-b=e_{1,3}-b
+            =\frac{(1-a)(5-8a-3a^2)}{24}>0 .
+\]
+For $g=3$ apply~\eqref{gapcond}. In both dimensions take
+\[
+    c=b,\qquad d=\max(0,b-e_{0r}),\qquad v_0=1,\quad v_r=-1
+\]
+with other $v_k$ zero. The only increased right sides in~\eqref{scalar} are at $(0,0)$ and $(r,r)$. There $b+d<1$, since for $r=2$ it is $(1+2a-a^2)/2$ and for $r=4$ we have $b\le13/24$, $e_{0r}\ge1/2$.
+
+\head{Five coordinates.}
+At $r=5$ direct substitution gives
+\[
+ b=\frac{1+6a+3a^2}{10},\qquad b_1-b=\frac{(1-a)(1-2a-a^2)}{20}.
+\]
+The only possible advantage comes from the two middle levels. For other adjacent levels the smallest value is $e_{1,2}=b+(1-a)/10$ by balancing. At gap two,
+\[
+                  b_2-b=\frac{2-4a+2a^3}{10}>0 .
+\]
+Larger gaps cost at least $b$ by pages~\pageref{balance}--\pageref{gap}. Set
+\[
+       c=\min\{b,(b+b_1)/2\},\qquad d=b-c,\qquad v_2=1,\quad v_3=-1
+\]
+with other entries zero. This proves~\eqref{scalar}, with $d>0$ exactly when $a>\sqrt2-1$.
+
+\secpage{The remaining two sizes and uniqueness}\label{finish}
+\head{One coordinate.}
+Here $e_{00}=e_{11}=1$ and $e_{01}=(1+a)/2$. Use $c=(3+a)/4$, $d=1-c$ and $v=(1,-1)$. Equation~\eqref{scalar} holds with equality in all four entries.
+
+\head{Three coordinates.}
+Now
+\[
+  b=\frac{1+2a}3,\qquad b_1=\frac{(1+a)(2+a)}6,\qquad
+  d=\frac{b-b_1}2=\frac{a(1-a)}{12}.
+\]
+Use $c=b-d$ and $v=(2,1,-1,-2)$. There is equality in the central square. For $l=0,1,2,3$ the four differences $e_{0l}-c-dv_0v_l$ are
+\[
+     \frac{1-a}{12}\big(8-3a,\ 2-a,\ 2-3a,\ (1-2a)(2+3a)\big).
+\]
+They are nonnegative on our interval. The other entries follow by symmetry.
+
+\begin{proof}[Conclusion of Theorems~\ref{top} and~\ref{value}]
+In every case the bound~\eqref{scalar} gives the claimed lower value $c$. The choices on page~\pageref{answer} attain it. For $a>0$, equality forces uniformity on each occupied level by Theorem~\ref{psd}. All diagonal inequalities away from the middle level or levels are strict. This follows by balancing, with the increased diagonal terms at $r=2,3,4$ checked explicitly above.
+
+For odd $r$, if the two central levels cost strictly more together than separately, equality excludes simultaneous use. If their cross entry is smaller, $d>0$ and the zero weighted mean of $v$ forces equal masses. In case of a tie the objective is constant across the mixtures. For $a=1/m$ with finite integer $m\ge2$ the tie value $\sqrt2-1$ cannot occur. The value at zero follows by continuity.
+\end{proof}
+
+\secpage{The leading factor, including many names}\label{asymp}
+Set
+\[
+ \gamma=\sqrt a,\quad \rho=\frac{1+\gamma}{2},\quad
+ u=\frac{\gamma}{1+\gamma},\quad V=r u(1-u),\quad
+ I(V)=\frac{1}{2\pi}\int_{-\pi}^{\pi} e^{-V(1-\cos x)}\,dx .
+\]
+\begin{corollary}\label{constant}
+Uniformly over $0\le a\le1/2$ as $r\to\infty$,
+\[
+        F_r(a)=(1+o(1))\rho^r\sqrt{\pi r/2}\ I(V).
+\]
+In particular, for fixed $m\ge2$ the leading factor multiplying $\rho^r$ is
+$(m^{1/4}+m^{-1/4})/2$.
+\end{corollary}
+\begin{proof}
+Take $r\ge6$. On a middle level $a^{|X\setminus Y|}=\gamma^{|X\triangle Y|}$. Dividing the latter matrix on the full cube by $(1+\gamma)^r$ gives independent flips with probability $u$. If $P$ is the probability of finishing at weight $h$ after starting there, the exact formula is $F_r(a)=\rho^r P/(2^{-r}\binom rh)$.
+
+Pair an initial zero with each initial one. The characteristic function of the net change in a pair is $1-2u(1-u)(1-\cos x)$. Extracting probability zero, and using symmetry for the possible unpaired bit, gives
+\[
+ P=\frac1{2\pi}\int_{-\pi}^{\pi}
+    \big[1-2u(1-u)(1-\cos x)\big]^h
+    \big[1-u(1-\cos x)\big]^{r-2h}\,dx .
+\]
+For bounded $V$, we have $u=O(1/r)$, giving $P/I(V)\to1$ by expansion of the logarithm. For $V\to\infty$ substitute $x=y/\sqrt V$ in both integrals. The integrands extended by zero tend to $e^{-y^2/2}$ and are bounded by $e^{-c_0 y^2}$ for an absolute $c_0>0$, using $1-\cos x\ge2x^2/\pi^2$. Both integrals are equivalent to $1/\sqrt{2\pi V}$. These two cases suffice along subsequences. Stirling's formula finishes the proof.
+\end{proof}
+
+\secpage{A strict loss for deterministic rules}\label{det}
+Let $G^{\rm det}_{r,m}$ be the best worst-case success probability of a deterministic learner with one realizable observation in the partial-assignment experiment. The learner may return different predictions for the different test sets, without consistency across its output function.
+
+\begin{theorem}\label{strict}
+For all $r\ge1$ and all finite $m\ge3$,
+\[
+                        G^{\rm det}_{r,m}<F_r(1/m).
+\]
+Consequently at $F_r(1/m)\le1/2$, in particular for every $r\ge5$, deterministic minimax agnostic excess risk is strictly larger than randomized minimax agnostic excess risk.
+\end{theorem}
+The binary proof is completed in Theorem~\ref{allbinary} on page~\pageref{lasttwo}. The deterministic one-sample estimate of~\cite{sat} gives the same exponential rate for each fixed $m$. Strictness at finite sizes leaves open the asymptotic ratio.
+
+\head{A necessary row condition.}
+For a realizable experiment one may copy the training values on the overlap with each test set. Doing so never decreases success, so assume this throughout the argument. Let $\mathcal L$ be a collection on which the uniform law minimizes the coverage objective. We use a single level, or a union of two equal-sized levels. Write $N=|\mathcal L|$. For each word $w$ let
+\[
+  P_w(S,T)=\ind\{\text{after }(S,w|_S)\text{ the rule predicts }w|_T
+                                 \text{ at } T\},\qquad S,T\in\mathcal L.
+\]
+Let $A_w=P_w+P_w^{\mathsf T}$. For a law $p$ on $\mathcal L$ the success is $p^{\mathsf T}A_wp/2$.
+
+Assume that a rule guarantees $F=F_r(1/m)$. At the uniform law the average over words is $F$, so every word attains $F$ there. Thus for every word an interior point of the simplex minimizes the quadratic form. Differentiating along differences of coordinate vectors gives
+\begin{equation}\label{rows}
+                  \sum_{T\in\mathcal L} A_w(S,T)=2NF
+                      \qquad(S\in\mathcal L,\ \text{every } w).
+\end{equation}
+\secpage{A test using two disjoint sets}\label{disjoint}
+Suppose $\mathcal L$ is the level of size $h=\fl{r/2}\ge1$. Choose disjoint $S,T$ of this size. Fix the word on $S$ to an assignment $x$. Vary only the word on $T$, writing $y$ for this assignment. Keep all other values fixed. Write $z$ for the rule's prediction on $T$ from $(S,x)$, and $f(y)$ for its prediction on $S$ from $(T,y)$.
+
+Multiply the equation for row $S$ in~\eqref{rows} by
+\[
+     g(y)=\prod_{i\in T}\psi_i(y_i),\qquad
+     \psi_i(j)=
+     \begin{cases}
+           1&j=z_i,\\
+           -1/(m-1)&j\ne z_i ,
+     \end{cases}
+\]
+and sum over all $y$. Each factor has sum zero. Every other set $T'\in\mathcal L$ misses some coordinate of $T$, so $A_w(S,T')$ is independent of that name. All these terms vanish, as does the constant on the right. Only the two predictions between $S$ and $T$ remain, giving
+\[
+                0=\sum_y g(y)\big(\ind_{\{y=z\}}+\ind_{\{f(y)=x\}}\big)
+                   =1+\sum_{y:f(y)=x}g(y).
+\]
+Since $g(y)\ge-1/(m-1)$, the fiber $f^{-1}(x)$ has at least $m-1$ elements. This holds for every $x$ with the same map $f$, even though $z$ and the factors in $g$ can change. There are $m^h$ possible values of $x$ and also only $m^h$ possible values of $y$. The inequality is impossible for $m\ge3$.
+
+\head{Binary names.}
+For $m=2$ this argument forces $f$ to be a bijection. The unique preimage of $x$ must differ from $z$ in an odd number of positions. In particular there can be no simultaneous success in both directions on disjoint $S,T$. This necessary condition alone does not give a contradiction.
+
+\secpage{The exceptional sizes and an arithmetic test}\label{arithmetic}
+\begin{proof}[Conclusion of Theorem~\ref{strict}]
+For $m\ge3$ a single middle level works except at $r=1,3$. In the two exceptions take the union of the middle levels, with $N=2,6$ respectively. Equation~\eqref{rows} requires $2NF$ to be an integer. In these two cases it equals respectively
+\[
+                  3+\frac1m,\qquad 4+\frac7m+\frac1{m^2}.
+\]
+Neither is an integer for $m\ge2$. The disjoint-set argument on the preceding page gives the contradiction in every remaining case of the theorem. Since there are only finitely many deterministic prediction tables, impossibility of equality gives strict inequality. Realizable laws lower bound agnostic excess risk by $1-G^{\rm det}_{r,m}$. Apply Corollary~\ref{agn} for the randomized comparison.
+\end{proof}
+
+\head{Further consequences for two names.}
+For $m=2$, $r=5$ the equal mixture has $N=20$ and $2NF=151/8$, so equality is impossible. At $r=2h\ge4$ with $m=2$, the single level gives
+\[
+               2NF=2^{1-h}\sum_{j=0}^h\binom hj^2 2^{h-j},
+\]
+which is not an integer because the sum is odd. At $r=2h+1\ge7$ the same conclusion holds whenever
+\[
+                 2^{h-1}\nmid\sum_{j=0}^h\binom hj\binom{h+1}j\,2^{h-j}.
+\]
+For example this excludes all even $h\ge4$ since $h+1$ is odd. At $r=7$ and $15$ the test permits equality. We do not infer attainability from integrality.
+
+\head{Why the finite comparison matters.}
+In the equal-curve classification with deterministic learning~\cite{agn}, the ambiguous finite numbers of names start at three. Theorem~\ref{strict} applies throughout that range. Substituting the randomized success for the deterministic one in the original problem would already give an incorrect value at one observation.
+
+\secpage{Only two binary sizes survive the test}\label{binary}
+\begin{proposition}\label{binprop}
+For two names, $G^{\rm det}_{r,2}<F_r(1/2)$ for every positive $r$ except possibly $7$ and $15$.
+\end{proposition}
+\begin{proof}
+The previous page handles $r=1,3,5$ and even $r\ge4$. For $r=2$, the uniform law on the two singletons gives $F=3/4$. Equality for a deterministic rule requires exactly one successful cross prediction for every word. Choose the word missed at both singletons after the empty observation. The uniform law on the empty set and both singletons then gives at most six successes out of nine ordered pairs, as in~\cite{agn}.
+
+For $r=2h+1\ge7$ put $n=h+1$ and define
+\[
+           C_{n-1}=\sum_{j=0}^{n-1}\binom{n-1}j\binom nj\,2^{n-1-j}.
+\]
+The necessary condition on page~\pageref{arithmetic} is $\nu_2(C_{n-1})\ge n-2$, where $\nu_2$ counts factors of two. We will prove
+\[
+     \boxed{\quad \nu_2(C_{n-1})=
+         \begin{cases}
+           0& n\text{ odd},\\
+           3\nu_2(n)-1& n\text{ even}.
+         \end{cases}\quad}
+\]
+For $n\ge4$ even this requires $n\le3\nu_2(n)+1$. If $v=\nu_2(n)\ge4$, then $n\ge2^v>3v+1$. For $v=1,2,3$ the only possibilities are $n=4,8$, corresponding to $r=7,15$.
+\end{proof}
+
+\head{The two remaining sizes.}
+At these sizes $(N,2NF)$ equals $(35,24)$ and $(6435,1228)$ respectively. We treat both on pages~\pageref{lasttwo}--\pageref{rootgap}. Equality requires each matrix $A_w$ to be positive semidefinite. Indeed an interior minimum gives a nonnegative quadratic form on contrasts, and the constant vector is an eigenvector with positive eigenvalue by~\eqref{rows}.
+\secpage{A coefficient identity for the row sums}\label{delannoy}
+
+Set $P(z)=(1+z)(1+2z)$ and $D_n=[z^n]P(z)^n$. Direct expansion gives $C_{n-1}=[z^{n-1}](1+z)P(z)^{n-1}$. Differentiating $P^n$ gives $D_n=[z^{n-1}](3+4z)P(z)^{n-1}$. Thus
+\[
+                           4 C_{n-1}=D_n+D_{n-1}.
+\]
+Since $-P(z)=(1+z)(1-2(1+z))$, we also have
+\[
+               (-1)^nD_n=\sum_{j=0}^n(-2)^j\binom nj\binom{n+j}j.
+\]
+At $j\ge1$ the difference of the binomial products for consecutive $n$ is
+\[
+ \binom nj\binom{n+j}j-\binom{n-1}j\binom{n+j-1}j
+  =\frac{2n}{j}(-1)^{j-1}P_j(n),
+ \qquad
+ P_j(n)=\prod_{i=1}^{j-1}\left(1-\frac{n^2}{i^2}\right).
+\]
+For $j=1$ the product is one. The identity follows by extracting the common factorials. In particular
+\[
+        4C_{n-1}=(-1)^{n+1}2n\sum_{j=1}^n\frac{2^j}{j}P_j(n).
+\]
+For all $j\ge1$ the numbers $P_j(n)$ are integers. Indeed they equal
+$(-1)^{j-1}\binom{n-1}{j-1}\binom{n+j-1}{j-1}$, so vanish for $j>n$.
+
+\head{Congruences of rational numbers.}
+For a nonzero rational, use the exponent of two in its numerator minus that in its denominator. Assign zero the value $+\infty$ for this exponent. Congruence modulo $2^s$ means that the difference has exponent at least $s$. This convention lets us use convergent congruences even when the ordinary real series diverges.
+
+\secpage{The exact power of two}\label{valuation}
+
+For odd $n$ the last term of the defining sum for $C_{n-1}$ is odd, giving the first case. Suppose $n$ is even. We use the congruence identity
+\[
+                          \sum_{j\ge1}\frac{2^j}{j}=0
+\]
+modulo every power of two. To see it let $L(t)=\sum_{j\ge1}t^j/j$ as a formal series. Differentiation and the value at zero give $L(2t-t^2)=2L(t)$. Substitution of $t=2$ is valid in congruences. Every monomial of $(2t-t^2)^j/j$ at $t=2$ has exponent at least $2j-\nu_2(j)$, so only finitely many can affect any fixed congruence. This proves the identity, using one more power of two before dividing by two.
+
+It remains to show that
+\[
+                 \sum_{j\ge1}\frac{2^j}{j}
+                              \frac{P_j(n)-1}{n^2}
+\]
+is odd in the same sense. For $j\ge2$ write $d=\lfloor\log_2(j-1)\rfloor$. The last fraction has exponent at least $-2d$. If $\nu_2(n)\le d$ this follows from integrality of $P_j(n)$. Otherwise expand the product after subtracting one. Every term has at least one factor $n^2/i^2$ and all the remaining factors of this form have nonnegative exponent.
+
+For $j\ge5$ one has $j-\nu_2(j)-2d\ge1$. Check $5\le j\le15$ directly and use $j-3\log_2 j\ge1$ for $j\ge16$. These terms are even and their exponents tend to infinity. The first term is zero. At $j=2,3$ the terms are $-2$ and $2(n^2-5)/3$, both even. At $j=4$ the term is
+\[
+                       (-49+14n^2-n^4)/9 ,
+\]
+which is odd.
+
+Thus the sum in the expression for $4C_{n-1}$ on page~\pageref{delannoy} has exponent $2\nu_2(n)$. Including its factor $2n$ and dividing by four proves the formula on page~\pageref{binary}.
+
+\secpage{A quantitative cost of determinism}\label{harmonic}
+The row identities give a numerical gap. Let $F=F_r(1/m)$ and take $\mathcal L$ to be an optimal uniform support as on page~\pageref{det}. Put $N=|\mathcal L|$ and $k=2NF$.
+
+\begin{proposition}\label{variance}
+For any deterministic rule copying the overlap let $R$ be its row sum in $A_w$ at a uniformly random $S\in\mathcal L$ and an independent uniform word $w$. Put $V=\E(R-k)^2$. The worst-case realizable success of the rule is at most
+\[
+             \frac{F}{1+V/(2Nk)}\le F-\frac{V}{8N^2}.
+\]
+In particular $F-G^{\rm det}_{r,m}\ge \{k\}(1-\{k\})/(8N^2)$, where $\{k\}$ denotes the fractional part.
+\end{proposition}
+\begin{proof}
+Fix a word and let $R_S$ denote the row sums for it. They lie in $[2,2N]$ by the diagonal. For every probability vector $p$ on the support, the inequality $2p_Sp_T\le p_S^2+p_T^2$ gives
+\[
+                    \tfrac12 p^{\mathsf T}A_wp\le\tfrac12\sum_S R_Sp_S^2 .
+\]
+Choose $p_S$ proportional to $1/R_S$ and choose a word maximizing $\sum_S1/R_S$. This bounds the guaranteed score by $1/(2N\E[1/R])$. Since $\E R=k$,
+\[
+           \E[1/R]=1/k+\E[(R-k)^2/R]/k^2
+                         \ge 1/k+V/(2Nk^2).
+\]
+Also $V\le\E R^2\le2Nk$, giving the second bound. Finally, an integer-valued variable of mean $k$ has variance at least $\{k\}(1-\{k\})$ by taking the expectation of $(R-\lfloor k\rfloor)(R-\lfloor k\rfloor-1)\ge0$. Every deterministic rule can first be improved on realizable data by copying the overlap, so the resulting universal gap applies to the optimum.
+\end{proof}
+
+\secpage{Quantifying the disjoint-set obstruction}\label{contrast}
+\begin{corollary}\label{sizegap}
+For $m\ge3$ and $r\ge2$ with $r\ne3$, put $h=\lfloor r/2\rfloor$ and $N=\binom rh$. Then
+\[
+ \boxed{\quad F_r(1/m)-G^{\rm det}_{r,m}
+   \ \ge\ \frac{\binom{r-h}{h}}{8N^2}
+       \left(\frac{m-2}{m-1}\right)^2
+       \left(\frac{m-1}{m^2}\right)^h .\quad}
+\]
+For $r=1,3$ the fractional-part bound on page~\pageref{harmonic} is positive. When $F_r(1/m)\le1/2$ these bounds also lower bound the extra agnostic excess risk due to determinism.
+\end{corollary}
+\begin{proof}
+Fix $S$ of size $h$. For each disjoint $T$ of size $h$, let $x=w|_S$, $y=w|_T$ and let $z=z(x)$ be the rule's prediction on $T$ from $x$. Define
+\[
+                 U_T(w)=\prod_{i\in T}\left(\ind_{\{y_i=z_i\}}-1/m\right).
+\]
+Under uniform $w$, these functions are mutually orthogonal and centered, each with squared norm $d=((m-1)/m^2)^h$. Indeed for distinct $T,T'$ some varying name in $T\setminus T'$ occurs in just one factor. In the inner product of $R_S-k$ with $U_T$ all entries except $A_w(S,T)$ vanish by the same reasoning.
+
+The outgoing prediction contributes exactly $d$. For the reverse prediction let $f$ map $y$ to the answer on $S$. On the event $f(y)=x$ one has $U_T\ge-(1-1/m)^h/(m-1)$. That event has probability $m^{-h}$ since $x$ is independent and uniform. Thus $\E[(R_S-k)U_T]\ge d(1-1/(m-1))$.
+
+Summing the squared projections onto the orthogonal functions bounds $\E(R_S-k)^2$ from below by $\binom{r-h}h d(1-1/(m-1))^2$. Average over $S$ and apply Proposition~\ref{variance}. The agnostic claim follows from realizable laws and Corollary~\ref{agn}.
+\end{proof}
+
+\secpage{The last two binary cases}\label{lasttwo}
+\begin{theorem}\label{allbinary}
+For $r=7,15$ and $N=\binom r{(r-1)/2}$,
+\[
+           F_r(1/2)-G^{\rm det}_{r,2}
+                        \ \ge\ \frac{1}{32N^2(N+1)^7}>0 .
+\]
+Thus deterministic minimax realizable success at one observation is strictly smaller than randomized minimax success for \emph{every} finite $m\ge2$ and $r\ge1$.
+\end{theorem}
+
+We first prove strictness using a signed matrix. Set $r=2h+1$ and let $\mathcal L$ be the level of size $h$. For $S,T\in\mathcal L$ put $j=|S\setminus T|$ and define
+\[
+                        H(S,T)=\frac{(-1)^j}{\binom{h+1}j}.
+\]
+It has diagonal one, and off the diagonal $|H(S,T)|\le 1/(h+1)$.
+
+\begin{lemma}\label{signed}
+The matrix $H$ is positive semidefinite. For the success matrices on page~\pageref{det}, averaging uniformly over binary words gives
+\[
+            \E_w\langle H,A_w\rangle=2^{1-h}N ,
+     \qquad \langle H,A\rangle=\sum_{S,T}H(S,T)A(S,T).
+\]
+\end{lemma}
+\begin{proof}\renewcommand{\qedsymbol}{}
+Use coordinates indexed by matchings of $h$ pairs leaving one point unused. Orient each pair once. The vector for $S$ vanishes except when $S$ takes one point per pair. There give it the product of signs obtained by assigning opposite signs to the two endpoints. Exactly $(h+1)!$ matchings work for $S$. For $S,T$ simultaneously, match the $j$ points of each difference to the other difference, and the common part into the common exterior. This gives $j!(h+1-j)!$ matchings with sign product $(-1)^j$. Normalizing the vectors to length one gives $H$.
+\end{proof}
+\secpage{A restriction on integer Gram matrices}\label{rootlemma}
+\begin{proof}[Proof of Lemma~\ref{signed}, continued]
+After copying the overlap, $\E_w A_w(S,T)=2^{1-j}$. There are $\binom hj\binom{h+1}j$ choices of $T$ at distance $j$ from $S$. Hence the mean pairing per row is $2\sum_{j=0}^h\binom hj(-1/2)^j=2^{1-h}$.
+\end{proof}
+
+Call a symmetric matrix connected if its graph of nonzero off-diagonal entries is connected. The next fact concerns positive semidefinite matrices with nonnegative integer entries and diagonal two. Their Gram vectors have squared length two. We give the needed lattice argument to make the restrictions on possible components explicit.
+
+\begin{lemma}\label{roots}
+Let $G$ be such a connected matrix with $L$ rows.
+\begin{enumerate}
+\item If $G$ is positive definite then $\det G\le L+1$.
+\item Suppose every row sum is $d>0$. If the reduced denominator of $L/d$ is greater than four, $G$ is the Gram matrix of the edge incidence vectors of a connected bipartite multigraph. Each vector has one at the two endpoints and zero elsewhere. The degrees are constant on each of the two parts, say $i,d-i$, with $1\le i\le d/2$. Consequently
+\[
+            L=b(d-i),\quad b\ge1\text{ integral},\qquad i\mid L .
+\]
+\end{enumerate}
+\end{lemma}
+
+The threshold four in this statement concerns the denominator after canceling any common factors. We will apply the lemma to each connected component of a putative $A_w$ separately. In particular components with repeated vectors are allowed. A small degree $i$ means the $L$ edges split into groups of size $i$ according to their endpoint on one side. Since $H$ has small entries off the diagonal, the part of $G$ from these groups alone will have a large pairing with $H$.
+
+\secpage{Deriving a basis of roots}\label{rootbasis}
+\begin{proof}[Proof of Lemma~\ref{roots}]\renewcommand{\qedsymbol}{}
+Choose Gram vectors $v_1,\ldots,v_L$ and work in their real span. Let $\Gamma$ be their integer span. It has integer inner products. Its vectors in a bounded ball are finite in number, since their inner products against a basis selected from the $v_j$ are bounded integers and determine them uniquely. Call the vectors in $\Gamma$ of squared length two roots.
+
+Use a linear functional nonzero at every root to distinguish positive roots from their negatives. Among positive roots take those which cannot be written as a sum of two positive roots. Call them simple. Every positive root is a nonnegative integer combination of simple roots, by induction in increasing order of the functional. Thus the simple roots generate $\Gamma$.
+
+Distinct simple roots have inner product zero or $-1$. Indeed the only other possibility is one by integrality and strict Cauchy--Schwarz. In that case their difference is a root, and its sign decomposes one of them. They are linearly independent. In any nonzero relation separate the two signs to give equal nonnegative combinations with disjoint supports. Both must be nonempty by positivity of the functional. Their inner product is nonpositive but equals a squared norm, which is impossible since the functional is positive there.
+
+Write $B$ for their positive definite Gram matrix, of order $s$. Its diagonal is two and its off-diagonal entries are zero or $-1$. Its graph is connected. Otherwise $\Gamma$ splits orthogonally into the integer spans of the components. Each nonzero vector in one has squared norm a positive even integer. Each $v_j$ therefore belongs to just one component. They span the space and their graph is connected, a contradiction.
+
+If $G$ is positive definite then the $v_j$ and the simple roots are both integer bases of $\Gamma$, so $\det G=\det B$. For constant row sum $d$, the vector
+\[
+                         z=d^{-1}\sum_{j=1}^L v_j
+\]
+has inner product one with every $v_j$ and squared norm $L/d$. Its inner products $a$ with the simple roots are integers. Thus $L/d=a^{\mathsf T}B^{-1}a$ has reduced denominator dividing $\det B$.
+\end{proof}
+
+\secpage{The branch and path cases}\label{rootpath}
+\begin{proof}[Proof of Lemma~\ref{roots}, continued]
+The graph of $B$ is a tree, since ones on a cycle would give a nonpositive quadratic form. A vertex of degree at least four is also impossible by putting two there and one on four neighbors. Two vertices of degree three would give the same obstruction by putting two on their connecting path and one at each of the four neighbors leaving it. All unspecified entries here are zero.
+
+A path on $s$ vertices has determinant $s+1$ by the tridiagonal recurrence. With one branch let the three arms have lengths $a-1,b-1,c-1$, with $2\le a\le b\le c$. Elimination of the three paths gives
+\[
+                 \det B=abc(1/a+1/b+1/c-1).
+\]
+Indeed an arm of length $a-1$ contributes determinant $a$ and subtracts $(a-1)/a$ at the central vertex by the endpoint cofactor. Positivity requires $a=2$ and either $b=2$ or $b=3$ with $c=3,4,5$. The determinants are respectively four and $6-c$. Thus in every case $\det B\le s+1$, and a denominator greater than four forces a path.
+
+Realize the simple roots along that path as $e_j-e_{j+1}$ in $\mathbb R^{s+1}$. The inner products agree, so this is an isometry of their span. Every $v_j$ has integral coordinates, sum zero and squared length two. It is the difference of two distinct unit vectors. No coordinate can occur with opposite signs in two such vectors, since this would give a negative inner product. Reverse the sign of each coordinate occurring negatively. This gives exactly the unoriented edge vectors of a bipartite multigraph, allowing repeated edges. Discard unused vertices. Connectivity follows from that of $G$.
+
+The row sum of an edge is the sum of its endpoint degrees, counting multiplicities. Since this sum is constant, degrees agree along every even path. This proves the claimed two degrees and the divisibility statements.
+\end{proof}
+
+\secpage{Finding a small endpoint degree}\label{rootdegree}
+Take a positive semidefinite integer matrix $A$ as in Lemma~\ref{roots}, now allowing several connected components and requiring the row sum $d=2NF$ throughout. For a component with $L$ rows whose reduced denominator of $L/d$ exceeds four, use the representation of that lemma.
+
+\head{Seven tasks.}
+Here $N=35$ and $d=24$. A component has odd size $L$ since their sum is odd. The reduced denominator is divisible by eight. Write $L=b(24-i)$ with $i\le12$. Then $b$ is odd and $b\le35/12$, so $b=1$. Now $i$ is odd and divides $24$, hence $i\le3$ and $L\ge21$.
+
+\head{Fifteen tasks.}
+Here $N=6435$ and $d=1228=4\cdot307$ with $307$ prime. Consider all components whose sizes are not divisible by $307$. There is at least one, since $N=21\cdot307-12$. Each has reduced denominator divisible by $307$, so
+\[
+               L=b(1228-i),\quad i\le614,\quad i\mid L .
+\]
+In each of these components $307\nmid i$. Since $i\mid1228b$, we have $i\mid4b$ and in particular $i\le4b$.
+
+Sum over just these components. First $\sum b\le6435/614<11$, so every $i\le40$. Then $\sum b\le6435/(1228-40)<6$. Consequently
+\[
+         0<\sum bi\le4\sum b^2\le100,\qquad
+                   \sum bi\equiv -N\equiv12\pmod{307}.
+\]
+Thus $\sum bi=12$. Each $i^2\le4bi\le48$, giving $i\le6$ and $L\ge1222$.
+
+In both sizes, just one component with the indicated degree bound suffices. No information is required about the other components beyond positive semidefiniteness.
+
+\secpage{The contradiction from signed pairings}\label{rootcontradiction}
+For a component of size $L$ as on page~\pageref{rootdegree}, form one indicator vector per vertex of the multigraph, on the indices of its incident edges. Extend the vectors by zero outside the component. Their outer products sum to that block of $A$ with zero elsewhere. Each contributes a nonnegative amount to $\langle H,A\rangle$ since $H$ is positive semidefinite. All other components together contribute a nonnegative amount for the same reason, by writing a positive semidefinite matrix as a sum of outer products.
+
+Keep only vertices on the side of degree $i$. They partition the $L$ rows into sets of size $i$. Each such set $U$ contributes at least
+\[
+             \ind_U^{\mathsf T}H\ind_U
+                         \ \ge\ i\left(1-\frac{i-1}{h+1}\right).
+\]
+This follows from the diagonal and the absolute off-diagonal bound on page~\pageref{lasttwo}. Consequently $\langle H,A\rangle\ge L(1-(i-1)/(h+1))$. Compare this with the mean in Lemma~\ref{signed}.
+\[
+ \begin{array}{c|c|c|c|c}
+ r& L\text{ at least}& i\text{ at most}&
+              \text{lower bound}&2^{1-h}N\\ \hline
+ 7  &21   &3&21/2 &35/4\\
+ 15 &1222 &6&3666/8&6435/64
+ \end{array}
+\]
+In each row the lower bound is strictly greater than the mean. If a deterministic rule achieved $F$, every word would give a positive semidefinite matrix $A_w$ of the indicated row sum by pages~\pageref{det} and~\pageref{binary}. Applying the displayed contradiction to the average rules out equality.
+
+This finishes the strict comparison. For a numerical gap one must also control how far the quadratic form can be from nonnegative when a word fails that condition. We give an elementary estimate for this purpose next.
+
+\secpage{How negative can the form be?}\label{rootnegative}
+\begin{lemma}\label{negative}
+If a symmetric matrix $A$ of order $N$ has nonnegative integer entries and diagonal two but is not positive semidefinite, there is a vector $x$ with
+\[
+                 \|x\|_\infty\le1,\qquad
+                 x^{\mathsf T}Ax\le-\frac{1}{4(N+1)^7}.
+\]
+\end{lemma}
+
+\begin{proof}\renewcommand{\qedsymbol}{}
+Let $B$ be an inclusion-maximal positive definite principal submatrix. Put $M=N+1$. Each connected block of $B$ has positive integer determinant at most $M$ by Lemma~\ref{roots}. For any integral column $b$, every block on which it is nonzero contributes at least $1/2$ to $R=b^{\mathsf T}B^{-1}b$. Indeed at a nonzero coordinate $j$ the Cauchy--Schwarz inequality for this block gives $1\le b_j^2\le2R_{\rm block}$.
+
+Every diagonal entry of $B^{-1}$ is at most $M^3$. To see this, delete the corresponding index from its connected block. Each resulting component has a nonzero link to the deleted index, so contributes at least $1/2$ to the amount subtracted from the diagonal two in elimination. Positive definiteness permits at most three components. Their determinant product is at most $M^3$. The cofactor formula gives the claim.
+
+Write the matrix and its Schur complement as
+\[
+        A=\begin{pmatrix}B&C\\C^{\mathsf T}&D\end{pmatrix},
+        \qquad S=D-C^{\mathsf T}B^{-1}C.
+\]
+Every diagonal entry of $S$ is nonpositive by maximality. For any vector $y$ on the remaining indices, take $x=(-B^{-1}Cy,y)$. Then
+\[
+    x^{\mathsf T}Ax=y^{\mathsf T}Sy,\qquad
+    \|B^{-1}Cy\|_\infty^2\le M^3\, y^{\mathsf T}C^{\mathsf T}B^{-1}Cy ,
+\]
+again by Cauchy--Schwarz.
+\end{proof}
+
+\secpage{A numerical loss in both cases}\label{rootgap}
+\begin{proof}[Proof of Lemma~\ref{negative}, continued]
+If $S_{jj}=2-R<0$ take $y=e_j$ and $b=Cy$. If $R<5/2$, the column meets at most four blocks of $B$. Therefore $R$ has denominator at most $M^4$ by the cofactor formula, and $R-2\ge M^{-4}$. This last inequality also holds for $R\ge5/2$. Dividing $x$ by its maximum absolute coordinate gives a negative value of magnitude at least
+\[
+                   \frac{R-2}{M^3R}\ge\frac{1}{3M^7}.
+\]
+If all diagonals of $S$ are zero, some $S_{ij}\ne0$ since $A$ fails positive semidefiniteness. Each of the two relevant columns meets at most four blocks, and only the shared ones contribute to the cross term. Thus $|S_{ij}|\ge M^{-4}$. Take $y=e_i\pm e_j$ with the sign giving $-2|S_{ij}|$. The last quadratic form on page~\pageref{rootnegative} is at most eight before the factor $M^3$, by the triangle inequality for the norm induced by $B^{-1}$. After rescaling, the magnitude is at least $1/(4M^7)$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{allbinary}]
+Let $u$ be uniform on $\mathcal L$. If any score at $u$ is below $F$, the loss is at least $1/N^2$ by integrality of $N^2 F=Nd/2$ and the number of successes. Otherwise all scores equal $F$ by averaging. If two row sums differ, move $1/(4N)$ of mass from the higher to the lower. The linear saving is at least $1/(4N^2)$ and the quadratic cost at most $1/(8N^2)$.
+
+This leaves row sums identically $d$. By page~\pageref{rootcontradiction} some $A_w$ fails positive semidefiniteness. Take $x$ from Lemma~\ref{negative} and subtract its coordinate mean to form $z$. This only decreases the quadratic form, since the constant vector has eigenvalue $d>0$. Use $u+z/(2N)$, a probability vector since $\|z\|_\infty\le2$. The linear term vanishes and the score drops by at least $1/(32N^2(N+1)^7)$. Combining with the previous cases proves the theorem.
+\end{proof}
+
+\secpage{Checks and scope}\label{checks}
+\head{Exact arithmetic.}
+Run from the root of the project
+\begin{verbatim}
+python3 -B search/one_sample_layers.py
+\end{verbatim}
+The script verifies the differential identity, the formula for the size ratio, and positive definiteness by rational elimination at selected $r,t$. For small cubes it removes the known nullspace and tests the full matrix. It checks the scalar minorants through $r=18$ at nine parameters including both sides of the five-coordinate transition. It enumerates pairs from the proposed supports and tests other finitely supported laws. Further checks cover the powers of two, inverse row weights, disjoint-set contrasts, signed matchings and the component sizes in the two binary cases. None of the general proofs relies on a search.
+
+\head{Which quantities have been determined?}
+The formula on page~\pageref{answer} is an exact minimum over all input laws for the realizable experiment with private randomness. It gives exact randomized agnostic risk where the quadratic argument on page~\pageref{learning} applies. The gap for deterministic realizable success is strict for all finite $m\ge2$ and $r\ge1$, by pages~\pageref{det}--\pageref{rootgap}. For $F\le1/2$ it transfers to agnostic excess risk. The order of the ratio of the two success probabilities is unresolved.
+
+At two or more observations the corresponding coverage probability concerns a union of several training sets. The transposition proof for the two-set matrix does not directly apply to this multilinear expression. The variational formula of~\cite{sat} for that setting remains valid.
+
+\begingroup\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open Problem: Direct Sums in Learning Theory}. COLT 2024, PMLR 247. Question 3.
+\bibitem{agn} Companion paper. \emph{Agnostic learning curves under powers}.
+December 2026. File \texttt{agnostic\_powers.pdf}, pp.~14--17.
+\bibitem{sat} Companion paper. \emph{Agnostic excess risk near one}.
+December 2026. File \texttt{agnostic\_saturation.pdf}, pp.~3, 16--20.
+\end{thebibliography}
+\endgroup
+\end{document}

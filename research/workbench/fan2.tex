@@ -1,0 +1,32 @@
+\secpage{A covering problem for a graph}\label{cover}
+
+A pseudocube on $b$ positions is a nonempty finite set of rows such that every row has a neighbor differing at each specified position alone. In particular every nonempty line, with all but one entry fixed, has size at least two.
+
+Take a finite loopless multigraph $G$ on at least two vertices. In each of $b$ coordinates take a copy of $G$. Give some edges in that copy distinct names from a common set of $m$ names. The same name can occur on different edges in different copies. At most one edge in a given copy bears a particular name.
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1cm,thick,font=\small]
+\foreach \x/\lab in {0/1,3/2}{
+ \coordinate (A) at (\x,0);
+ \coordinate (B) at (\x+1.6,0);
+ \coordinate (C) at (\x+.8,1.3);
+ \draw[navy] (A)--node[below] {$i$} (B)--node[above right] {$j$} (C)--node[above left] {$k$} (A);
+ \foreach \z in {A,B,C}\node[fill=navy,text=white,circle,inner sep=2pt] at (\z){$\z$};
+ \ifnum\lab=1 \draw[teal,line width=1.5pt] (A) circle (5.8mm);
+ \else\draw[teal,line width=1.5pt] (C) circle (5.8mm);\fi
+}
+\end{tikzpicture}\\
+\small The row $(A,C)$ covers all three names. All six ordered pairs of\\
+\small distinct vertices form a pseudocube with this property.
+\end{center}
+
+A row of vertices \emph{covers} a name if in some copy its vertex is an endpoint of the edge carrying that name. Let $\capG_G(b)$ be the largest $m$ for which a pseudocube of vertex rows covers all $m$ names at every row. Take $\capG_G(0)=0$.
+
+\head{Lower bound.}
+For a subgraph on $q$ vertices with $M$ edges use $q-1$ copies with identical names on those edges. All ordered tuples of distinct vertices work. They miss just one vertex, so they cover every edge. In each coordinate one can switch to the missing vertex. In particular
+\[
+           \capG_G(q-1)\ge M,\qquad
+           \capG_G(b+c)\ge\capG_G(b)+\capG_G(c).
+\]
+The second inequality uses disjoint sets of names in independent groups.
+

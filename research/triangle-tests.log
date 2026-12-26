@@ -1,0 +1,22 @@
+Triangle forced by the local incidence pattern.
+K33
+222 functions, 20 inputs, 1140 triples, 7464960 local moves
+1186 subgraphs checked for the recursion [0, 1, 2, 4, 6, 9]
+r 15 gain 4 dimension 34 integer cases 3086
+G4
+268 functions, 24 inputs, 2024 triples, 152064 local moves
+2262 subgraphs checked for the recursion [0, 2, 6, 11]
+r 15 gain 8 dimension 38 integer cases 537
+G5
+269 functions, 24 inputs, 2024 triples, 1108800 local moves
+2686 subgraphs checked for the recursion [0, 2, 4, 7, 11]
+r 16 gain 7 dimension 39 integer cases 1607
+G14
+340 functions, 30 inputs, 4060 triples, 193536 local moves
+16928 subgraphs checked for the recursion [0, 3, 7, 14]
+r 18 gain 11 dimension 47 integer cases 625
+Previous gaps 15 [4, 8]
+Previous gaps 16 [7]
+Previous gaps 18 [5, 11]
+Totals for triples, moves, subgraphs: 9248 8919360 23062
+All checks passed.

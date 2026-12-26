@@ -1,0 +1,31 @@
+{\color{navy}\LARGE\bfseries Moving windows and exact delays\\[2pt]in powers of a DS class\par}
+\vspace{4mm}
+Let $F$ be a class of total functions and set $P_r(F)=\DS(F^{\otimes r})$. A function in this independent product maps $(x_1,\ldots,x_r)$ to $(f_1(x_1),\ldots,f_r(x_r))$ with all $f_i\in F$. Throughout, dimension means ordinary Daniely--Shalev-Shwartz dimension.
+
+\begin{theorem}\label{top}
+For every $t\ge2$ there are finite classes $W_t,A_t$ of dimension two with a constant input such that for every $r\ge1$,
+\[
+  \boxed{\quad P_r(W_t)=2r+\left\lfloor\frac rt\right\rfloor,\qquad
+             P_r(A_t)=3r-\left\lceil\frac rt\right\rceil .\quad}
+\]
+The class $W_t$ has $2t+2$ inputs, $38(2t+1)$ functions and at most fourteen labels. The class $A_t$ has $2t+1$ inputs.
+\end{theorem}
+
+Thus the first gain over $2r$ can occur \emph{exactly} at any prescribed power $t$. The first strict loss from the general maximum $3r-1$ can occur exactly at $t+1$. The limiting rates in the two examples add up to five. For $r\ge1$ the first example uses a cycle of $2t+1$ positions per group of $t$ factors. The three positions on which a marginal row can move travel around that cycle.
+
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=5mm]
+\foreach \x in {0,...,10}{
+ \fill[navy] (\x,0) circle (1.7pt);
+ \node[below=1.5pt,font=\small] at (\x,0) {\x};}
+\foreach \x in {0,2,4,6,8}{
+ \draw[teal,line width=1.1pt] (\x,.25) -- (\x,1.05) -- ++(2,0) -- ++(0,-.8);
+ \fill[teal] (\x+1,1.05) circle (2.6pt);}
+\draw[copper,thick,-{Stealth[length=2mm]}] (1,1.7)--(0,1.7);
+\end{tikzpicture}\\
+\small Five windows on eleven cyclic positions. The first can slide left.
+\end{center}
+
+\head{Background.}
+The product problem is Question 6 of Hanneke, Moran and Waknine~\cite{colt}. Wang~\cite{wang} gave the first square of dimension five at dimension two. The general upper bound and extremizers are in~\cite{many}. A previous construction~\cite{powers} delayed the first gain to somewhere between $t$ and $2t-1$. Here we obtain the exact power and every later value. Our second formula concerns the finite tag and slot construction of~\cite{many}.
+

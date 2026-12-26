@@ -1,0 +1,23 @@
+\secpage{Voting on suffix labels}\label{vote}
+Success at $t$ and Lemma~\ref{approx} for the transposed candidate matrix give a bounded nonempty multiset of candidates $(x_j,T_j)$ with a miss fraction at most $2\delta$ at every true suffix record. At any suffix input $z$ use
+\[
+ L'(z)=\left\{v:\ 
+ \frac{\#\{j:T_j\times\{v\}\not\subseteq L(x_j,z)\}}{\#\{j\}}
+                              \le 2\delta\right\}.
+\]
+Every true suffix label survives. Any at most $w+1$ labels of $L'(z)$ have a common supporting candidate since $2\delta(w+1)<1$. In particular there cannot be $w+1$ labels. Taking all of them shows
+\[
+        |L'(z)|\le \lfloor w/t\rfloor,\qquad
+        T_j\times L'(z)\subseteq L(x_j,z)\quad\text{for some }j.
+\]
+The bound holds at every query. It used the sampling approximation only on the \emph{true} columns.
+
+\begin{theorem}\label{main}
+A product admits a decoder of width $w$ with the VC condition of page~\pageref{vc} exactly when $R\le w$. In the conversion the side bounds of the new message are the sizes of a Cartesian box in a single training cell of the original decoder. That box contains the true tuple at its cell.
+\end{theorem}
+\begin{proof}
+A rectangular scheme gives matrices with only the all-zero and all-one rows on a covered grid. Conversely apply the split and vote successively. Every cut matrix of $L'$ uses a bounded Boolean combination of rows from the corresponding later cut of $L$. The first inputs $x_j$ are training inputs and arbitrary prefix labels were permitted there. Thus the hypothesis persists by page~\pageref{sampling}. At the last occurrence retain the largest list size on its training inputs as its side bound and clip as before.
+
+Lift the last list in its training cell through the candidate guaranteed above, then repeat in reverse. Each chosen $T_j$ includes its own true first label. This gives the asserted box and bounds the product of the side sizes by $w$. The number of records and states is bounded in terms of the original budgets, $r,w,D$. Send the order and side bounds as well. Grid simulation on page~\pageref{vc} finishes the conversion. Empty samples or malformed messages can have empty answers.
+\end{proof}
+

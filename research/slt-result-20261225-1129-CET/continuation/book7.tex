@@ -1,0 +1,32 @@
+\pg{eight}{Ordinary DS dimension}{How two copies reach eight}
+Take two rooted loopless multigraphs with distinct edge names. Write $0$ for each root. A colored cell $(e,f,z)$ specifies an edge of each graph and one color. Choose endpoints $x\in e$, $y\in f$ and bits $i,j$ independently. A marginal row on eight inputs is
+\[
+ \begin{aligned}
+ A&=(i,e), & X_i&=x, &X_{1-i}&=0, & Z&=z,\\
+ B&=(j,f), & Y_j&=y, &Y_{1-j}&=0, & c&=0 .
+ \end{aligned}
+\]
+Align the first six inputs in the square, then pair each color input with the opposite constant. Keep pairs of rows with opposite $i$ bits and opposite $j$ bits.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Position &1&2&3&4&5&6&7&8\\\midrule
+First input & $A$&$X_0$&$X_1$&$B$&$Y_0$&$Y_1$&$Z$&$c$\\
+Second input & $A$&$X_0$&$X_1$&$B$&$Y_0$&$Y_1$&$c$&$Z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{Two local requirements give all joint moves}
+Every occurring pair of edges must admit two colors. With the color and the other edge fixed, every used nonroot vertex must have a second incident edge in the fiber. Parallel edges count separately.
+\begin{itemize}
+\item Each slot changes by moving to the other endpoint in the copy using that slot. Each private color has its second choice.
+\item At a nonzero endpoint, a tag can change its edge while keeping that endpoint. If both copies are at the root, flip both bits for this tag. All slots stay zero. Only one joint position has changed.
+\end{itemize}
+
+\hd{An explicit instance}
+One finite design has $N=827{,}463$ colored cells, $16N=13{,}239{,}408$ marginal functions and $64N^2=43{,}820{,}481{,}047{,}616$ joint rows. The factor $64$ comes from sixteen endpoint choices and four choices of opposite bits. All moves follow from the two requirements, so the joint table need never be stored.
+\seealso{\paper{explicit_eight}{Explicit instance, pp.\ 1--5}\enspace /\enspace\go{tests}{Independent finite checks}}
+

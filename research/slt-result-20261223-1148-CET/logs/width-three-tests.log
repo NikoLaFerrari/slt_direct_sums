@@ -1,0 +1,7 @@
+12587125 integer widths and their grid sizes
+88073 patterns covered by 12954 oversized-set tests
+K4 x K4, no monochromatic rectangle in the affine coloring,
+all 65536 two-colorings have three equal corners
+65536 word families, functional pair constraints accepted {0: 1, 1: 16, 2: 120}
+33866 exact Walsh eigenvalues and 92624 support implications
+All finite checks passed.

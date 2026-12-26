@@ -1,0 +1,30 @@
+\secpage{Testing one more value}\label{query}
+Fix an entire feasible local profile $p(n)=\max_{u\in\U}u^n$ together with the finite compression data from page~\pageref{test}. To test an additional value $B(n)=w$, one can use Theorem~\ref{decide} with $\U$ in place of $\mathcal A$, checking every prescribed upper bound on the bases. The following equivalent description separates the roles of the old and new witnesses.
+
+For each $m\in C$, choose a downset $D_m$ of size $c_m$ satisfying~\eqref{admit}. Every such choice defines an extension by
+\[
+ b_D(t)=\max\left\{
+   \max_{u\in\U}(u\vee h)^t,\ \
+   \max_{\substack{m\in C,\ S\subseteq I_m\\n(S)\le t}}
+                  |\pr_S D_m|\,h^{t-n(S)}\right\}.
+\]
+It satisfies Theorem~\ref{joint}. Indeed each term has a witnessing box or a projected diagram padded by a box. Every projection of this witness is counted by the formula at its own multiplicities. Increasing multiplicities preserves each term up to the extra factor from $h$.
+
+\begin{corollary}\label{single}
+The least attainable value at $n$ is $\min_D b_D(n)$. A value $w$ at least this large is attainable if and only if there is an admissible downset $W$ at $n$ with
+\[
+            |W|=w,\qquad
+            |\pr_S W|\,h^{n-n(S)}\le w \quad(S\subseteq I_n).
+\]
+\end{corollary}
+\begin{proof}
+Every full profile supplies witnesses for the old data and dominates the corresponding $b_D$. It also supplies $W$ by projection and the lower bound on multiplication. Conversely add $W$ to a minimizing choice in the formula. Its terms respect the old data by admissibility and give exactly $w$ at $n$.
+\end{proof}
+
+\head{Two factors.}
+For two marginal types with prescribed $k_i,h_i,p_i,a_i$ satisfying $k_i\le\min(h_i,p_i)$ and $\max(h_i,p_i)\le a_i$, every width
+\[
+                  \max(a_1h_2,h_1a_2)\le w\le a_1a_2
+\]
+is possible for their product. Use two local bases obtained by raising one coordinate of $k$ at a time to $p_i$. Take any downset of size $w$ in the rectangle, obtainable by deleting maximal words one at a time. Its proper projections automatically satisfy the test. For a square of one type the same proof gives the extra lower bound $w\ge p_1^2$.
+

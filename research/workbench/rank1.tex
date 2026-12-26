@@ -1,0 +1,32 @@
+{\color{navy}\LARGE\bfseries Product dimensions at different DS ranks\par}
+\vspace{4mm}
+Let $\DS_k$ denote the Daniely--Shalev-Shwartz dimension in which each nonempty line of a witness needs at least $k+1$ entries. Thus $\DS_1$ is ordinary DS dimension. For a product of two classes prescribe
+\[
+        \DS_k(F)=a,\qquad \DS_\ell(G)=b,\qquad
+        m=\DS_q(F\otimes G),\qquad s=q+1 .
+\]
+We study positive integer ranks and nonnegative finite $a,b$. The alphabets are unrestricted. Examples throughout can be taken finite.
+
+\begin{theorem}\label{high}
+Let $k,\ell\ge2$ and $k\ell<s\le 2k\ell-\max(k,\ell)$. For every integer $0\le t\le\min(a,b)$ there are classes with
+\[
+                         \boxed{m=a+b+t.}
+\]
+When $a=b$, identical factors suffice for the largest displayed value if $k=\ell$. For $a=b=1$ the maximum is exactly three, even at $k=\ell=2$ and $q=5$.
+\end{theorem}
+
+\begin{theorem}\label{mixed}
+Let $k=1$, $\ell\ge2$, $a\ge1$ and $\ell<s\le2\ell-1$. Then every value
+\[
+                 m=a+b+t,\qquad 0\le t\le\min(a-1,b),
+\]
+is attainable. If $a\le b+1$, this reaches the universal upper bound $2a+b-1$. When $a\le b$ the same conclusion holds also at $s=2\ell$.
+\end{theorem}
+
+\head{Comparison.}
+Wang~\cite[Theorem 7.2 and Appendix D]{wang} showed that the maximum is unbounded for $s\le k\ell$ and finite above this threshold. For $k\ell<s\le2k\ell$ his lifting construction takes an ordinary witness to the new ranks. The ordinary maximum for $a,b\ge1$ is $a+b+\min(a,b)-1$~\cite{ordinary}. Theorem~\ref{high} exceeds this value by one. So does Theorem~\ref{mixed} when $a>b\ge1$ and $s<2\ell$. For $a=b=1$ the gain requires larger alphabets than the caps $k+1,\ell+1$ in Wang's Proposition D.5.
+
+We give the minimum and the remaining attainable values through $a+b$ on page~\pageref{low}. Page~\pageref{many} gives a construction for arbitrarily many factors. On page~\pageref{grouping} we prove a general upper bound by grouping positions. For all $q\ge k\ell$,
+\[
+                     m+1\le(a+1)(b+1).
+\]

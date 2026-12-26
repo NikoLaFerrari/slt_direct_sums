@@ -1,0 +1,18 @@
+\secpage{Records and a necessary condition}\label{necessity}
+A partial concept labels a subset of its domain. A sample is a finite collection of labeled inputs on which some one concept gives all indicated answers. Assume every class has at least one valid record. For a product of classes, inputs and labels are tuples and the concepts are chosen independently. The product concept is defined where every component is defined. The sample can be an arbitrary subset of a grid.
+
+A message consists of a state from a fixed finite set and an ordered sequence of at most $d$ labeled records from the sample. Repetition is allowed. At each query a decoder seeing only the message and query returns a list of size at most $w$. For every sample some message must cover its labels at all training inputs. The least positive $w$ for which this is possible is $B$. Each product has its own decoder and constants $d$ and state bound. The same widths result with unordered subsamples, since order and repetition patterns fit in the state.
+
+\begin{proof}[Necessity in Theorem~\ref{main}]
+The empty product has width one. Fixing a valid record in each additional position and projecting outputs proves monotonicity.
+
+On a product with positions $I_n$, run minimum-width schemes for every nonempty subset of positions on its projected sample. Send one actual full record above every requested projected record. The state specifies all individual states and the layout. There are finitely many projections.
+
+Keep all words satisfying all projected lists. Every training label survives for the chosen message. This is a valid scheme, so some message and query allow at least $b(n)$ words. Keep any $b(n)$ of them and number the letters of each position by its singleton list. This gives $D$.
+\end{proof}
+
+\head{An equivalent criterion.}
+If desired, $D$ can be required to be a downset. In each coordinate in turn replace the letters on each line by an initial segment of the same size. This preserves downward closure in earlier coordinates by nesting. A projection omitting the coordinate is unchanged. For one containing it, each projected line is a union of shifted lines and has size equal to the largest constituent size, at most the original union size.
+
+The proof of sufficiency below works with \emph{arbitrary} sets of words. We first prove the only coloring lemma needed to control the sizes of the lists.
+

@@ -1,0 +1,539 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{RGB}{20,53,82}
+\definecolor{teal}{RGB}{0,93,84}
+\definecolor{copper}{RGB}{150,61,23}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={Graph dimension of powers},
+pdfsubject={Two logarithmic terms and the classification at dimension one}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Graph dimension of powers}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\proj}{\pi}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cprop}[1]{\ensuremath{\mathrm{C}_{#1}}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\secpage}[1]{\clearpage\section{#1}}
+\setlength{\parskip}{0.41em}
+\setlength{\parindent}{0pt}
+\linespread{1.075}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small RESEARCH DRAFT\hfill 23 December 2026}\par\vspace{4mm}
+\newcommand{\GD}{\operatorname{Gdim}}
+\newcommand{\err}{\mathcal E}
+{\color{navy}\LARGE\bfseries Graph dimension of powers\par}
+\vspace{4mm}
+Let $C$ be a nonempty class of total functions, with arbitrary labels. Its $r$th power consists of the functions
+\[
+           (x_1,\ldots,x_r)\ \longmapsto\ (f_1(x_1),\ldots,f_r(x_r)),
+                     \qquad f_i\in C .
+\]
+Write $G_r(C)=\GD(C^{\otimes r})$. Throughout, $\log$ is to base two and $\ln$ is to base $e$. All asymptotics concern $r\to\infty$.
+
+\begin{theorem}\label{max}
+For positive integers $d$ the maximum over classes of graph dimension $d$ satisfies
+\[
+       \boxed{\quad\max_{\GD(C)=d} G_r(C)
+              =rd\big(\log r+\log\log r+O(1)\big).\quad}
+\]
+The error constant is absolute. For each $d$, one fixed countable binary class achieves this estimate at all large powers.
+\end{theorem}
+
+For $d=1$ the class can be particularly simple. On countably many disjoint infinite stars use the indicators of the empty set, a single center, or a center together with one leaf of its star. By contrast, the indicators of singletons and the empty set have
+\[
+                             G_r=r\log r+O(r).
+\]
+The difference grows as $r\log\log r+O(r)$, despite both marginal dimensions being one. The next page classifies all graph-dimension-one classes. Page~\pageref{finitecheck} gives the exact maxima of three and six for powers two and three.
+
+\head{Context.}
+The product question is due to Hanneke, Moran and Waknine~\cite[Question 6]{colt}. Wang~\cite[Theorem 4.1 and Appendix D.2]{wang} proved the order $rd\log r$ by a counting upper bound and a construction with random partitions. We use the same reduction to unions of error sets. An earlier use of distinct representatives to shatter groups of points appears in the work of Gillibert, Lachmann and M\"ullner on boxes on the torus~\cite[Section 4]{torus}.
+
+\head{The construction.}
+We divide the positions into groups. Several factors cooperate on a group by taking a union of random subsets. A center with one leaf lets a factor add a single missing position. A chain provides a different way to obtain the same gain. We control how two choices can overlap, then cover all labelings with one fixed design. Page~\pageref{torus} applies this method to periodic boxes and cubes, including the transition as the edge length varies.
+\secpage{A classification at graph dimension one}\label{class}
+The graph dimension $\GD(C)$ is the VC dimension of the sets of errors on labeled examples $(x,y)$, one set $\{(x,y): f(x)\ne y\}$ for each $f\in C$. For binary classes this equals the usual VC dimension. Assume in this section that $\GD(C)=1$.
+
+For a reference function $f_0\in C$ let $\err(f_0)$ consist of the distinct nonempty sets
+\[
+                  E_x=\{f\in C:f(x)\ne f_0(x)\}.
+\]
+This family is laminar. If two sets meet and neither contains the other, the intersection and the two differences give three error patterns. The reference gives the fourth, contradicting dimension one.
+
+Define two numbers, taking the supremum also over the reference function.
+\begin{itemize}
+\item $w$ is the maximum possible number of pairwise disjoint sets in $\err(f_0)$, or infinity if unbounded.
+\item $T$ is the supremum of integers $t\ge0$ for which $t$ pairwise disjoint members of $\err(f_0)$ each contain at least $t$ distinct proper subsets belonging to $\err(f_0)$.
+\end{itemize}
+
+\begin{theorem}\label{classify}
+The following cases exhaust all classes of graph dimension one.
+\[
+ \begin{array}{ll}
+  w<\infty                 &G_r\le wr,\\[2pt]
+  w=\infty,\ T<\infty       &G_r=r\log r+O_T(r),\\[2pt]
+  T=\infty                 &G_r=r\log r+r\log\log r+O(r).
+ \end{array}
+\]
+In the first case $G_r=1$ for every $r$ if no two distinct functions agree anywhere. Otherwise $r\le G_r\le wr$, and $G_r/r$ has a limit.
+\end{theorem}
+
+\head{Examples.}
+With only singletons and the empty set, a nonzero reference gives at most one event containing other events. Thus $T$ is finite, while the zero reference gives infinite $w$. For the stars on page one, under the zero reference the event at each center contains all leaf events in that star. Two points cannot be shattered, since points in different stars cannot both be positive, two leaves cannot both be positive and a positive leaf forces its center. Thus $T=\infty$ and the marginal dimension is one.
+\secpage{Unions of errors and the upper bounds}\label{general}
+On any shattered list of $m$ labeled product inputs the all-correct pattern supplies one reference function in each factor. At a given position the joint prediction is incorrect exactly when some factor is incorrect. Thus every subset of $[m]$ is a union of one error pattern per factor. Conversely, realizing all subsets in this way proves shattering. The labeled product inputs are then necessarily distinct.
+
+\head{Counting.}
+If the marginal graph dimensions are at most $d$ and $m\ge d$, the Sauer bound gives
+\[
+               2^m\le\bigg(\sum_{j=0}^d\binom mj\bigg)^r
+                    \le (em/d)^{rd}.
+\]
+For clarity, the first bound on each trace follows by deleting its last input. The number of traces is the size of the projected family plus the number with both extensions. The latter family has VC dimension at most $d-1$. Induction gives the binomial sum. Weighting its terms by $(d/m)^{j-d}\ge1$ gives the last bound.
+
+Writing $x=m/(rd)$ gives $x\le\log r+\log x+\log e$. First this gives $x=O(\log r)$, then $x\le\log r+\log\log r+O(1)$. This proves all required universal upper bounds.
+
+\head{Bounded width.}
+For each position assign its singleton error pattern to a factor that makes this error. The events for positions assigned to the same factor are pairwise incomparable, since either can occur without the other. By laminarity they are disjoint, giving $m\le wr$. The same argument applies to a union of patterns restricted to any selected events of width at most $w$ per factor, treating all other entries as always correct.
+
+If no two distinct functions agree anywhere, a factor departing from the reference errs everywhere, so $G_r=1$. If two distinct functions agree somewhere, use the agreement input as an anchor. One disagreement at a private position per factor gives $G_r\ge r$.
+
+\head{The limit.}
+In any shattered list, require the first position to be correct. The remaining $G_r-1$ positions can realize every pattern with the first as an anchor. Using these anchored lists in two groups of factors gives $G_{r+s}-1\ge (G_r-1)+(G_s-1)$. For bounded width the limit of $(G_r-1)/r$ equals its supremum, by taking many copies of any fixed group and ignoring leftover factors.
+\secpage{Counting with a finite second parameter}\label{weights}
+Assume $T<\infty$ in Theorem~\ref{classify} and put $K=\max(1,T)$. Fix a shattered list of $m$ positions. In each factor consider the distinct nonempty events at its positions. A position may repeat an event. Call an observed event \emph{large} if it contains more than $T$ distinct proper events in $\err(f_0)$, whether observed or not. Large events have width at most $K$ by the definition of $T$. Call the remaining events \emph{small}.
+
+Group the observed small events under their maximal observed small members. Each group has at most $T+1$ distinct events, and the groups have disjoint sets of positions. A function can make errors in at most one group. When it does so, the smallest observed event containing the function determines the entire error pattern, including all its large events, by laminarity.
+
+For a marginal error pattern $A$ let
+\[
+           b(A)=\max\{1,\ \#\{\text{small positions in }A\}\}.
+\]
+A group of $n$ positions supplies at most $T+1$ patterns with small errors, each of weight at most $n$. There are at most $m+1$ patterns with no small errors by the VC bound. Thus for $m\ge1$
+\begin{equation}\label{budget}
+                     \sum_A b(A)\le (T+3)m .
+\end{equation}
+
+\head{How much weight is typically used?}
+Choose a uniformly random subset $S\subseteq[m]$, and fix one representation $S=\bigcup_{j=1}^r A_j$ for each possible outcome. Then
+\begin{equation}\label{cost}
+          m+\mathbb E\sum_j\log b(A_j)
+                        \le r\log((T+3)m).
+\end{equation}
+Indeed, by Jensen, two to the expected log product is at most the expected product. The $2^m$ chosen tuples are distinct, so the sum of their products is bounded by the product of the sums in~\eqref{budget}.
+
+Write $x=m/r$. We may assume $x\ge\log r$, and in particular $x\ge 2K$ for large $r$. We will prove
+\[
+                  \frac1r\mathbb E\sum_j\log b(A_j)
+                              \ge \log x-O_T(1).
+\]
+Substitution in~\eqref{cost} gives $m\le r\log r+O_T(r)$.
+\secpage{Why small errors alone cost information}\label{info}
+Fix an integer $u$ between $1$ and $\lfloor\log x\rfloor$. Put
+\[
+      I=\{j:b(A_j)\le 2^{-u}x\},\qquad \delta=\mathbb E|I|/r.
+\]
+We encode $S$ by the following data.
+\begin{enumerate}
+\item The set $I$ and the complete error patterns of the other factors.
+\item The union of the small errors of factors in $I$. It has size at most $2^{-u}x|I|$.
+\item The union of their large errors. For fixed $I$ these possible unions have VC dimension at most $K|I|$ by the singleton argument on page~\pageref{general}.
+\end{enumerate}
+Write $h(p)=-p\log p-(1-p)\log(1-p)$ with the continuous endpoint values. For $p\le1/2$ there are at most $2^{mh(p)}$ subsets of size at most $pm$, since each has probability at least $2^{-mh(p)}$ under independent sampling with probability $p$.
+
+Given $I$, count the possibilities in the three steps using the VC bounds and this subset bound. The entropy of $I$ is at most $r$ bits. Concavity of $h$ and of $v\log(1/v)$ gives
+\[
+ m\le r+r(1-\delta)\log(m+1)
+             +m h(2^{-u}\delta)+rK\delta\log\frac{ex}{K\delta}.
+\]
+Here and below the last term vanishes at $\delta=0$. Equivalently, if $N_I$ subsets have this index set, use $m=H(I)+\mathbb E\log N_I$, where $H(I)$ is its Shannon entropy.
+
+Since $\log(m+1)\le x+\log x+1$, division by $m$ gives
+\[
+          \delta\le C_K(\log x)/x+h(2^{-u}\delta)
+\]
+for a constant $C_K$. If $\delta$ exceeds twice the first term, then $\delta/2\le h(2^{-u}\delta)\le 2^{-u}\delta\log(e2^u/\delta)$. Hence
+\[
+             \delta\le 2C_K(\log x)/x+ e2^u\,2^{-2^{u-1}} .
+\]
+Summing over $u$ gives $O_K(1)$. For any $b\ge1$ the positive part of $\log(x/b)$ is at most one plus the number of these thresholds with $b\le 2^{-u}x$. Taking expectations proves the weight estimate on page~\pageref{weights}.
+\secpage{Three kinds of sets for the construction}\label{branches}
+A \emph{branch} occupies its own set of positions. Within a factor different branches are disjoint. The factor may make no errors, or it can use a single branch to make errors in one of the ways below. All branches in a given construction use the same rule.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Rule & $b$ & Permitted error sets on the chosen branch\\
+\midrule
+One set & 0 & A prescribed set of positions\\
+Star & 1 & A prescribed set with optionally one extra position\\
+Chain & 1 & Any one of a prescribed nested list of sets\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a star the extra position must come from a prescribed collection disjoint from the initial set. The integer $b$ will determine the second term of the dimension.
+
+\head{Realizing the rules.}
+If $w=\infty$, arbitrarily many branches with the one-set rule are available. Choose disjoint events and repeat the corresponding inputs on the desired sets. Unused positions may always use a spare event disjoint from all branches. A function in a selected event makes exactly the required errors.
+
+If $T=\infty$, then for each $N$ we can take $N$ disjoint branches each supporting a star with $N$ extra positions, or $N$ disjoint branches each supporting chains of length $N$. Indeed choose at least $2N$ disjoint events each with more than $N^2$ distinct nonempty proper subevents. In each, either $N$ form a chain or $N$ are incomparable and hence disjoint. To see this, group elements by the length of a longest chain ending there, using a finite subfamily. At least $N$ of the outer events give the same option. Take extra outer events for a spare if necessary.
+
+For stars, repeat the outer event on the initial set and use a separate child event per extra position. Keep one child unused to allow just the initial set. For chains, the differences of successive nested events are nonempty. Use the largest event on the first layer of the prescribed sets, the next on the second layer, and so on. Membership through a chosen layer gives the specified prefix. All the demands are finite, so the necessary sizes may be chosen in advance.
+
+\begin{proposition}\label{random}
+For each of the three rules, $r$ factors suffice to realize every subset of
+\[
+                  r(\log r+b\log\log r-O(1))
+\]
+positions as a union, with a fixed finite collection of branches per factor.
+\end{proposition}
+\secpage{Reducing to a single group of positions}\label{pools}
+We use $g=\lceil(\ln r)^{1/4}\rceil$ pools of factors, and $B=\lfloor g/4\rfloor$ branches per factor per group of positions. All estimates below hold for sufficiently large $r$. We prove the following lemma on pages~\pageref{levels}--\pageref{end}.
+
+\begin{lemma}\label{onegroup}
+Suppose each pool has $n$ available factors. Let $M=gn$ with $r/(2\log r)\le M\le r$. For a sufficiently large absolute constant $A$, put
+\[
+             L=\big\lfloor g(\log M+b\log\log M-A)\big\rfloor .
+\]
+There is a random choice of branches on $L$ positions, independent between factors, such that for each fixed target $S\subseteq[L]$ the probability of failure is at most $\exp(-(\ln r)^6)$. Success means that one factor from each pool, using one branch each, can realize $S$ as a union.
+\end{lemma}
+
+\begin{proof}[Proof of Proposition~\ref{random} from the lemma]
+Reserve $\lceil r/\log r\rceil$ factors that can each mark any single position. Split the rest into $g$ pools of equal size $n_0$, dropping at most $g-1$ factors. For $n$ decreasing from $n_0$ down to $\lceil r/(g\log r)\rceil$, make a fresh group of size $L$ as in the lemma. Use independent random choices for every group on \emph{all} factors of the pools. Branches in different groups are disjoint.
+
+For a fixed target on the entire list, process the groups in that order. Use $n$ still available factors per pool, chosen by a fixed rule from the past. On success allocate the chosen factors to this group alone. On failure skip the group. At every step at most one factor per pool is used, so $n$ are available. Conditional failure probability is bounded by the lemma.
+
+The chance that at least $a=\lceil r/(\log r)^4\rceil$ groups fail is at most $2^r\exp(-a(\ln r)^6)$, by summing over choices of steps. This survives a union bound over $2^{O(r\log r)}$ targets. Thus one design works for all targets with fewer than $a$ skipped groups each. Their total size is $O(ag\log r)=o(r/\log r)$, so the reserved factors suffice.
+
+The number of positions is as claimed. We lose $O(r/\log r)$ factors, $\log\log M=\log\log r+O(1)$, and $\sum_{n=1}^{n_0}g\log(r/(gn))=O(r)$ by integration.
+\end{proof}
+\secpage{Random branches}\label{levels}
+Fix a group of length $L$ and a target $S$ of size $s$. In each factor independently choose a regime, uniformly among low, middle and high. The regime describes how to sample the $B$ branches. Independently at each position allocate it to at most one branch, using the probabilities below for \emph{each} branch. Leave it unused with the remaining probability.
+
+A choice of one factor and one branch per pool is a tuple. There are $N=(nB)^g$ tuples. We use a tuple only if all its factors have the regime indicated by $s$. The probability of this match is $3^{-g}$. Different tuples can meet in the same factor, with either the same branch or different ones.
+
+\head{Low and high.}
+Use the low regime for $s<L/8$ and high for $s>7L/8$. Put $q=1/4$ and $q=3/4$, respectively. Give each branch a single set, called its core, with per-position probability
+\[
+                          p=1-(1-q)^{1/g}.
+\]
+The three rules all permit this. For a fixed tuple with matching regimes the union includes each position independently with probability $q$. Require the union to equal $S$.
+
+\head{Middle.}
+For $L/8\le s\le 7L/8$ use the middle regime.
+\begin{itemize}
+\item For the one-set rule give each branch a core of probability $p=1-2^{-1/g}$ per position. Again require exact equality.
+\item For stars give each branch the same core probability and also a disjoint allocation of extra positions with probability $1/g$ per position. Each extra position can be used as an individual leaf.
+\item For chains put $H=\lfloor\log M\rfloor$ and $\eta=10^{-4}$. In each branch provide nested cores indexed by integers $-H\le z\le H+1$ with per-position probabilities
+\[
+        p(z)=1-2^{-\xi(z)/g},\qquad \xi(z)=1+\eta z/H .
+\]
+Allocate a position to the first level at which it enters the chain, with probabilities given by successive differences starting at zero.
+\end{itemize}
+These distributions exist. For example $p\le(\ln4)/g$ in the low and high regimes and even the middle star uses less than $2/g$ per branch. Since $B\le g/4$, the probabilities sum to less than one.
+\secpage{How to complete a middle target}\label{complete}
+In the middle regime take one core in each of the $g$ selected branches. For a chain choose levels $z_1,\ldots,z_g$ in $[-H,H]$ summing to zero. Write $\xi_i=\xi(z_i)$ in this case and $\xi_i=1$ otherwise. Since $\sum_i\xi_i=g$, any fixed choice gives a core union uniformly distributed over all subsets of the group.
+
+\head{Stars.}
+Require the core union to be $S\setminus D$ for a set $D\subset S$ of size $g$. Require each point of $D$ to be available as a leaf in exactly one selected branch, and these branches to be distinct. The corresponding leaves complete the target. Conditional on the specified core union, leaf availability at the missing points is independent across points and selected factors, with probability $a=1/(g(1-p))$ in $[1/g,2/g]$. The required probability is
+\[
+                        g!a^g(1-a)^{g(g-1)}\ge c^g
+\]
+for some absolute $c>0$. Here $g!\ge(g/e)^g$ suffices. The different choices of $D$ give disjoint events.
+
+\head{Chains.}
+For each balanced choice of levels require the core union to be $S$. Also require that the next level in \emph{each} selected branch includes at least one position outside $S$. The events for different vectors are disjoint. The chosen level in each branch must be the last one whose core is contained in $S$.
+
+At each negative position, conditional on the specified core union, the chance of entering a selected chain at its next level is
+\[
+        \frac{p(z_i+1)-p(z_i)}{1-p(z_i)}
+                 =1-2^{-\eta/(gH)} .
+\]
+These trials are independent over the negative positions and factors. There are at least $L/8$ such positions and $L/(gH)\to1$. Thus the extra condition holds with probability at least $c^g$, decreasing $c$ if necessary.
+
+The number $D_H$ of balanced vectors is at least $(2H+1)^g/(2gH+1)$. Indeed the number at any given sum is symmetric and nonincreasing away from zero. This follows by successively convolving with the indicator of $[-H,H]$. Shifting the summation window one step to the right of center adds a term no larger than the one removed. The central value therefore dominates the average.
+\secpage{Selecting typical successes}\label{trim}
+We impose additional conditions on a successful tuple. In every regime each selected core must have size at most $5L/g$. In the middle regime, for every nonempty proper subset $I$ of the pools, require that the selected cores in $I$ have union of size at most
+\[
+  (\alpha(u)+\varepsilon)s,\qquad
+  u=g^{-1}\sum_{i\in I}\xi_i,\quad
+  \alpha(u)=2(1-2^{-u}),\quad
+  \varepsilon=\frac{1}{10^4 g\ln(eg)} .
+\]
+Let $E_\tau$ be success of tuple $\tau$ with all these requirements, including the regime match. Uniformly in the target, for an absolute $c>0$,
+\begin{equation}\label{event}
+  c^g J\le\Pr(E_\tau)\le J,\qquad
+  J=
+  \begin{cases}
+     q^s(1-q)^{L-s} &\text{low or high},\\
+     2^{-L}&\text{middle, one set},\\
+     2^{-L}\binom{s}{g}&\text{middle, stars},\\
+     2^{-L}D_H&\text{middle, chains}.
+  \end{cases}
+\end{equation}
+
+Indeed, condition on the regimes, the levels if used, and the prescribed core union, with any missing set specified. In the middle regime each point of that union belongs to the partial union in $I$ independently with probability $\alpha(u)$. This follows by dividing the unconditional partial probability by $1/2$. Negative positions and missing points make no contribution. The extra conditions on leaves and next levels use only those latter positions.
+
+Thus the probability of violating a partial bound is at most $\exp(-2\varepsilon^2 s)$ by the binomial tail inequality, padding with extra trials if needed. Even multiplied by $2^g$ this tends to zero, since $s\ge L/8$ and $\ln r/(g^2\ln^2(eg))\to\infty$. The singleton bounds imply the stated core sizes. In the other regimes the conditional inclusion probability is $p/q\le 2/g$, so the individual size bounds hold with probability tending to one by the same estimate. The calculations on page~\pageref{complete} give~\eqref{event}.
+
+\head{Many expected successes.}
+Writing $\mu=\sum_\tau\Pr(E_\tau)$, we have $\mu\ge(\ln r)^{10}$ for sufficiently large absolute $A$. In the tails $J\ge 2^{-0.7 L}$. In the middle $J\ge 2^{-L}(c\log M)^{bg}/(2gH+1)$ and $nB\ge M/5$. Increasing $A$ makes the resulting exponential in $g$ dominate every fixed power of $\ln r$.
+\secpage{Controlling overlaps}\label{overlap}
+Two distinct tuples are neighbors if they share a factor. We show for an absolute $\gamma>0$ that
+\begin{equation}\label{sumdep}
+   \Delta=\sum_{\tau}\sum_{\sigma\text{ neighbor of }\tau}
+                 \Pr(E_\tau\cap E_\sigma)\le r^{-\gamma}\mu^2 .
+\end{equation}
+Let $h$ pools use the same factor and branch, and $v$ further pools the same factor with different branches. Thus $h+v\ge1$ and $h<g$. We may drop the regime probabilities in upper bounds by working conditionally on all required regimes.
+
+\head{Different branches of one factor.}
+Fix any particular levels and missing sets. In an upper bound we ignore the leaf and next-level tests. Replace the two core masks in each of the $v$ pools by independent ones, at a total cost of at most
+\[
+                                \exp(O(vL/g^2)).
+\]
+To see this, compare the joint mass of any pair of masks with the product of their masses. At a single position the two memberships are mutually exclusive. The likelihood ratio is zero for two ones and at most one for two zeros, since $1-p-p'\le(1-p)(1-p')$. For one membership it is at most $(1-2/g)^{-1}$. By the size restrictions at most $10 L/g$ positions have a membership. Multiplying the ratios proves the claim. When $h=0$ the two core tests are now independent, giving the upper bound $J^2$ times this cost after summing over levels or missing sets.
+
+\head{Same branches in the low or high regime.}
+Let $t=h/g$. After the replacement, the ratio of the joint exact-union probability to $J^2$ is
+\[
+      (1-q)^{-t(L-s)}
+         \left(1+\frac{(1-q)^2}{q^2}\big((1-q)^{-t}-1\big)\right)^s.
+\]
+Indeed two negatives require every one of $2g-h$ independent cores to miss. For two positives use inclusion and exclusion.
+
+The ratio is at most $2^{0.85Lt}$. For $q=1/4$ use $1+9(x-1)\le x^9$ for $x\ge1$ and $s\le L/8$, giving exponent at most $2Lt\log(4/3)$. For $q=3/4$ use $4^t-1\le 3t$ and $L-s\le L/8$, giving exponent at most $Lt(1/4+1/(3\ln 2))$.
+\secpage{The gain from a proper overlap}\label{middle}
+In the middle regime suppose $1\le h<g$. As on the preceding page first replace different branches in a shared factor by independent masks. Fix both choices of levels or missing sets. Write $t=h/g$, $w=\min(t,1-t)$, and let $u$ be the sum of the second tuple's $\xi_i/g$ over the $h$ common branches. Then $|u-t|\le\eta w$, using the complementary sum as well.
+
+Expose the first tuple and all data of the common branches, including any different levels used by the second tuple. The first core union has its prescribed value with probability $2^{-L}$. For the second tuple, the common cores must cover some $d$ positions within its required union, with $d\le(\alpha(u)+\varepsilon)s$. The other pools are independent of what was exposed. Their union has per-position probability $1-2^{-(1-u)}$.
+
+With $z=2^{1-u}-1$, the probability of completing the second core union, if it needs $s'$ positive points in total, is
+\[
+                    2^{-(1-u)(L-d)}z^{s'-d},
+             \qquad s-g\le s'\le s .
+\]
+Taking logs of the joint bound relative to $2^{-2L}$ gives at most
+\[
+ uL+s\big((1-z)\log(1+z)+z\log z\big)
+           +\varepsilon s\log((1+z)/z)+g\log(1/z),
+\]
+since $\alpha(u)=1-z$. The crucial term is strictly negative. In fact
+\[
+ (1-z)\log(1+z)+z\log z
+       \le-\frac{z(1-z)}{8\ln2}\le-\frac{u(1-u)}8 .
+\]
+The two arguments have weighted mean one and variance $z(1-z)$. Use the tangent at one with the second derivative of $\ln$ at most $-1/4$ on $(0,2]$. Also $z\ge(1-u)\ln2$ and $1-z\ge u$.
+
+Now $u(1-u)\ge0.49w$, $s\ge L/8$ and $\log((1+z)/z)\le 5\ln(eg)$. Since $w\ge1/g$, the log ratio is at most
+\[
+                          tL-0.005wL+O(g\log g).
+\]
+Summing over the two choices of levels or missing sets replaces the baseline $2^{-2L}$ by $J^2$. No assumption that common branches use the same level was necessary.
+\secpage{From overlaps to a probability of failure}\label{finish}
+Among ordered tuple pairs the fraction with specified $h,v$ is at most $3^g n^{-h-v}$, by choosing the types of pools and matching factors. We use $L/g=\log n+O(\log\log r)$, $\log n\sim\log r$ and $g\log\log r=o(\log r)$.
+
+Combining pages~\pageref{overlap}--\pageref{middle} and~\eqref{event}, the contribution to $\Delta/\mu^2$ from each $h,v$ is bounded above by
+\[
+  2^{\,O(g\log\log r)-v\log n+O(vL/g^2)
+             -0.005\min(h,g-h)L/g}.
+\]
+Indeed the leading term $hL/g$ cancels $h\log n$ up to the displayed error. The low and high regime bounds give an even larger saving when $h>0$. Either $v\ge1$ or $\min(h,g-h)\ge1$. Since $L/g^2=o(\log n)$, summing over at most $(g+1)^2$ possibilities proves~\eqref{sumdep}.
+
+\head{An elementary avoidance bound.}
+For a finite family of events $A_i$ on independent variables join indices whose variable sets intersect. Write $p_i=\Pr(A_i)$. Suppose for each index the sum of probabilities over its neighbors, including itself, is at most $1/8$. Then
+\[
+ \Pr(\text{none})\le
+ \exp\left(-\sum_i p_i+2\sum_{i}\sum_{j\sim i,\ j\ne i}\Pr(A_i\cap A_j)\right).
+\]
+Here is a proof. For any set of other events, conditioning on their absence raises the probability of $A_i$ to at most $2p_i$. Induct on the size of this set. First condition on the nonneighbors, which has no effect. If neighbors remain, conditional on the nonneighbors the probability that any such neighbor occurs is at most $1/4$ by induction. This proves the claim and keeps the conditioning probabilities positive.
+
+For a lower bound first condition again on the absent nonneighbors. Subtract the intersections with the remaining neighbors. Each such intersection with $A_j$ has conditional probability at most twice its original probability. Indeed remove from the conditioning set the neighbors of $j$, using independence of the rest and the previous bound to pay a factor at most $1/(1-1/4)$. Dividing by the probability of the remaining absences can only increase the nonnegative remainder. Multiplying the resulting bounds for successive absences and using $1-x\le e^{-x}$ proves the inequality.
+\secpage{Completion of the proof}\label{end}
+Thin the events $E_\tau$ by retaining each independently with probability $(\ln r)^8/\mu$. This is at most one by page~\pageref{trim}. The resulting events have total probability $(\ln r)^8$. They have equal probabilities and a fraction at most $g/n$ of all tuples meet a given tuple in a factor, including itself. Hence the neighborhood sum in the avoidance bound is at most $(g/n)(\ln r)^8=o(1)$.
+
+By~\eqref{sumdep}, the sum of intersections over distinct neighboring pairs after thinning is at most $r^{-\gamma}(\ln r)^{16}=o(1)$. Absence of all original successes implies absence after thinning. Thus the original failure probability is at most
+\[
+               \exp\big(-(\ln r)^8+o(1)\big)
+                   \le \exp\big(-(\ln r)^6\big).
+\]
+This proves Lemma~\ref{onegroup}, and finishes the construction.
+
+\head{The two theorems.}
+Proposition~\ref{random} with the realizations on page~\pageref{branches} gives the lower bounds for the two infinite-width cases of Theorem~\ref{classify}. Pages~\pageref{general}--\pageref{info} give all remaining claims there.
+
+Use the star example from page~\pageref{class} to attain the upper estimate of Theorem~\ref{max} at $d=1$. For general $d$ take independent copies of this class on $d$ disjoint parts of one input domain. The VC dimensions add, by projection for the upper bound and independent choice for the lower bound. On the $r$th power use the construction separately on each part, querying that same part in all $r$ factors. The resulting labelings can be realized independently across parts. Together with the counting upper bound this proves Theorem~\ref{max}.
+
+\head{The binomial estimate used on page~\pageref{trim}.}
+For a sum $X$ of $s$ independent zero-one variables, $\Pr(X-\mathbb E X\ge s\varepsilon)\le \exp(-2s\varepsilon^2)$. Indeed for one such variable the centered log moment generating function starts with value and derivative zero, and its second derivative is a Bernoulli variance at most $1/4$. Thus $\mathbb E\exp(t(X-\mathbb E X))\le\exp(st^2/8)$. Apply Markov's inequality at $t=4\varepsilon$.
+\secpage{Application to periodic boxes and cubes}\label{torus}
+Consider the circle $\mathbb T=\mathbb R/\mathbb Z$. Let $\mathcal B_r$ be the boxes in $\mathbb T^r$ obtained as products of $r$ arcs. Let $\mathcal Q_r$ consist of cubes, where all arcs have the same length, and let $\mathcal Q_r(a)$ fix that length at $0<a<1$. Use any one consistent convention on endpoints. Put
+\[
+           V(x)=\log(2+x)+\log\log(2+x).
+\]
+Gillibert, Lachmann and M\"ullner~\cite[Theorem 1.1 and Open Questions]{torus} obtained the leading term $r\log r$ for boxes and cubes and asked how the fixed-length answer changes between linear and quasilinear growth.
+
+\begin{theorem}\label{geom}
+Uniformly over $0<a<1$ we have
+\begin{align*}
+ \operatorname{VC}(\mathcal Q_r(a))
+      &=r\,V\big(\min\{r,(1-a)^{-1}\}\big)+O(r),\\
+ \operatorname{VC}(\mathcal Q_r)
+      &=r\big(\log r+\log\log r+O(1)\big),\\
+ \operatorname{VC}(\mathcal B_r)
+      &=r\big(\log r+2\log\log r+O(1)\big).
+\end{align*}
+For bounded $(1-a)^{-1}$ the growth is linear. The constants in the displayed error terms are absolute.
+\end{theorem}
+
+\head{Graph dimensions of the corresponding powers.}
+Let $C$ be the class of indicators of arcs of arbitrary length on the circle, and $C_a$ the indicators of arcs of length $a$. Then
+\begin{align*}
+     G_r(C)&= r\big(\log r+2\log\log r+O(1)\big),\\
+     G_r(C_a)&=r\,V\big(\min\{r,1/\min(a,1-a)\}\big)+O(r).
+\end{align*}
+Here the dependence on $a$ is symmetric since we can reverse the binary reference labels. Both these estimates refer to the product prediction problem with all coordinates of the label observed. For boxes and cubes the positive set is a single Cartesian product.
+
+\head{Outline.}
+A missed point lies in at least one of the gaps complementary to the chosen arcs. At fixed length a gap can cut a prefix from a specified group. With both endpoints available we can take two prefixes at once. The upper bounds encode how many new points are missed at each step.
+\secpage{Encoding the missed points}\label{miss}
+On $m$ positions process the $r$ coordinates in order, discarding the positions already counted as errors. Write $t_i$ for the number of new errors in coordinate $i$. Thus $\sum_i t_i\le m$. Once the new errors are reconstructed we know the remaining positions for the next step.
+
+\head{Fixed length.}
+First consider the graph problem for $C_a$. Put $\delta=\min(a,1-a)$. Split the parameter circle for the starting point of the arc into at most $3/\delta$ cells of length at most $\delta/2$. Within each cell, each remaining position switches its error bit at most once as the starting point moves. This holds for either prescribed label. Including changes at boundary parameters does not affect monotonicity.
+
+Given the cell, order the distinct possible new error sets by increasing size with fixed tie breaking, and use their indices starting at zero. Among those of size at most $t$ there are at most $2t+1$ sets. Indeed from the first to the last parameter giving such a set, only bits in the union of the two endpoint sets can change. Thus the index is at most $2t_i$. Counting all index sequences by their sum gives
+\[
+             2^m\le(3/\delta)^r\binom{2m+r}{r}.
+\]
+Putting $x=m/r$ gives $x\le\log(3/\delta)+\log(e(2x+1))$, whence $x\le V(1/\delta)+O(1)$ by substitution as on page~\pageref{general}.
+
+For $\mathcal Q_r(a)$ use the same argument with all labels one. When $a\le1/2$, the all-positive pattern puts every marginal sample in an arc of length $a$. The starting points of other arcs meeting this sample lie in an arc of length at most $2a$, covered by a constant number of cells of length $a/2$. All remaining starts give one error set. Thus the dependence on $1/\delta$ can be replaced by $1/(1-a)$.
+
+\head{Allowing the common length to vary.}
+For each fixed length a coordinate realizes at most $4m+1$ patterns by varying its start. The order of the boundary events changes only when the length is a directed distance between two sample positions on some coordinate, or at length zero or one. Counting the critical values and all intervening intervals gives
+\[
+                      2^m\le O(1+rm^2)(4m+1)^r .
+\]
+This gives $m/r\le V(r)+O(1)$, first bounding $m=O(r\log r)$ and substituting back. It also bounds the graph problem for fixed length. Taking the better bound in each case gives the first two upper estimates of Theorem~\ref{geom}.
+\secpage{Free endpoints and prescribed lengths}\label{gaps}
+\head{Upper bound with free endpoints.}
+For graph shattering by $C^{\otimes r}$ the prescribed labels on each marginal sample are the indicator of some arc $A$, using the all-correct pattern. In cyclic order a new arc $D$ gives errors in $A\triangle D$. For fixed $t_i$, there are at most $O(m+1)$ possibilities on the remaining sample.
+
+Indeed in the block $A$ the errors are the complement of $D$ there, and in the block $A^c$ they are the part of $D$ there. If both blocks have a transition of $D$ inside them, each contains exactly one. Choose their orientations and the split of $t_i$ between them. Otherwise one block is constant. Its choice fixes the required size on the other block, where the errors are a cyclic interval in its induced order. These arguments include ties by refining them in a fixed order.
+
+Now count $t_i$ and the pattern of the specified size at each step. For an absolute $c$ we obtain
+\[
+                    2^m\le\binom{m+r}{r}\big(c(m+1)\big)^r .
+\]
+This implies $x=m/r\le\log r+2\log(x+1)+O(1)$, giving the desired upper bound for both graph dimension and $\mathcal B_r$.
+
+\head{Making the chain construction use few branches.}
+In Proposition~\ref{random} with $R$ factors, the main design uses at most $R/4$ branches per factor. We may ensure the same bound, up to rounding, for the reserved factors. Divide the $O(R\log R)$ positions into $O(\log R)$ batches of size at most $\lfloor R/4\rfloor$. Split the reserve evenly among batches. Each reserved factor can mark single positions in its own batch. The total number of positions left over is $O(Rg/(\log R)^3)=o(R/(\log R)^2)$ by page~\pageref{pools}, less than the reserve for any one batch.
+
+\head{The geometric realization.}
+If the gap length $\epsilon=1-a$ satisfies $R\epsilon\le1$, we can place each branch in a small cluster on the circle. Put its positions in prefix order in an interval of length $\epsilon/4$. Leave gaps greater than $\epsilon$ between clusters and use one extra cluster for all unused positions. There is also space for an empty gap of length $\epsilon$. For large $R$ this fits because there are at most $R/4+1$ clusters. Slide a gap of length $\epsilon$ in from the left to take precisely the desired prefix, with neither endpoint on a position. Its complement gives the required arc.
+\secpage{Two independently chosen prefixes}\label{twoprefix}
+\head{Lower bounds with prescribed lengths.}
+Let $R_*=\min(r,\lfloor1/(1-a)\rfloor)$. Divide the $r$ coordinates into $\lceil r/R_*\rceil$ groups of sizes as equal as possible. Each size $R$ lies between $R_*/2-1$ and $R_*$. For large $R_*$ apply the preceding page in each group and combine the shatterings. Points from other groups use the unused cluster in that coordinate, which is avoided by every chosen gap. This gives
+\[
+                        r V(R_*)-O(r)
+\]
+points. For bounded $R_*$ a private position per coordinate always gives $r$ points. Indeed a gap of length $1-a$ can isolate one of two sufficiently close distinct values or miss both. Use one value for the private position and the other for the rest. Taking $a=1-1/r$ also gives the unrestricted cube lower bound for $r\ge2$.
+
+For $G_r(C_a)$ take gaps of length $\delta=\min(a,1-a)$. Prescribe label one when the gaps are complementary arcs, and zero when they are the arcs themselves. This proves the claimed fixed-length graph estimate.
+
+\head{The extra choice for boxes.}
+We extend Proposition~\ref{random} to a fourth rule with $b=2$. A branch consists of two disjoint ordered lists of positions. We may choose a prefix in each, independently. Arranging the first list in reverse order and the second in forward order makes their union an interval. Different branches are consecutive separate groups on the same axis. Thus it suffices to prove this extension. Taking the complementary arc in each coordinate realizes the boxes and also gives the graph lower bound with all labels one.
+
+Only the middle regime needs a new construction. Keep $H,\eta$ from page~\pageref{levels}. Put
+\[
+        \theta=\frac{\eta}{10gH},\qquad
+        m_z=\lfloor p(z)/\theta\rfloor \quad(-H\le z\le H).
+\]
+Distinct levels have distinct integers $m_z$ since $p'(z)>2\theta$ in this range. Each of the two lists has $\lfloor 1/(g\theta)\rfloor$ levels, with probability $\theta$ of assigning a given position to each level of each list. As before all assignments in a factor are mutually exclusive at that position. The total over the $B$ branches is at most $2B/g$.
+
+For each balanced vector $(z_i)$ use all splits of $m_{z_i}$ into two positive lengths on the two lists, leaving room for a next level on each list. Since $p(z)$ lies between $0.6/g$ and $0.8/g$ for large $g$, at least $H$ splits are available in each branch.
+\secpage{Verifying the two-prefix extension}\label{prefixcheck}
+For specified levels and splits, call the union of the two prefixes in each selected branch its core. Order positions within a level arbitrarily and always include whole levels. Require the core union to equal $S$ and require a negative point at the next level of each list. This makes the successes for different splits and levels disjoint. The two maximal lengths determine their sum, hence $z_i$.
+
+Let $D'$ be the number of these specifications of levels and splits. Then $D'\ge D_H H^g$. We verify that $J=D'2^{-L}$ works in the previous estimates up to factors $\exp(O(g))$, which suffice because $A$ in Lemma~\ref{onegroup} can be increased. Keep the typicality tests of page~\pageref{trim} with the original $\xi_i$.
+
+\head{One tuple.}
+For each branch the actual core probability is $m_z\theta$, differing from $p(z)$ by at most $\theta$. On every mask of size at most $5L/g$ the likelihood ratio between these two Bernoulli laws is between $\exp(-C)$ and $\exp(C)$ for an absolute $C$. Indeed, each membership changes the log likelihood by $O(g\theta)$, each nonmembership by $O(\theta)$, and $L\theta=O(1)$. Thus the probability of the required union with typical cores is between $c^g2^{-L}$ and $C_1^g2^{-L}$ by the ideal chain calculation.
+
+Condition on all selected core masks giving this union. A negative position is still eligible for either next level in a selected branch with conditional probability at least $\theta$ per list. Test the first list on one half of the negatives and the second on the other half. These tests are independent across lists and selected factors. Each succeeds with probability bounded below since $L\theta$ is also bounded away from zero. This supplies another factor $c_1^g$.
+
+\head{Overlaps.}
+Ignore the next-level tests. The replacement of different branches on page~\pageref{overlap} applies unchanged to the two disjoint core masks. Bound the first tuple's union with its size restrictions by the likelihood ratio above. Then expose the common branches as in the middle-regime argument. For the unshared cores of the second tuple apply the same comparison on their size restrictions, then use the ideal probabilities. The shared union already satisfies the required size bound or the event is impossible. This costs only $\exp(O(g))$ overall, absorbed on page~\pageref{finish}.
+
+The expected count still exceeds $(\ln r)^{10}$ since $D'\ge H^g(2H+1)^g/(2gH+1)$. The rest of the proof applies with $b=2$. This finishes Theorem~\ref{geom}.
+\secpage{Two and three factors of dimension one}\label{finitecheck}
+\begin{proposition}
+The largest graph dimensions for two and three factors of graph dimension one are three and six, respectively. Both maxima are attained by powers of the star class on page~\pageref{class}.
+\end{proposition}
+
+\head{Lower bounds.}
+Encode subsets as integers using bits $1,2,4,\dots$ in order. Each family below also contains the empty set. For two factors on three positions take $\{1,2,4\}$ and $\{1,6\}$. For three factors on six positions take
+\[
+  \{1,3,4,16,24,33\},\quad
+  \{1,2,4,8,20,34\},\quad
+  \{8,10,12,16,32,33\}.
+\]
+Their unions give all $8$ and $64$ patterns, respectively. The first example uses only disjoint blocks. In the second, each two-point set adds one distinct leaf to an available singleton center, so the star rule applies.
+
+\head{A finite reduction.}
+For each factor organize its observed nonempty events into a forest on the positions, with parent the smallest strict superset. Replace repeated events by a chain of copies and attach children at the bottom of that chain. Give positions with empty event their own isolated vertices. Every nonempty error pattern is a path from a root to a vertex. Enlarging to \emph{all} such paths and the empty set retains VC dimension at most one. A union target avoiding all roots of a factor must be realized by the others alone.
+
+\head{Two factors.}
+On four positions, at most one can be a nonroot in each forest, by the last observation. Both forests must have a nonroot for their paths to cover all four positions. Their two paths of length two must partition the positions, say root $x$ with child $b$ and root $y$ with child $a$. The target $\{x,a,b\}$ is then possible using the first path and the second singleton only if $a$ is a root in the second forest, which it is not. Hence it is impossible.
+
+\head{Three factors, finite verification.}
+On seven positions each forest has at most three nonroots by the two-factor bound. The script \texttt{search/graph\_powers.py} enumerates all $7{,}638$ such forests by listing the nonroots and their parents and rejecting cycles. Up to renaming positions the first has $12$ possibilities. For each of the $91{,}656$ first two choices, start with all third forests. For a target $S$, keep a third forest if some union $U\subseteq S$ of two first paths admits a third path $P$ with $S\setminus U\subseteq P\subseteq S$, allowing empty paths. Even just the targets of sizes five to seven leave no third forest.
+\secpage{Consequences and scope}
+\head{Repeated products of sets.}
+For a binary class $C$, let $\mathcal A$ be its family of zero sets. The all-zero reference label on a product input gives success sets of the form
+\[
+                   A_1\times\cdots\times A_r,
+                        \qquad A_j\in\mathcal A.
+\]
+Taking $C$ to be the star class on page~\pageref{class}, all lower bounds used this reference. The same counting upper bound therefore gives
+\[
+       \operatorname{VC}\{A_1\times\cdots\times A_r:A_j\in\mathcal A\}
+                =r\log r+r\log\log r+O(r)
+\]
+for a single fixed family of VC dimension one. This statement concerns products on the Cartesian power of the ground set.
+
+\head{Partitions.}
+Let $m_r$ be the largest size of a finite set admitting $r$ partitions such that every subset is a union of at most one block from each partition. Then
+\[
+                             m_r=r\log r+O(r).
+\]
+Indeed any such partitions can be queried with the singleton class at reference zero by assigning one marginal input name per block. Conversely the one-set construction gives disjoint sets per factor, and unused positions may simply be added as singleton blocks. This also supplies the lower bound with a fixed reference throughout.
+
+\head{Scope.}
+The estimates determine the two logarithmic terms. They do not determine the coefficient of a linear correction or the exact finite maximum. The proof uses finite probability spaces up to immaterial choices of real probabilities. The binary classes can be restricted to finite sets of inputs and functions for any single specified power. The three-factor upper bound on page~\pageref{finitecheck} uses the included enumeration. The asymptotic results are analytic. The separate numerical tests of intermediate calculations serve as checks.
+
+\begingroup\small\raggedright
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
+\href{https://proceedings.mlr.press/v247/hanneke24c.html}{Open problem: Direct Sums in Learning Theory}.
+\emph{Proceedings of COLT}, PMLR 247, 2024.
+\bibitem{wang} M.~Wang.
+\href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}.
+Preprint, December 2026.
+\bibitem{torus} P.~Gillibert, T.~Lachmann and C.~M\"ullner.
+\href{https://arxiv.org/abs/2004.13861}{The VC-dimension of axis-parallel boxes on the torus}.
+\emph{Journal of Complexity} 68 (2022), 101600. See also arXiv:2004.13861.
+\end{thebibliography}
+\endgroup
+\end{document}

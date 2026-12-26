@@ -1,0 +1,17 @@
+\secpage{The finite stage to be built}\label{stage}
+Given $D$, an integer $d\ge1$ and positive integers $M_0,T_0$, we construct finite partial classes on the tracks, closed under restriction. Use labels from the projections of $D$, numbering them from one on each track. We need the following properties.
+\begin{enumerate}
+\item On a product using every track once, every decoder with at most $d$ records and $2^d$ states fails on some sample if its width is less than $|D|$. In fact it must give one answer on queries displaying every word of $D$ for some sample, whatever message it uses.
+\item On a single track, either one record predicts the whole nonempty sample or two records can send any desired index in $[M]$, where $M\ge M_0$. Prediction is always possible for samples of size at most $T_0$.
+\item For every nonempty $S$, any two occurrences of tracks in $S$, possibly the same track twice, can use one such index to specify the table of functional relations in Section~\ref{lists}. This works for arbitrary independent choices of concepts, with one consistent meaning of the hidden value per occurrence across its different tables.
+\end{enumerate}
+
+\head{Sites.}
+Take a finite tournament of sites with a common out-neighbor for any at most $rd$ sites. In a random tournament on $L$ sites a fixed $j$-set fails with probability $(1-2^{-j})^{L-j}$, and the sum over sets of size at most $rd$ tends to zero. Write $P_t$ for the set of sites pointing to site $t$.
+
+\head{Choice of $M$.}
+For each $S$, each ordered pair of tracks in $S$ and each ordered pair of sites, a table can give one relation on $(\pr_S D)^2$ for every color in $[c(|\pr_S D|)]$. Take $M$ large enough to index every such collection of tables and at least $M_0$. This bound uses only $D$ and the sites. In particular it is independent of every large palette $p$ in Lemma~\ref{diagonals}.
+
+\head{Blocks.}
+Take a second finite digraph with directed girth exceeding $\max\{2M,T_0,rd+2\}$ in which every set of at most $rd$ vertices has a common out-neighbor, by reversing arcs in~\cite[Theorem 11]{digraph}. Call its vertices blocks. We use both systems. The number of sites fixes the table size. The blocks will let a pair of records transmit such a table.
+

@@ -1,0 +1,68 @@
+{\color{navy}\LARGE\bfseries Line sums and three-input layers\par}
+\vspace{2mm}
+How much information can functions of one input carry on a three-input pseudocube? A binary cube gives rank four on eight rows. The same fraction is an upper bound on every inclusion-minimal pseudocube. For a general connected one the fraction can be higher and tends, in the worst case, to $5/9$.
+
+\head{Definitions.}
+A table is a finite nonempty set of distinct words. A line fixes every input but one. A word has a \emph{move} at an input if its line there has another word. A \emph{pseudocube} has all moves at every word. Connectivity uses the graph of these moves. A minimal pseudocube has no proper nonempty subset that is a pseudocube on the same inputs.
+
+For a table $T$ on $d$ inputs with arbitrary alphabets, write $L_j(T)$ for the span of functions each depending on at most $j$ inputs. Work over any fixed field $\mathbb K$. Put $R_j=\dim L_j$, so $R_0=1$, and $R_d=|T|$.
+
+\begin{theorem}\label{main}
+Let $T$ be a pseudocube on three inputs with $N$ rows.
+\begin{enumerate}
+\item If $T$ is connected, then
+\[
+           R_1(T)\le\max\left\{N/2,\ (5N-8)/9\right\}.
+\]
+The second term is attained for every $N=9r+16$, $r\ge1$.
+\item If every row belongs to a minimal pseudocube in $T$, then $R_1(T)\le N/2$. Equality requires every nonempty line to have even size.
+\end{enumerate}
+\end{theorem}
+
+For connected $T$ using $v$ labels in total, counted separately at each input, $R_1=v-2$. Indeed, if three single-input functions sum to zero, each is constant on its label set by following moves. There are exactly two independent choices of constants summing to zero.
+
+\head{Application.}
+Pages~\pageref{layers}--\pageref{checks} give a test for constructing a witness in the DS direct-sum problem. The distinction between the two bounds matters when choosing its three-input layers.
+\secpage{How many independent line relations?}\label{lines}
+Let $T$ be an arbitrary table on $d\ge3$ inputs. Let $c$ be the number of connected components under moves. Write
+\[
+          s=\sum_L (|L|-2)_+,\qquad
+          \nu=\dim\{z\in\mathbb K^T:\ \sum_{w\in L}z(w)=0
+                                      \text{ for every line }L\}.
+\]
+The sum ranges over nonempty lines in all directions and $\mathbb K$ is the field of coefficients. Call a vector in this kernel a line relation.
+
+\begin{theorem}\label{bound}
+If every word of $T$ belongs to the support of a line relation, then
+\[
+                               2\nu\le s+2c.                      \tag{1}
+\]
+If equality holds then the words can be partitioned into connected pseudocubes with exactly two words on each of their nonempty lines. In particular every nonempty line in $T$ has even size.
+\end{theorem}
+
+\head{A fact about line sums.}
+If the line sums of an array vanish except possibly on two lines, they vanish everywhere. Indeed, for any two directions $i,j$, on each slice fixing all other inputs, the sum of sums in direction $i$ equals the sum of sums in direction $j$. If a direction has exactly one nonzero line sum, compare it with a direction where all sums are zero. Such a direction exists since $d\ge3$.
+
+If the two nonzero sums were in the same direction $i$, their two lines would differ in some fixed label at an input $k$. Choose $j$ different from $i,k$. The slice containing the first line separates it from the second. Comparing with direction $j$ again gives a contradiction.
+
+\head{A consequence.}
+Suppose $U$ is a union of supports of line relations and $D$ is a component of $U$. Let $z$ be another line relation. If a line meets both $D$ and the support of $z$ outside $U$, count each outside word there once for that line. A positive count over all these lines must be at least two. In fact, if it were one, the restriction of $z$ to $D$, extended by zero, would have exactly one nonzero line sum. Distinct components of $U$ cannot meet the same line.
+
+\secpage{Adding the supports one at a time}\label{build}
+\begin{proof}[Proof of Theorem~\ref{bound}]
+Start with $U=\varnothing$ and use $s(U),c(U),\nu(U)$ for the three quantities on its rows, initially all zero. As long as possible choose a line relation on $T$ with nonempty support outside $U$, minimizing this outside support by inclusion. Write $B$ for that support outside $U$. Replace $U$ by $U\cup B$.
+
+The nullity increases by exactly one. Two independent restrictions to $B$ of relations supported on $U\cup B$ could be combined to vanish at one more word of $B$ while remaining nonzero somewhere in $B$. The minimality condition excludes this. The relations vanishing on $B$ give exactly the old space.
+
+Suppose $B$ meets lines of $t$ old components. Every old nonempty line has at least two old words, since $U$ is a union of supports. Each new incidence on such a line increases $s$ by one. The consequence on page~\pageref{lines} gives
+\[
+                       \Delta s\ge2t,\qquad \Delta c\ge1-t .
+\]
+Thus $s+2c-2\nu$ never decreases. By hypothesis the last $U$ is $T$.
+
+\head{Equality.}
+At equality every step is tight. All new lines disjoint from the old words have size two, and each incident old component receives two new incidences. The restriction of our relation to this old component can have nonzero sums on at most two lines. By page~\pageref{lines} all its line sums vanish. The two incidences must therefore be on the same line, since each new coefficient is nonzero.
+
+It follows that the restriction to $B$ alone is a line relation. Also $B$ has exactly two words on each of its nonempty lines. It is connected, since restricting to any one component preserves zero line sums, and we chose $B$ minimal. This gives the asserted partition.
+\end{proof}
+

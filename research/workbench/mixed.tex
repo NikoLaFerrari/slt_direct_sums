@@ -1,0 +1,84 @@
+\newpage
+\section*{Counting pairs involving a nonbinary position}\label{pg:mixed}
+\begin{theorem}
+Consider a nonempty finite trace on a ternary position, two binary positions, and three further positions of arbitrary alphabet sizes. If every row has at least five active directions, the trace has ordinary DS dimension at least four.
+\end{theorem}
+Thus a marginal in the eight-input problem with four nonbinary positions and two constants cannot have even one ternary position. This result imposes no mandatory moves at individual labels. In particular it covers the previous four-ternary case and also permits arbitrarily many values at each of the other three positions.
+
+\textbf{Setup for the counting argument.}
+Let $A$ be one distinguished position, initially of arbitrary alphabet size, and take $k\ge2$ bits. Call these $k+1$ positions ordinary. Denote the other three positions by tags. At a tag tuple $h$ let $S_h$ consist of its ordinary words. For a label $x$ on a tag $D$, put $U_x=\bigcup_{h:h_D=x}S_h$. We include $D$ in the identity of $x$. Assume the dimension is at most three.
+
+For any ordinary trace $V$, write $V_a$ for its bit words with $A=a$. For a bit set $I$ define
+\[
+  D_I(V)=\{a: V_a\text{ shatters }I\},\qquad
+  d_I(V)=\max\{0,|D_I(V)|-1\}.
+\]
+Shattering a bit set means realizing every bit pattern. Let $j_b(V),t_b(V)$ count the pairs and triples of bits shattered in $\bigcup_a V_a$. Define
+\[
+ j(V)=j_b(V)+\sum_i d_{\{i\}}(V),\qquad
+ t_m(V)=\sum_{|J|=2}d_J(V),\qquad
+ W_x=\sum_{h:h_D=x}j(S_h).
+\]
+Here $j(V)$ is the sum of the dimensions of the even spaces on the two-position projections of $V$ over $\mathbb F_2$. A bit pair contributes one precisely when shattered. On $A$ and bit $i$, an even array is supported on the levels of $A$ with both values of $i$. It places the same entry in both columns at each such level, and the sum of those entries over the levels is zero. This space has dimension $d_{\{i\}}(V)$.
+
+\textbf{Global bounds.}
+The next page proves
+\[
+ \sum_x\left(W_x-3j(U_x)+\frac{4}{k-1}t_m(U_x)
+                +\frac{6}{k-2}t_b(U_x)\right)\le0
+\]
+for $k\ge3$. At $k=2$ omit the $t_b$ term. In particular a strict reverse inequality at every single label is enough for a contradiction.
+
+\newpage
+\section*{Why the mixed count works}\label{pg:mixedrank}
+For an ordinary pair $P$ let $E_P(V)$ be the even space on the projection of $V$ to $P$. For a tag $D$, set
+\[
+ R_{P,D}=\sum_{x\text{ on }D} E_P(U_x),\qquad r_{P,D}=\dim R_{P,D}.
+\]
+All spaces for a fixed pair use the same ambient array. The sum defining $R$ is a linear span. The following refinement of page~\pageref{pg:budget} keeps track of the spaces present at particular labels.
+\[
+ \sum_h\dim E_P(S_h)
+ \le \sum_x\dim E_P(U_x)-\tfrac23\sum_D r_{P,D}.
+\]
+Indeed, send arrays $z_h\in E_P(S_h)$ to their sums at every label $x$. This map is injective. If the sums vanish, place the arrays on the projection to $P$ and all three tags, one array per tuple. An indicator on at most three positions either misses a position of $P$, in which case evenness applies, or uses at most one tag, in which case the label sums apply. These indicators span by the argument on page~\pageref{pg:rows}.
+
+The three totals obtained by summing the output separately on each tag must agree. On the full output space $\bigoplus_x E_P(U_x)$ the three totals range independently over the three $R_{P,D}$. Therefore equality costs $\sum_D r_{P,D}-\dim\bigcap_D R_{P,D}$ dimensions, at least two thirds of the sum. Summing the bound over $P$ and counting each layer three times gives
+\[
+ \sum_x(W_x-3j(U_x))\le -2\sum_{P,D}r_{P,D}.
+\]
+
+\textbf{Accounting for triples.}
+Fix a bit pair $J$ and a tag $D$. Join $x$ on $D$ to $a$ on $A$ when $a\in D_J(U_x)$. This graph is a forest, since a cycle together with $J$ would witness dimension four. Consequently the zero-sum subspaces on the sets $D_J(U_x)$ sum directly. A nonzero dependence would give a nonempty even subgraph of a forest. For either $i\in J$ these spaces embed together in $R_{\{A,i\},D}$ by copying each entry into both bit columns. Thus
+\[
+ \sum_{x\text{ on }D}d_J(U_x)\le r_{\{A,i\},D}.
+\]
+Summing over both incidences per $J$ gives $2\sum_x t_m(U_x)\le(k-1)\sum_{i,D}r_{\{A,i\},D}$.
+
+A given pure bit triple is shattered at most once on each tag. Each of its three bit pairs $P$ then has $r_{P,D}=1$. Each pair admits $k-2$ triple extensions. Hence $3\sum_x t_b(U_x)\le(k-2)\sum_{P,D} r_{P,D}$ with this last sum over bit pairs only. The claimed bounds follow.
+
+\newpage
+\section*{Two bits and a ternary position}\label{pg:mixedtwo}
+Take $k=2$ and $|A|=3$. Fix $x$ and view its layers as a grid on the two remaining tags. The local trace has at least four moves per row. Every occupied layer has at least two ordinary moves at each word. The projection of $U=U_x$ onto the bits is full. Otherwise a bit pattern of degree at most one would require all three nonbinary moves at every lift, as well as a forced bit neighbor. The lifts give a three-position witness, and the common bit neighbor adds a fourth position.
+
+\textbf{Finite local bound.} We verify $W_x>3j(U)-4t_m(U)$. Number a word $(a,b_0,b_1)$ by $4a+b_0+2b_1$ and encode a set by the sum of the corresponding powers of two. Of the 4,095 nonempty sets, 495 have minimum ordinary degree two. Among those with full bit projection, 21 remain up to permutations of the ternary labels and symmetries of the square.
+
+A word of degree two in $U$ needs both grid moves everywhere, so its cells contain a cycle. For each rectangle on two ordinary positions, one possible layer containing the word must miss the rectangle. Every word has ordinary degree at most three and must occur twice. Thus no box on two levels of $A$ and both bits can occur in every layer carrying it. These tests leave six unions.
+
+Give each word demand four. An occurrence with ordinary degree two pays one unit, one with degree three pays two. Its cells either contain a cycle, or have two leaf edges in a tree, each paying two. There are no isolated edges. For the prices $p_v$ below, in word order starting at zero, check on every eligible layer $S$ that the weighted units paid are at most $8j(S)$. Thus $W_x\ge\sum_{v\in U}p_v/2$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$U$&Prices in groups of four&Price bound&Test budget&Search nodes\\
+\midrule
+255&$0440\ 0004\ 0000$&6&5&1\\
+1023&$0220\ 2006\ 6000$&9&8&1\\
+1983&$0000\ 8008\ 0080$&12&15&6,066,578\\
+2031&$0004\ 0440\ 0880$&14&15&107,554\\
+2047&$2006\ 0220\ 0660$&12&11&1\\
+4095&$4002\ 0402\ 0042$&9&7&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two searches use the branching rule of page~\pageref{pg:chargegrid}, without starting cells. Bound remaining cost by residual prices and the number of grid rows or columns needing a move. Cells filling the bit pair form a forest. For each bit take the triples of ternary, row and column labels carrying both bit values. Peel any triple with no neighbor on some axis. A nonempty remainder would extend by the bit to dimension four. Every cell costs at least one, so at most 15 are needed. Neither search admits a grid. This contradicts page~\pageref{pg:mixed}. \hfill$\square$
+
+The standalone checker is \texttt{search/mixed\_two.cpp}. Applying the theorem under the four-label cap leaves 5,948 profiles before erasure and 1,169 reduced profiles, of which 140, 471 and 558 respectively have six, seven and eight quaternary inputs.

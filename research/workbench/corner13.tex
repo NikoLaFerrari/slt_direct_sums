@@ -1,0 +1,19 @@
+\secpage{Counting the additional predictors}
+Fix a finite cutoff $T_0\ge T$. With probability tending to one, every set of $t\le T_0$ inputs meets at most $\eta t$ selected lifts in more than $T$ points each. To see this, fix the set. At most $O(N^{B-T-1})$ candidate lifts have such an intersection, since $T+1$ of their clone choices are prescribed from a bounded set. The implied constant may depend on the stage and $T_0$.
+
+For $b_0=\lfloor\eta t\rfloor+1$, the probability of at least $b_0$ such selections is
+\[
+                 O\big(N^{-(T+1/2-e)b_0}\big).
+\]
+There are $O(N^t)$ sets to consider. Our choice of $T$ makes the sum tend to zero over the fixed range of $t$. Choose a realization with this property and all the decoder obstructions.
+
+On $t\le T_0$ points of one track, take the constant one predictor, the $(q-1)t$ sink rules and an arbitrary extension on those points of each of the at most $\eta t$ exceptional lifts. They cover the track. For larger sets a simpler argument suffices. For $q\ge2$ the probability that $t$ independent uniform random maps miss any partial pattern of support size at most $B$ is at most
+\[
+                     (B+1)(qt)^B \exp(-t/q^B).
+\]
+Take $T_0$ large enough before selecting the lifts to make this less than one for all $t>T_0$. The one-label case is immediate. The width witnesses and the decoding schemes all persist.
+
+Use tolerances tending to zero over the stages. On disjoint stages and tracks we can share the default predictor and extend all other maps by one outside their own part. Any fixed finite initial collection of stages adds at most a constant to the cover size. This proves the claimed bound, including for the disjoint union in the corollary.
+
+\head{Dimension.}
+On any two co-occurring inputs at least one of the opposing predictions is correct for every target defined there, by the absence of opposite arcs in $D'$. Given two proposed labels on each input, select one avoiding each prediction. That pair cannot occur. This proves Natarajan dimension at most one. For a class of width greater than one it is exactly one, since a unique label per covered input would permit a fixed single-label prediction. In the binary case this is VC dimension one.

@@ -1,0 +1,23 @@
+\secpage{Seven words as a guide}\label{seven}
+Write the two letters as $0,1$ on this page. Consider
+\[
+                   D=\{000,001,010,011,100,101,110\}.
+\]
+All three pair projections contain all four pairs, so imposing just these projections on a candidate list also admits $111$.
+
+Instead, give each of three tracks a copy of the \emph{whole} set of marks $\Omega=D$. On track $i$ the observed label of mark $x$ is $x_i$. The same observed bit now has several possible explanations. For each pair of tracks the decoder will reconstruct a relation $R\subseteq\Omega\times\Omega$ with the property
+\[
+     \left|\{(\ind_{x\in A},\ind_{y\in B}):(x,y)\in R\}\right|
+                         \le 3\quad\text{for every }A\cap B=\varnothing .
+                         \tag{1}\label{cuts}
+\]
+The marks need not be equal across tracks. But the decoder requires one simultaneous choice of marks satisfying all pair relations.
+
+\head{Why eight words cannot survive.}
+Suppose every binary word $t$ of length three survives. Choose witnesses and write $x(t)\in D$ for the witness on the first track. It satisfies $x(t)_1=t_1$. For $j=2,3$ split the marks $x(t)$ into two sets according to $t_j$. Both sets have size at least two by variation of $t_1$.
+
+Fix a bit $b$ and let $B$ be the set of marks with $j$th bit $b$. On track $j$, the second test in~\eqref{cuts} then gives $\ind_{t_j=b}$. If neither of the two first-track sets were contained in $B$, collapsing $B$ to a single point would leave both sets of size at least two. A two-coloring can split any two such sets. Take a single common point when possible, and otherwise one point from each. Flip the coloring if needed to assign zero to the collapsed point. The ones give a set $A$ disjoint from $B$ splitting both sets, contrary to~\eqref{cuts}.
+
+Thus one first-track set is contained in $B$ for each $b$. Consequently $x(t)_j$ is $t_j$ up to a fixed flip, for each $j=2,3$. This would require eight distinct marks on the first track. There are only seven.
+
+Conversely, equal marks on all three tracks meet the tests on every pair. The challenge is to force this many outputs against a decoder that may choose its own finite collection of retained records.

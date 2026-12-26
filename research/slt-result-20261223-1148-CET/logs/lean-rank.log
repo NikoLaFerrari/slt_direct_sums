@@ -1,0 +1,6 @@
+Lean (version 3.51.1, commit cce7990ea86a, Release)
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+theorem ds.rank_upper : (Π F G : ds.family, Π k l q a b m : nat, has_zero.zero < k -> has_zero.zero < l -> k * l <= q -> ds.rank.bound F k a -> ds.rank.bound G l b -> ds.rank.shatters (ds.family.product F G) q m -> m < (a + has_one.one) * (b + has_one.one)) /\ (Π F G : ds.family, Π k l q : nat, has_zero.zero < k -> has_zero.zero < l -> k * l <= q -> ds.rank.bound F k (has_one.one) -> ds.rank.bound G l (has_one.one) -> ds.rank.bound (ds.family.product F G) q (bit1 (has_one.one)))
+checked 487 declarations

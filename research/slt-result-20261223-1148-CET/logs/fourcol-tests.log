@@ -1,0 +1,7 @@
+196 marginal functions on 18 inputs, 816 triple projections empty
+110592 local move checks covering the eleven-factor construction
+Rows on 27 positions: 17575417203602227200
+Rows on 29 positions: 70301668814408908800
+5832 three-spare alignment tests
+Gains at 12 using earlier examples and the new witness [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+All checks passed.

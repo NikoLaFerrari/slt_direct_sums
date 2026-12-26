@@ -1,0 +1,29 @@
+\secpage{Why small errors alone cost information}\label{info}
+Fix an integer $u$ between $1$ and $\lfloor\log x\rfloor$. Put
+\[
+      I=\{j:b(A_j)\le 2^{-u}x\},\qquad \delta=\mathbb E|I|/r.
+\]
+We encode $S$ by the following data.
+\begin{enumerate}
+\item The set $I$ and the complete error patterns of the other factors.
+\item The union of the small errors of factors in $I$. It has size at most $2^{-u}x|I|$.
+\item The union of their large errors. For fixed $I$ these possible unions have VC dimension at most $K|I|$ by the singleton argument on page~\pageref{general}.
+\end{enumerate}
+Write $h(p)=-p\log p-(1-p)\log(1-p)$ with the continuous endpoint values. For $p\le1/2$ there are at most $2^{mh(p)}$ subsets of size at most $pm$, since each has probability at least $2^{-mh(p)}$ under independent sampling with probability $p$.
+
+Given $I$, count the possibilities in the three steps using the VC bounds and this subset bound. The entropy of $I$ is at most $r$ bits. Concavity of $h$ and of $v\log(1/v)$ gives
+\[
+ m\le r+r(1-\delta)\log(m+1)
+             +m h(2^{-u}\delta)+rK\delta\log\frac{ex}{K\delta}.
+\]
+Here and below the last term vanishes at $\delta=0$. Equivalently, if $N_I$ subsets have this index set, use $m=H(I)+\mathbb E\log N_I$, where $H(I)$ is its Shannon entropy.
+
+Since $\log(m+1)\le x+\log x+1$, division by $m$ gives
+\[
+          \delta\le C_K(\log x)/x+h(2^{-u}\delta)
+\]
+for a constant $C_K$. If $\delta$ exceeds twice the first term, then $\delta/2\le h(2^{-u}\delta)\le 2^{-u}\delta\log(e2^u/\delta)$. Hence
+\[
+             \delta\le 2C_K(\log x)/x+ e2^u\,2^{-2^{u-1}} .
+\]
+Summing over $u$ gives $O_K(1)$. For any $b\ge1$ the positive part of $\log(x/b)$ is at most one plus the number of these thresholds with $b\le 2^{-u}x$. Taking expectations proves the weight estimate on page~\pageref{weights}.

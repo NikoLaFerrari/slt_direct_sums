@@ -1,0 +1,14 @@
+\secpage{Proof of simultaneous attainment}\label{attain}
+To the finite stages of type $i$ adjoin two more disjoint pieces. Use all maps from the positive integers to $[k_i]$ that equal one except at finitely many inputs. Also use the class $J_{h_i}$ of~\cite[pages 9--10]{caps} with $K=P=1$, $\beta=B=h_i$ and a linear single-label cover. For $h_i=1$ use a constant. These pieces are excluded when choosing $M_j,T_j$. All classes and domains are countable.
+
+\head{The lower bounds.}
+The free piece realizes every finite $k_i$-ary box, giving $K\ge k_i$. The second forces $\beta\ge h_i$. On the union of finite stages $\beta=1$ since, at any fixed sample bound, the finitely many early stages can be sent in the state and all later stages use bounded exact prediction. One record identifies the piece. Every nonempty fully defined trace is confined to its piece, so $K$ and $\beta$ equal the stated marginal values.
+
+For $P(n)$, use the common $L$ at visits to each $u$ and repeat restrictions for repeated types. The grid inequality~\cite[Lemma C.3]{wang} applied successively to the factors with $u_i>1$ shows that at width $u^n-1$ the product needs more than $(L+1)^j$ predictors divided by a fixed polynomial in $L$, for $u^n>1$. The product restriction has at most $L^{\sum n_i}$ inputs. Thus $P(n)\ge p(n)$. Visits to $D_n$ give $B(n)\ge b(n)$.
+
+\head{The upper bound on $P$.}
+On $t$ inputs split the restriction by tuples of pieces and tracks. A concept is supported in just one tuple, so use the maximum cover count by combining predictors of the same index on the separate restrictions. Locate the last stage $j$ with $T_j<t$, if any. On earlier stages enumerate the fewer than $t$ concepts. Later stages have polynomial single-label covers by enumerating their bounded messages. Stage $j$ has either single-label covers of linear size or full lists $[u_i]$ for a common $u$. Use the linear covers on the $J$ pieces and full $[k_i]$ lists on the free pieces. The total width is at most $p(n)$ since $u\ge k$. All polynomial degrees are bounded in terms of the fixed product.
+
+\head{The upper bound on $B$.}
+Use one record on a nonempty sample to identify the tuple. Apply the bounded exact schemes wherever possible on finite stages. If any tracks remain undecoded, use one of them at the latest such stage to transmit one index per earlier undecoded track and, if needed, one table index per pair at that stage.
+

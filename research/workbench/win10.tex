@@ -1,0 +1,22 @@
+\secpage{One factor responsible for several triples}
+\begin{proof}[Proof of Theorem~\ref{general}]
+Take a product pseudocube on $n>N$ inputs and one connected component under moves. In factor $j$ let $U_j$ consist of all positions that vary anywhere on this component. Then $|U_j|\le N-1$. Indeed if $|X|\le N$, some input repeats and none of its occurrences can move. If $|F|\le N$, for each position in $U_j$ choose a joint move changing that factor there. The indicators of the first of the two labels, one per position, together with the constant one, are linearly independent on the functions participating there. The differences at those selected moves isolate the individual coefficients.
+
+Count nonreference entries only within $U_j$, writing $S_j$ for their positions at a row. Repeat the choice of a row maximizing $\sum|S_j|$ on page~\pageref{count}, and keep the notation $e,\delta_j$ there. Put $B=\{j:\delta_j>0\}$. An isolated full support will be called a triple. Let $\mathcal T$ be the collection of triples. The same proof gives
+\[
+                 r\le |B|+2e+|\mathcal T| .
+\]
+For each triple, count the outside factors with a move into that triple at the chosen row in their participating marginal table. There is at least one, all in $B$. For $j\in B$ write $a_j$ for the number of triples counting $j$ and $b_j$ for the number counting \emph{only} $j$. We have
+\[
+                    a_j\le N-4+\delta_j,\qquad
+                    2|\mathcal T|\le\sum_{j\in B}(a_j+b_j).
+\]
+
+\head{A transfer.}
+We claim that whenever $\delta_j=1$,
+\begin{equation}\label{sole}
+                          b_j\le \lfloor(N-2)/2\rfloor .
+\end{equation}
+Suppose $b_j>0$ and choose a triple $T$ belonging to factor $i$ and counting only $j$. Fix the other factors and all entries outside $T$. Every move on $T$ survives in the resulting joint rows since those other factors have no marginal move in $T$ from their fixed rows.
+
+Among the retained rows agreeing with the original row of $j$, at least one admits a move changing $j$. Otherwise those rows give a three-position pseudocube in factor $i$. Use such a move at position $x$.

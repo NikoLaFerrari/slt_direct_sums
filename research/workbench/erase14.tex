@@ -1,0 +1,17 @@
+\secpage{Local cover widths on all products}\label{grid}
+Write $C_F(t,w)$ for the largest minimum number of width-$w$ list predictors on at most $t$ inputs of $F$. For integers $a,b\ge2$ Wang's grid inequality~\cite[Lemma C.3]{wang} gives, on arbitrary finite nonempty restrictions $U,V$,
+\[
+ \min\{C_F(U,a-1),C_G(V,b-1)\}
+ \ \le\ |U|\,|V|\binom{ab-1}{a}\,C_{F\otimes G}(U\times V,ab-1).
+\]
+Here a set argument denotes the cover requirement on that particular set.
+
+At a visit to $u$, the erased classes simultaneously require superpolynomially many predictors at widths $u_i-1$ on a common size scale. To see the quantitative point, use $L$ copies of each ordinary input in the obstruction of page~\pageref{p}. If $M<2^L$ predictors of width $u_i-1$ suffice then at most $ML$ predictors of width $u_i-2$ suffice before erasure, by the proof of Proposition~\ref{shift}. For $u_i>2$ the erased cover number is therefore at least
+\[
+                      \min\{2^L,(L+1)^j/L\}
+\]
+on at most $L^2$ inputs. When some $u_i>2$, bounded alphabet sizes force $L\to\infty$ along these stages. At $u_i=2$ take $L$ copies of one valid record, giving $2^L$ binary patterns. If all $u_i=2$ take $L$ arbitrarily large. Iterating the grid inequality at these restrictions, with repetitions when needed, loses a fixed polynomial in $L$ and proves $P(n)\ge u^n$ for each fixed product.
+
+\head{The upper bound.}
+For a restriction to $t$ inputs locate the latest stage $j$ with $T_j<t$, if one exists. On each marginal restriction, earlier finite stages can enumerate fewer than $t$ concepts. Later stages have polynomial ordinary single-label covers by enumerating their bounded prediction messages. Stage $j$ has either linear ordinary single-label covers or the full $u_i-1$ letters for a common $u$. The auxiliary pieces have ordinary covers of width at most $k_i-1$. Combine ordinary covers of disjoint domains by reusing indices. Add zero to each list on passing to copies. Thus one $u\in\U$ suffices for all marginals with polynomially many width-$u_i$ predictors. Multiplying gives $P(n)\le p(n)$.
+
