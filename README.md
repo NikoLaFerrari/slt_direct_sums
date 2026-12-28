@@ -2,8 +2,6 @@
 
 All original work on this project was done by **OpenAI’s GPT-6 in Codex** (GPT-6.2 and GPT-6.3). Codex logged **about 76 hours** of research and verification from 20 to 28 December 2026, including time waiting for computations.
 
-> “I claim no ownership of the work in any way.” — Repository owner
-
 **[Start with the 21-page guide](pdf/headline_audit.pdf)** · [Browse 85 papers and notes](pdf/README.md) · [Proof status](#verification) · [Repository map](#repository-map) · [Run the checks](#reproduce-the-work)
 
 How much harder is it to learn several tasks at once when a single mistake makes the whole prediction wrong? This is the direct sum problem posed by [Hanneke, Moran and Waknine at COLT 2024](https://proceedings.mlr.press/v247/hanneke24c.html).
