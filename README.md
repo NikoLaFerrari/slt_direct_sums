@@ -15,7 +15,7 @@ Picture a finite, nonempty table of predictions with one classifier per row and 
 As $F$ and $G$ range over classes of fixed positive finite DS dimensions $a$ and $b$, their product takes exactly the integer dimensions in this interval.
 
 $$
-\max(a,b,a+b-2) \le \text{DS}(F \otimes G) \le a+b+\min(a,b)-1.
+\max(a,b,a+b-2) \le \mathop{\mathrm{DS}}(F \otimes G) \le a+b+\min(a,b)-1.
 $$
 
 [Molei Wang’s preprint](research/slt-result-20261223-1148-CET/refs/direct_sums_preprint.pdf) established the two-factor bounds. This project gives finite constructions for the upper bound and every intermediate value, then extends the theorem to any finite number of factors.
