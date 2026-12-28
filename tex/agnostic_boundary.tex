@@ -29,7 +29,7 @@ pdfsubject={The threshold for equality of single-task agnostic curves}}
 
 \begin{document}
 \thispagestyle{plain}
-{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{teal}\small RESEARCH DRAFT\hfill 28 December 2026}\par\vspace{4mm}
 {\color{navy}\LARGE\bfseries Agnostic risk with one or two examples\par}
 \vspace{4mm}
 \newcommand{\E}{\mathbb E}
@@ -92,7 +92,7 @@ At two observations the deterministic minimax excess risk of the path is strictl
 \]
 \end{theorem}
 
-For comparison, a class of $m\ge3$ concepts differing everywhere has value $a_m$ at two observations~\cite{powers}. This also holds with countably many concepts. Neither game in Theorem~\ref{games} can have this value. This separation is the reason to compute the two games.
+For comparison, a class of $m\ge3$ concepts differing everywhere has value $a_m$ at two observations~\cite{powers}. This also holds with countably many concepts. Neither game in Theorem~\ref{games} can have this value. Pages~\pageref{othercheck}--\pageref{sos} give two independent checks of the intervals.
 
 \secpage{What a single observation forces}\label{orient}
 Assume a rule of worst excess strictly below $2/7$. It copies every valid observation at the observed input, by testing a point mass. Fix two inputs $x,u$. Draw the bipartite graph on their occurring labels, with an edge $ab$ if a concept realizes $a$ at $x$ and $b$ at $u$. Put an arrow from each observation to the label predicted at the other input. The arrow need not follow an edge.
@@ -201,7 +201,7 @@ The comparator advantage over $00$ is $\max\{0,b-a,d-c\}$. By symmetry we need o
 \begin{equation}\label{ri}
             R_i=(b-a)(i-B)+(c-d)D,\qquad i=0,1 .
 \end{equation}
-We will use $R_i$ only when $i0$ is optimal. The upper bound allows arbitrary blank mass. The lower bound needs no blanks.
+We will use $R_i$ only when $i0$ is optimal. The upper bound allows arbitrary blank mass. For the lower bound restrict to the two representatives with valid labels. Replace any other prediction there by a valid bit, which can only help on these laws.
 
 \head{A candidate family of worst laws.}
 Take $a=t=0$ and $c=1-b-d$ with $c-d\ge b>0$. For these laws the excess simplifies to
@@ -353,6 +353,9 @@ Full binary square & $(3/16,1/5)$\\\bottomrule
 \end{center}
 Here $m=\infty$ is allowed. Only the third row can give two different growth regimes from a common pair of values. In that row the two single-task curves actually agree at \emph{every} sample size when the first two values coincide. The companion paper gives the exact equivalence and matching growth bounds.
 
+\head{Formal scope.}
+In \texttt{lean/audit/AgnosticRisk.lean}, \texttt{one\_sample\_risk} proves Theorems~\ref{simple} and~\ref{types} for all finitely supported laws with real weights. It includes both directions and the optimal values, with arbitrary input and label types. For a countable law, truncate the support and renormalize. The successes on one and two draws converge for each fixed rule and comparator, so every upper guarantee passes to the limit. For the separate two-sample formalization see page~\pageref{sos}.
+
 \begingroup\small\raggedright
 \begin{thebibliography}{9}
 \bibitem{colt} S.~Hanneke, S.~Moran and T.~Waknine.
@@ -361,5 +364,75 @@ Here $m=\infty$ is allowed. Only the third row can give two different growth reg
 December 2026. File \texttt{agnostic\_powers.pdf}. The one-partition calculations there do not use the path or square games.
 \end{thebibliography}
 \endgroup
-\end{document}
+\secpage{A check of the two intervals without calculus}\label{othercheck}
+For the comparison with the symbol values $a_m$, only the two open intervals of Theorem~\ref{games} matter. The following independent rational certificate gives
+\[
+  \frac{265}{1536}\le E_{\rm path}(2)\le\frac{37}{200},\qquad
+  \frac{63}{320}\le E_{\rm square}(2)\le\frac{199}{1000}.
+\]
+It does not assume either exact optimum. The implementation is
+\begin{verbatim}
+python3 -B search/audit_games.py
+\end{verbatim}
 
+\head{Lower certificates.}
+Use just the four valid outcomes $a,b,c,d$ on two representatives. Replace invalid predictions on these tests by arbitrary valid bits. This cannot hurt the learner on the restricted laws. For each of the ten unordered training pairs, keep the counts of predictions of bit one on each input over the possible orders. The counts suffice because the two orders have the same probability. Both counts can be chosen independently since improper predictions are allowed.
+
+To beat either proposed lower bound, a repeated pair must copy its bit at the observed input. A conflict at one input must give its two labels once each on the two orders, by the $3:1$ test. A uniform law on any compatible pair of observations at different inputs permits at most one mistake among eight triples. This leaves $891$ count arrays for the path and $18$ for the square.
+
+On the path use laws proportional to
+\[
+                  (3,0,6,1),\quad (0,4,0,1),\quad (0,12,29,7)
+\]
+and their input swaps. On the square use $(5,0,12,3)$, with arbitrary swaps of the inputs and flips of the two bits. For each surviving array some law costs at least the displayed lower bound.
+
+\head{Upper certificates.}
+For each comparator use its success minus the proposed rule's success as a tensor indexed by two training observations and a test. Include one blank for the path, with zero difference when tested. Symmetrize over the six orders. A law gives the tensor evaluated on three copies of itself. On a simplex this value is a convex combination of the entries evaluated on vertex triples, by trilinearity. Accept a simplex if all such entries meet the desired bound. Otherwise bisect a longest edge. Starting with the probability simplex, the check closes at depth at most $14$, with $645$ leaves across the path comparators and $247$ across the square comparators.
+\secpage{A short algebraic certificate for the intervals}\label{sos}
+Write $x=(a,b,c,d,t)$ as on page~\pageref{prule} and $M=\sum x_i$, allowing unnormalized masses. On the square set $t=0$ and use the cycle $a\to c\to b\to d\to a$. For the stated rules the excess against comparator $ij$, multiplied by $M^3$, is
+\[
+ R_{ij}=(b-a)(i M^2-B)+(d-c)(j M^2-D).
+\]
+Here $B,D$ are the masses of ordered training pairs predicting a one on the first and second inputs. Direct enumeration gives
+\[
+\begin{array}{c|cc}
+     & B & D \\ \hline
+ \text{path} & b(M+c+t)+2cd & d(M+a+t)+2ab\\
+ \text{square} & b(M+c+d)+c(c+d) & d(M+a+b)+b(a+b) .
+\end{array}
+\]
+
+Use $K=37/200$ on the path (P), $K=199/1000$ on the square (S). For each block of the table subtract its whole list of weighted squares. Every coefficient in
+\[
+          K M^3 - R_{ij} - \frac1{N^2}\sum_{\text{rows}} x_l(v\cdot x)^2
+\]
+is nonnegative. Thus $R_{ij}\le K M^3$. For the other path leaf exchange the two inputs. The square is invariant under the rotation taking $(a,b,c,d)$ to $(d,c,a,b)$ and $ij$ to $(1-j)i$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{\qquad}rrrrr@{}}
+\toprule
+Case & $N$ & $x_l$ & $v_a$ & $v_b$ & $v_c$ & $v_d$ & $v_t$\\
+\midrule
+P00 & 5 & a & 2 & -4 & 1 & -4 & 2 \\
+P00 & 5 & b & 2 & -1 & -6 & 3 & -3 \\
+P00 & 5 & c & 3 & -7 & 2 & -6 & 3 \\
+P00 & 5 & d & 5 & 0 & -3 & 4 & 2 \\
+\midrule
+P10 & 40 & a & 34 & -24 & 27 & -3 & 23 \\
+P10 & 40 & b & 50 & -13 & -10 & 29 & 14 \\
+P10 & 40 & c & 47 & -25 & 16 & -14 & 20 \\
+P10 & 40 & c & 1 & 1 & -6 & 25 & -20 \\
+P10 & 40 & t & 33 & -35 & 2 & 33 & 13 \\
+\midrule
+S00 & 45 & a & 2 & -15 & 15 & -63 & 0 \\
+S00 & 45 & a & 19 & -31 & -18 & 38 & 0 \\
+S00 & 45 & b & 16 & -9 & -40 & -11 & 0 \\
+S00 & 45 & c & 41 & -34 & -12 & -19 & 0 \\
+S00 & 45 & c & 12 & -23 & -16 & 46 & 0 \\
+S00 & 45 & d & 2 & 1 & 13 & -49 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Multiply the residuals by $200,1600,81000$ respectively. The minima of their integer coefficients are $5,0,114$, using four variables for the square. The script on page~\pageref{othercheck} reads the printed rows and checks the expansions. In \texttt{lean/audit/TwoGames.lean}, \texttt{two\_draw\_intervals} also checks the lower bounds, the rules and the reduction to representatives for all finitely supported laws. The precise maxima on page 2 use the separate written arguments.
+\end{document}

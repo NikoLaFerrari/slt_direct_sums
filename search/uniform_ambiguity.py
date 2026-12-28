@@ -117,6 +117,9 @@ def upper():
         count+=1
     print("Sidak tangent grid",count,"constant <",ceildiv(const.numerator*10**7,const.denominator),
           "cell term <",ceildiv(best.numerator*10**7,best.denominator),"in 1e-7 units",flush=True)
+    # Keep every margin in the printed certificate, including the split.
+    assert count == 926
+    assert const < Q(4282852,10**7) and best < Q(2080308,10**7)
     assert const+best<Q(16,25)
 
 
@@ -218,6 +221,7 @@ def oppair(n,threshold):
             W[j]=center
             stack.append((W,2*d,k+1))
     print("cells",n,"bound",threshold,"leaves",leaves,"max depth",depth)
+    return leaves,depth
 
 
 def two_laws():
@@ -278,11 +282,12 @@ def verify_configurations():
 
 if __name__=="__main__":
     two_laws()
-    oppair(2,Q(2,5))
-    oppair(4,Q(23,50))
+    assert oppair(2,Q(2,5)) == (13,5)
+    assert oppair(4,Q(23,50)) == (50,9)
     upper()
-    for weights,size in patterns():
-        lower(weights,size)
+    values=[lower(weights,size) for weights,size in patterns()]
+    bounds=[661820,641878,643597,646768]
+    assert len(values)==len(bounds)
+    assert all(v>=Q(b,10**6) for v,b in zip(values,bounds))
     verify_configurations()
     print("All checks passed.")
-

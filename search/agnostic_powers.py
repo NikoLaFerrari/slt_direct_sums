@@ -65,35 +65,38 @@ def checked_regret(n, weights):
 
 
 def tables():
-    print("Three-symbol checks at 3 through 8 observations")
-    table = [
-        (F(228, 625), F(13, 20), (2, 32, 11, 1)),
-        (F(1328, 3125), F(2, 3), (9, 129, 30, 33)),
-        (F(245, 512), F(7, 10), (27, 150, 46, 43)),
-        (F(543, 1024), F(7, 10), (20, 199, 84, 78)),
-        (F(2359, 4096), F(7, 10), (3, 225, 124, 102)),
-        (F(639, 1024), F(3, 4), (68, 191, 128, 102)),
-    ]
-    for n, (p, h, expected) in enumerate(table, 3):
+    print("Three names, thresholds and positive expansions")
+    for n, p, h, expected, smallest in [
+        (3, F(4, 11), F(13, 20), F(228, 625), F(258872, 10367643)),
+        (4, F(5, 12), F(3, 4), F(1328, 3125), F(1999, 8748)),
+        (5, F(5, 12), F(3, 4), F(245, 512), F(2567, 13122)),
+    ]:
         weights = (3, 1, 1) if n < 5 else (2, 1, 1)
-        assert p == n * checked_regret(n, weights)
-        delta = p - n / (4 * sum(h**j for j in range(n)))
-        ell = 4 * p / n
-        k = ell - h**(n-1) * (F(4, 5) + h**n)
-        q = 4*p/5 + (ell-F(29, 25))*h + k*h*h + ell*h**3
-        intercept = q - h*(ell-F(29, 25)+2*k*h+3*ell*h*h)
-        vals = delta, k, intercept, q
-        assert min(vals) > 0
-        assert tuple(int(1000*v) for v in vals) == expected
-        print(n, p, h, *expected)
+        assert n * checked_regret(n, weights) == expected > p
+        coarse = n / (4 * sum(h**j for j in range(n)))
+        assert h**(n+1) <= p and coarse < p
+        assert coarse < F({3: 362, 4: 366, 5: 410}[n], 1000)
+        d = n + 1
+        f = [p*p, 0] + [4*p/n]*n
+        f[2] -= 1
+        f[-1] -= 2*p
+        b = [sum(f[j]*comb(d-j, i-j)*h**(j-d) for j in range(i+1))
+             for i in range(d+1)]
+        assert min(b) == smallest > 0
+        # Expand sum b_i t^i(h-t)^(d-i) back into the ordinary basis.
+        assert [sum(b[i]*comb(d-i, j-i)*h**(d-j)*(-1)**(j-i)
+                    for i in range(j+1)) for j in range(d+1)] == f
+        print(n, "nJ", expected, "p", p, "h", h, "coarse", coarse, "min", min(b))
     print("Intervals for the three-symbol lower bound")
-    start = 9
-    for k, expected in zip((9, 11, 13, 16, 20, 24), (653, 646, 683, 671, 656, 651)):
+    start = 6
+    for k, expected, floor in [(6, F(181, 2048), 530), (9, F(2381, 32768), 508),
+                              (15, F(1707391, 33554432), 508)]:
         value = checked_regret(k, (2, 1, 1))
-        assert start * value > F(5, 8)
-        assert int(1000 * start * value) == expected
-        print(start, k, value, expected)
+        assert value == expected
+        assert start * value > F(floor, 1000) > F(1, 2)
+        print(start, k, value, start * value)
         start = k + 1
+    assert start == 16
     print("Binary endpoint comparisons")
     for n in range(4, 9):
         val = checked_regret(n, (2, 1))
@@ -233,4 +236,3 @@ if __name__ == "__main__":
     small_games()
     chain_tests()
     print("All checks passed.")
-

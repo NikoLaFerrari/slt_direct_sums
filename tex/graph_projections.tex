@@ -29,7 +29,7 @@ pdfsubject={An upper bound from gradual erasure and shattered sets}}
 
 \begin{document}
 \thispagestyle{plain}
-{\color{teal}\small RESEARCH DRAFT\hfill 26 December 2026}\par\vspace{4mm}
+{\color{teal}\small RESEARCH DRAFT\hfill 28 December 2026}\par\vspace{4mm}
 {\color{navy}\LARGE\bfseries Projections and unequal graph dimensions\par}
 \vspace{4mm}
 \newcommand{\VC}{\operatorname{VC}}
@@ -60,7 +60,7 @@ Errors in the two factors combine by union. Take a target and gradually erase co
 We give a distribution on targets against which \emph{every} fixed first component has small probability of success. With first dimension $a$ fixed, at most $2a-1$ comparable large blocks in a full cover can each have second-family VC dimension at most half their length. There is also a bound for unequal block lengths.
 
 \head{Limits.}
-The known lower gain in a range of unequal dimensions is of order $\sqrt{ab}$. The logarithmic gap is open. The arguments here are written proofs, with separate finite checks.
+The known lower gain in a range of unequal dimensions is of order $\sqrt{ab}$. The logarithmic gap is open. The proofs include a sharper finite count. Lean verifies the finite projection estimate for classifiers and the exact reduction to set systems, including repeated queries.
 \secpage{Union covers and projections}\label{union}
 For a class of functions $F\subseteq Y^X$, its graph dimension is the supremum of the VC dimensions of the error families
 \[
@@ -156,31 +156,32 @@ A bound on VC dimension permits sets much larger than $a$. Erasing all their pos
 We identify binary words with their sets of ones. Here is the local counting step used for general first families. It applies without dimension assumptions on the fiber.
 
 \begin{lemma}\label{entropy}
-Let $\varnothing\ne C\subseteq\Pow(W)$ have density $\rho=|C|/2^w$, where $w=|W|$. For nonnegative integers $\ell,d$, let
+Let $C,\mathcal J\subseteq\Pow(W)$, with $w=|W|$ and $\rho=|C|/2^w$. If $|Z\cap J|\le d$ for every $Z\in C$ and $J\in\mathcal J$, then
 \[
-  \mathcal J=\{J\subseteq W: |J|=\ell,\ |Z\cap J|\le d
-                                      \text{ for every }Z\in C\}.
+                         \boxed{\rho\,|\mathcal J|\le g(w,d).}
 \]
-Then
-\[
-                   \rho\,|\mathcal J|\le 8^\ell g(w,4d).
-\]
+The sets in $\mathcal J$ may have different sizes.
 \end{lemma}
 \begin{proof}
-Put $H=\{i\in W:\prb(i\in Z)<1/4\}$ for a uniform $Z\in C$. Write $v=|H|$. Every $J\in\mathcal J$ has at most $4d$ positions outside $H$, by averaging $|Z\cap J|$. Thus
+Take the downward closures $\mathcal D,\mathcal E$ of $C,\mathcal J$ respectively. Each consists of all subsets of members of the original family. Every member of $\mathcal D\cap\mathcal E$ lies inside a cross intersection $Z\cap J$, hence has at most $d$ elements.
+
+Two downward closed families are positively correlated under the uniform law on $\Pow(W)$. For completeness, split both on the same coordinate, and let $d_0,d_1$ and $e_0,e_1$ denote the densities in the respective sections, starting with the section where the coordinate is absent. Both differences $d_0-d_1,e_0-e_1$ are nonnegative. By induction the intersection has density at least
 \[
-                |\mathcal J|\le g(v,\ell)g(w,4d).
+           \tfrac12(d_0e_0+d_1e_1)
+    \ \ge\ \tfrac14(d_0+d_1)(e_0+e_1).
 \]
-The cost of low marginal probabilities can be measured by a single weight. Jensen's inequality gives
+The empty ground set gives equality. This proves the required case of the Harris--Kleitman inequality. Consequently
 \[
-      \rho\,3^{-v/4}\le 2^{-w}\sum_{Z\in C}3^{-|Z\cap H|}
-                  \le (2/3)^v .
+       |C|\,|\mathcal J|\le|\mathcal D|\,|\mathcal E|
+                 \le 2^w|\mathcal D\cap\mathcal E|\le2^w g(w,d).
 \]
-Consequently $\rho(9/8)^v\le1$, using $2/3^{3/4}<8/9$. Finally, $g(v,\ell)\le 8^\ell(1+1/8)^v$ by the binomial theorem.
 \end{proof}
 
-\head{Why density enters.}
-In the proof below the coordinates of $W$ will consist of the next erased positions together with a small set $J$. After fixing the other coordinates, the word already available to the second family must belong to $C$ on $W$. Every option in the same fiber can be used to add ones on $J$. If only a few additions are possible, then either $J$ has few choices or $C$ itself is small. The product in the lemma accounts for both effects.
+\head{Sharpness of the local inequality.}
+Take all subsets for $C$ and every subset of size at most $d$ for $\mathcal J$. Equality holds for every $w,d$. With $d=0$ another equality example uses all subsets of one part for $C$ and all subsets of its complement for $\mathcal J$.
+
+\head{Why the sizes can be pooled.}
+Within one fiber, different candidate sets $J$ can arise from different erased sets and different starting words. The same $C$ tests all of them. Applying the lemma once to the whole collection avoids a separate factor for the number of sizes. The count on page~\pageref{average} also handles overlaps between $J$ and the new erased set.
 
 \secpage{Counting a step with few gains}\label{step}
 
@@ -196,8 +197,8 @@ Write $N_d(R,Q)$ for this number. For convenience put $p_v=1$ when $v>n$.
 If $\VC(\FA)\le a$, $\VC(\FB)\le b$, then
 \[
        2^{-n}\EE_Q N_d(R,Q)
-       \le p_{r+t+a}\,g(t+a,4d)
-                   \sum_{\ell=0}^a 8^\ell(1+n/t)^\ell .
+       \le p_{r+t+a}\,g(t+a,d)
+             \frac{\binom{n-r+a}a}{\binom{t+a}a} .
 \]
 \end{lemma}
 
@@ -218,27 +219,30 @@ Use six positions, $R=\{6\}$ and $Q=\{3,4\}$. Suppose $Y=\{1\}$, $J=\{2,3\}$. If
 \head{Proof of Lemma~\ref{stepbound}, continued.}
 Count the triples $(Q,Y,J)$ from~\eqref{test}, grouping them by
 \[
-          W=Q\cup J,\qquad u=|Q\cap J|,\qquad w=t+\ell-u.
+      W=Q\cup J,\quad u=|W\setminus Q|,\quad w=t+u,\quad 0\le u\le a .
 \]
-Only $w\le n-r$ need be considered. Fix $W\subseteq N\setminus R$. There are at most $2^{n-r-w}p_{r+w}$ possible patterns of $Y$ on $N\setminus(R\cup W)$ by projection of $\FB$. Fix one such pattern.
+Fix such a $W\subseteq N\setminus R$. There are at most $2^{n-r-w}p_{r+w}$ possible patterns of $Y$ on $N\setminus(R\cup W)$ by projection of $\FB$. Fix one pattern.
 
-Let $C$ consist of the traces on $W$ of all members of $\FB$ with this outside pattern. We have $Y\cap W\in C$. For every $Z\in C$ put $I=Z\cap J$. Then $Y\cup I\in\FB_{R\cup Q}$, since outside $R\cup Q$ the only remaining positions of $W$ lie in $J$, where $Y$ was zero. By~\eqref{test},
+Let $C$ be the traces on $W$ of all members of $\FB$ with this outside pattern. For every contributing triple we have $Y\cap W\in C$. For any $Z\in C$ put $I=Z\cap J$. Then $Y\cup I\in\FB_{R\cup Q}$, since outside $R\cup Q$ the only remaining positions of $W$ lie in $J$, where $Y$ was zero. By~\eqref{test},
 \[
                       |Z\cap J|\le d\qquad (Z\in C).
 \]
-This inference also works when $Q$ and $J$ overlap.
+This inference works when $Q$ and $J$ overlap, and for every $J$ occurring in the fiber.
 
-Writing $\rho=|C|/2^w$, there are at most $2^{r+w}\rho$ choices for the rest of $Y$. Lemma~\ref{entropy} bounds $\rho$ times the number of choices of $J$ by $8^\ell g(w,4d)$. Once $W$ and $J$ are specified, $Q$ must contain $W\setminus J$ and take $u$ more positions from $J$. There are $\binom\ell u$ choices.
+Write $\mathcal J$ for this entire collection. There are at most $2^r|C|$ completions of $Y$. Lemma~\ref{entropy} bounds $|C|\,|\mathcal J|$ by $2^w g(w,d)$. Given $W,J$, the missing part $W\setminus Q$ is a $u$-subset of $J$, so there are at most $\binom au$ choices for $Q$.
 
-Thus for fixed $\ell,u$ the triple count, divided by $2^n\binom{n-r}t$, is at most
+Thus for fixed $u$ the triple count, divided by $2^n$, is at most
 \[
-     \frac{\binom{n-r}{t+\ell-u}}{\binom{n-r}t}
-                 p_{r+w}\,8^\ell g(w,4d)\binom\ell u .
+        \binom{n-r}{t+u}\binom au\,p_{r+w}\,g(w,d).
 \]
-The binomial ratio is at most $(n/t)^{\ell-u}$ by consecutive factors. Bound the other terms using $w\le t+a$ and sum first in $u$ and then in $\ell$. This proves Lemma~\ref{stepbound}. \hfill$\square$
-
-\head{Role of the first dimension.}
-Only $\ell$, the size of a shattered set, enters the exponent of $n/t$. The actual difference $T\setminus Y$ could be much larger.
+Use $w\le t+a$ to bound the last two factors. Summing the coefficients over $u$ gives $\binom{n-r+a}{t+a}$ by Vandermonde's identity, since $\binom au=\binom a{a-u}$. Dividing by the number of $Q$ gives the factor
+\[
+        \frac{\binom{n-r+a}{t+a}}{\binom{n-r}t}
+          =\frac{\binom{n-r+a}a}{\binom{t+a}a}
+          =\prod_{i=1}^a\frac{n-r+i}{t+i}
+          \le\left(\frac{n-r}{t}\right)^a.
+\]
+This proves Lemma~\ref{stepbound}. \hfill$\square$
 
 \secpage{Enough steps have small gains}\label{many}
 The next estimate is finite. We allow a loss of part of the covered fraction in order to restrict the starting size of $X$.
@@ -248,14 +252,14 @@ Let $a\ge1$. Choose integers $m,t\ge1$, $K\ge0$, with $s=mt\le n$. Put $d=\lfloo
 \[
  \boxed{\quad
    \alpha\le 2^{-K}g(n,a)
-      +2p_{s+a}\,g(t+a,4d)\,[16(1+n/t)]^a .
+      +2p_{s+a}\,g(t+a,d)\,\binom{n+a}a\big/\binom{t+a}a .
  \quad}
 \]
 \end{theorem}
 \begin{proof}
 Under a uniform target, the probability of containing any member of $\FA$ of size above $K$ is at most $2^{-K}g(n,a)$. For every remaining covered target fix one representation $T=X\cup V$ with $|X|\le K$, $V\in\FB$.
 
-Use a uniform random ordering of $N$. Let $R_j$ contain its first $jt$ positions for $0\le j\le m$ and $Q_j=R_{j+1}\setminus R_j$ for $j<m$. For each of the fixed targets and each $j$ choose $Y_j$ of largest size subject to
+Start with $R_0=\varnothing$. At each step choose $Q_j$ minimizing $N_d(R_j,Q_j)$ among all $t$-sets outside $R_j$. Put $R_{j+1}=R_j\cup Q_j$ for $0\le j<m$. The count at each step is at most its average in Lemma~\ref{stepbound}. For each of the fixed targets and each $j$ choose $Y_j$ of largest size subject to
 \[
           V\subseteq Y_j\subseteq T,\qquad Y_j\in\FB_{R_j}.
 \]
@@ -263,7 +267,7 @@ Feasibility follows from $V\in\FB$. Then $T=X\cup Y_j$ and $T\cap R_j\subseteq Y
 
 Hence at least half the steps have $|Y_{j+1}|-|Y_j|\le d$. Otherwise more than half would gain strictly more than $2K/m$. On each such step the pair $X,Y_j$ meets~\eqref{rep} and~\eqref{low}, since $Y_j\cup I$ would be a candidate for $Y_{j+1}$. No nesting of the maximizing sets is needed.
 
-Average over targets, orderings and steps. Given $R_j$, the next $Q_j$ is uniform. Lemma~\ref{stepbound} applies to each step with $r+t\le s$. Its sum is at most $(a+1)[8(1+n/t)]^a$ and $a+1\le2^a$. The factor two pays for retaining half the steps.
+Each of these targets is counted at least $m/2$ times. Sum over the $m$ steps and use the same upper bound for each, since $r+t\le s$ and $n-r\le n$. Multiply by $2/m$ and restore the discarded fraction to conclude.
 \end{proof}
 
 \secpage{Choosing the block length}\label{parameters}
@@ -280,7 +284,7 @@ We consider $h>0$. Fix any $D_0\ge1$ and suppose first that $H\le D_0aL$. Choose
    t=\left\lfloor\frac{\sqrt{an/L}}m\right\rfloor .
  \end{split}
 \]
-Then $2^{-K}g(n,a)\le e^{-H}$, $K=O_{D_0}(aL)$ and
+Since $\binom{n+a}a/\binom{t+a}a\le(n/t)^a$, it suffices to control $t$. We have $2^{-K}g(n,a)\le e^{-H}$, $K=O_{D_0}(aL)$ and
 \[
  m=O_{D_0}\big(L\min\{a,L\}\big),\qquad
               t/a\ \longrightarrow\ \infty .
@@ -290,7 +294,7 @@ Indeed $\sqrt{n/a}$ dominates every fixed power of $L$. In particular these are 
         \log(1+n/t)\le \tfrac12 L+\tfrac32\log L
                                +\log\min\{a,L\}+O_{D_0}(1).
 \]
-When $a\le L$ the integer $d$ is zero. In the other case $d\le a/L$. Thus $\log g(t+a,4d)=O(a)$, using $g(n,k)\le(en/k)^k$ for $1\le k\le n$ and monotonicity of $k\log(en/k)$.
+When $a\le L$ the integer $d$ is zero. In the other case $d\le a/L$. Thus $\log g(t+a,d)=O(a)$, using $g(n,k)\le(en/k)^k$ for $1\le k\le n$ and monotonicity of $k\log(en/k)$.
 
 \head{The price of the projection.}
 With $v=mt+a$, we have $v\le2\sqrt{an/L}$ eventually. Suppose $H\ge aL/4$. Then $v/h=O(1/L)$ and
@@ -519,7 +523,10 @@ python3 -B search/graph_projections.py
 \end{verbatim}
 With assertions enabled the program reproduces the exclusions on page~\pageref{greedy} by rational arithmetic. It checks all first families and hereditary restrictions through three positions, and all growth transitions with one new coordinate through that size. The count from the fiber and the direct count of available gains agree in 1,156,120 tests, including 620,161 with $Q\cap J\ne\varnothing$. Those tests exhaust lengths up to three and use additional examples through six.
 
-For every nonempty second family on at most four positions the script checks the fiber inequality, all instances of~\eqref{boundcell} before normalization and the greedy argument. The log is in \texttt{research/graph-projections-tests.log}. These tests check finite parts of the argument. All theorems in this note have written proofs.
+For every nonempty second family on at most four positions the script checks the fiber inequality, all instances of~\eqref{boundcell} before normalization and the greedy argument. It checks 1,642,602 fiber inequalities and 101,097 triple counts. See \path{research/graph-projections-tests.log}.
+
+\head{Formal proof.}
+The Lean 3 theorem \texttt{ds\_audit.graph.projection\_bound} in \texttt{lean/audit/} proves the finite projection estimate after clearing denominators. It starts with two arbitrary finite set systems and their VC budgets. It maximizes the second contribution anew after each erasure. The separate checker accepted 6,239 declarations with only choice, propositional extensionality and quotient soundness. Page~\pageref{bridge} gives the extension to classifiers. The asymptotic and block arguments use written proofs.
 
 \head{What is left.}
 At small unequal ratios the immediate gap is between $\sqrt{ab}$ and $\sqrt{ab\log(b/a)}$, even in the regime where the former is known to be attainable. Can the logarithm be removed? Can a fixed first dimension two give an unbounded excess? For products of odd blocks the one-deletion result of~\cite{odd} forces at least one unit of first dimension per block if at most one position can be used in each. Can one bound the number of blocks independently of their lengths for unrestricted first components?
@@ -535,4 +542,29 @@ At small unequal ratios the immediate gap is between $\sqrt{ab}$ and $\sqrt{ab\l
 \bibitem{odd} \emph{Forced deletions in union covers}. Companion note, 25 December 2026.
 \end{thebibliography}
 \endgroup
+\secpage{From classifiers to sets and back}\label{bridge}
+The theorem \texttt{ds\_audit.graph.classifiers} in \texttt{lean/audit/GraphTheorem.lean} starts with total classifiers, arbitrary target indexes, inputs and labels. It proves three statements about the model on page~\pageref{union}.
+
+\head{Actual error patterns.}
+For a finite set $N$ of query indices, take any list $(x_i,z_i)$ of paired inputs and any reference answers $(u_i,v_i)$. A row is the set of indices at which the answer differs from the reference. For every $i$,
+\[
+   (f(x_i),g(z_i))\ne(u_i,v_i)
+      \quad\Longleftrightarrow\quad
+      f(x_i)\ne u_i\quad\text{or}\quad g(z_i)\ne v_i .
+\]
+Both factors range freely. The product rows are therefore exactly the unions. A shattered subset of indices for a marginal row family gives graph shattering on that sublist. A shattered sublist has no repeated input. Indeed an all-correct answer forces the references at two equal inputs to coincide, and an error at just one of the two would then be impossible.
+
+Consequently Theorem~\ref{finite} applies to the number of realized product patterns, even if some queries repeat in one or both factors and only a fraction of all patterns occur.
+
+\head{Exact budgets.}
+Conversely, given a union cover of $[n]$, query the two binary indicator classes at $(i,i)$ with reference $(0,0)$. For binary answers, changing the reference flips a fixed subset of bits and preserves shattering. The VC budgets therefore bound the two graph dimensions.
+
+A full cover contains the empty set on both sides. To raise the first dimension to exactly $a$, add a disjoint block of $a$ inputs and adjoin all subsets of the block as new rows. These have empty old trace. Old rows are zero throughout the new block. A shattered set must occur inside some row, by taking its all-ones assignment. Thus it lies entirely on one side of the split. The new block is shattered and the old budget still holds. Do the same for $b$.
+
+\head{Exact extremum when $a=1$.}
+The proof imports the existing walk and cut argument \texttt{ds.graph\_pair} from \texttt{lean/GraphCut.lean}. Restricting its Boolean words to their first $n$ positions converts weight into cardinality, masked assignments into traces, and coordinatewise disjunction into union. This gives
+\[
+                        M(1,b)=2b+1
+\]
+for every $b\ge0$, with two finite binary classes attaining equality. The upper bound allows arbitrary total multiclass hypotheses.
 \end{document}

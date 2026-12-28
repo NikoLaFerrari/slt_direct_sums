@@ -29,7 +29,7 @@ pdfsubject={Question 1. Sharp comparisons for fixed marginals}}
 
 \begin{document}
 \thispagestyle{plain}
-{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{teal}\small RESEARCH DRAFT\hfill 28 December 2026}\par\vspace{4mm}
 {\color{navy}\LARGE\bfseries Deterministic learning at a fixed\\[2pt]input distribution\par}
 \vspace{4mm}
 \newcommand{\risk}{\mathsf R}
@@ -61,6 +61,9 @@ This setting includes every class with a countable label space. For any fixed no
 Wang~\cite[Theorem 2.2, Proposition A.2 and Remark A.3]{wang} proves the exact randomized formula $\pow r(e)$ under the finite-prior minimax hypothesis and gives a deterministic comparison up to a factor of two. We use the ordered sample itself to remove that factor asymptotically in the product. The one-task deterministic risk can retain the entire factor of two.
 
 On a finite alphabet the answer in terms of the deterministic curve is on page~\pageref{answer}. A fixed factor $\theta\in[1/2,1]$ corrects the single-task risk. It must equal one above $|Y|^2$ distinct targets. This threshold is sharp.
+
+\head{Beyond separability.}
+On pages~\pageref{ranks}--\pageref{ranklower} two nested classes on the same two inputs have \emph{identical deterministic and randomized single-task curves} at all sample sizes. Their product risks differ by a factor asymptotic to $r$ when $re\to0$. This uses uncountable labels and the jointly Borel convention.
 \secpage{The experiment and the scope of the answer}\label{model}
 
 Let $X,Y$ be nonempty standard Borel spaces and $D$ a probability law on $X$. Let $\HH$ be a nonempty family of Borel functions $X\to Y$. An adversary chooses $h_1,\ldots,h_r\in\HH$. The $n$ training rows and a test row are independent. In each row the $r$ inputs are independent draws from $D$, and input $x$ in column $i$ has label $h_i(x)$. The learner sees the ordered training rows with labels and the test inputs. Any error in the label vector is a loss of one.
@@ -205,7 +208,7 @@ On $M<T$ use instead a deterministic rounding with $M=1$ in Lemma~\ref{quant} fo
 The middle step uses independence from the other columns. Sum, let $\epsilon$ decrease to zero, use $e\le\risk_r$ and take $T=(2r\kappa_n^{r-1})^{-1/2}$.
 \end{proof}
 
-Since $r\kappa_n^{r-1}\le2\kappa_n$ when $\kappa_n\le1/2$, the relative approximation is uniform over $r\ge2$. A fixed non-point-mass input law suffices. In particular any substantial gap between the randomized product error and $\pow r(e)$ would still have to be analyzed separately.
+Since $r\kappa_n^{r-1}\le2\kappa_n$ when $\kappa_n\le1/2$, the relative approximation is uniform over $r\ge2$. A fixed non-point-mass input law suffices. The randomized product error can be much smaller than $\pow r(e)$ under the same jointly Borel convention~\cite[Theorem A.5]{wang}. Page~\pageref{ranks} gives a comparison of two classes with identical single-task curves in this regime.
 
 \secpage{Equal single-task curves on two points}\label{two}
 
@@ -271,6 +274,9 @@ The counts differ by at most one. Their mean is $V$, so their minimum is $\lfloo
 \end{proof}
 
 For $q=2$ and fixed $r$, the rounding gap is at least $2^{-r}N^{-r}$ for all sufficiently large $n$, since $(N-1/2)^r$ has odd numerator over $2^r$. Thus the exponential order of the relative correction on page~\pageref{orders} is sharp for this law.
+
+\head{Uniform sharpness at fixed $n,r$.}
+For $\HH_2$, now give input 1 probability $\delta$. Then $e=\delta(1-\delta)^n/2$. Against any deterministic rule choose the target bit in each column to defeat its prediction when all $nr$ training inputs are zero and just that test input is 1. These $r$ events are disjoint, giving $\Risk_r\ge r\delta(1-\delta)^{r(n+1)-1}$. As $\delta\downarrow0$, $\kappa_n\to1$ and $\Risk_r/\pow r(e)\to2$ by Theorem~\ref{top}. Thus the coefficient of $\kappa_n^{r-1}$ cannot be decreased uniformly in the input law.
 
 \secpage{Leading constants for any finite class}\label{finite}
 
@@ -339,7 +345,7 @@ With two hypotheses and $0<p<1$ there is one group and $R=1/2$. If the agreement
                      \lim_{n\to\infty}\frac{\Risk_r}{r\Risk_1}
                                      =\frac{1}{2t}.
 \]
-Thus every constant from $1/2$ to one occurs as an improvement ratio.
+Thus every constant from $1/2$ to one occurs as an improvement ratio with \emph{three} inputs at most. Two positive-mass inputs and two distinguishable targets with positive risk force $t=1$. Indeed the targets must agree on exactly one of the inputs, leaving a single possible test input off the agreement set. Their limiting ratio is then $1/2$.
 
 \head{A growing number of tasks.}
 For any finite class as on page~\pageref{finite}, if $r=r_n\ge2$ and $r_n p^n\to u\in[0,\infty]$, the product risk tends to
@@ -416,8 +422,11 @@ It checks the quantile bound on 30,875 choices of a distribution and a budget, a
 
 For 243 nontrivial binary classes on three equiprobable inputs with positive maximal agreement probability, the program computes the density in Proposition~\ref{minmax}. It checks feasibility separately by bipartite matching. For a proposed rational level $l/m$, make $m$ slots per group. A target belonging to $d_f$ groups needs at least $(md_f-l)_+$ slots among those groups. Each matched slot gives a fraction $1/m$ of a group's allocation. Unassigned slots can be allocated arbitrarily.
 
+\head{Discrete models in Lean.}
+The theorem \texttt{ds\_audit.sample.finite\_fixed\_marginal} starts with a finite class, finite input and label sets and a common law. It proves the exact randomized product value and both deterministic bounds directly for ordered i.i.d.\ samples. This includes minimax duality, ties and integer rounding. Pages~\pageref{atomic}--\pageref{atomicproof} give the extension to infinite discrete supports and arbitrary target families, including attainment and the sharper correction.
+
 \head{Scope.}
-The proofs are mathematical arguments, with finite checks of the explicit calculations. The randomized minimax identity is used in the separable setting only. Theorem~\ref{all} concerns jointly Borel learners, while some of the examples in~\cite{wang} use a different risk convention. The test loss here is the error on the entire output tuple. Hamming loss would lead to a different experiment.
+The Borel and asymptotic results use written proofs. We assume no general finite-prior identity for nonseparable classes. Theorem~\ref{all} and the example on pages~\pageref{ranks}--\pageref{ranklower} concern jointly Borel learners. A targetwise convention allowing an arbitrary table from tags to bits on a two-point domain would remove the example's bit obstruction. The test loss throughout is the error on the entire output tuple. The script \texttt{search/audit\_fixed\_tags.py} checks the event probabilities for 378 combinations of rank orders and input laws. It also detects two failures of the fair-guess bound outside its sample-size hypothesis.
 
 \begingroup\small\raggedright
 \begin{thebibliography}{9}
@@ -428,5 +437,171 @@ COLT 2024, PMLR 247. Question 1.
 \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint, Theorem 2.2 and Appendix A.
 \end{thebibliography}
 \endgroup
-\end{document}
+\secpage{Two complete curves can hide the full factor}\label{ranks}
+We now drop separability while retaining jointly Borel learners. We use the ordered tags of Wang~\cite[Theorem A.5]{wang}. The comparison with a nested class, the exact product calculation below and its deterministic consequence refine that example.
 
+\begin{theorem}\label{twofull}
+Give inputs $a,b$ respective probabilities $q=2/3$, $p=1/3$. There are two fixed classes $\mathcal C\subset\mathcal F$ on these inputs with a common standard Borel label space. Write
+\[
+       \rho=pq^n,\qquad \tau=qp^n,\qquad h=p^{n+1},\qquad s=1-\tau .
+\]
+For every $n\ge1$ both classes have the same single-task risks
+\[
+           \Risk_1=\rho+\tau,\qquad e=\risk_1=\rho/2+\tau .
+\]
+For every $n\ge2$ and $r\ge1$ their randomized product risks are
+\[
+ \boxed{\begin{aligned}
+   \risk_r(\mathcal F)&=1-(1-e)^r,\\
+   \risk_r(\mathcal C)&=1-s^r+\frac{\rho}{2}
+                    \sum_{j=1}^r h^{j-1}s^{r-j}.
+ \end{aligned}}
+\]
+The formulas hold more generally for $0<p<1$, $q=1-p$ when $2q^n+p^n\le1$. The single-task formulas do not need this condition.
+\end{theorem}
+
+\head{Consequence for the initial choice of $p,q$.}
+As $n\to\infty$ with $r\ge2$ and $r e\to0$, the ratio of the product risks of $\mathcal F$ to those of $\mathcal C$ is asymptotic to $r$, both for deterministic and for randomized rules. Indeed, $r\tau/\rho=o(1)$ as $p<q^2$. The sum lies between $s^{r-1}$ and $1/(1-h)$, so $\risk_r(\mathcal C)\sim e$ and $\risk_r(\mathcal F)\sim re$. Apply Theorem~\ref{all} on page~\pageref{general} for the deterministic conclusion. For example $r=n$ gives a diverging factor although both product risks tend to zero.
+
+This factor is sharp given both single-task curves. Every randomized product risk is between $e$ and $\pow r(e)$. The deterministic upper bound on page~\pageref{main} gives the same asymptotic ceiling $r(1+o(1))$ on the ratio for a fixed nondegenerate input law. The conclusion concerns jointly Borel prediction throughout.
+
+\secpage{The two classes and their common labels}\label{ranktags}
+We give a version of Wang's construction using lists of records. Its two key properties are that a strictly higher tag reveals the bit of any lower tag, and no Borel map can read the bit of its own tag on every member of any tail of the ordering.
+
+\head{Choosing the bits.}
+Let $\omega_1$ be the first uncountable ordinal. Call a subset of $\omega_1$ a club if it is unbounded and closed under suprema of increasing countable sequences. A stationary set meets every club. Countably many clubs have club intersection. To see unboundedness, repeatedly choose larger points in the clubs, visiting each infinitely often, then take the supremum. Thus a countable union of nonstationary sets is nonstationary.
+
+Choose $S\subset\omega_1$ such that both $S$ and its complement are stationary. Indeed, for each infinite $\alpha<\omega_1$ fix an enumeration of $\alpha$ without repetitions. For each $\xi<\omega_1$, some index in these enumerations lists $\xi$ on a stationary set of $\alpha>\xi$. Two distinct $\xi$ share the same index, giving disjoint stationary sets. Use either for $S$. Write $b_\alpha={\bf1}\{\alpha\in S\}$.
+
+\head{The records.}
+Take distinct reals $u_\beta$ for $\beta<\omega_1$. Record $\beta$ by the triple
+\[
+    w_\beta=(u_\beta,b_\beta,L_\beta),\qquad
+    L_\beta\text{ lists precisely the }u_\gamma\text{ with }\gamma<\beta ,
+\]
+using a padding symbol for finite lists. A tag of rank $\alpha$, for $\omega\le\alpha<\omega_1$, is any enumeration without repetitions of the records $w_\beta$ for $\beta<\alpha$. The label space is the disjoint union of two bits and the ambient space of all sequences of triples of this form with arbitrary real, bit and list fields. It is standard Borel.
+
+Each target gives a tag $t$ at $a$ and a bit at $b$. In $\mathcal C$ this must be the bit $b_\alpha$ for the tag's rank. In $\mathcal F$ either bit is allowed with every valid tag. Every target is Borel. No Borel parameterization of the family is assumed. The classes are nonseparable since different tags disagree on probability at least $q$.
+
+\head{What can be read jointly.}
+To compare ranks, test inclusion between the sets of identifiers in the two tags. In a strictly higher tag look for the record whose list of predecessors equals the lower tag's set of identifiers. This record supplies exactly the lower bit. These tests use countable unions and intersections of Borel equalities. Choosing the first match, with a default on malformed data, is Borel.
+
+\secpage{Why a tag alone cannot reveal its bit}\label{tagproof}
+Here is a direct category argument for the required nonseparation. It replaces the infinitary logic step in the tag construction of~\cite[Theorem A.5]{wang}.
+
+\begin{lemma}\label{nonsep}
+No Borel bit decision agrees with $b_\alpha$ on every tag of rank above any fixed countable ordinal. Deleting any countable collection of individual tags leaves this conclusion unchanged.
+\end{lemma}
+\begin{proof}
+A countable deletion can be avoided by increasing the initial rank. Let $B$ be the Borel set of tags on which the decision is 1. For a countably infinite $\alpha$ consider the space of bijections from $\mathbb N$ onto $\alpha$, in the topology of pointwise convergence with discrete range. This is a Baire space, being a countable intersection of open sets in the product of countable discrete spaces. A bijection produces a tag by replacing indices by records. This map is continuous for the natural product topology on the ambient space.
+
+For a finite injective prefix $v$ of indices below $\alpha$, let $P(B,v,\alpha)$ mean that the preimage of $B$ is comeager among the bijections extending $v$. Use a countable Borel code built from one-coordinate cylinder tests by complements and countable intersections. The following recursion holds at every node.
+\begin{itemize}
+\item A cylinder test must hold on every finite injective extension reaching the tested coordinate, allowing $v$ itself. Otherwise a nonempty open set fails.
+\item An intersection is comeager exactly when every member is.
+\item A complement is comeager exactly when no finite injective extension makes its child comeager. Indeed a nonmeager Borel set is comeager on some nonempty basic open subset, by the Baire property.
+\end{itemize}
+
+Use these clauses to define $P(B,v,\omega_1)$ purely recursively, without any bijection onto $\omega_1$. At each failed cylinder or complement test and each prefix choose a finite extension witnessing the failure. There is a club of countable infinite ordinals closed under these choices. From any starting bound reach one by closing repeatedly under all the witnesses for prefixes below the current bound and taking a countable supremum. Closure at limits follows from finiteness of the prefixes.
+
+For $\alpha$ in this club, induction up the code gives identical truth values at $\alpha$ and $\omega_1$ for every prefix below $\alpha$. In particular the empty-prefix answer is constant on a club. Correctness on an ordinal tail would force this answer to be $b_\alpha$ there, contrary to the choice of $S$.
+\end{proof}
+
+\secpage{First losses and the highest observed rank}\label{toprank}
+\begin{proof}[Proof of Theorem~\ref{twofull}, upper bounds and single tasks]
+\textbf{Single task.}
+Missing the bit in training and needing it at test has probability $\rho$. Missing the tag and needing it has probability $\tau$. Copy what was seen. For an unseen label use a fixed tag or bit, randomizing the bit fairly in the randomized experiment. This gives both upper bounds.
+
+In $\mathcal C$, on training entirely at $b$ there are only two possible histories. Their predictive laws at $a$ charge at most countably many tags. Outside this exception the tag loss is one. On training entirely at $a$, use the Borel decision that returns 1 if the probability of predicting 1 at $b$ exceeds $1/2$. By Lemma~\ref{nonsep} some tag outside the exception defeats this decision. Its bit loss is at least $1/2$, and one for deterministic prediction. Both losses thus apply to a single fixed target. Inclusion handles $\mathcal F$.
+
+\textbf{Free bits.}
+For $\mathcal F$, put independent uniform mass on $N$ tags and on the two bits in each column, independently across columns. The one-task Bayes error is $\rho/2+\tau(1-1/N)$. For any fixed $r$ the product posterior calculation on page~\pageref{bayes} now gives the lower bound $\pow r(e)$ by letting $N$ tend to infinity. Independent predictions attain it.
+
+\textbf{Coded bits.}
+Call a column visible if it sees its tag in training. Each invisible column costs a possible tag mistake if tested at $a$. The event that any such mistake is possible has probability $1-s^r$. Outside it, invisible columns cost nothing. All $r$ columns are invisible and tested at $b$ with probability $h^r$.
+
+On the remaining event, of probability $s^r-h^r$, take the highest rank among visible columns. It reveals the bits of every lower visible rank. All $k\ge1$ visible columns of highest rank share a bit. Use any observation of that bit within this group. If there is none, make a single fair guess for the whole group.
+
+Conditional on the visible set and that no invisible column needs a tag, the probability of requiring this guess is
+\[
+  u^k(1-q^k)\le up,\qquad
+  u=\frac{q^n}{1-p^n}\le\frac12 .
+\]
+Indeed $1-q^k\le kp$ and $ku^{k-1}\le1$. The upper bound is therefore $1-s^r+(up/2)(s^r-h^r)$, equal to the displayed formula since $s-h=1-p^n$.
+\end{proof}
+
+\secpage{A lower bound against every Borel rule}\label{ranklower}
+\begin{proof}[Completion of Theorem~\ref{twofull}]
+Fix a randomized Borel rule for the $r$ columns. Choose a large integer $N$ and $\epsilon>0$. We will give each column an independent fair bit and, conditional on its bit, a uniform tag from $N$ distinct choices in $\mathcal C$. Arrange that every possible rank in column $j$ exceeds every possible rank in column $j+1$.
+
+If some invisible column needs a tag, take the first such column in index order. Given the inputs, its bit and all data in the other columns, its true tag is still uniform on $N$ possibilities. The chance of a correct tuple on this event is at most $1/N$ conditionally.
+
+\head{Where a bit must be guessed.}
+For $j=1,\ldots,r$ use the following disjoint events $F_j$ determined by the inputs.
+\begin{itemize}
+\item Every column before $j$ trains and tests entirely at $b$.
+\item Column $j$ trains entirely at $a$ and tests at $b$.
+\item No later column is invisible and tested at $a$.
+\end{itemize}
+Then $\PP(F_j)=h^{j-1}\rho\,s^{r-j}$. None meets the preceding tag-loss event.
+
+\head{Choosing the finite supports in reverse order.}
+Suppose columns after $j$ have already been assigned their laws. Conditional on $F_j$, let $g(t)$ be the probability of predicting 1 in column $j$ if its observed tag is $t$. Average over the inputs, the later columns and independent fair bits in all earlier columns. This is a Borel function. The earlier tags are never seen on $F_j$, and neither is the bit of column $j$. Thus the function is unaffected by any later choices of the supports for earlier columns.
+
+Above the ranks used so far, there are tags $t_0,t_1$ with respective bits 0 and 1 such that $g(t_0)\ge g(t_1)-\epsilon$. Otherwise the values on the two bits are separated by a positive gap, giving a Borel threshold decision on a tail, contrary to Lemma~\ref{nonsep}. Repeat $N$ times, avoiding previously selected tags. Choose the resulting uniform conditional laws. The expected bit error on $F_j$ is at least $(1-\epsilon)/2$ since each pair contributes at least $(g(t_0)+1-g(t_1))/2$.
+
+After all choices the average risk is at least
+\[
+   (1-1/N)(1-s^r)+\tfrac12(1-\epsilon)
+            \sum_{j=1}^r h^{j-1}\rho\,s^{r-j}.
+\]
+Take the supremum over targets, then let $N$ grow and $\epsilon$ decrease to zero. The finite distribution was chosen after fixing the rule. This order of quantifiers is essential. For any one fixed finite set of tags a Borel lookup table could recover all their bits.
+\end{proof}
+\secpage{A discrete theorem without cardinality bounds}\label{atomic}
+The next statement specifies exactly which version of Question~1 the formal proof covers. Take arbitrary nonempty sets $X,Y,\HH$ with an evaluation map $\HH\times X\to Y$. Give each $x$ weight $p_x\ge0$, with $\sum_x p_x=1$. At an observation a randomized rule can prescribe any discrete distribution on answers. A deterministic rule gives one answer. These tables have no regularity requirement.
+
+\begin{theorem}\label{allatoms}
+In this model, with $n\ge0$ training rows and $r\ge1$ independent columns, the randomized one-task and product risks are attained. For $e=\risk_1$,
+\[
+  \risk_r=\pow r(e),\qquad
+  \risk_r\le\Risk_r
+     \le\pow r(e)+\kappa_n^r-(\kappa_n-e)_+^r
+     \le (1+\kappa_n^{r-1})\pow r(e).
+\]
+A single deterministic rule satisfies the sharper upper bound for every target tuple. Also
+\[
+  \kappa_{n+m}\le\kappa_n\kappa_m,\qquad
+  \kappa_n\le \kappa_2^{\lfloor n/2\rfloor},\qquad
+  \kappa_2=\tfrac12\Big(1+\sum_x p_x^2\Big).
+\]
+Thus two distinct inputs of positive mass suffice for an exponential bound.
+\end{theorem}
+
+\head{How to read the statement.}
+A word of inputs includes the test. Its probability is the product of the individual weights. At each word the target fixes the correct answer and the visible training and test data. Sum the word probabilities times one minus the mass assigned to that answer. A bound on this sum for \emph{every} target is a guarantee. A minimax value is attained if one rule guarantees it and no rule guarantees less. This definition allows a supremum that no target achieves.
+
+For countable $X,Y$, this is precisely the Borel experiment of page~\pageref{model}, with no countability assumption on $\HH$. For an uncountable alphabet the model can permit an arbitrary map from tags to bits, even for the example on page~\pageref{ranks}. Joint Borel measurability on the observations there is an extra restriction.
+
+\head{Formal statement.}
+The theorem \texttt{ds\_audit.atomic.fixed\_marginal} in the directory \texttt{lean/audit/} uses $r$ for the number of columns after the first and $t$ for $1-e$. The file \texttt{AtomicConclusion.lean} states all bounds together. See \texttt{AtomicSample.lean} for the ordered observations and \texttt{AtomicRisk.lean} for the definition of a minimax guarantee.
+
+\secpage{Passing from finite games to arbitrary tables}\label{atomicproof}
+\begin{proof}[Proof of Theorem~\ref{allatoms}]
+Take a finite set $S\subseteq X$ of mass $m>0$ and finitely many targets $C\ne\varnothing$. Keep their labels on $S$, and use the law conditioned on $S$. The finite game gives optimal randomized successes $t_{S,C}$ and $t_{S,C}^r$ and a deterministic rule satisfying the sharper bound, by finite minimax and the rounding on page~\pageref{main}.
+
+On the set of words entirely in $S$, the loss under the original weights is the conditional loss multiplied by $m^d$, where $d=n+1$ or $d=r(n+1)$. Any finite rule extends arbitrarily to observations outside the game. Conversely, for a global rule on a retained observation, move all probability of answers outside the finite alphabet of actions to one retained action. This can only improve its conditional performance on $C$ or $C^r$.
+
+\head{One limit for all the comparisons.}
+Choose an ultrafilter containing every tail of the pairs $(S,C)$ ordered by inclusion. Then $m\to1$ and $t_{S,C}$ has a limit $t\in[0,1]$. The conditional reciprocal-order expectation tends to $\kappa_n$. Indeed, relabeling inputs in $S$ preserves every order count. The sum over $S^n$ tends to the full sum by nonnegativity, and the normalizing divisor $m^n$ tends to one.
+
+Any global randomized guarantee bounds the corresponding finite minimax error times $m^d$ from above, by restriction and nonnegativity of the discarded loss. Taking limits gives the lower bounds $1-t$ and $1-t^r$.
+
+\head{What if outputs escape?}
+For each of the three extended rules take limits of all its output probabilities, one observation and one answer at a time along this same ultrafilter. Each finite sum at a fixed observation is at most one. Fill the missing mass with a fixed answer. For deterministic rules, all limits are zero or one, so this still gives a deterministic rule.
+
+Fix a target tuple and any finite list of distinct input words. Eventually the targets and inputs all occur in the finite games. Before filling missing mass, the loss on this list is the limit of finite partial losses, hence at most the limiting bound. Filling can only improve it. Taking the supremum over finite lists proves the guarantees simultaneously for all targets. This proves attainment and the risk inequalities. Concatenating two orders gives distinct orders of the concatenation. Independence gives submultiplicativity. Two draws have one order on a tie and two otherwise, yielding the last assertions.
+\end{proof}
+
+\head{Why the limit needs care.}
+For a single input, no training data and countably many possible labels, the uniform rules on the first $k$ labels converge coordinate by coordinate to zero. A rule giving every label positive mass has worst risk one, although no target gives risk one. Both issues occur even for this elementary discrete experiment.
+\end{document}

@@ -1,5 +1,7 @@
-Finite observation matrices, rows across instances 950
+Nested tables, all labeled rows 885
 Nested-label cost tests 2160
-Signed derivative identities, both transferred bits 128
+Both signed maxima on ordered samples 324 positive bounds 275 309 strict gain from sign choice 270
+Derivative and sign window 128 finite transfers 384
+External mass and sparse witnesses, sample count vectors 10529
 Exact conditional pair laws 117 signed configurations 37856
 All checks passed.

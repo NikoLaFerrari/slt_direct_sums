@@ -29,7 +29,7 @@ pdfsubject={The sharp improvement over the union bound on countable spaces}}
 
 \begin{document}
 \thispagestyle{plain}
-{\color{teal}\small RESEARCH DRAFT\hfill 25 December 2026}\par\vspace{4mm}
+{\color{teal}\small RESEARCH DRAFT\hfill 28 December 2026}\par\vspace{4mm}
 {\color{navy}\LARGE\bfseries Leading constants for realizable\\[2pt]PAC direct sums\par}
 \vspace{2mm}
 {\large\color{navy}The sharp improvement over the union bound on countable spaces\par}
@@ -68,7 +68,7 @@ The lower bound is attained by $\BB=\{00,01\}$ on two inputs. The same value hol
 
 With private randomness the limit $c(\HH)=\lim_n n\R_n(\HH)$ is additive under products. The deterministic constant differs from it by at most $1/(2\eu)$. For any $r=r_n\to\infty$ with $r=o(n)$ the deterministic ratio in the theorem tends to $c(\HH)/d(\HH)$.
 
-The exact calculation for $\BB$ uses two reproducible arithmetic certificates. The general reductions do not depend on these computations.
+The exact calculation for $\BB$ uses two reproducible arithmetic certificates. Pages~\pageref{auditprior}--\pageref{auditblocks} give separate checks. The general reductions do not depend on these computations.
 
 \secpage{The learning experiment}\label{model}
 Take a nonempty class $\HH\subseteq Y^X$ on countable discrete input and label spaces. The class itself need not be countable. A law $D$ on $X\times Y$ is realizable when every finite independent sample from it can almost surely be labeled by a member of $\HH$. Equivalently, every finite subset of its positive-mass records can be labeled simultaneously. A single target for the entire support is unnecessary.
@@ -602,7 +602,7 @@ Write $\alpha=3(a-1)/(2r)$ and $\gamma=(a/2-1)/r>0$. The right side expands as
   R=\frac{3z^2}{2r}+\alpha zu+(z-\gamma)u^2
        \le z^2\left(\frac3{2r}+\frac{(\alpha+u)^2}{4\gamma}\right)
 \]
-by completing the square in the terms $(\alpha+u)zu-\gamma u^2$. By~\eqref{polyG} or the third-order Taylor expansion alone, $G(t,y)\ge z^2\eu^y/3$, and for $z\ge0$ we have $G(t,y)\ge z^2\eu^y/2$.
+by completing the square in the terms $(\alpha+u)zu-\gamma u^2$. Expanding only $\eu^{t-1}$ through order three and retaining $\eu^y$ gives $G(t,y)\ge z^2\eu^y/3$, and for $z\ge0$ we have $G(t,y)\ge z^2\eu^y/2$.
 
 At $r=5$ the bracket is $5/16-y/16+5y^2/64$, at most $(1+y+y^2/2)/3$. At $r=4$ it is $1/2-y/3+2y^2/9$. For $y\ge1/3$ this is at most $(1+y+y^2/2+y^3/6)/3$. Indeed the difference is
 \[
@@ -761,5 +761,102 @@ The order of the examples is available, a deterministic learner can output incon
 \href{https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf}{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. December 2026 preprint, Theorem 2.1 and Appendix A.1.
 \end{thebibliography}
 \endgroup
-\end{document}
+\secpage{A second enclosure for two tasks}\label{auditprior}
 
+An independent calculation checks the decimal conclusion of Proposition~\ref{tworesult}. It uses rational candidates from the first calculation. It needs no assumption about their optimality or the existence of a nearby root. Put
+\[
+           C_- = 0.39162332424955888,\qquad
+           C_+ = 0.39162332424955890 .
+\]
+The following certificate gives $C_-<\PAIR<C_+$ and
+\[
+           0.5322712829541502 < b_2 < 0.5322712829541503.
+\]
+The exact value and one attaining rule are proved on pages~\pageref{eqs}--\pageref{counts}.
+
+\head{A prior with a finite calculation.}
+After renaming the singleton defaults zero, a joint default other than $11$ costs more than $0.43$ as on page~\pageref{two}. For the remaining case use the five rows on page~\pageref{eqs} with the rational coordinates in \path{search/audit_pac_two.py}. Use the formulas on page~\pageref{dual} to define positive rational coefficients $\rho$. Include every row and its exchange, retaining the same coefficient for each. Normalize the resulting weights $\rho\eu^{x+y+z}$ by their sum $Z$.
+
+For a row with word $(a,b)$ the empty history contributes
+\[
+          \rho\big(ax+by+(1-ab)z\big)/Z .
+\]
+Consider a history consisting of $i$ copies of singleton $j$ with observed label $v$. Let $T$ be either the other singleton or the pair. For each value $w=0,1$ of the unknown bit, sum
+\[
+        U_w=\sum_{\substack{\text{rows consistent with }v,w}}
+                   \rho\,\lambda_T\,\lambda_{\{j\}}^i .
+\]
+Such a history and test contribute at least $\min(U_0,U_1)/(i!Z)$ for every rule. This uses the actual likelihood of the observation. The learner receives neither the rates nor the row index. Summing these terms for $1\le i\le24$, all $j,v,T$, and the empty-history terms already gives more than $C_-$. Dropping all other histories can only decrease this lower bound. No symmetry of the learner is needed.
+
+\head{Arithmetic.}
+The rational rates have denominator $10^{25}$. For $0\le t\le13$ the error after Taylor order 130 for $\eu^t$ is at most $2\cdot13^{131}/131!<10^{-52}$. Evaluate the polynomial by Horner's rule on a grid of step $10^{-52}$, rounding down or up at each division. The lower bound above uses an upper enclosure of $Z$.
+
+\secpage{Certifying the upper bound by corners}\label{auditcorners}
+
+In~\eqref{rulepq}--\eqref{ruleq} take rational $p,q,g,j$ in that order, with common denominator $10^{25}$ and numerators
+\[
+\begin{array}{ll}
+8288897756568401005929128 & 7726683598598274370000215\\
+2238127844454263140431837 & 3349821286544481828739478 .
+\end{array}
+\]
+As on page~\pageref{global}, it suffices to check $[0,6]^2\times[0,1]$. The sum $S=x+y+z$ never exceeds 13 there.
+
+\head{A direct interpolation argument.}
+Write $N=\eu^S W_{ab}$. Conditioning on the training counts makes $N$ a convergent power series with nonnegative coefficients. For instance each ordered history, test and error contributes a nonnegative multiple of a monomial in $x,y,z$. Equivalently one can sum the generating functions for the error probabilities of the unknown bit. Thus $N$ is convex in each variable separately. On any rectangular box it lies below the multilinear interpolation of its vertex values. This follows by applying the chord inequality once in each variable.
+
+Let $S_0$ be the sum of the three central coordinates of the box. Convexity of the exponential gives an affine lower estimate
+\[
+                  C_+\eu^S\ge C_+\eu^{S_0}(1+S-S_0).
+\]
+If $N$ is strictly less than the right side at all eight corners then $N<C_+\eu^S$ throughout the box. Indeed multilinear interpolation reproduces affine functions. There is no need to identify the maximum of the risk within a box.
+
+\head{Reproduction.}
+Run \texttt{python3 -B search/audit\_pac\_two.py}. The script uses the preceding exponential bounds, and evaluates the probability sums with positive coefficients on the exponential terms. Begin with 36 unit cubes per word type. Divide each unsuccessful cube into eight equal subcubes. The finite counts are
+\begin{center}\small
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Word & Splits & Certified cubes & Greatest depth\\\midrule
+$00$ &682&4,810&28\\
+$10$ &785&5,531&28\\
+$11$ &4,272&29,940&28\\\bottomrule
+\end{tabular}
+\end{center}
+In each row, $s$ splits give $36+7s$ certified cubes. The $01$ rule is the coordinate exchange of $10$. This proves the independent numerical upper bound.
+
+\secpage{A second polynomial check for the blocks}\label{auditblocks}
+
+The calculations in \texttt{search/audit\_pac\_blocks.py} share the reduction to rate inequalities on pages~\pageref{singguess}--\pageref{four}. They reconstruct the polynomials from the rule probabilities without using the earlier polynomial or subdivision code.
+
+\head{Reconstructing the coefficients.}
+Use the sum $\sum_{j=2}^5(t-1)^j/j!$ times $\sum_{j=0}^3 y^j/j!$ for $G_0$, and the original $f_k$ to compute $g$. For the pair savings substitute the stated lower bound for $c$ after checking its coefficient. At three tasks take all $\binom74\cdot 8=280$ choices of support and word. At four and five tasks include the singleton inequality with $G_0$ too, using variables $t,y/(r-1)$.
+
+Evaluate each polynomial at every point of $\{0,\ldots,5\}^m$. Each individual degree is at most five, so exact Lagrange interpolation in each variable recovers all monomial coefficients. Clear the denominators with common positive multipliers.
+
+\head{Subdividing the nonnegative axis.}
+In one variable $t$ replace $P(t)$ by the two polynomials
+\[
+             (2+s)^5P\big(s/(2+s)\big),\qquad P(1+2s),
+                         \qquad s\ge0 .
+\]
+Their arguments cover the nonnegative axis. The other coordinates are unchanged. In each box accept nonnegative coefficients or use a local estimate, and otherwise subdivide the next coordinate in cyclic order. Each original variable is a fractional linear function of the corresponding current variable. Its endpoint bounds follow directly from the substitution.
+
+\head{Local estimates.}
+At three tasks the program requires $|t_i-1|,b\le3/100$, inside page~\pageref{near}. For the additional singleton checks require $|t-1|,|y/(r-1)-1|\le1/100$. The bracket on page~\pageref{singproof} is then less than $8/5$ for $r=4,5$, while
+\[
+        G_0(t,y)\ge (t-1)^2(t+2)(1+y)/6\ge(8/5)(t-1)^2 .
+\]
+This covers the local boxes, including exact equality.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Tasks & Polynomials & Coefficient test & Local estimate\\\midrule
+3&280&12,419&224\\
+4&7&123&2\\
+5&8&100&2\\\bottomrule
+\end{tabular}
+\end{center}
+The last two columns count terminal boxes. Run the program with Python 3 and assertions enabled. Both additional checks use the standard library.
+
+\end{document}

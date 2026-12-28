@@ -1,7 +1,7 @@
 <!-- Generated from tex/direct_sums.tex by build_direct_sums.py. -->
 # Direct sums in learning theory
 
-[Overview](direct_sums.pdf) · [Collected papers](direct_sums_collected.pdf) · [Master source](../tex/direct_sums.tex) · [Project guide](../README.md)
+[Six-paper audit](headline_audit.pdf) · [Overview](direct_sums.pdf) · [Collected papers](direct_sums_collected.pdf) · [Master source](../tex/direct_sums.tex) · [Project guide](../README.md)
 
 The numbering follows the collected edition. Each title opens the PDF.
 
@@ -159,7 +159,13 @@ The numbering follows the collected edition. Each title opens the PDF.
 | 83 | [Independent cycles on a line](cycle_lines.pdf) | [TeX](../tex/cycle_lines.tex) |
 | 84 | [Research notebook](ds_product_witnesses.pdf) | [TeX](../tex/ds_product_witnesses.tex) |
 
+## Proof audit
+
+| No. | Paper | Source |
+| ---: | --- | --- |
+| 85 | [Six results on direct sums in learning theory](headline_audit.pdf) | [TeX](../tex/headline_audit.tex) |
+
 ## Other documents
 
-- [Review from 24 December 2026](opencode_review.pdf) ([source](../tex/opencode_review.tex))
+- [Historical review from 24 December 2026](opencode_review.pdf) ([source](../tex/opencode_review.tex)). See the [audit](headline_audit.pdf) for a correction on Q1.
 - [Original COLT 2024 questions](colt2024.pdf)

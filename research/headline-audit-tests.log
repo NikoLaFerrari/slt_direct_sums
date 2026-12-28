@@ -1,0 +1,345 @@
+Six-paper audit, arithmetic and finite checks
+Each Python file is run with -I -B and assertions enabled.
+
+[ds]
+
+search/many_factors.py  sha256 5561266c32935743eda0cc2f2f45fb4437f378d6ff12aac6545750bb147ebf13
+2 factors, 51 marginal rows, dimension 2, all 4 triple projections empty
+  640 joint rows, 5 positions, 3200 row-position tests passed
+3 factors, 135 marginal rows, dimension 2, all 20 triple projections empty
+  130848 joint rows, 8 positions, 1046784 row-position tests passed
+
+search/explicit_eight.py  sha256 04765c9d5c887160d804489fb2a42315c636e6818921c1b3763e44993dea92b8
+Colored cells 827463 marginal rows 13239408
+Joint rows 43820481047616
+Edge pairs by number of colors {2: 34359, 3: 233454, 4: 3822, 5: 2613, 6: 4563, 7: 195, 8: 117, 9: 39}
+Grid 279162 pairs, 141 rounds
+Graph 1 with color 10374 pairs, 83 rounds
+Graph 2 with color 10374 pairs, 83 rounds
+All checks passed
+
+search/verify_eight.cpp  sha256 8f33da0b35b0269bab3af598dceb3b617c6bd35116dfa0d5e4c253f545cc7019
+
+search/eight.dat  sha256 51c01842b9edd44d9e4fe7a3e1edfeb6b81f1f509eaebe809a89bf87cea59189
+Colored cells 827463   marginal rows 13239408
+Joint witness rows 43820481047616
+34359 edge pairs have 2 colors
+233454 edge pairs have 3 colors
+3822 edge pairs have 4 colors
+2613 edge pairs have 5 colors
+4563 edge pairs have 6 colors
+195 edge pairs have 7 colors
+117 edge pairs have 8 colors
+39 edge pairs have 9 colors
+Nonzero endpoint tests in graph 1 passed in 817401 fibers
+Nonzero endpoint tests in graph 2 passed in 817401 fibers
+e x f y   projected 1116648   rounds 271   left 0
+e x z   projected 20748   rounds 164   left 0
+f y z   projected 20748   rounds 164   left 0
+0123   projected 2233296   rounds 1   left 0
+0124   projected 833508   rounds 1   left 0
+0125   projected 833508   rounds 1   left 0
+0126   projected 41496   rounds 1   left 0
+0134   projected 2512458   rounds 272   left 0
+0135   projected 2512458   rounds 272   left 0
+0136   projected 4964778   rounds 165   left 0
+0145   projected 1244763   rounds 2   left 0
+0146   projected 2483325   rounds 165   left 0
+0156   projected 2483325   rounds 165   left 0
+0234   projected 2512458   rounds 272   left 0
+0235   projected 2512458   rounds 272   left 0
+0236   projected 4964778   rounds 165   left 0
+0245   projected 1244763   rounds 2   left 0
+0246   projected 2483325   rounds 165   left 0
+0256   projected 2483325   rounds 165   left 0
+0345   projected 2233296   rounds 1   left 0
+0346   projected 4964778   rounds 165   left 0
+0356   projected 4964778   rounds 165   left 0
+0456   projected 3289260   rounds 2   left 0
+1234   projected 1250145   rounds 2   left 0
+1235   projected 1250145   rounds 2   left 0
+1236   projected 3289260   rounds 2   left 0
+1245   projected 152881   rounds 2   left 0
+1246   projected 1641276   rounds 2   left 0
+1256   projected 1641276   rounds 2   left 0
+1345   projected 837096   rounds 1   left 0
+1346   projected 2483325   rounds 165   left 0
+1356   projected 2483325   rounds 165   left 0
+1456   projected 1641276   rounds 2   left 0
+2345   projected 837096   rounds 1   left 0
+2346   projected 2483325   rounds 165   left 0
+2356   projected 2483325   rounds 165   left 0
+2456   projected 1641276   rounds 2   left 0
+3456   projected 41496   rounds 1   left 0
+All tests passed
+All 35 projections and the original full transcript agree.
+
+[q1]
+
+search/fixed_marginal.py  sha256 4019bd8a2235e04056e680c107e9f3623e1d2656a2015e41bf3a1937968afb49
+30875 finite quantile distributions and budgets
+26208 ordered training strings grouped by permutations
+q 2 n 5 r 2 worst error count 64 of 4096
+q 4 n 5 r 2 worst error count 96 of 4096
+46 schedules, 996628 input histories, 1300 target vectors
+243 finite allocation problems on three inputs
+All checks passed.
+
+search/audit_fixed_tags.py  sha256 617366795527933fc0fe918c58f34c3bf338c27b8196a77b9402db6cfb51466f
+Coded class, rank orders and input laws 378 attaining the upper formula 36 exceeding it 0
+Outside the hypothesis, two tied-rank tests detect the invalid extension.
+
+[q2]
+
+search/three_draw_rows.py  sha256 fa4b055b5162b5ad69a29eb0682ff3cecfd0cc3ccd836ae22fa6330645453ab3
+P3  43/128
+P4  3/8
+S  107/324
+L  788/2187
+A  243/625
+B  86071/228488
+C  777/2048
+D with improved weights  421739/1119364
+D  12345/32768
+E  55/144
+F  907/2401
+X1  908/2401
+X2  125/324
+X3  132/343
+X4  41/108
+X5  393/1024
+2 columns, 2 labels, 3 systems, 1 effective with agreement
+2 columns, 3 labels, 3 systems, 1 effective with agreement
+3 columns, 2 labels, 15 systems, 5 effective with agreement
+3 columns, 3 labels, 29 systems, 21 effective with agreement
+3 columns, 4 labels, 29 systems, 21 effective with agreement
+4 columns, 2 labels, 255 systems, 159 effective with agreement
+4 columns, 3 labels, 3646 systems, 3499 effective with agreement
+4 columns, 4 labels, 4039 systems, 3891 effective with agreement
+4 columns, 5 labels, 4039 systems, 3891 effective with agreement
+Fourth-column extensions, 8 constant on every pair, 50 direct, 6 repeated up to a flip
+
+search/three_draw_bounds.py  sha256 aac8a9fca6b048773fdd538a79fe76be30d2a59f374dcfe93044a256c76dee41
+two cells and blank <= 8/25, 37 polynomial leaves, 0 analytic leaves, depth 7
+three cells and blank <= 7/20, 341 polynomial leaves, 0 analytic leaves, depth 12
+square <= 1/3, 533 polynomial leaves, 0 analytic leaves, depth 14
+five rows <= 187/500, 2100 polynomial leaves, 0 analytic leaves, depth 16
+six rows <= 187/500, 5017 polynomial leaves, 0 analytic leaves, depth 15
+arbitrary cells <= 3/8, 10070 polynomial leaves, 10 analytic leaves, depth 34
+outside the two neighborhoods <= 11249/30000, 27783 polynomial leaves, 157 analytic leaves, depth 30
+five rows, refined <= 9331/25000, 2205 polynomial leaves, 0 analytic leaves, depth 16
+six rows, refined <= 9331/25000, 8461 polynomial leaves, 0 analytic leaves, depth 27
+missing edge outside box <= 1507/4000, 15355 polynomial leaves, 545 analytic leaves, depth 29
+
+search/three_draw_precision.py  sha256 48872236dd75392000a61944fbaabbde7c8479d7d319ea71a576a98402d1edcf
+216 ordered triples, 40 distinct counts, 24 vertices per count
+Minor lower bounds 385/4 703823/64 61/2 8073/32 578239/512
+Imbalance quartic coefficient sum 342
+B in (376751927632882191736680565772, 376751927632882191736680565773) / 10^30
+gap in (1751927632882191736680565772, 1751927632882191736680565773) / 10^30
+threshold in (875963816441095868340282886, 875963816441095868340282887) / 10^30
+
+search/audit_categorical.py  sha256 443cf9a62241e300fc43470736e1470fee7f2ae9cd2284ab49a9f32ad17a599b
+Tail quartic coefficients 56 54269/180 102607/300 1069/300 15017/45000
+A  vertices 5, initial 1, leaves 59, depth 10
+B  vertices 5, initial 1, leaves 11, depth 6
+C  vertices 5, initial 1, leaves 4, depth 3
+D  vertices 6, initial 2, leaves 11, depth 9
+E  vertices 5, initial 1, leaves 1, depth 0
+F  vertices 9, initial 5, leaves 231, depth 9
+G  vertices 7, initial 3, leaves 7, depth 2
+Three-draw stability verified on 324 terminal simplices
+Direct comparison on 1596 integer partitions through 18, 4 exact hits
+
+search/uniform_ambiguity.py  sha256 f6f202a2de098b8b0ffdc8b85a52a868949a1fb0ce79ab00f18ff7f556293b12
+Two-observation witnesses 11/27 230727/500000
+cells 2 bound 2/5 leaves 13 max depth 5
+cells 4 bound 23/50 leaves 50 max depth 9
+Sidak tangent grid 926 constant < 4282852 cell term < 2080308 in 1e-7 units
+('111', '100', '010', '001') 3 96 lower >= 661820 in 1e-6 units
+('111', '000', '100', '011', '010', '101') 3 128 lower >= 641878 in 1e-6 units
+('1100', '1010', '0100', '0010', '0001') 3 128 lower >= 643597 in 1e-6 units
+('1000', '0100', '0010', '0001', '1100', '0011') 4 80 lower >= 646768 in 1e-6 units
+Two-partition projections tested 308643
+All checks passed.
+
+search/audit_gaussian.py  sha256 e8549fe82d8b4bc9b2219316f8e4fb22042db7523e5b45353261eb5e26a0d807
+Cone boundaries 12 lower bound in millionths 663193
+Cone boundaries 12 lower bound in millionths 642649
+Cone boundaries 18 lower bound in millionths 644369
+Cone boundaries 24 lower bound in millionths 654029
+Explicit pair transfers 20 Gaussian enclosures, 15 strict increases, least gain exceeds 5306 ten-millionths
+New tangent panels 815 upper bounds in millionths 430124 206327 636451
+
+search/ternary_separation.py  sha256 48bc4a8c0b347273a0336b36c92bd9363ffacd5d6838675808186fd33797f8bc
+Nested tables, all labeled rows 885
+Nested-label cost tests 2160
+Both signed maxima on ordered samples 324 positive bounds 275 309 strict gain from sign choice 270
+Derivative and sign window 128 finite transfers 384
+External mass and sparse witnesses, sample count vectors 10529
+Exact conditional pair laws 117 signed configurations 37856
+All checks passed.
+
+search/binary_separation.py  sha256 57a955127b80b2f8a3e17d6eb182dbe825bce9a9ed89940d970620b2e9056f5e
+Tables: input rows 166 allowed replacements 882 distinguished pairs and slot triples 357936
+Patterns on 16 positions of an 8-fold product, F and G [1, 65536]
+Sample polynomials and insertion derivatives {'samples': 1386, 'B close': 633, 'exact ties': 605, 'active gains': 203, 'laws': 13}
+Gaussian bridge cell pairs 6075 sign triples 8
+Merged binomial intercept triples 3375
+All finite tests passed. No assertion about a universal cutoff in m or d.
+
+search/audit_three_draw.cpp  sha256 fd14e654adc942490b00fb1d8cd7a60a74a56737b3b98a17bc0e8594bb51e1f4
+two cells and blank <= 8/25, 35 polynomial leaves, 0 analytic leaves, depth 7, largest denominator 32
+three cells and blank <= 7/20, 304 polynomial leaves, 0 analytic leaves, depth 12, largest denominator 32
+square <= 1/3, 401 polynomial leaves, 0 analytic leaves, depth 14, largest denominator 64
+five rows <= 187/500, 1351 polynomial leaves, 0 analytic leaves, depth 17, largest denominator 64
+six rows <= 187/500, 123556 polynomial leaves, 0 analytic leaves, depth 31, largest denominator 512
+seven head cells and unrestricted tail <= 3/8, 22270 polynomial leaves, 146 analytic leaves, depth 27, largest denominator 26880
+five rows, refined <= 9331/25000, 1424 polynomial leaves, 0 analytic leaves, depth 17, largest denominator 64
+six rows, refined <= 9331/25000, 249086 polynomial leaves, 0 analytic leaves, depth 44, largest denominator 4096
+missing edge outside box <= 1507/4000, 75206 polynomial leaves, 3010 analytic leaves, depth 41, largest denominator 8192
+
+[q3]
+
+search/agnostic_powers.py  sha256 56f500b8a2656081b71aa2d3bacdd38087852d16009bcaca56c5631ee36abb13
+Three names, thresholds and positive expansions
+3 nJ 228/625 p 4/11 h 13/20 coarse 300/829 min 258872/10367643
+4 nJ 1328/3125 p 5/12 h 3/4 coarse 64/175 min 1999/8748
+5 nJ 245/512 p 5/12 h 3/4 coarse 320/781 min 2567/13122
+Intervals for the three-symbol lower bound
+6 6 181/2048 543/1024
+7 9 2381/32768 16667/32768
+10 15 1707391/33554432 8536955/16777216
+Binary endpoint comparisons
+4 7/81
+5 17/243
+6 17/243
+7 379/6561
+8 379/6561
+Checked the path rule, cubic identities and critical intervals on 2420 path laws
+Symmetric chains checked to r=12 and 10763 integer mass vectors tested
+All checks passed.
+
+search/audit_games.py  sha256 3736154c6fd69a1f9eca23de0788aab367d83d383f2b80283c91f5b9ef033b47
+P00 weighted squares 4 residual 35 integer coefficients in (5, 463) scale 200
+P10 weighted squares 5 residual 35 integer coefficients in (0, 5679) scale 1600
+S00 weighted squares 6 residual 20 integer coefficients in (114, 283397) scale 81000
+Path lower 265/1536 survivors 5 full response counts 891 laws 6
+Path upper 37/200 leaves 645 depth 14 worst leaf 71/384
+Square lower 63/320 survivors 2 full response counts 18 laws 8
+Square upper 199/1000 leaves 247 depth 14 worst leaf 305/1536
+
+[graph]
+
+search/graph_pairs.py  sha256 d1f45d55f09ea00d615c47b8c8d96cca402b0d516a84396c87dd9f7ca5f9149f
+a b n first second projections
+1 1 3 4 3 3
+1 2 5 6 11 10
+1 3 7 8 44 35
+1 4 9 10 202 126
+1 5 11 12 912 462
+2 2 7 29 19 35
+2 3 9 46 71 126
+3 3 11 232 96 330
+component partitions checked through n = 30 3542
+walk words and forced-pattern extensions 699050 126951
+projections after replication 15521
+All checks passed.
+
+search/graph_constants.py  sha256 1fdba895d07bf3da7f6677a418a195b114d2c335e83b0a2cb01a0a2957932a12
+Both dimensions 2, family sizes 35 37 and 256 unions
+Two-factor charge at 12: 1053322893563/5747541668 > 158
+Strict entropy inequality at 394/47 verified
+Length 7 verified 127 missing-pattern conditions
+Length 8 verified 255 missing-pattern conditions
+Length 9 verified 511 missing-pattern conditions
+(0, 570) leaf counts and depths [(1, 0), (2, 1), (2, 1)]
+(570, 628) leaf counts and depths [(1, 0), (1, 0), (1, 0)]
+(628, 673) leaf counts and depths [(1, 0), (1, 0), (1, 0)]
+(673, 1000) leaf counts and depths [(2, 1), (1, 0), (1, 0)]
+All checks passed.
+
+search/graph_grid.py  sha256 9d1aa1916873b50f6d1f5e2925d8b137ae599e2a4b7d0a2e65dd0cd4c4f168d8
+All 12 printed mask lists agree with the cost strings.
+  Maximum trace sizes at thresholds 1 to 6 [1, 3, 7, 12, 17, 21]
+  Maximum trace sizes at thresholds 1 to 6 [1, 3, 7, 15, 20, 26]
+  Maximum trace sizes at thresholds 1 to 6 [1, 3, 7, 14, 21, 27]
+  Maximum trace sizes at thresholds 1 to 6 [1, 3, 7, 15, 21, 28]
+  Pair 0 cost counts (1, 12, 46, 5) totals by size (0, 8, 27, 40, 30, 12, 2)
+  Derivative coefficients [8, 14, 12, 0, 0, 0] split numerator 33776966594
+  Pair 1 cost counts (1, 12, 38, 13) totals by size (0, 12, 36, 41, 28, 9, 1)
+  Derivative coefficients [12, 12, -21, -11, -11, -3] split numerator 33774358479
+Lower bound 105577726806/16888483297 approximately 6.25146290222251
+Binary 3 by 3 grids repaired 65536
+Fractional handoff instances 6561
+All finite checks passed.
+
+search/graph_unequal.py  sha256 96c250f6b3913aa61da056d3fa73ce734d3541b59981263e1d1f1fdad992b089
+1473 tables, 91332 patterns and as many deletion tests
+15690 path comparisons with exhaustive weakly increasing paths
+510 stationary differences plus moments and perturbation identities
+49 prefix distributions and expectation bounds
+All checks passed.
+
+search/graph_periodic.py  sha256 b56f02a022b938eb9b2510cb53b09724ad181796bd6a6657cb74622d12b08edb
+21504 exact comparisons with deletion enumeration
+37376 opportunity and sensitivity comparisons on cube edges
+31168 single deletions with prefix
+5500 modified-cost prescriptions, every extension checked
+3135 fixed-weight martingale transitions
+8554 conditional nested-set laws
+65534 fixed walk corrections, including even lengths
+630 unions with common walk, dimension counts [(2, 270), (3, 360)]
+100 rounding slack checks at rational parameters
+All checks passed.
+
+search/graph_projections.py  sha256 a93c13b81d2ba92a3f0e08e22e0c42193adc48a079dd8b50bca869082fc96751
+upper bounds 2 2 13 12 12 exclusion steps 0 1 1
+upper bounds 2 20 68 66 64 exclusion steps 0 2 4
+upper bounds 2 100 266 263 256 exclusion steps 0 2 9
+upper bounds 2 200 496 491 482 exclusion steps 0 3 9
+upper bounds 3 100 285 282 273 exclusion steps 0 2 10
+fiber inequalities 1642602
+hereditary trace restrictions 41178
+growth transitions 98824
+fiber and direct counts agree 1156120 including overlaps 620161
+aggregated triple counts 101097
+fixed-set inequalities 16793532
+OK
+
+[pac]
+
+search/pac_two.py  sha256 1e702230893a48d6c979eb6024c2aa41aaa0e74e6cc54def34b74aacd5eb167d
+C [0.3916233242495588876433752735750824051966, 0.3916233242495588876633752735750824051966] ratio [0.5322712829541502411747988430924321492501, 0.5322712829541502412019816613770226016083]
+Word 00 {'split': 2728, 'value': 82, 'derivative': 2158, 'symmetry': 460, 'convex': 29} maximum depth 29
+Word 10 {'split': 2953, 'value': 1862, 'derivative': 1064, 'reduce': 21, 'convex': 28} maximum depth 20
+Word 11 {'split': 92001, 'value': 17508, 'symmetry': 252, 'derivative': 73848, 'reduce': 28, 'convex': 394} maximum depth 36
+All two-copy interval checks passed.
+
+search/audit_pac_two.py  sha256 f9550146e2955d913344083d9025573cd8fd7b750d32a8cd2aed0123e8406766
+Explicit prior, 10 terms with exchanges, counts 1..24 plus empty history
+Word 00, splits 682, certified boxes 4810, depth 28
+Word 10, splits 785, certified boxes 5531, depth 28
+Word 11, splits 4272, certified boxes 29940, depth 28
+0.5322712829541502 < b2 < 0.5322712829541503
+
+search/pac_blocks.py  sha256 7027d54bdffbe8ebd07c503c6a073ef15378ed9981d2194fbfcce82051a00f38
+Tasks 4 {'polynomials': 6, 'splits': 40, 'positive': 46}
+Tasks 5 {'polynomials': 7, 'splits': 47, 'positive': 54}
+Tasks 3 {'polynomials': 62, 'splits': 3347, 'positive': 3339, 'local': 70}
+All polynomial certificates passed.
+
+search/audit_pac_blocks.py  sha256 559ad48480ff26beb85149179bd73d333235fb08150b536118fde9efb43608b1
+4 bits, 7 polynomials, terminal boxes by sign and local proof (123, 2)
+5 bits, 8 polynomials, terminal boxes by sign and local proof (100, 2)
+3 bits, 280 polynomials, terminal boxes by sign and local proof (12419, 224)
+
+[shared]
+
+search/headline_audit.py  sha256 9ef6f329966857219d770c5e7d7436c5ae654f2d846cf99e88676c3ebdce75f2
+Zero-dimensional partial factors with a three-cube 3 0
+Fixed-law pair games 165 joint extra term 23/256 false split 279/4096
+Graph tables from TeX 0 totals [0, 8, 27, 40, 30, 12, 2] upper numerator 33776966594
+Graph tables from TeX 1 totals [0, 12, 36, 41, 28, 9, 1] upper numerator 33774358479
+
+All 25 selected Python checks passed.

@@ -2,6 +2,7 @@
 
 The [main project](../README.md) contains the live reports and working source. The directory you are reading holds the archived experiments, checkpoints and verification logs. The [paper index](../pdf/README.md) links to the live documents. The offline replay retains its original paths.
 
+- [Six-paper audit](headline-audit.md) gives individual verdicts and proof dependencies. The [short guide](../pdf/headline_audit.pdf), [Lean transcript](headline-lean.log), [arithmetic checks](headline-audit-tests.log) and [replay instructions](../lean/audit/README.md) accompany it.
 - [Graph projection checks](graph-projections-tests.log) verify the finite comparisons, the local counting step with overlapping sets and the fixed-set inequalities in [Projections and unequal graph dimensions](../pdf/graph_projections.pdf).
 - [Randomized posterior checks](posterior-limit-tests.log) enclose the one-column statistics and verify the estimates across 900 tasks in [Why randomized summaries can still cost too much](../pdf/posterior_limit.pdf).
 - [Posterior checks](coverage-messages-tests.log) cover all tables in the three-task example and the sign calculation in [Posterior couplings in the coverage problem](../pdf/coverage_messages.pdf).

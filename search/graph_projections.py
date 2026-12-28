@@ -61,24 +61,21 @@ def g(n, d):
 
 
 def check_fibers(n):
-    full = (1 << n)-1
     count = 0
     for b in all_families(n):
         c = members(b)
-        rare = sum(i for i in bits(full) if 4 * sum(bool(y & i) for y in c) < len(c))
-        v = rare.bit_count()
-        assert len(c)*9**v <= (1 << n)*8**v
+        # Include every size in the same downward-closed test, even the empty mask.
         exact = [[0]*(n+1) for _ in range(n+1)]
         for j in range(1 << n):
             d = max((j & y).bit_count() for y in c)
-            assert (j & ~rare).bit_count() <= 4*d
             exact[j.bit_count()][d] += 1
+        joint = [0]*(n+1)
         for ell in range(n+1):
             num = 0
             for d in range(n+1):
                 num += exact[ell][d]
-                assert num <= g(v, ell) * g(n, 4*d)
-                assert len(c)*num <= (1 << n)*8**ell * g(n, 4*d)
+                joint[d] += num
+                assert len(c)*joint[d] <= (1 << n)*g(n,d)
                 count += 1
     return count
 
@@ -124,11 +121,14 @@ def check_overlap(n, families):
     # computed directly with the fiber expression given W = Q union J.
     full = (1 << n)-1
     tables = make_expansions(n)
-    cases = overlap = 0
+    cases = overlap = totals = 0
     for b in families:
         words = members(b)
+        dim = max(s.bit_count() for s in shattered(n, words))
         e = [unite(cubes, b) for cubes in tables]
         for r in range(full):
+            # For this R, count (Q,Y,J) directly. Do not group them by fiber.
+            counts = {}
             for q in subs(full ^ r):
                 if not q:
                     continue
@@ -146,7 +146,22 @@ def check_overlap(n, families):
                         assert max((z & j).bit_count() for z in c) <= gain
                         cases += 1
                         overlap += bool(j & q)
-    return cases, overlap
+                        key = (q.bit_count(), j.bit_count(), gain)
+                        counts[key] = counts.get(key, 0) + 1
+            N = n - r.bit_count()
+            for t in range(1,N+1):
+                for a in range(n+1):
+                    coeff = comb(N+a,t+a)
+                    assert coeff == sum(comb(N,t+u)*comb(a,u) for u in range(a+1))
+                    assert coeff*comb(t+a,a) == comb(N,t)*comb(N+a,a)
+                    free_count = max(N-t-a,0)
+                    prefix = (1 << (n-free_count))*g(free_count,dim)
+                    num = 0
+                    for d in range(a+1):
+                        num += sum(counts.get((t,ell,d),0) for ell in range(a+1))
+                        assert num <= coeff*prefix*g(t+a,d)
+                        totals += 1
+    return cases, overlap, totals
 
 
 def shattered(n, rows):
@@ -271,8 +286,9 @@ def main():
     samples += [(n, [rng.randrange(1, 1 << (1 << n)) for _ in range(k)])
                 for n, k in ((4, 60), (5, 15), (6, 3))]
     counts = [check_overlap(n, families) for n, families in samples]
-    print("fiber and direct counts agree", sum(x for x, y in counts),
-          "including overlaps", sum(y for x, y in counts), flush=True)
+    print("fiber and direct counts agree", sum(x for x, y, z in counts),
+          "including overlaps", sum(y for x, y, z in counts), flush=True)
+    print("aggregated triple counts", sum(z for x, y, z in counts), flush=True)
     print("fixed-set inequalities", sum(check_repair(n) for n in range(1, 5)), flush=True)
     print("OK")
 

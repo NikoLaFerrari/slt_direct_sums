@@ -29,7 +29,7 @@ pdfsubject={A sharp direct-sum theorem for ordinary DS dimension}}
 
 \begin{document}
 \thispagestyle{plain}
-{\color{teal}\small RESEARCH DRAFT\hfill 22 December 2026}\par\vspace{4mm}
+{\color{teal}\small RESEARCH DRAFT\hfill 28 December 2026}\par\vspace{4mm}
 {\color{navy}\LARGE\bfseries Sharp bounds for the DS dimension\\[2pt]of finite products\par}
 \vspace{4mm}
 
@@ -61,14 +61,14 @@ The interval also holds for partial classes using fully defined traces. For two 
 Hanneke, Moran and Waknine~\cite[Question 6]{colt} asked how dimensions behave under products. Wang~\cite[Theorem 6.2 and Proposition D.3]{wang} proved the two-factor upper bound, gave a dimension-two square of dimension five and established the general lower endpoint. Iterating his upper-bound argument gives the upper endpoint above. The main step here is to attain it by moving a tag between factors. A second construction, using paths through copies of graphs, supplies the needed labels.
 
 \head{Formal verification.}
-The Lean theorems \texttt{ds.many} and \texttt{ds.all\_products} check the full interval, the universal construction on page~\pageref{universal}, the shorter powers result and the extension to partial classes. See \texttt{lean/README.md} for definitions and replay instructions.
+Lean checks the full interval for total and partial classes, universality and shorter powers in \texttt{ds.many} and \texttt{ds.all\_products}. For zero and infinite dimensions on page~\pageref{universal} we use \texttt{ds.partial\_family.edges}. See \texttt{lean/README.md}.
 \secpage{Definitions and the upper bound}\label{upper}
 A \emph{move} in a row of a finite table changes just one specified entry to obtain another row. A \emph{pseudocube} is a nonempty finite set of rows with a move at every input from every row. The ordinary dimension $\DS(H)$ is the supremum of the sizes of finite input sets on which the trace of $H$ contains a pseudocube. A pseudocube projects to one on every subset of its inputs. Also, fixing one input to any occurring value leaves one on the remaining inputs.
 
 For context and to fix the counting convention, we include the upper bound argument of Wang~\cite[Lemma D.1 and Theorem 6.2]{wang}.
 
 \begin{lemma}\label{density}
-Suppose a nonempty finite table $T$ of $N$ rows has dimension at most $a$, with $a\ge1$. Some row has moves at at most $2a-1$ inputs.
+Suppose a nonempty finite table $T$ of $N$ distinct rows has dimension at most $a$, with $a\ge1$. Some row has moves at at most $2a-1$ inputs.
 \end{lemma}
 \begin{proof}
 All $\mathbb F_2$-valued functions on $T$ are spanned by functions of at most $a$ inputs. To see this, induct on the number of inputs. When there are more than $a$ inputs, consider a vector of row weights over $\mathbb F_2$ orthogonal to all functions on each one-input deletion. The weights sum to zero on every line, where a line fixes all entries except one. If the vector were nonzero, its support would be a pseudocube. Thus the functions on these deletions span, and induction applies to each deletion.
@@ -205,7 +205,7 @@ This covers the rest of the interval.
 \head{Identical factors.}
 For $d_j=d$ take the same system and the same numbers of tags and slots in every factor. We may instead allow countably many tags and slots in each block. The marginal proof still applies verbatim to every finite projection. For the $r$th power use only $r$ tags and $r-1$ slots per block in the witness. Restricting to these numbers for a fixed largest $r$ covers all smaller powers too. This proves Theorem~\ref{main} subject to Proposition~\ref{exist}.
 
-If a marginal dimension is zero its nonempty class has a single function. Such factors can be omitted. An infinite marginal dimension gives an infinite product dimension.
+For total classes a zero-dimensional factor is a singleton and can be dropped. An infinite marginal dimension forces infinite product dimension.
 
 
 \secpage{How to increase the number of graphs}\label{induction}
@@ -365,6 +365,8 @@ If a class of dimension $d$ attains the maximum at any power $r\ge2$, fixing a l
 \head{Partial functions.}
 The interval in Theorem~\ref{main} holds verbatim when a trace uses only functions defined at all chosen inputs. For the upper bound restrict each factor to the rows and inputs of the given product witness. For the lower bound first take a full witness of size $d_j$ in each factor and restrict to its rows and inputs. Both reductions give total classes on these rectangles. Their product traces lift back directly. Total examples give all intermediate values.
 
+Assume nonempty classes. A zero-dimensional partial factor may have many hypotheses, but they agree wherever both are defined. A single defined entry lets us delete the factor by fixing that entry. Without any defined entry the product has dimension zero. Otherwise, when every factor has a defined entry, the product has infinite dimension exactly when some factor does. Indeed individual witnesses lift by fixing the other entries, and finite upper bounds follow by restricting to the participating rectangles.
+
 \secpage{A six-edge example for the powers of dimension two}\label{example}
 Here is a small system of width one. The root is 0. The parallel edges $c,f$ have distinct names. Each column to the right of the endpoints indicates membership at one color.
 \begin{center}
@@ -430,4 +432,3 @@ Preprint, December 2026. See Theorem 6.2, Lemma D.1 and Proposition D.3.
 \end{thebibliography}
 \endgroup
 \end{document}
-

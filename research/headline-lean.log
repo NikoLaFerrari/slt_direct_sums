@@ -1,0 +1,253 @@
+28 December 2026, audit of six direct-sum papers
+Core-library results from the starting snapshot
+
+lean/check.sh
+Lean (version 3.51.1, commit cce7990ea86a, Release)
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+theorem ds.main : (Π a b m : nat, (Π F G : ds.family, ds.family.dim F (a + has_one.one) -> ds.family.dim G (b + has_one.one) -> ds.family.dim (ds.family.product F G) m -> ds.in_range a b m) /\ (ds.in_range a b m -> ds.attain (a + has_one.one) (b + has_one.one) m)) /\ ((Π a b : nat, (Π F G : ds.family, ds.family.at_most F (a + has_one.one) -> ds.family.at_most G (b + has_one.one) -> ds.family.at_most (ds.family.product F G) (ds.high a b)) /\ ds.attain (a + has_one.one) (b + has_one.one) (ds.high a b)) /\ ((Π k : nat, Exists (λ F : ds.family, ds.family.finite F /\ (ds.family.inhabited F /\ (ds.anchor F /\ (ds.size (ds.family.X F) (k * bit1 (has_one.one) + bit0 (has_one.one)) /\ (ds.family.dim F (k + has_one.one) /\ ds.family.dim (ds.family.product F F) (k * bit1 (has_one.one) + bit0 (has_one.one)))))))) /\ ((Π F G : ds.family, ds.family.at_most F (bit1 (has_one.one)) -> ds.family.at_most G (bit1 (has_one.one)) -> ds.family.at_most (ds.family.product F G) (bit0 (bit0 (bit0 (has_one.one))))) /\ Exists (λ F : ds.family, ds.family.finite F /\ (ds.family.inhabited F /\ (ds.size (ds.family.X F) (bit0 (bit0 (bit0 (has_one.one)))) /\ (ds.family.dim F (bit1 (has_one.one)) /\ ds.family.dim (ds.family.product F F) (bit0 (bit0 (bit0 (has_one.one)))))))))))
+checked 1113 declarations
+
+lean/check_many.sh
+Lean (version 3.51.1, commit cce7990ea86a, Release)
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+theorem ds.many : Π {J : Type}, Π s : J, Π l : list J, ds.covers s l -> (Π k : J -> nat, (Π j : J, k j <= k s) -> (Π m : nat, (Π F : J -> ds.family, (Π j : J, ds.family.dim (F j) (k j + has_one.one)) -> ds.family.dim (ds.tensor F) m -> ds.many_range k s l m) /\ (ds.many_range k s l m -> ds.attained k m)) /\ ((Π F : J -> ds.family, (Π j : J, ds.family.at_most (F j) (k j + has_one.one)) -> ds.family.at_most (ds.tensor F) (ds.many_max k s l)) /\ Exists (λ F : J -> ds.family, ds.instance_of F k /\ ((Π j : J, ds.anchor (F j)) /\ ((Π x y : J, k x = k y -> F x = F y) /\ ds.family.dim (ds.tensor F) (ds.many_max k s l)))))) /\ (Π n : nat, Exists (λ F : ds.family, ds.family.finite F /\ (ds.family.inhabited F /\ (ds.anchor F /\ (ds.family.dim F (n + has_one.one) /\ ds.family.dim (ds.tensor (λ _x : J, F)) (list.length l * (n * bit0 (has_one.one) + has_one.one) + (n + has_one.one)))))))
+checked 1234 declarations
+
+lean/check_all_products.sh
+Lean (version 3.51.1, commit cce7990ea86a, Release)
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+theorem ds.all_products : (Π k : nat, ds.family.countable (ds.universal (k + has_one.one)) /\ (ds.family.dim (ds.universal (k + has_one.one)) (k + has_one.one) /\ ((Π F : ds.family, ds.family.at_most F (k + has_one.one) -> ds.simulates (ds.universal (k + has_one.one)) F) /\ (Π F G : ds.family, ds.family.at_most F (k + has_one.one) -> ds.simulates (ds.family.product (ds.universal (k + has_one.one)) G) (ds.family.product F G))))) /\ ((Π a b : nat, ds.family.dim (ds.family.product (ds.universal (a + has_one.one)) (ds.universal (b + has_one.one))) (ds.high a b)) /\ ((Π J : Type, Π s : J, Π l : list J, ds.covers s l -> (Π k : J -> nat, (Π j : J, k j <= k s) -> ds.family.dim (ds.tensor (λ j : J, ds.universal (k j + has_one.one))) (ds.many_max k s l)) /\ (Π n : nat, ds.family.dim (ds.tensor (λ _x : J, ds.universal (n + has_one.one))) (list.length l * (n * bit0 (has_one.one) + has_one.one) + (n + has_one.one)))) /\ ((Π J K : Type, Π F : ds.family, Π m n k : nat, ds.family.at_most F (k + has_one.one) -> ds.size J (n + has_one.one) -> ds.size K (m + has_one.one) -> m <= n -> ds.family.shatters (ds.tensor (λ _x : J, F)) (ds.width_power k n) -> ds.family.dim (ds.tensor (λ _x : K, F)) (ds.width_power k m)) /\ ((Π n k : nat, Exists (λ F : ds.family, ds.family.finite F /\ (ds.family.inhabited F /\ (ds.anchor F /\ (ds.family.dim F (k + has_one.one) /\ (Π m : nat, Π J : Type, m <= n -> ds.size J (m + has_one.one) -> ds.family.dim (ds.tensor (λ _x : J, F)) (ds.width_power k m))))))) /\ (Π J : Type, Π s : J, Π l : list J, Π k : J -> nat, ds.covers s l -> (Π j : J, k j <= k s) -> (Π m : nat, (Π A : J -> ds.partial_family, (Π j : J, ds.partial_family.dim (A j) (k j + has_one.one)) -> ds.partial_family.dim (ds.partial_family.product_of A) m -> ds.many_range k s l m) /\ (ds.many_range k s l m -> ds.partial_family.examples k m)) /\ (Π A : J -> ds.partial_family, (Π j : J, ds.partial_family.at_most (A j) (k j + has_one.one)) -> ds.partial_family.at_most (ds.partial_family.product_of A) (ds.many_max k s l)))))))
+checked 1475 declarations
+
+lean/check_graph_pair.sh
+Lean (version 3.51.1, commit cce7990ea86a, Release)
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+theorem ds.graph_pair : Π b : nat, ds.gw.possible b ((b + b) + has_one.one) /\ (Π n : nat, ds.gw.possible b n -> n <= (b + b) + has_one.one)
+checked 536 declarations
+
+lean/check_odd_choices.sh
+Lean (version 3.51.1, commit cce7990ea86a, Release)
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+theorem ds.odd_choices : (Π N : ds.oc.pointset, Π a b : nat, Π C D : ds.oc.pick, ds.oc.pair N a b C D -> (ds.oc.full N (a + has_one.one) C <-> ¬ds.oc.full N (b + has_one.one) D)) /\ ((Π N : ds.oc.pointset, Π a b : nat, Π C D : ds.oc.pick, ds.oc.card N ((a + b) + has_one.one) -> ds.oc.full N (a + has_one.one) C -> ds.oc.full N (b + has_one.one) D -> ds.oc.obstruction N a b C D) /\ (Π a b : nat, Π A B : ds.gw.word -> Prop, ds.gw.bound ((a + b) + has_one.one) A a -> ds.gw.bound ((a + b) + has_one.one) B b -> A ds.gw.zero -> B ds.gw.zero -> ds.oc.fragile ((a + b) + has_one.one) A B))
+checked 510 declarations
+
+lean/check_two_deletions.sh
+Lean (version 3.51.1, commit cce7990ea86a, Release)
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+theorem ds.two_deletions : Π b : nat, (Π n : nat, Π p : ds.td.table, ds.td.serves p n b -> n <= (b + b) + bit0 (has_one.one)) /\ ((Π n : nat, Π p : ds.td.table, ds.gw.bound n (λ y : ds.gw.word, ds.td.score p y n <= b) b) /\ (ds.gw.bound ((b + b) + bit0 (has_one.one)) (λ a : ds.gw.word, ds.gw.wt a ((b + b) + bit0 (has_one.one)) <= bit0 (has_one.one)) (bit0 (has_one.one)) /\ ds.td.serves ds.td.start ((b + b) + bit0 (has_one.one)) b))
+checked 476 declarations
+
+New core-library result, built from source twice
+
+lean/check_partial_edges.sh
+Lean (version 3.51.1, commit cce7990ea86a, Release)
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+theorem ds.partial_family.edges : (Π F : ds.partial_family, ds.partial_family.at_most F (has_zero.zero) <-> (Π x : ds.family.X (ds.partial_family.to_family F), Π a b : ds.family.H (ds.partial_family.to_family F), ds.partial_family.ok F a x -> ds.partial_family.ok F b x -> ds.family.val (ds.partial_family.to_family F) a x = ds.family.val (ds.partial_family.to_family F) b x)) /\ (Π J : Type, Π A : J -> ds.partial_family, (ds.partial_family.dim (ds.partial_family.product_of A) (has_zero.zero) <-> (Π j : J, nonempty (ds.family.H (ds.partial_family.to_family (A j)))) /\ (Exists (λ j : J, ¬ds.partial_family.live (A j)) \/ (Π j : J, ds.partial_family.at_most (A j) (has_zero.zero)))) /\ ((Π P : J -> Prop, (Π j : J, ¬P j -> ds.partial_family.at_most (A j) (has_zero.zero)) -> (Π n : nat, ds.partial_family.shatters (ds.partial_family.product_of A) (n + has_one.one) <-> ds.partial_family.shatters (ds.partial_family.product_of (ds.partial_family.keep_only A P)) (n + has_one.one) /\ (Π j : J, ¬P j -> ds.partial_family.live (A j)))) /\ (Π s : J, Π l : list J, ds.covers s l -> (ds.partial_family.unbounded (ds.partial_family.product_of A) <-> (Π j : J, ds.partial_family.live (A j)) /\ Exists (λ j : J, ds.partial_family.unbounded (A j))))))
+checked 652 declarations
+
+New results, individual source exports replayed by leanchecker
+Mathlib3 65a1391a0106c9204fe45bc73a039f056558cb83
+Lean (version 3.51.1, commit cce7990ea86a, Release)
+
+Checking ds_audit.sample.finite_fixed_marginal
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+theorem ds_audit.sample.finite_fixed_marginal : Π {X Y H : Type}, Π [_inst_2 : fintype X], Π [_inst_3 : fintype Y], Π N I : Type, Π [_inst_4 : fintype N], Π [_inst_5 : fintype I], Π r : nat, fintype.card I = r + has_one.one -> (Π [_inst_6 : fintype H], nonempty H -> nonempty Y -> (Π T : H -> X -> Y, Π {D : X -> real}, ds_audit.law D -> ds_audit.comparison I (ds_audit.sample.experiment D T) (ds_audit.sample.test T) (ds_audit.sample.kappa N D) r))
+checked 12214 declarations
+Verified ds_audit.sample.finite_fixed_marginal
+
+Checking ds_audit.atomic.fixed_marginal
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+theorem ds_audit.atomic.fixed_marginal : Π {H X Y : Type}, nonempty H -> nonempty Y -> (Π N I : Type, Π [_inst_3 : fintype N], Π [_inst_4 : fintype I], Π r : nat, fintype.card I = r + has_one.one -> (Π T : H -> X -> Y, Π {p : X -> real}, ds_audit.atomic.probability p -> Exists (λ t : real, has_zero.zero <= t /\ (t <= has_one.one /\ (ds_audit.atomic.game.optimum (ds_audit.atomic.task N T) p (has_one.one - t) /\ (ds_audit.atomic.game.optimum (ds_audit.atomic.tasks N I T) p (has_one.one - t ^ (r + has_one.one)) /\ ((Π A : (I -> ds_audit.sample.obs N X Y) -> I -> Y, Π b : real, ds_audit.atomic.game.guarantee (ds_audit.atomic.tasks N I T) p (ds_audit.atomic.pure A) b -> has_one.one - t ^ (r + has_one.one) <= b) /\ Exists (λ A : (I -> ds_audit.sample.obs N X Y) -> I -> Y, ds_audit.atomic.game.guarantee (ds_audit.atomic.tasks N I T) p (ds_audit.atomic.pure A) (ds_audit.atomic.sharp r (ds_audit.atomic.kappa N p) t) /\ ds_audit.atomic.sharp r (ds_audit.atomic.kappa N p) t <= (has_one.one + ds_audit.atomic.kappa N p ^ r) * (has_one.one - t ^ (r + has_one.one)))))))) /\ ((has_zero.zero <= ds_audit.atomic.kappa N p /\ ds_audit.atomic.kappa N p <= has_one.one) /\ ((Π M : Type, Π [h : fintype M], ds_audit.atomic.kappa (N ⊕ M) p <= ds_audit.atomic.kappa N p * ds_audit.atomic.kappa M p) /\ (ds_audit.atomic.kappa bool p = (has_one.one + ds_audit.atomic.collision p) / bit0 (has_one.one) /\ (ds_audit.atomic.kappa N p <= ((has_one.one + ds_audit.atomic.collision p) / bit0 (has_one.one)) ^ (fintype.card N / bit0 (has_one.one)) /\ (Π x y : X, has_zero.zero < p x -> has_zero.zero < p y -> x ≠ y -> (has_one.one + ds_audit.atomic.collision p) / bit0 (has_one.one) < has_one.one)))))))
+checked 12939 declarations
+Verified ds_audit.atomic.fixed_marginal
+
+Checking ds_audit.uniform.one_draw
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+theorem ds_audit.uniform.one_draw : Π {Z J : Type}, Π [_inst_1 : fintype Z], Π [_inst_2 : fintype J], Π [_inst_3 : nonempty J], Π q : Z -> real, Π F : Z -> J -> Prop, (ds_audit.law q -> bit0 (has_one.one) <= fintype.card J -> ds_audit.uniform.first_value q F <= ds_audit.uniform.cap (fintype.card J)) /\ ((bit1 (has_one.one) <= fintype.card J -> ds_audit.law (ds_audit.uniform.flat) /\ ds_audit.uniform.first_value (ds_audit.uniform.flat) (λ i : J, λ j : J, i = j) = ds_audit.uniform.cap (fintype.card J)) /\ (ds_audit.law ds_audit.uniform.two_prob /\ ds_audit.uniform.first_value ds_audit.uniform.two_prob ds_audit.uniform.two_rows = bit0 (bit0 (has_one.one)) / bit1 (bit1 (has_one.one))))
+checked 7407 declarations
+Verified ds_audit.uniform.one_draw
+
+Checking ds_audit.sparse.nested_charges
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+theorem ds_audit.sparse.nested_charges : Π {J E I : Type}, Π [_inst_1 : fintype J], Π [_inst_2 : fintype E], Π [_inst_3 : fintype I], Π {q : ds_audit.sparse.row J E -> real}, Π {F : (I -> ds_audit.sparse.row J E) -> ds_audit.sparse.row J E -> Prop}, Π {R l : real}, ds_audit.law q -> has_one.one <= ds_audit.sparse.len I -> has_zero.zero < ds_audit.sparse.len J -> has_zero.zero <= l -> l * ds_audit.sparse.len J = ds_audit.sparse.len I -> l * R <= has_one.one -> has_zero.zero <= R -> (Π j : J, ds_audit.sparse.size q j <= R) -> (Π z : I -> ds_audit.sparse.row J E, ds_audit.sparse.nested (F z)) -> (Π S : (I -> ds_audit.sparse.row J E) -> bool, l * (ds_audit.sparse.len I * (((bit0 (has_one.one) / bit1 (has_one.one) + bit1 (bit1 (bit0 (bit0 (has_one.one)))) / bit0 (bit0 (bit0 (bit0 (bit0 (bit0 (bit1 (bit1 (bit1 (has_one.one)))))))))) - (bit0 (bit0 (has_one.one)) / bit1 (has_one.one)) * (has_one.one - ds_audit.sparse.retained q)) - l * R ^ bit0 (has_one.one)) - has_one.one / bit1 (has_one.one)) <= ds_audit.sparse.len I - ds_audit.sparse.score q F S /\ (Π t : bool, (l * ds_audit.sparse.len I) * ((((bit1 (has_one.one) / bit0 (has_one.one)) * ds_audit.sparse.retained q - bit1 (has_one.one) / bit0 (bit0 (has_one.one))) - R * ds_audit.sparse.error q S t) - l * R ^ bit0 (has_one.one)) <= ds_audit.sparse.len I - ds_audit.sparse.score q F S))
+checked 7956 declarations
+Verified ds_audit.sparse.nested_charges
+
+Checking ds_audit.transfer.tests
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+theorem ds_audit.transfer.tests : Π {Z H : Type}, Π [_inst_1 : fintype Z], Π [_inst_3 : fintype H], Π [_inst_4 : nonempty H], Π I : Type, Π [_inst_5 : fintype I], Π T : H -> Z -> real, Π p : Z -> real, ds_audit.transfer.bounded T -> ds_audit.law p -> (Π r : Z -> real, Π x : Z, Π b a : real, ds_audit.law r -> ds_audit.transfer.balanced T r x b a -> (Exists (λ S : (I -> Z) -> bool, Π z : I -> Z, ds_audit.transfer.wins T p z (S z)) /\ Exists (λ R : I -> (I -> Z) -> bool, Π i : I, Π z : I -> Z, ds_audit.transfer.wins T p (function.update z i x) (R i z))) /\ ((Π S : (I -> Z) -> bool, (Π z : I -> Z, ds_audit.transfer.wins T p z (S z)) -> (Π h : real, has_zero.zero <= h -> h <= p x -> (ds_audit.transfer.experiment I T p + h * ds_audit.transfer.improvement T p r x b a S) - (bit1 (has_one.one) * ds_audit.sparse.len I ^ bit0 (has_one.one) - ds_audit.sparse.len I) * h ^ bit0 (has_one.one) <= ds_audit.transfer.experiment I T (ds_audit.transfer.move p r x h)) /\ ((Π R : I -> (I -> Z) -> bool, (Π i : I, Π z : I -> Z, ds_audit.transfer.wins T p (function.update z i x) (R i z)) -> ds_audit.transfer.guaranteed T p r b a R <= ds_audit.transfer.improvement T p r x b a S) /\ (Π A : Z -> Prop, Π k : real, A x -> has_zero.zero < p x -> ds_audit.sparse.avg r (ds_audit.transfer.flag A) = has_zero.zero -> ds_audit.transfer.penalized I T p A k -> ds_audit.transfer.improvement T p r x b a S <= k))) /\ (Π i : I, Π z : I -> Z, Π s : bool, has_zero.zero <= ds_audit.transfer.bonus T p r a i z s /\ (Π j : H, ds_audit.transfer.top T p i z s = ds_audit.transfer.sign s * ds_audit.transfer.partial_score T p i z j -> (Π k : H, Π v : Z, r v * linear_order.max (has_zero.zero) (ds_audit.transfer.sign s * (T k v - T j v) - (ds_audit.transfer.top T p i z s - ds_audit.transfer.sign s * ds_audit.transfer.partial_score T p i z k)) <= ds_audit.transfer.bonus T p r a i z s))))) /\ ((Π A G : Z -> Prop, ds_audit.transfer.joint T A G -> bit0 (has_one.one) <= ds_audit.sparse.len I -> ds_audit.sparse.avg p (ds_audit.transfer.flag A) <= has_one.one / bit0 (has_one.one) -> (ds_audit.sparse.len I * ds_audit.sparse.avg p (ds_audit.transfer.flag A)) ^ bit0 (has_one.one) / (bit0 (bit0 (bit0 (bit0 (bit0 (bit0 (has_one.one)))))) * (has_one.one + ds_audit.sparse.len I * ds_audit.sparse.avg p (ds_audit.transfer.flag A))) <= ds_audit.sparse.len I - ds_audit.transfer.experiment I T p) /\ ((Π A : Z -> Prop, Π l : real, ds_audit.transfer.choices T A -> has_zero.zero <= l -> (Π u : Z, ¬A u -> p u <= l) -> ds_audit.sparse.len I - ds_audit.transfer.experiment I T p <= ds_audit.sparse.len I ^ bit0 (has_one.one) * (l + ds_audit.sparse.avg p (ds_audit.transfer.flag A) ^ bit0 (has_one.one))) /\ (Π x : Z, Π q : real, has_zero.zero <= q -> q <= has_one.one -> ds_audit.law (ds_audit.transfer.mixture p x q) /\ (has_one.one - q) * ds_audit.transfer.experiment I T p <= ds_audit.transfer.experiment I T (ds_audit.transfer.mixture p x q))))
+checked 7686 declarations
+Verified ds_audit.transfer.tests
+
+Checking ds_audit.one.nested
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+theorem ds_audit.one.nested : Π {J I B K : Type}, Π [_inst_1 : fintype J], Π [_inst_2 : fintype I], Π [_inst_3 : fintype B], Π [_inst_4 : fintype K], Π [_inst_5 : nonempty I], nonempty B -> nonempty K -> (Π r : bool × B -> nat, function.injective r -> bit0 (bit0 (bit0 (has_one.one))) <= fintype.card J -> bit0 (bit0 (has_one.one)) <= fintype.card I -> fintype.card K + bit0 (bit0 (bit1 (has_one.one))) <= fintype.card B -> (Π p : ds_audit.one.obs J I B K -> real, ds_audit.law p -> ds_audit.uniform.first_value p (ds_audit.one.original) <= has_one.one - has_one.one / ds_audit.one.slots J I /\ (ds_audit.uniform.first_value p (ds_audit.one.smaller r) <= ds_audit.uniform.first_value p (ds_audit.one.larger r) /\ ds_audit.uniform.first_value p (ds_audit.one.larger r) <= has_one.one - has_one.one / ds_audit.one.cap_total J I B)) /\ (Exists (λ p : ds_audit.one.obs J I B K -> real, ds_audit.law p /\ ds_audit.uniform.first_value p (ds_audit.one.original) = has_one.one - has_one.one / ds_audit.one.slots J I) /\ Exists (λ p : ds_audit.one.obs J I B K -> real, ds_audit.law p /\ (ds_audit.uniform.first_value p (ds_audit.one.smaller r) = has_one.one - has_one.one / ds_audit.one.cap_total J I B /\ ds_audit.uniform.first_value p (ds_audit.one.larger r) = has_one.one - has_one.one / ds_audit.one.cap_total J I B))))
+checked 7976 declarations
+Verified ds_audit.one.nested
+
+Checking ds_audit.agnostic.one_sample_necessity
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+theorem ds_audit.agnostic.one_sample_necessity : Π {X Y H : Type}, Π {T : H -> X -> Y}, Π {L : X × Y -> X -> Y}, ds_audit.agnostic.below T L -> (Π x : X, ds_audit.agnostic.changes T x -> ds_audit.agnostic.identifying T x) \/ Exists (λ x : X, Exists (λ y : X, ds_audit.agnostic.changes T x /\ (ds_audit.agnostic.changes T y /\ (ds_audit.agnostic.different T x y /\ ((Π z : X, ds_audit.agnostic.changes T z -> ds_audit.agnostic.same_part T x z \/ ds_audit.agnostic.same_part T y z) /\ (ds_audit.agnostic.path T x y \/ ds_audit.agnostic.square T x y /\ ((Π z : X, ds_audit.agnostic.changes T z) /\ Exists (λ a : Y, Exists (λ c : Y, a ≠ c /\ (Π v : Y, v = a \/ v = c))))))))))
+checked 2481 declarations
+Verified ds_audit.agnostic.one_sample_necessity
+
+Checking ds_audit.agnostic.one_sample_risk
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+theorem ds_audit.agnostic.one_sample_risk : Π {X Y H : Type}, Π T : H -> X -> Y, nonempty H -> Exists (λ x : X, ds_audit.agnostic.changes T x) -> (Exists (λ L : X × Y -> X -> Y, ds_audit.agnostic.below T L) <-> ds_audit.agnostic.regimes T) /\ ((Exists (λ L : X × Y -> X -> Y, Exists (λ v : real, ds_audit.agnostic.guarantee T L v /\ v < bit0 (has_one.one) / bit1 (bit1 (has_one.one)))) <-> ds_audit.agnostic.regimes T) /\ ((ds_audit.agnostic.regimes T <-> Exists (λ L : X × Y -> X -> Y, ds_audit.agnostic.quarter T L)) /\ ((¬(Π x : X, ds_audit.agnostic.identifying T x) -> (Π L : X × Y -> X -> Y, Π v : real, ds_audit.agnostic.guarantee T L v -> has_one.one / bit0 (bit0 (has_one.one)) <= v)) /\ ((¬(Π x : X, ds_audit.agnostic.identifying T x) -> ds_audit.agnostic.regimes T -> ds_audit.agnostic.optimum T (has_one.one / bit0 (bit0 (has_one.one)))) /\ (((Π x : X, ds_audit.agnostic.identifying T x) -> (Π fy : fintype Y, ds_audit.agnostic.optimum T (ds_audit.agnostic.alpha (↑(fintype.card Y))))) /\ ((Π x : X, ds_audit.agnostic.identifying T x) -> infinite Y -> ds_audit.agnostic.optimum T (has_one.one / bit0 (bit0 (has_one.one)))))))))
+checked 7662 declarations
+Verified ds_audit.agnostic.one_sample_risk
+
+Checking ds_audit.agnostic.one_sample_square
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+theorem ds_audit.agnostic.one_sample_square : Π {X Y H : Type}, Π T : H -> X -> Y, nonempty H -> ((Π x : X, ds_audit.agnostic.identifying T x) <-> Exists (λ L : (X × X) × (Y × Y) -> X × X -> Y × Y, ds_audit.agnostic.guarantee (ds_audit.agnostic.tensor T) L (has_one.one / bit0 (bit0 (has_one.one))))) /\ ((¬(Π x : X, ds_audit.agnostic.identifying T x) -> (Π L : (X × X) × (Y × Y) -> X × X -> Y × Y, Π v : real, ds_audit.agnostic.guarantee (ds_audit.agnostic.tensor T) L v -> has_one.one / bit1 (has_one.one) <= v)) /\ (ds_audit.agnostic.tracks T -> (¬ds_audit.agnostic.at_least_three T -> ds_audit.agnostic.optimum (ds_audit.agnostic.tensor T) (has_one.one / bit1 (has_one.one))) /\ (ds_audit.agnostic.at_least_three T -> ds_audit.agnostic.optimum (ds_audit.agnostic.tensor T) (has_one.one / bit0 (has_one.one)))))
+checked 5964 declarations
+Verified ds_audit.agnostic.one_sample_square
+
+Checking ds_audit.agnostic.two_draw_intervals
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+theorem ds_audit.agnostic.two_draw_intervals : Π {X Y H : Type}, Π T : H -> X -> Y, Π x y : X, (Π z : X, ds_audit.agnostic.changes T z -> ds_audit.agnostic.same_part T x z \/ ds_audit.agnostic.same_part T y z) -> (ds_audit.agnostic.path T x y -> ds_audit.agnostic.duo.bounded T (bit1 (bit0 (bit0 (bit1 (bit0 (bit0 (bit0 (bit0 (has_one.one)))))))) / bit0 (bit0 (bit0 (bit0 (bit0 (bit0 (bit0 (bit0 (bit0 (bit1 (has_one.one))))))))))) (bit1 (bit0 (bit1 (bit0 (bit0 (has_one.one))))) / bit0 (bit0 (bit0 (bit1 (bit0 (bit0 (bit1 (has_one.one))))))))) /\ ((ds_audit.agnostic.square T x y -> (Π z : X, ds_audit.agnostic.changes T z) -> Exists (λ e : Y, Exists (λ p : Y, e ≠ p /\ (Π v : Y, v = e \/ v = p))) -> ds_audit.agnostic.duo.bounded T (bit1 (bit1 (bit1 (bit1 (bit1 (has_one.one))))) / bit0 (bit0 (bit0 (bit0 (bit0 (bit0 (bit1 (bit0 (has_one.one))))))))) (bit1 (bit1 (bit1 (bit0 (bit0 (bit0 (bit1 (has_one.one))))))) / bit0 (bit0 (bit0 (bit1 (bit0 (bit1 (bit1 (bit1 (bit1 (has_one.one))))))))))) /\ (has_one.one / bit0 (bit1 (has_one.one)) < bit1 (bit0 (bit0 (bit1 (bit0 (bit0 (bit0 (bit0 (has_one.one)))))))) / bit0 (bit0 (bit0 (bit0 (bit0 (bit0 (bit0 (bit0 (bit0 (bit1 (has_one.one)))))))))) /\ (bit1 (bit0 (bit1 (bit0 (bit0 (has_one.one))))) / bit0 (bit0 (bit0 (bit1 (bit0 (bit0 (bit1 (has_one.one))))))) < bit1 (has_one.one) / bit0 (bit0 (bit0 (bit0 (has_one.one)))) /\ (bit1 (has_one.one) / bit0 (bit0 (bit0 (bit0 (has_one.one)))) < bit1 (bit1 (bit1 (bit1 (bit1 (has_one.one))))) / bit0 (bit0 (bit0 (bit0 (bit0 (bit0 (bit1 (bit0 (has_one.one)))))))) /\ bit1 (bit1 (bit1 (bit0 (bit0 (bit0 (bit1 (has_one.one))))))) / bit0 (bit0 (bit0 (bit1 (bit0 (bit1 (bit1 (bit1 (bit1 (has_one.one))))))))) < has_one.one / bit1 (bit0 (has_one.one))))))
+checked 6137 declarations
+Verified ds_audit.agnostic.two_draw_intervals
+
+Checking ds_audit.agnostic.first_two_agree
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+theorem ds_audit.agnostic.first_two_agree : Π {X Y H K U V : Type}, Π T : H -> X -> Y, Π S : K -> U -> V, Π [_inst_1 : nonempty H], Π [_inst_2 : nonempty K], function.injective T -> function.injective S -> Exists (λ x : X, ds_audit.agnostic.changes T x) -> (Π x : X, ds_audit.agnostic.identifying T x) -> ¬(Π z : U, ds_audit.agnostic.identifying S z) -> (ds_audit.agnostic.symbol.equal_first_two T S <-> infinite Y /\ (ds_audit.agnostic.tracks S /\ (ds_audit.agnostic.symbol.several H /\ (ds_audit.agnostic.symbol.several K /\ ds_audit.agnostic.symbol.same_size H K)))) /\ (ds_audit.agnostic.symbol.standard T /\ (ds_audit.agnostic.tracks S -> (ds_audit.agnostic.symbol.several K -> ds_audit.agnostic.symbol.standard S) /\ (¬ds_audit.agnostic.symbol.several K -> ds_audit.agnostic.duo.bounded S (bit0 (bit0 (has_one.one)) / bit1 (bit1 (bit0 (bit1 (has_one.one))))) (bit0 (bit0 (has_one.one)) / bit1 (bit1 (bit0 (bit1 (has_one.one))))))))
+checked 8350 declarations
+Verified ds_audit.agnostic.first_two_agree
+
+Checking ds_audit.agnostic.mode.comparison
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+theorem ds_audit.agnostic.mode.comparison : Π {n : nat}, Π {m R L t y z c V : real}, bit1 (has_one.one) <= n -> has_zero.zero < t -> t <= has_one.one -> has_one.one < m -> has_one.one / bit0 (has_one.one) <= c -> c <= has_one.one -> ↑n * (has_one.one - c) ^ bit0 (has_one.one) <= has_one.one -> has_zero.zero <= y -> m * y <= has_one.one - t -> z ^ bit0 (has_one.one) + y ^ bit0 (has_one.one) <= V -> m * z ^ bit0 (has_one.one) <= (m - has_one.one) * V -> R <= (z + t ^ n * y) - ds_audit.agnostic.mode.series n t * V -> R <= L + t ^ (n - has_one.one) * (t * y - (↑n * c) * V) -> (L < R -> ↑n * R <= ds_audit.agnostic.mode.threshold n /\ ↑n * R <= has_one.one / bit0 (has_one.one)) /\ (ds_audit.agnostic.mode.threshold n <= ↑n * L -> R <= L)
+checked 7727 declarations
+Verified ds_audit.agnostic.mode.comparison
+
+Checking ds_audit.agnostic.mode.remove_blanks
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+theorem ds_audit.agnostic.mode.remove_blanks : Π {Z : Type}, Π [_inst_1 : fintype Z], Π [_inst_2 : nonempty Z], Π {n : nat}, Π [_inst_3 : nonempty (fin n)], Π {L : real}, bit1 (has_one.one) <= n -> has_one.one < ds_audit.sparse.len Z -> ds_audit.agnostic.mode.threshold n <= ↑n * L -> (Π F : (fin n -> Z) -> Z, (Π p : Z -> real, ds_audit.law p -> (Π a : Z, ds_audit.agnostic.mode.rule_cost p a F <= L)) -> (Π t : real, Π w : Z -> real, ds_audit.law (ds_audit.agnostic.mode.marked t w) -> (Π a b : Z, ds_audit.agnostic.mode.regret n t (w b) w a <= L)))
+checked 9465 declarations
+Verified ds_audit.agnostic.mode.remove_blanks
+
+Checking ds_audit.agnostic.mode.with_blanks
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+theorem ds_audit.agnostic.mode.with_blanks : Π {Z : Type}, Π [_inst_3 : fintype Z], Π {n : nat}, Π [_inst_5 : nonempty (fin n)], Π {L : real}, Π [_inst_6 : nonempty Z], bit1 (has_one.one) <= n -> bit1 (has_one.one) <= fintype.card Z -> (Exists (λ F : (fin n -> Z) -> Z, Π p : Z -> real, ds_audit.law p -> (Π a : Z, ds_audit.agnostic.mode.rule_cost p a F <= L)) <-> ds_audit.agnostic.mode.cap_mode (fin n) Z L /\ (Π t : real, Π w : Z -> real, ds_audit.law (ds_audit.agnostic.mode.marked t w) -> (Π a b : Z, ds_audit.agnostic.mode.regret n t (w b) w a <= L)))
+checked 9654 declarations
+Verified ds_audit.agnostic.mode.with_blanks
+
+Checking ds_audit.agnostic.curve.classify
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+theorem ds_audit.agnostic.curve.classify : Π {X Y H K U V : Type}, Π [_inst_1 : nonempty H], Π [_inst_2 : nonempty K], Π T : H -> X -> Y, Π S : K -> U -> V, function.injective T -> function.injective S -> Exists (λ x : X, ds_audit.agnostic.changes T x) -> (Π x : X, ds_audit.agnostic.identifying T x) -> ¬(Π z : U, ds_audit.agnostic.identifying S z) -> (ds_audit.agnostic.curve.whole T S <-> ds_audit.agnostic.curve.agree T S (has_one.one) /\ ds_audit.agnostic.curve.agree T S (bit0 (has_one.one))) /\ ((ds_audit.agnostic.curve.agree T S (has_one.one) /\ ds_audit.agnostic.curve.agree T S (bit0 (has_one.one)) <-> infinite Y /\ (ds_audit.agnostic.tracks S /\ (ds_audit.agnostic.symbol.several H /\ (ds_audit.agnostic.symbol.several K /\ ds_audit.agnostic.symbol.same_size H K)))) /\ (ds_audit.agnostic.curve.whole T S -> ds_audit.agnostic.curve.risk T (has_one.one) (has_one.one / bit0 (bit0 (has_one.one))) /\ (ds_audit.agnostic.curve.risk S (has_one.one) (has_one.one / bit0 (bit0 (has_one.one))) /\ (Exists (λ w : real, ds_audit.agnostic.symbol.symbol_value H w /\ (ds_audit.agnostic.curve.risk T (bit0 (has_one.one)) w /\ ds_audit.agnostic.curve.risk S (bit0 (has_one.one)) w)) /\ (Π n : nat, bit1 (has_one.one) <= n -> ds_audit.agnostic.curve.feasible T n = ds_audit.agnostic.curve.feasible S n /\ (Π h : nonempty (fin n), ds_audit.agnostic.curve.feasible T n = ds_audit.agnostic.curve.alphabet_bound H n))))))
+checked 11027 declarations
+Verified ds_audit.agnostic.curve.classify
+
+Checking ds_audit.agnostic.curve.discrete_classification
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+theorem ds_audit.agnostic.curve.discrete_classification : Π {X Y H K U V : Type}, Π T : H -> X -> Y, Π S : K -> U -> V, nonempty H -> nonempty K -> function.injective T -> function.injective S -> Exists (λ x : X, ds_audit.agnostic.changes T x) -> (Π x : X, ds_audit.agnostic.identifying T x) -> ¬(Π z : U, ds_audit.agnostic.identifying S z) -> (ds_audit.agnostic.curve.same_curve T S <-> ds_audit.agnostic.curve.same_value T S (has_one.one) /\ ds_audit.agnostic.curve.same_value T S (bit0 (has_one.one))) /\ ((ds_audit.agnostic.curve.same_value T S (has_one.one) /\ ds_audit.agnostic.curve.same_value T S (bit0 (has_one.one)) <-> infinite Y /\ (ds_audit.agnostic.tracks S /\ (ds_audit.agnostic.symbol.several H /\ (ds_audit.agnostic.symbol.several K /\ ds_audit.agnostic.symbol.same_size H K)))) /\ (ds_audit.agnostic.curve.same_curve T S -> ds_audit.agnostic.curve.value T (has_one.one) (has_one.one / bit0 (bit0 (has_one.one))) /\ (ds_audit.agnostic.curve.value S (has_one.one) (has_one.one / bit0 (bit0 (has_one.one))) /\ (Exists (λ w : real, ds_audit.agnostic.symbol.symbol_value H w /\ (ds_audit.agnostic.curve.value T (bit0 (has_one.one)) w /\ ds_audit.agnostic.curve.value S (bit0 (has_one.one)) w)) /\ (Π n : nat, bit1 (has_one.one) <= n -> ds_audit.agnostic.curve.attainable T n = ds_audit.agnostic.curve.attainable S n /\ (Π h : nonempty (fin n), ds_audit.agnostic.curve.attainable T n = ds_audit.agnostic.curve.alphabet_bound H n))))))
+checked 12899 declarations
+Verified ds_audit.agnostic.curve.discrete_classification
+
+Checking ds_audit.agnostic.curve.precision
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+theorem ds_audit.agnostic.curve.precision : (Π H X Y : Type, nonempty H -> (Π T : H -> X -> Y, Exists (λ x : X, ds_audit.agnostic.changes T x) -> (Exists (λ v : real, ds_audit.agnostic.curve.value T (has_one.one) v /\ v < bit0 (has_one.one) / bit1 (bit1 (has_one.one))) <-> ds_audit.agnostic.regimes T) /\ ((¬(Π x : X, ds_audit.agnostic.identifying T x) -> (Π v : real, ds_audit.agnostic.curve.value T (has_one.one) v -> has_one.one / bit0 (bit0 (has_one.one)) <= v)) /\ ((¬(Π x : X, ds_audit.agnostic.identifying T x) -> ds_audit.agnostic.regimes T -> ds_audit.agnostic.curve.achieved T (has_one.one / bit0 (bit0 (has_one.one)))) /\ (((Π x : X, ds_audit.agnostic.identifying T x) -> (Π f : fintype Y, ds_audit.agnostic.curve.achieved T (ds_audit.agnostic.alpha (↑(fintype.card Y))))) /\ (((Π x : X, ds_audit.agnostic.identifying T x) -> infinite Y -> ds_audit.agnostic.curve.achieved T (has_one.one / bit0 (bit0 (has_one.one)))) /\ ((fintype Y -> ((Π x : X, ds_audit.agnostic.identifying T x) <-> Exists (λ v : real, ds_audit.agnostic.curve.value T (has_one.one) v /\ v < has_one.one / bit0 (bit0 (has_one.one))))) /\ (((Π x : X, ds_audit.agnostic.identifying T x) <-> Exists (λ v : real, ds_audit.agnostic.curve.value (ds_audit.agnostic.tensor T) (has_one.one) v /\ v <= has_one.one / bit0 (bit0 (has_one.one)))) /\ ((¬(Π x : X, ds_audit.agnostic.identifying T x) -> (Π v : real, ds_audit.agnostic.curve.value (ds_audit.agnostic.tensor T) (has_one.one) v -> has_one.one / bit1 (has_one.one) <= v)) /\ (ds_audit.agnostic.tracks T -> (¬ds_audit.agnostic.at_least_three T -> ds_audit.agnostic.curve.achieved (ds_audit.agnostic.tensor T) (has_one.one / bit1 (has_one.one))) /\ (ds_audit.agnostic.at_least_three T -> ds_audit.agnostic.curve.achieved (ds_audit.agnostic.tensor T) (has_one.one / bit0 (has_one.one))))))))))))) /\ ((Π H X Y K U V : Type, nonempty H -> nonempty K -> (Π T : H -> X -> Y, Π S : K -> U -> V, ds_audit.agnostic.curve.opposite T S -> (Π a d : real, ds_audit.agnostic.curve.gap Y a -> (ds_audit.agnostic.curve.close_at T S (has_one.one) d -> a <= d) /\ (ds_audit.agnostic.curve.close_at (ds_audit.agnostic.tensor T) (ds_audit.agnostic.tensor S) (has_one.one) d -> ds_audit.agnostic.curve.enhanced a <= d)) /\ ((Π f : fintype Y, Π q : nat, Π d : real, fintype.card Y <= q -> (ds_audit.agnostic.curve.close_at T S (has_one.one) d -> has_one.one / (bit0 (bit0 (has_one.one)) * ↑q) <= d) /\ (ds_audit.agnostic.curve.close_at (ds_audit.agnostic.tensor T) (ds_audit.agnostic.tensor S) (has_one.one) d -> has_one.one / bit0 (bit0 (bit1 (has_one.one))) + has_one.one / (bit0 (bit0 (has_one.one)) * ↑q ^ bit0 (has_one.one)) <= d)) /\ ((Π d : real, ds_audit.agnostic.curve.close_at (ds_audit.agnostic.tensor T) (ds_audit.agnostic.tensor S) (has_one.one) d -> has_one.one / bit0 (bit0 (bit1 (has_one.one))) <= d) /\ ((function.injective T -> ¬ds_audit.agnostic.symbol.several H \/ Exists (λ f : fintype Y, fintype.card Y <= bit0 (has_one.one)) -> (Π d : real, ds_audit.agnostic.curve.close_at T S (bit0 (has_one.one)) d -> bit1 (bit0 (has_one.one)) / bit0 (bit0 (bit0 (bit1 (bit1 (bit0 (bit1 (has_one.one))))))) <= d)) /\ (function.injective T -> function.injective S -> ds_audit.agnostic.curve.same_value T S (has_one.one) /\ ds_audit.agnostic.curve.same_value T S (bit0 (has_one.one)) -> ds_audit.agnostic.curve.achieved T (has_one.one / bit0 (bit0 (has_one.one))) /\ (ds_audit.agnostic.curve.achieved S (has_one.one / bit0 (bit0 (has_one.one))) /\ (ds_audit.agnostic.curve.achieved (ds_audit.agnostic.tensor T) (has_one.one / bit0 (bit0 (has_one.one))) /\ (ds_audit.agnostic.curve.achieved (ds_audit.agnostic.tensor S) (has_one.one / bit0 (has_one.one)) /\ (Π ε : real, ds_audit.agnostic.curve.common (ds_audit.agnostic.tensor T) (ds_audit.agnostic.tensor S) (has_one.one) ε <-> has_one.one / bit0 (bit0 (bit0 (has_one.one))) <= ε)))))))))) /\ (Π Y : Type, Π a : real, ds_audit.agnostic.curve.gap Y a -> ds_audit.agnostic.curve.rich Y -> a < ds_audit.agnostic.curve.enhanced a /\ (ds_audit.agnostic.curve.marginal_pair Y a /\ (ds_audit.agnostic.curve.augmented_pair Y (ds_audit.agnostic.curve.enhanced a) /\ (Π ε : real, (ds_audit.agnostic.curve.hidden Y ε <-> a / bit0 (has_one.one) <= ε) /\ (ds_audit.agnostic.curve.hidden_joint Y ε <-> ds_audit.agnostic.curve.enhanced a / bit0 (has_one.one) <= ε))))))
+checked 13085 declarations
+Verified ds_audit.agnostic.curve.precision
+
+Checking ds_audit.graph.projection_bound
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+theorem ds_audit.graph.projection_bound : Π {α : Type u_1}, Π [_inst_1 : decidable_eq α], Π {A F : finset (finset α)}, Π {N : finset α}, Π {a b m t : nat}, ds_audit.graph.budget A a -> ds_audit.graph.budget F b -> (Π x : finset α, x ∈ A -> x ⊆ N) -> (Π x : finset α, x ∈ F -> x ⊆ N) -> has_zero.zero < m -> has_zero.zero < t -> m * t <= finset.card N -> (Π K : nat, (bit0 (has_one.one) ^ K * nat.choose (t + a) a) * finset.card (ds_audit.graph.joined A F) <= nat.choose (t + a) a * (ds_audit.graph.growth (finset.card N) a * bit0 (has_one.one) ^ finset.card N) + bit0 (has_one.one) ^ K * (bit0 (has_one.one) * (nat.choose (finset.card N + a) a * (ds_audit.graph.cap (finset.card N) b (m * t + a) * ds_audit.graph.growth (t + a) ((bit0 (has_one.one) * K) / m)))))
+checked 6239 declarations
+Verified ds_audit.graph.projection_bound
+
+Checking ds_audit.graph.classifiers
+axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
+axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
+axiom classical.choice : Π {α : Sort u}, nonempty α -> α
+theorem ds_audit.graph.classifiers : (Π a b n : nat, ds_audit.graph.attainable a b n <-> ds_audit.graph.cube a b n) /\ ((Π b : nat, Exists (λ C : finset (finset nat), Exists (λ L : finset (finset nat), ds_audit.graph.exactly (ds_audit.graph.binary C) (has_one.one) /\ (ds_audit.graph.exactly (ds_audit.graph.binary L) b /\ ds_audit.graph.exactly (ds_audit.graph.tensor (ds_audit.graph.binary C) (ds_audit.graph.binary L)) ((b + b) + has_one.one))))) /\ ((Π {H X Y D Z W : Type}, Π {T : H -> X -> Y}, Π {U : D -> Z -> W}, Π {b : nat}, ds_audit.graph.at_most T (has_one.one) -> ds_audit.graph.at_most U b -> ds_audit.graph.at_most (ds_audit.graph.tensor T U) ((b + b) + has_one.one)) /\ (Π {H X Y D Z W : Type}, Π {T : H -> X -> Y}, Π {U : D -> Z -> W}, Π {a b m t : nat}, Π {N : finset nat}, ds_audit.graph.at_most T a -> ds_audit.graph.at_most U b -> (Π x : nat -> X × Z, Π v : nat -> Y × W, has_zero.zero < m -> has_zero.zero < t -> m * t <= finset.card N -> (Π K : nat, (bit0 (has_one.one) ^ K * nat.choose (t + a) a) * finset.card (ds_audit.graph.patterns (ds_audit.graph.tensor T U) N x v) <= nat.choose (t + a) a * (ds_audit.graph.growth (finset.card N) a * bit0 (has_one.one) ^ finset.card N) + bit0 (has_one.one) ^ K * (bit0 (has_one.one) * (nat.choose (finset.card N + a) a * (ds_audit.graph.cap (finset.card N) b (m * t + a) * ds_audit.graph.growth (t + a) ((bit0 (has_one.one) * K) / m)))))))))
+checked 6615 declarations
+Verified ds_audit.graph.classifiers
+
+Offline cached replay and clean rebuilds, compared with individual checks
+Theorem statements, declaration counts and axiom lists agree in all three runs.
+The cached and clean FirstTheorem.out files differ at the byte level.
+Their first difference is at line 307147 in the proof of rat.add_comm.
+Both exports passed leanchecker for ds_audit.one.nested (7976 declarations).
+Cached export SHA-256   03ce7f3a9bdf90eaff8c16e8048826c8b0342df39735f9a5b9979795bf0fcf42
+Rebuilt export SHA-256  b7b7e14240a7efdea5739aad95e86669b3162e3774fa24f811d6c61376d44551
+
+python3 -B lean/audit/check.py --cached q1 q2 q2-sparse q3-necessary q3 q3-square graph
+python3 -B lean/audit/check.py --cached q3-games
+python3 -B lean/audit/check.py --cached q3-profile
+python3 -B lean/audit/check.py --cached q3-mode
+python3 -B lean/audit/check.py --cached q3-sampling
+python3 -B lean/audit/check.py --cached q3-names
+python3 -B lean/audit/check.py --cached q3-curve
+python3 -B lean/audit/check.py --cached q3-discrete
+python3 -B lean/audit/check.py --cached q1-discrete
+python3 -B lean/audit/check.py --cached graph-classes
+python3 -B lean/audit/check.py --cached q3-precision
+python3 -B lean/audit/check.py --cached q2-transfer
+python3 -B lean/audit/check.py --cached q2-first
+python3 -B lean/audit/check.py --jobs 2 q1 q2 q3-necessary graph
+python3 -B lean/audit/check.py --jobs 1 q2-sparse q3
+python3 -B lean/audit/check.py --jobs 1 q3-square
+python3 -B lean/audit/check.py --jobs 1 q3-games
+python3 -B lean/audit/check.py --jobs 2 q3-profile
+python3 -B lean/audit/check.py --jobs 2 q3-mode
+python3 -B lean/audit/check.py --jobs 2 q3-sampling
+python3 -B lean/audit/check.py --jobs 1 q3-names
+python3 -B lean/audit/check.py --jobs 1 q3-curve
+python3 -B lean/audit/check.py --jobs 1 q3-discrete
+python3 -B lean/audit/check.py --jobs 2 q1-discrete
+python3 -B lean/audit/check.py --jobs 1 graph-classes
+python3 -B lean/audit/check.py --jobs 2 q3-precision
+python3 -B lean/audit/check.py --jobs 2 q2-transfer
+python3 -B lean/audit/check.py --jobs 2 q2-first

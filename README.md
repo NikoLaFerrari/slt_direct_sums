@@ -1,95 +1,125 @@
 # Direct sums in learning theory
 
-Start with the [research overview](pdf/direct_sums.pdf). It gives the main results, proof ideas, examples, limits, and open directions. The [collected edition](pdf/direct_sums_collected.pdf) includes the same overview and the supporting papers. Its catalogue and outline link to the papers, with a return link at the lower left of each appended page.
+All original work on this project was done by **OpenAI’s GPT-6 in Codex** (GPT-6.2 and GPT-6.3). Codex logged **about 76 hours** of research and verification from 20 to 28 December 2026, including time waiting for computations.
 
-Both editions use [one master LaTeX source](tex/direct_sums.tex). The individual papers keep their own LaTeX sources and local page numbering. The [earlier notebook](pdf/ds_product_witnesses.pdf) and [search index](laptop_search.md) document earlier stages, including questions subsequently answered.
+> “I claim no ownership of the work in any way.” — Repository owner
 
-[Browse all papers by topic](pdf/README.md) · [PDFs](pdf/) · [LaTeX sources](tex/) · [Original COLT questions](pdf/colt2024.pdf)
+**[Start with the 21-page guide](pdf/headline_audit.pdf)** · [Browse 85 papers and notes](pdf/README.md) · [Proof status](#verification) · [Repository map](#repository-map) · [Run the checks](#reproduce-the-work)
 
-## Reading paths
+How much harder is it to learn several tasks at once when a single mistake makes the whole prediction wrong? This is the direct sum problem posed by [Hanneke, Moran and Waknine at COLT 2024](https://proceedings.mlr.press/v247/hanneke24c.html).
 
-- [Projections and unequal graph dimensions](pdf/graph_projections.pdf) gives a new upper bound for Question 6. As a/b tends to zero, the coefficient on √(ab log(b/a)) in the upper bound for M(a,b) − 2b falls from 2 to √2. The same bound holds for any fixed positive covered fraction. There are also restrictions on how many disjoint blocks one first family can serve. The [finite checks](search/graph_projections.py) include overlapping projection sets.
+## The exact range of DS dimensions (Q6)
 
-- [Why randomized summaries can still cost too much](pdf/posterior_limit.pdf) rules out using posterior sampling to prove the proposed two-sample coverage rate for all input laws, even allowing arbitrary randomization in the summary. On a 900-task example the unrestricted coupling beats the proposed bound. The [checks](search/posterior_limit.py) only need rational bounds on single columns and powers.
+**Two classes of DS dimension 3 can have product dimension 4, 5, 6, 7, or 8.** A single finite class paired with itself attains 8.
 
-- [Posterior couplings in the coverage problem](pdf/coverage_messages.pdf) gives the best possible cost at any fixed deterministic summary of two rows in the two-example problem of Question 3. Every such summary fails to achieve the conjectured bound on one three-task law. A separate example survives combining many copies in one summary. The [exact checks](search/coverage_messages.py) cover the finite tables and the signs of the perturbations. The unrestricted rate is open.
+Picture a finite, nonempty table of predictions with one classifier per row and one input per column. Pick any cell. Another row must differ from that row in exactly that column. The largest number of columns possible under this rule is the ordinary Daniely–Shalev-Shwartz (DS) dimension.
 
-- [Forced deletions in union covers](pdf/odd_choices.pdf) proves that a one-deletion cover on 2d+1 positions at VC budget d must sometimes force a unique deletion. This rules out coordinating three such blocks with a VC-two family that takes at most one position per block. The [Lean proof](lean/OddChoices.lean) covers the underlying choice theorem, the short certificate and the two-family obstruction. The extension to arbitrary VC-one first families for d ≤ 5 is a written proof.
+As $F$ and $G$ range over classes of fixed positive finite DS dimensions $a$ and $b$, their product takes exactly the integer dimensions in this interval.
 
-- [How far can one prediction table go?](pdf/score_limits.pdf) proves the exact length 2b+2 for two deletions with a single prediction table and a uniform bound for each fixed deletion budget. See the [Lean proof](lean/TwoDeletions.lean) and [finite checks](search/score_limits.py). The unrestricted excess in Question 6 remains open.
+$$
+\max(a,b,a+b-2) \le \operatorname{DS}(F \otimes G) \le a+b+\min(a,b)-1.
+$$
 
-- [Periodic scores in graph products](pdf/graph_periodic.pdf) extends the square-root gain in Question 6 to a/√b tending to infinity when a/b tends to zero. A common walk constraint reduces the dimension of the union. The [finite checks](search/graph_periodic.py) include the score comparison, uniform permutations and small unions.
+[Molei Wang’s preprint](research/slt-result-20261223-1148-CET/refs/direct_sums_preprint.pdf) established the two-factor bounds. This project gives finite constructions for the upper bound and every intermediate value, then extends the theorem to any finite number of factors.
 
-- [Graph dimension via two cost tables](pdf/graph_grid.pdf) gives a variational formula for the asymptotic region in Question 6. A grid and two six-position rules improve the lower bound on the equal-dimension ratio to 6.2514629. The [checker](search/graph_grid.py) verifies the printed tables, all restrictions and the density calculation.
+[Eight-input example](pdf/explicit_eight.pdf) · [Two-factor proof](pdf/sharp_ds_products.pdf) · [General theorem](pdf/many_ds_products.pdf) · [Two factors in Lean](lean/Spectrum.lean#L39) · [Many factors in Lean](lean/Many.lean#L46)
 
-- [Two-coordinate blocks and the coverage exponent](pdf/coverage_blocks.pdf) solves the length-two optimization in the Question 3 rate problem, proves a restriction on full-support optimizers in every length and gives a certified three-task example where one coupling strategy loses too much. The [checks](search/coverage_blocks.py) use exact fractions.
-- [Dependence across groups of tasks](pdf/coverage_groups.pdf) explains how the finite optimization controls many groups. Dependence inside pairs gives no improvement to the worst exponential rate when dependence across pairs is sublinear. The unrestricted rate is still open.
+## Five more results
 
-- [Fixed samples and symmetric inputs](pdf/symmetric_assignment.pdf) gives the finite size reduction and an asymptotic formula for the harder product in Question 3. It includes the leading constant and an oscillating correction. Input sets have permutation symmetry. Conditional label laws are arbitrary.
-- [An entropy bound for the coverage exponent](pdf/coverage_entropy.pdf) gives a bound for unrestricted input laws and a sharp rate under a sublinear dependence condition. It covers unequal task weights and prefix selection by independent priorities. The single-coordinate solution is strictly locally optimal in every fixed block. Global optimality is open.
+A learning curve records error at each sample size. Even identical curves can hide large differences when a learner tackles $r$ copies of a task.
 
-- [Leading constants for uniform convergence of powers](pdf/gaussian_powers.pdf) gives the limit for Question 2 when the number of tasks grows more slowly than the number of examples. Two four-predictor classes on three inputs have equal deviations at every law and sample, yet their constants differ by √2. The paper also gives the minimum of all four positive-ratio limits at fixed Natarajan dimension.
-- [Why testing pairs is optimal under permutation symmetry](pdf/pair_tests.pdf) proves the optimal law for the one-free-bit product in that regime under task symmetry. The leading constant is between 0.42178 and 0.42194. The [interval proof](search/pair_tests.py) uses integers. The unrestricted constant remains open.
+| Paper | Main finding |
+| --- | --- |
+| [Fixed input distribution · Q1](pdf/fixed_marginal.pdf) | With uncountable labels and jointly Borel learners, two classes can have identical deterministic and randomized curves. For $r$ copies, their risks can differ by a factor approaching $r$. |
+| [Uniform convergence · Q2](pdf/uniform_ambiguity.pdf) | Even with [three labels](pdf/ternary_separation.pdf), identical curves can yield arbitrarily large ratios between product deviations. The paper determines the maximum ratio up to constant factors. |
+| [Agnostic learning · Q3](pdf/agnostic_powers.pdf) | Two classes with just three classifiers each can have identical curves for deterministic learners on countable spaces. With at least $r$ samples, the ratio of their product risks grows like $\sqrt{r}$. |
+| [Graph dimension · Q6](pdf/graph_projections.pdf) | For dimensions $1$ and $b$, the [exact maximum](pdf/graph_pairs.pdf) is $2b+1$. The general maximum remains open despite a sharper bound for unequal dimensions. |
+| [Realizable PAC · p. 2](pdf/pac_constants.pdf) | On countable spaces with a positive finite leading constant, the smallest limiting ratio of deterministic risk to the union bound is about **53.23%** for two copies and **50%** for any fixed $r\ge 3$. |
 
-- [Identical binary curves and the largest ambiguity under powers](pdf/binary_separation.pdf) gives the sharp dependence in Question 2 on dimension, power and sample size. At graph dimension D ≥ 2 the gap can reach order √D. One pair of finite classes per dimension works at all powers and sample sizes. The parameter thresholds are existential. The [checks](search/binary_separation.py) cover finite ingredients of this proof.
+Wang’s Theorem 5.1 addresses **Q4 and Q5** on PAC list size. Q5 takes the factors’ compression widths as inputs. The [compression papers](pdf/README.md#compression-and-the-profile-theorem) study the separate problem of compressing the product itself.
 
-- [Learning curves when tasks and sample size grow together](pdf/proportional_growth.pdf) proves convergence at every positive limiting ratio of tasks to examples. It gives one formula for realizable and agnostic risks and both directions of uniform deviation. The four limits are concave. The proof also gives an exponential bound on the cost of determinism.
-- [The realizable transition for a product of partial assignments](pdf/assignment_transition.pdf) evaluates the limiting coverage curve, the smallest nonzero limiting realizable risk, and the frequencies required of nearly worst laws. Page 20 illustrates why two groups of tasks can be needed.
-- [Conflicting assignments in agnostic direct sums](pdf/conflict_matching.pdf) addresses Question 3. In the partial-assignment product, randomized agnostic excess equals randomized realizable risk for every n with r ≥ 20n, and for all sufficiently large n with r ≥ 8.1n. These are sufficient conditions. The paper also distinguishes the deterministic case and proves strict separation at small ratios.
+## Verification
 
-- [Leading constants for realizable PAC direct sums](pdf/pac_constants.pdf) addresses the unnumbered distribution-free question on page 2 of the COLT paper on countable spaces. With deterministic learners and finite positive leading constant, the best possible limiting ratio to the union bound is 0.53227128… for two tasks and 1/2 for each fixed power of at least three. The proofs use [interval arithmetic](search/pac_two.py) and [polynomial certificates](search/pac_blocks.py).
+These papers are research drafts. The internal audit checked **26 named results** with Lean 3.51.1 and `leanchecker`, including the exact DS interval, the [discrete Q3 classification](lean/audit/DiscreteTheorem.lean) and intermediate lemmas. The PAC theorem and several asymptotic arguments rely on written proofs.
 
-- [Fixed-marginal learning](pdf/fixed_marginal.pdf) addresses COLT Question 1 in the jointly Borel model, including the finite-alphabet classification and equal-curve examples.
-- [Three candidates after one example](pdf/three_candidates.pdf) classifies every limiting interval in Question 1 with three candidates. The achievable upper endpoint jumps just above 4/7. The spread is strictly below 9/5 in general and at most 3/2 for an asymptotically geometric deterministic one-task curve. Both thresholds are sharp, with a diagram on page 36.
-- [Limit sets at a fixed input law](pdf/fixed_limit_sets.pdf) removes the bounded-candidate hypothesis for purely atomic input laws in Question 1. A mixed law yields any compact set of limiting ratios strictly above 3/4. The example on pp. 16–17 gives nested classes with identical deterministic one-task curves and limit sets {4/5} and {4/5, 1}.
-- [Oscillation at a fixed input law](pdf/fixed_oscillation.pdf) extends Question 1 to countably many labels. A finite class and a countable class have the same deterministic curve. For the larger class the ratio to the union bound can have any prescribed closed interval of limits strictly above one half. Page 18 plots an example.
-- [The largest ambiguity in uniform convergence under powers](pdf/uniform_ambiguity.pdf) gives the sharp order of the largest product rate ratio for a common marginal curve in Question 2. It also gives a test for agreement and an optimal estimate based on the curve.
-- [Three labels suffice](pdf/ternary_separation.pdf) sharpens the Question 2 separation to the smallest alphabet for a fixed pair. It also gives exact equal-curve examples on finite domains up to any prescribed power range. Both parameter thresholds in this draft are existential.
-- [Identical uniform convergence curves and different product rates](pdf/uniform_counterexample.pdf) answers the curve-only version of COLT Question 2 negatively with four labels. The equalities are simultaneous over all sample sizes for all sufficiently large dimensions. The proof gives no explicit dimension threshold.
-- [Uniform convergence of powers](pdf/uniform_powers.pdf) gives a rate for binary classes in terms of two values of the original curve. [Exact uniform-convergence thresholds](pdf/uniform_saturation.pdf) determines when the rate equals one in every power. Both address Question 2. Page 3 of [Graph dimension of powers](pdf/graph_powers.pdf) contains the corrected limit proof.
-- [Agnostic learning curves under powers](pdf/agnostic_powers.pdf) gives the two rates in Question 3 and classifies the exact equal-curve ambiguity for countable spaces with deterministic learners. [Agnostic risk with one or two examples](pdf/agnostic_boundary.pdf) proves the small-sample classification it uses.
-- [How many complete words are needed after one observation?](pdf/completion_words.pdf) determines the exponential number of full assignments needed to supply the answers of a successful deterministic learner in Question 3. It gives the sharper normal transition for randomized learners and a private entropy law. A proper learner needs linear entropy for full relative success. A learner answering different tests separately needs at most log₂ r + O(log log r) fair bits. See the [checks](search/completion_words.py).
-- [Exact attainment after one observation](pdf/exact_completion.pdf) gives the least support and entropy of an optimal proper learner for sufficiently many tasks. For arbitrary prediction functions it determines the least uniform seed size at large even and many odd task counts. Bounded fair bits cannot suffice for exact success when m has an odd prime factor. See the [checks](search/exact_completion.py).
+[Coverage and gaps by paper](research/headline-audit.md#7-formal-statements-and-independent-replay) · [Lean statements and axioms](research/headline-lean.log) · [Results of 25 Python and 2 C++ checks](research/headline-audit-tests.log)
 
-- [One complete word and slowly growing families of words](pdf/small_word_counts.pdf) proves the sharp order √r (2−1/m)^(−r) for success with a deterministic proper hypothesis after one observation. For binary labels the exponential base rises from 2/3 with one word to 4/5 with any diverging subexponential family. The [checks](search/small_word_counts.py) use the standard library.
-- [One sample in the partial-assignment product](pdf/one_sample_layers.pdf) gives the exact worst input laws with private randomness and one realizable sample, the leading factor for many tasks, and a strict deterministic loss for every finite number of names m ≥ 2 and every positive power. Pages 23–30 handle 7 and 15 tasks with two names using signed pairings and integer Gram matrices. The [checks](search/one_sample_layers.py) verify the pairing counts, component arithmetic and small quadratic forms.
-- [Agnostic excess risk near one](pdf/agnostic_saturation.pdf) evaluates the harder product in Question 3 more precisely. It proves an equivalent in terms of coverage for all sample sizes of at least two as the task-to-sample ratio grows. The explicit leading term has a stated range. The fixed-sample optimization over block lengths is open beyond one example.
-- [Graph dimension with unequal factors](pdf/graph_unequal.pdf) gives a square-root lower bound for the excess above twice the larger dimension under a joint growth condition. The proof uses a comparison of deletion scores with paths through independent fair bits.
-- [Graph dimension of products](pdf/graph_constants.pdf) gives the upper bound of 8.383 and the earlier one-sided lower bound of 5.6 at equal dimensions. At dimension two the maximum lies between eight and eleven. The [finite checks](search/graph_constants.py) use exact arithmetic.
-- [Graph products with a fixed factor](pdf/graph_pairs.pdf) addresses Question 6. The maximum at dimensions 1 and b is 2b+1. The proof includes a [Lean verification](lean/GraphCut.lean) of the finite set system identity.
-- [Ordinary DS dimension of finite products](pdf/many_ds_products.pdf) gives the full interval. The [eight-input example](pdf/explicit_eight.pdf) has independent finite checks.
-- [Powers of a fixed class](pdf/ds_powers.pdf) and [edge coverings by spare factors](pdf/spare_colors.pdf) develop the fixed-class problem. [Triangle-free graphs and powers](pdf/triangle_free.pdf) completes the dimension-two spectra through power 17 and gives covering bounds in terms of girth.
-- [Graph dimension](pdf/graph_powers.pdf) includes the application to periodic boxes and cubes. [Different list ranks](pdf/cross_rank_ds.pdf) concerns higher-rank DS dimension.
-- [Compression by diagonals](pdf/compression_by_diagonals.pdf) gives the general profile theorem. [Finite alphabets](pdf/finite_label_compression.pdf) and [rectangular decoders](pdf/rectangular_compression.pdf) impose further restrictions.
-- [Uniform list covers](pdf/finite_covers.pdf) gives exact minimum powers and simultaneous pair widths when a stage index is public and the decoder has no sample records.
-- [Positive supports](pdf/positive_supports.pdf) gives sharp maxima with prescribed pair widths, the largest profiles after independent erasure, and a fourth-power spectrum with a gap at 43.
-- [Lean verification](lean/README.md) lists the precise statements checked by the kernel. Written proofs and tests have separate scopes.
+## Repository map
 
-## Updating the editions
+| I want to… | Start here |
+| --- | --- |
+| Read the original questions | [Five-page COLT paper](pdf/colt2024.pdf) |
+| Read the project in depth | [Research overview · 200 pages](pdf/direct_sums.pdf) · [Collected edition · 1,716 pages](pdf/direct_sums_collected.pdf) |
+| Find a paper and its LaTeX | [Papers and sources by topic](pdf/README.md) · [LaTeX guide](tex/README.md) |
+| Inspect a formal proof | [Core Lean proofs](lean/README.md) · [Audit proofs using mathlib3](lean/audit/README.md) |
+| Reproduce an experiment | [Programs and data](search/) · [Search notes](laptop_search.md) |
+| Trace the research history | [Logs and snapshots](research/README.md) · [Open work and unverified drafts](RESUME.md) |
 
-Edit [the master source](tex/direct_sums.tex). Add new findings to their topical sections, revise open questions and the dated log, and check the proof status. Use one `\record{stem}{Title}{Description}` line for each included paper with its source at `tex/stem.tex` and its compiled paper at `pdf/stem.pdf`.
+## Reproduce the work
 
-Run this command from the project root to rebuild both editions and the [paper index](pdf/README.md) offline.
+From the repository root, verify the eight-input example with Python 3 and its standard library. The last line should read `All checks passed`.
+
+```sh
+python3 -B search/explicit_eight.py
+```
+
+<details>
+<summary>Check the seven DS and graph results using the bundled Lean toolchain</summary>
+
+On x86-64 Linux, the core proofs run offline using the included Lean 3.51.1 archive.
+
+```sh
+mkdir -p build
+tar -xzf research/slt-result-20261223-1148-CET/lean-3.51.1-linux.tar.gz -C build
+bin="$PWD/build/lean-3.51.1-linux/bin"
+bash lean/check.sh "$bin"
+bash lean/check_many.sh "$bin"
+bash lean/check_all_products.sh "$bin"
+bash lean/check_partial_edges.sh "$bin"
+bash lean/check_graph_pair.sh "$bin"
+bash lean/check_odd_choices.sh "$bin"
+bash lean/check_two_deletions.sh "$bin"
+```
+
+See the [core proof guide](lean/README.md#reproduce-the-proof) for the other theorems.
+
+</details>
+
+<details>
+<summary>Run the computational checks and the remaining 19 Lean proofs</summary>
+
+The first command runs all 25 Python checks and both C++20 checks with `g++`. Add `--python-only` to skip compilation. The second rebuilds 19 Lean results and requires Python 3.12+ and the [pinned mathlib3 archive](lean/audit/README.md#replay). A clean build can take several hours.
+
+```sh
+python3 -B search/check_headlines.py
+python3 -B lean/audit/check.py --jobs 2
+```
+
+See the [audit instructions](research/headline-audit.md#reproducing-the-checks) to select a single topic or replay cached proofs.
+
+</details>
+
+<details>
+<summary>Update the PDFs and paper index</summary>
+
+Edit [the master source](tex/direct_sums.tex). To add a paper, include `\record{stem}{Title}{Description}` and [compile](tex/README.md) `tex/stem.tex` to `pdf/stem.pdf`. Recompile changed papers first. The builder uses Python 3, pdfLaTeX with the packages listed in the master, and qpdf with JSON v2 support.
 
 ```sh
 python3 build_direct_sums.py
 ```
 
-The [builder](build_direct_sums.py) uses the Python standard library, pdfLaTeX with the fonts and packages named at the top of the source, and qpdf supporting JSON v2. It builds in a temporary directory, validates the pages, internal destinations and bookmarks, then publishes under the existing names. A standalone overview also compiles directly with pdfLaTeX. Recompile a changed companion paper before building the collection. The [source guide](tex/README.md) shows how to keep build products separate.
+This regenerates both editions and [the topic index](pdf/README.md).
 
-## Files and reproducibility
+</details>
 
-The main project is the live copy. Programs are in [search](search/) and [lean](lean/). Historical working files, saved references, verification logs and the offline replay are under [research](research/README.md). The paper that posed the problems is [Hanneke, Moran and Waknine, COLT 2024](https://proceedings.mlr.press/v247/hanneke24c.html). The source guide in the overview distinguishes that paper, Wang's preprint, and the work in this directory.
+<details>
+<summary>Restore the historical SAT proof archives</summary>
 
-### Restoring the proof archives
-
-The papers, master source, Lean proofs, search programs, verification logs and [pause notes](RESUME.md) are in Git. The [December 23 replay](research/slt-result-20261223-1148-CET/README.md) includes its own offline toolchain. The workbench in Git contains historical source and notes. Repeated checkpoints, build caches and intermediate solver files stay on the original machine.
-
-The ten compressed SAT proof archives are [private release assets](https://github.com/NikoLaFerrari/slt_direct_sums/releases/tag/proofs-2026-12-26). Only the checks that replay these proofs need the download. From the repository root, with the GitHub CLI signed in, run
+Only the older solver checks require these ten [release assets](https://github.com/NikoLaFerrari/slt_direct_sums/releases/tag/proofs-2026-12-26). Sign in to the GitHub CLI with repository access.
 
 ```sh
 gh release download proofs-2026-12-26 --repo NikoLaFerrari/slt_direct_sums --pattern '*.tar.xz' --dir search --skip-existing
 sha256sum --check search/proof-archives.sha256
 ```
 
-The [search index](laptop_search.md) describes the individual checks and their dependencies.
+</details>

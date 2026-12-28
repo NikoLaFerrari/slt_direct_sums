@@ -29,7 +29,7 @@ pdfsubject={Exact equality, finite alphabets and maximal separation}}
 
 \begin{document}
 \thispagestyle{plain}
-{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{teal}\small RESEARCH DRAFT\hfill 28 December 2026}\par\vspace{4mm}
 {\color{navy}\LARGE\bfseries Agnostic learning curves under powers\par}
 \vspace{4mm}
 \newcommand{\E}{\mathbb E}
@@ -78,7 +78,7 @@ Suppose $A$ is a nonsingleton whose distinct concepts differ everywhere, and $B$
 \item The two values at $n=1,2$ agree respectively.
 \item For some $m\in\{3,4,\ldots,\infty\}$ the classes each have exactly $m$ concepts. The label alphabet of $A$ is infinite. Every input of $B$ is constant or identifying, with at least one of each kind.
 \end{enumerate}
-In these cases the common curve equals $1/4$ at $n=1$ and $L_m(n)$ at $n\ge2$. The label alphabet of $B$ can be finite if $m$ is finite.
+In these cases the common curve equals $1/4$ at $n=1$ and $L_m(n)$ at $n\ge2$. The label alphabet of $B$ can be finite if $m$ is finite. Pages~\pageref{shorttwo}--\pageref{shortend} give a shorter argument at $n=2$. Pages~\pageref{votecheck}--\pageref{discretecheck} explain the Lean proof of all three equivalences.
 \end{theorem}
 
 \begin{corollary}\label{ratio}
@@ -214,92 +214,105 @@ Consequently the improvement in conditional expected mass from using the valid n
 \secpage{Bounding the cost of the default}
 The constant from the preceding page satisfies
 \[
-             \max\{1/2,1-1/\sqrt n\}\le c\le1.
+             \max\{1/2,1-1/\sqrt n\}\le c\le1 .
 \]
-In fact $b$ is nonincreasing in $n$. Deleting a uniform observation leaves the empirical vector unchanged in conditional mean and the maximum is convex. At $n=2$ one has $b=(1+1/m)/2$. For the other estimate the maximum of a zero-sum vector is at most $\sqrt{(m-1)/m}$ times its Euclidean norm. Applied to the empirical frequencies minus $1/m$, with expected squared norm $(m-1)/(mn)$, this gives $b\le1/m+(m-1)/(m\sqrt n)$. The upper bound on $c$ follows from $b\ge1/m$.
+Indeed $b$ is nonincreasing in $n$. Deleting a uniform observation leaves the empirical vector unchanged in conditional mean and the maximum is convex. At $n=2$ one has $b=(1+1/m)/2$. For the other estimate the maximum of a zero-sum vector is at most $\sqrt{(m-1)/m}$ times its Euclidean norm. Applied to the empirical frequencies minus $1/m$, with expected squared norm $(m-1)/(mn)$, this gives $b\le1/m+(m-1)/(m\sqrt n)$. The upper bound on $c$ follows from $b\ge1/m$.
 
-\head{Suppose $R>L_m(n)$.}
 Write
 \[
-  u=\frac{nz}{t},\qquad v=\frac{ny}{t},\qquad
-  S=t^n,\quad T=1+t+\cdots+t^{n-1},\quad D=\frac{tT}{n}.
+ u=\frac{nz}{t},\qquad v=\frac{ny}{t},\qquad
+ S=t^n,\qquad T=1+t+\cdots+t^{n-1},\qquad D=\frac{tT}{n}.
 \]
-By~\eqref{second}, $V<ty/(nc)$, so $u^2+v^2\le v/c\le2v$ and $u\le1/(2c)$. Equation~\eqref{first} now gives
-\begin{equation}\label{short}
-        nR\le t\{u+S v-D(u^2+v^2)\}\le\frac{t}{2c}.
-\end{equation}
-For the second inequality use $D\ge S$ and $v-v^2\le1/4$. If $u\le1/2$, then $u+S(1/4-u^2)\le1/2$. Otherwise this expression is at most $u$.
-
-\head{Two further upper bounds.}
 Using $V\ge m z^2/(m-1)$ in~\eqref{first}, optimizing the quadratic in $z$ and using $y\le s/m$ gives
 \begin{equation}\label{coarse}
        R\le\frac{1-1/m}{4T}+\frac{sS}m\le\frac1{4T}.
 \end{equation}
-Here $sST=S(1-S)\le1/4$. In~\eqref{short} add $\lambda(2v-u^2-v^2)\ge0$ inside the braces and maximize without constraints, obtaining
-\begin{equation}\label{quad}
-                nR\le\frac{t(1+(S+2\lambda)^2)}{4(D+\lambda)}
-                  \qquad(\lambda>0).
+The last step uses $sST=S(1-S)\le1/4$.
+
+\head{Suppose $R>L_m(n)$.}
+Then~\eqref{second} gives $ncV<ty$. Using $V\ge z^2+y^2$ in both comparisons yields
+\begin{equation}\label{short}
+ c(u^2+v^2)\le v,\qquad
+ nR\le t\{u+Sv-D(u^2+v^2)\}.
 \end{equation}
+In particular $2cu\le1$, by completing the square in $v$.
 
-\secpage{A uniform bound beyond eight samples}\label{large}
-Continue assuming $R>L_m(n)$ and take $n\ge9$. Set $x=n(1-t)/t$, so $t=n/(n+x)$ and $S=(1+x/n)^{-n}\le1/(1+x)$. Since $D=(1-S)/x\ge1/(1+x)$, inequalities~\eqref{short} and~\eqref{coarse} give
+\head{A uniform bound.}
+We claim $nR\le1/2$. When $D\ge t/2$ this follows from~\eqref{coarse}. Otherwise $D\le c$, and the arithmetic-geometric mean inequality for $t,\ldots,t^n$ gives $tS\le D^2$, hence $S\le D/2$. Therefore
 \[
-        nR\le\frac{n}{n+x}\min\left\{\frac1{2c},\frac{1+x}4\right\}
-             \le\frac n{2c(n-1)+4}\le\frac58.
+ u-Du^2\le\frac{1}{2c}-\frac{D}{4c^2},\qquad
+ Sv-Dv^2\le\frac{D}{16}\le\frac{D}{8}.
 \]
-The two functions meet at $x=2/c-1$, with the first decreasing and the second increasing after multiplication by $n/(n+x)$. For the last step use $c\ge1-1/\sqrt n$. The resulting inequality is $v^3-5v^2+5v+5\ge0$ at $v=\sqrt n$. The polynomial is positive and increasing for $v\ge3$.
+The first quadratic is increasing up to $1/(2c)$ and the second has maximum $S^2/(4D)$.
 
-\head{Lower bounds for the mode.}
-For $n\ge25$ the lower bound on page~5 gives $nL_m(n)\ge5/8$. For $9\le n\le24$ and $m\ge3$, use weights $(2,1,1)$ divided by four. For positive integer weights $w=(w_1,w_2,w_3)$, denote by $J_k(w)$ the excess at these normalized masses. With $H(j)=\{i:j_i=\max_l j_l\}$ one has
+\secpage{Comparing with the mode lower bound}\label{large}
+By the previous page, it remains to show
+\[
+     nR\le t\left(\frac1{2c}-\frac{D(2-c^2)}{8c^2}\right)\le\frac12.
+\]
+Write $P=n(1-t)+t$ and $H=n(1-c)+c$. Since $tT\ge nS$, we have $DP\ge t$. Now
+\begin{align*}
+ 4nc(t-c)P &\le [n(t-c)+cP]^2=t^2H^2,\\
+ n(2-c^2)-H^2&=(n-1)(1-n(1-c)^2)+1-c^2\ge0 .
+\end{align*}
+It follows that $4c(t-c)\le t^2(2-c^2)/P\le tD(2-c^2)$, proving the claim. In particular,
+\[
+                 \boxed{R>L_m(n)\ \Longrightarrow\ nR\le1/2.}
+\]
+
+\head{At least three symbols, six or more observations.}
+For $n\ge16$, page~\pageref{mode} gives $nL_m(n)\ge\sqrt n/8\ge1/2$. For the remaining sizes take weights $(2,1,1)$ divided by four. For positive integer weights $w=(w_1,w_2,w_3)$ write $J_k(w)$ for the mode excess at their normalized law. With $H(j)=\{i:j_i=\max_l j_l\}$ one has
 \begin{equation}\label{pay}
  J_k(w)=\sum_{j_1+j_2+j_3=k}
    \frac{k!\prod_i w_i^{j_i}}{(\sum_i w_i)^{k+1}\prod_i j_i!}
    \left(\max_i w_i-\frac{\sum_{i\in H(j)}w_i}{|H(j)|}\right).
 \end{equation}
-All $j_i$ are nonnegative integers. Given counts, first occurrence among tied leaders is uniform. If $a\le n\le k$, then $nL_m(n)\ge aJ_k(w)$ by monotonicity of the minimax risk. These six substitutions suffice.
+All $j_i$ are nonnegative integers. Given counts, first occurrence among tied leaders is uniform. If $a\le n\le k$, then $nL_m(n)\ge aJ_k(w)$ by monotonicity of the minimax risk.
 \begin{center}
-\begin{tabular}{@{}rrrrrrr@{}}
+\begin{tabular}{@{}rrrr@{}}
 \toprule
-$a$ &9&10&12&14&17&21\\
-$k$ &9&11&13&16&20&24\\
-$\lfloor1000aJ_k(2,1,1)\rfloor$ &653&646&683&671&656&651\\\bottomrule
+$a$ & $k$ & $J_k(2,1,1)$ & Lower bound on $aJ_k$\\\midrule
+6 & 6 & $181/2048$ & $.530$\\
+7 & 9 & $2381/32768$ & $.508$\\
+10 & 15 & $1707391/33554432$ & $.508$\\\bottomrule
 \end{tabular}
 \end{center}
-In every case $nR\le5/8\le nL_m(n)$, contrary to the assumption.
+Thus $nR\le1/2\le nL_m(n)$ would contradict the assumption.
 
-\secpage{Two to eight samples with at least three symbols}
+\secpage{Two to five samples with at least three symbols}
 For $n=2$ the first inequality of~\eqref{coarse} gives $R\le a_m$ provided
 \[
-       \frac1{1+t}+\frac4{m-1}(1-t)t^2\le1.
+       \frac1{1+t}+\frac4{m-1}(1-t)t^2\le1 .
 \]
 This holds for $m\ge3$ since $2t(1-t^2)\le1$ on $[0,1]$.
 
-For $3\le n\le8$ let $p=nJ_n(w)$, with $w=(3,1,1)$ at $n=3,4$ and $w=(2,1,1)$ thereafter. Suppose $R>L_m(n)$, so $nR>p$. Fix $h$ from the table below and put $T(h)=\sum_{j=0}^{n-1}h^j$. When $t\ge h$, equation~\eqref{coarse} gives $nR\le n/(4T(h))<p$.
-
-When $0<t<h$, use~\eqref{quad} at $\lambda=1/5$. To show $nR\le p$ it suffices to check
-\[
-                4p(D+1/5)-t(1+(t^n+2/5)^2)\ge0 .
-\]
-Keep just the first three powers from $D=tT/n$ and bound $t^{n+1}(4/5+t^n)$ by $t^2 h^{n-1}(4/5+h^n)$. This lower bounds the left side by
-\[
-  Q(t)=4p/5+(L-29/25)t+k t^2+L t^3,
-   \qquad L=4p/n,\quad k=L-h^{n-1}(4/5+h^n).
-\]
-Since $k>0$, $Q$ is convex for $t\ge0$. Its tangent at $h$ is positive at both endpoints $0,h$. Here are all the rational checks. The four right columns give the floors of $1000$ times the indicated quantities, with $\delta=p-n/(4T(h))$.
-
+For $n=3,4,5$ use the following thresholds. The weights in the second column give $nL_m(n)\ge nJ_n(w)>p$ by~\eqref{pay}. Write $T(h)=\sum_{j=0}^{n-1}h^j$.
 \begin{center}
-\begin{tabular}{@{}rrrrrrr@{}}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}rrrrrr@{}}
 \toprule
-$n$ & $p$ & $h$ & $\delta$ & $k$ & $Q(h)-hQ'(h)$ & $Q(h)$\\\midrule
-3&$228/625$&$13/20$&2&32&11&1\\
-4&$1328/3125$&$2/3$&9&129&30&33\\
-5&$245/512$&$7/10$&27&150&46&43\\
-6&$543/1024$&$7/10$&20&199&84&78\\
-7&$2359/4096$&$7/10$&3&225&124&102\\
-8&$639/1024$&$3/4$&68&191&128&102\\\bottomrule
+$n$ & $w$ & $nJ_n(w)$ & $p$ & $h$ & Bound on $n/(4T(h))$\\\midrule
+3 & $(3,1,1)$ & $228/625$ & $4/11$ & $13/20$ & $.362$\\
+4 & $(3,1,1)$ & $1328/3125$ & $5/12$ & $3/4$ & $.366$\\
+5 & $(2,1,1)$ & $245/512$ & $5/12$ & $3/4$ & $.410$\\\bottomrule
 \end{tabular}
 \end{center}
-This proves $R\le L_m(n)$ for every finite $m\ge3$ and every $n\ge2$. The lower bound for $B_m$ now also gives $c_n\le L_m(n)$ in this range.
+For $t\ge h$ use~\eqref{coarse} to obtain $nR\le n/(4T(h))<p$.
+
+\head{When $0<t<h$.}
+Assume again $R>L_m(n)$. In~\eqref{short} add the nonnegative quantity $(p-tS)(2v-u^2-v^2)/2$ to the right side of the bound on $nR$. Indeed $tS\le h^{n+1}\le p$ and $c\ge1/2$. With $K=2tD+p-tS>0$ this gives
+\[
+                 nR\le tu+pv-K(u^2+v^2)/2\le\frac{t^2+p^2}{2K}.
+\]
+To bound this by $p$ it suffices to check
+\[
+                 F(t)=p^2-t^2+4ptD-2pt^{n+1}\ge0 .
+\]
+For a direct arithmetic check write $d=n+1$ and $F(t)=\sum_j f_jt^j$. The coefficient of $t^i(h-t)^{d-i}$ in the homogeneous expansion is
+\[
+     \sum_{j\le i} f_j \binom{d-j}{i-j}h^{j-d}.
+\]
+Each is positive. The smallest ones for $n=3,4,5$ respectively are $258872/10367643$, $1999/8748$ and $2567/13122$. Hence $nR\le p<nL_m(n)$, a contradiction. This proves the upper bound for every finite $m\ge3$ and $n\ge2$.
 
 \secpage{Two symbols and a fixed default}\label{two}
 Let $m=2$. With $g$ the nonnegative gap of the two active masses, encode a draw as $+1,0,-1$ with probabilities $(s+g)/2,1-s,(s-g)/2$. The positive sign favors the larger mass. Write $Z_k$ for the sum of $k$ draws. Conditional on a nonempty tie, first occurrence picks the losing sign with probability $1/2$. For the worse fixed default the regret is $g$ times
@@ -393,8 +406,8 @@ $e_1=1/4$, remaining $e_2$ & $e_{\ceil{n/r}}$\\\bottomrule
 \end{center}
 The two rows that can overlap when $e_2=a_m$ are read with the stated alphabet information. In the ambiguous case measuring the first value of the square settles the choice. Conversely the first two values alone identify \emph{whether} ambiguity is possible without prior alphabet information. Indeed the classification on page~13 applies to any class at the boundary, and the two forms in Theorem~\ref{ab} realize both possibilities for every $m\ge3$.
 
-\head{How accurate must finite-alphabet data be?}
-With alphabet size at most $q<\infty$ the gap between the cases at one sample is at least $1/(4q)$. For $q\ge3$ take the two classes on page~4 using all $q$ labels instead of three. They attain this gap and have identical values at every $n\ge2$ by Theorem~\ref{ab}. Thus even exact knowledge of the entire tail can lose the factor $\sqrt{\min\{r,n\}}$ and the first value can be arbitrarily close. Under a uniform additive error model the sharp separation threshold for the two sets of curves in supremum norm is $1/(4q)$.
+\head{Precision.}
+For at most $q\ge2$ labels the minimum distance between the two sets of curves is $1/(4q)$ in supremum norm. When $q\ge3$ even the exact tail from $n=2$ can agree. Adding $E_{C^2}(1)$ increases the distance to $1/12+1/(4q^2)$, exactly the gap attainable using this single extra value alone. A report can hide the distinction at half the distance. See Theorem~\ref{precisionthm} for sharp examples, including infinite alphabets.
 
 \head{Private randomization.}
 For randomized rules even the binary classes $A_2$ and $B_2$ have identical full single-task curves $L_2$ by Theorem~\ref{ab}. Their products separate by the same order $\sqrt{\min\{r,n\}}$. The upper bounds are deterministic and the dimension lower bounds in~\cite[Appendix B.2]{wang} allow randomized learners. The small deterministic games in~\cite{boundary} use the ordered, nonrandomized convention of~\cite{colt}.
@@ -477,11 +490,14 @@ The comparison in Theorem~\ref{rate} uses the marginal curve at a possibly small
 \head{Dependence on earlier results.}
 The rate estimates rely on Wang's expected agnostic risk theorem and dimension bounds. The single-task example for $m=\infty$ with all labels active is Wang's Theorem 3.1. Our classification uses the companion analysis of one and two observations and the finite-name mode calculation here. The exact small games, the deterministic finite-name thresholds and the partial-assignment bounds do not use the agnostic rate theorem.
 
+\head{Formal checks.}
+In \texttt{lean/audit/}, \texttt{AgnosticRisk.lean} proves the classification below $2/7$ and the optimal values there. In \texttt{AgnosticProduct.lean}, \texttt{one\_sample\_square} proves the square test on page~4 and the exact values in~\eqref{sq}. It uses the original pair of inputs and labels, so the two coordinates can be dependent. The proofs begin with finite supports. Theorems~\ref{class} and~\ref{precisionthm} are verified for arbitrary discrete laws, including the direct square test. See pages~\pageref{shortend}--\pageref{precisionproof}.
+
 \head{Arithmetic checks.}
-The script \texttt{search/agnostic\_powers.py} evaluates the mode sums with rational arithmetic, checks the two tables on pages~9 and~10 and checks the binary comparisons. It also checks polynomial identities in the companion analysis and small instances of the weighted chain inequality. The table entries are given explicitly so the argument can be read independently of that script. They require only three-symbol multinomial sums and substitutions in cubics.
+The script \texttt{search/agnostic\_powers.py} evaluates the mode sums with rational arithmetic, checks the two tables on pages~9 and~10 and checks the binary comparisons. It also checks polynomial identities in the companion analysis and small instances of the weighted chain inequality. The files starting with \texttt{Mode} in \texttt{lean/audit/} derive the bounds for $n\ge3$ on pages 8--10 in Lean from the two risk comparisons, the variance bounds and the constraints on $c$. The \texttt{Vote} and \texttt{Witness} files supply the sampling argument and all numerical lower bounds needed for Theorem~\ref{class}.
 
 \head{Further questions.}
-For fixed finite $m$ and many copies, what is the exact rate at which the first risk in~\eqref{width} tends to one? How close is the product risk of the partial-assignment experiment to that of predicting on singleton inputs when $n$ and $r$ grow together? Another question is how much information is retained if one only knows a relative approximation to a marginal agnostic curve.
+For fixed finite $m$, the $r$th root of $1-E_{B_m^r}(1)$ tends to $(1+1/\sqrt m)/2$ by \texttt{agnostic\_saturation.pdf}. A sharp equivalent and the unrestricted two-sample exponent remain open. Page~\pageref{ordinaryrates} checks the rate gap for the ambiguous pairs directly.
 
 \begingroup\small\raggedright
 \begin{thebibliography}{9}
@@ -493,5 +509,206 @@ For fixed finite $m$ and many copies, what is the exact rate at which the first 
 December 2026. File \texttt{agnostic\_boundary.pdf}.
 \end{thebibliography}
 \endgroup
-\end{document}
+\secpage{A direct rate check for every ambiguous pair}\label{ordinaryrates}
+There is a shorter route to the size of the gap for all pairs in Theorem~\ref{class}. It needs only the classical binary VC inequality and the mode bounds on page~\pageref{mode}. The general agnostic theorem is needed here for comparison within an arbitrary class of the second type, which may have unbounded graph dimension.
 
+\head{Identifying inputs.}
+The formulas on page~15 give $E_{A_m^r}(n)\asymp n^{-1/2}$ uniformly, since the first value lies in $[1/8,1/4]$ and the estimates on $L_{m^r}$ are uniform in the number of symbols.
+
+\head{Constant and identifying inputs.}
+In the partial-assignment experiment the VC dimension of the correctness sets equals $r$. On a shattered list choose a word correct everywhere. To miss only position $j$, the new word must change on some coordinate queried there. This coordinate cannot be queried at any other position. Thus the positions inject into the coordinates. Conversely the $r$ singleton queries, each labeled by the first of two symbols, are shattered. Empirical risk minimization and the binary VC bound therefore give
+\[
+                        E_{B_m^r}(n)\le C\min\{1,\sqrt{r/n}\}.
+\]
+
+For the reverse inequality draw a uniform singleton query. In each coordinate use an independent hidden majority bit with the two symbol probabilities $(1\pm g)/2$, where $g=\tfrac12\min(1,\sqrt{r/n})$. Fix the other bits. The two one-observation laws differing just at a given coordinate have affinity $1-(1-\sqrt{1-g^2})/r$. The total variation distance between their sample laws is at most
+\[
+         \sqrt{1-\big(1-(1-\sqrt{1-g^2})/r\big)^{2n}}
+                                 \le \sqrt{2ng^2/r}\le1/\sqrt2.
+\]
+Thus every rule misses the majority with probability at least $(1-1/\sqrt2)/2$ on average in each coordinate. Every miss costs at least $g$ conditionally. The word of majorities is a comparator. This proves the matching order for all $m\ge2$, including countably many names, and recovers the ratio $\sqrt{\min\{r,n\}}$ up to absolute factors for the ambiguous pairs. This argument extends the two-input example of~\cite[Appendix B.1]{wang} by the reduction on page~15.
+\secpage{Two observations and a shifted mass vector}\label{shorttwo}
+The following proof of the second values can be read independently of the argument for general $n$. As on page~\pageref{tracks}, a valid observation at an identifying input names a concept. All other observations are blanks. Let the name masses be $w_1,\ldots,w_m$ and the blank mass be $t$. Write $s=1-t$.
+
+\head{Lower bound at a single input.}
+On $m$ valid names choose a uniformly random heavy name $h$, then draw with weights
+\[
+             b_{hi}=1+m\ind_{\{h=i\}},\qquad \sum_i b_{hi}=2m .
+\]
+After seeing $i,j$, the unnormalized posterior reward for predicting $k$ is
+\[
+     \sum_h b_{hi} b_{hj} b_{hk}=\sum_h b_{hi}b_{hj}+m b_{ki} b_{kj}.
+\]
+It is largest at $k=i$, even allowing unused answers, since $b_{ki}b_{kj}\le b_{ii}b_{ij}$. Copying the first draw has excess $a_m$ for each choice of $h$. This proves the lower bound. On infinitely many names use arbitrarily large finite subsets. Copying the first valid name if the first draw is valid and using a fixed default otherwise gives the matching upper bound $1/4$ there, by the one-sample argument.
+
+\head{A short upper bound for $3\le m<\infty$.}
+Follow the first valid name, using any fixed concept when both observations are blank. The expected mass of the selected concept is at least $(1+t)\sum_i w_i^2$. Introduce the probability vector
+\[
+                          p_i=(1+t)w_i+t^2/m.
+\]
+It distributes just the mass of two blanks uniformly. For any comparator $j$,
+\begin{align*}
+  (1+t)\left[w_j-(1+t)\sum_i w_i^2\right]
+     &=p_j-\sum_i p_i^2+\frac{t^2(1-t^2)}m\\
+     &\le a_m+\frac{t^2(1-t^2)}m
+      \le (1+t)a_m .
+\end{align*}
+The first inequality is the usual one-observation bound. For the second,
+$4t(1-t^2)\le1+t\le2\le m-1$. The learner itself needs no randomness.
+
+\head{Two names with a constant input.}
+Let $g=|w_1-w_2|$. With the worse default the same first-valid rule costs
+$g[1+t^2-(1+t)g]/2$. This is convex in $0\le t\le1-g$. At the endpoints the costs are $g(1-g)/2\le1/8$ and $g(1-g)^2\le4/27$. Putting mass $2/3$ at a constant observation and $1/3$ at an identifying one forces $4/27$ as on page~\pageref{tracks}.
+
+\secpage{Two names with no constant input}\label{shortend}
+There is a direct way to handle arbitrary unused labels at $n=2$ without renaming them across inputs. Use the first valid name whenever one occurs. For two distinct invalid records, the two orders choose opposite concepts. Fix the designation of the two orders in advance. For a repeated invalid record $z=(x,y)$ predict the constant function $y$.
+
+\head{What a repeated record can cost.}
+A fair choice between the two names on an all-blank sample gives regret
+\[
+       \frac{g-(1+t)g^2}{2}\le\frac{1}{8(1+t)} .
+\]
+Indeed relative to the worse default on the preceding page, the fair choice saves $t^2 g/2$. Distinct records give the same conditional reward over the two orders. On an identical pair a fair choice would have success $s/2$, while the constant answer succeeds at least on the record itself. If $p_z$ is its mass, the extra cost is bounded by
+\[
+    \sum_{z\ {\rm invalid}}p_z^2(s/2-p_z)
+         \le t s^2/16 ,
+\]
+using $u(s/2-u)\le s^2/16$. Since $(1+t)s^2\le2$, adding this error gives at most $1/8$. The single-input lower bound on page~\pageref{shorttwo} matches. A constant observation in the other experiment could not have been treated in this way, as it also earns the comparator a correct prediction.
+
+\head{What Lean proves.}
+The three conditions of Theorem~\ref{class} are equivalent for ordered i.i.d.\ draws and deterministic learners allowed to predict any function. The theorem \texttt{discrete\_classification} is in \texttt{DiscreteTheorem.lean} under \texttt{lean/audit/}. The formal statement also identifies the common curve. For $n\ge3$ it gives equality of the sets of attainable error bounds before taking infima. On either side a given bound works precisely when it bounds the mode regret on every finite set of available names.
+
+The proof uses the one-draw classification below $2/7$, the two-sample path and square intervals from~\cite{boundary} and both calculations above. Pages~\pageref{votecheck}--\pageref{discretecheck} give the independent steps for larger samples and discrete laws. The product-rate estimates in Theorem~\ref{rate} and the exact exceptional game maxima remain separate written arguments.
+
+\secpage{How much one valid name helps}\label{votecheck}
+Here is another derivation of the coefficient bound in~\eqref{second}. It avoids computing any expected largest count. Put $\mu=s/m$, $\delta_a=w_a-\mu$, and let $Y=(Y_1,\ldots,Y_n)$ be a uniform word on $m$ names. Write $J$ for its mode with ties resolved by a rule on positions that commutes with renaming. Then $J$ is uniform. Set
+\[
+  \sigma^2=\E\delta_{Y_i}^2=V/m,\qquad
+  C_i=\E[\delta_{Y_i}\delta_J],\qquad C=\sum_i C_i .
+\]
+
+\head{An exact gain.}
+Compare uniform filling with a rule that does the same except on zero or one valid observation. On an empty sample take the default. On a single hit take its name. For every other nonempty sample the posterior comparison on page~\pageref{mode} favors dropping blanks in expectation. For a sole hit at position $i$, first draw all other letters uniformly. Summing over the hit name with weight $w_a$ is the same as drawing $Y_i$ uniformly and multiplying by $mw_{Y_i}$. The unconditional gain from the single-hit events is therefore
+\[
+ t^{n-1}m\sum_i \E\{w_{Y_i}(w_{Y_i}-w_J)\}
+           =t^{n-1}m(n\sigma^2-C).
+\]
+The cost of the empty sample is at most $t^n y$ as before.
+
+\head{A pair of positions.}
+For a uniform permutation $\pi$ put $K(a,b)=\E_\pi\delta_{\pi a}\delta_{\pi b}$. All diagonal entries are $\sigma^2$, and the off-diagonal entries are equal and no larger. In particular
+\[
+   K(a,c)+K(b,c)\le K(a,a)+K(a,b).
+\]
+If $a=b$ use the diagonal bound twice. Otherwise at least one entry on the left is off the diagonal. Substitute $Y_i,Y_j,J$ and average. The joint law is invariant under relabeling, and $Y_i,Y_j$ are independent for $i\ne j$. Thus $C_i+C_j\le\sigma^2$. Summing gives $2C\le n\sigma^2$.
+
+Finally $C^2\le n\sigma^4$ by Cauchy--Schwarz on $\sum_i\delta_{Y_i}$ and $\delta_J$. If $C\le0$ choose $c=1$. Otherwise take $c=1-C/(n\sigma^2)$. In both cases the gain is at least $t^{n-1}ncV$ with $1/2\le c\le1$ and $n(1-c)^2\le1$. These are exactly the inputs needed on pages~8--10.
+
+\secpage{Checking the six witnesses by likelihoods}\label{treecheck}
+There is a way to check the tables on pages~9 and~10 without handling ties. Hide the position of a heavy name of weight $a$, equally likely to be any of three names. Give both remaining names weight one. For a word of length $k$, the likelihoods, before normalization, are $a^{N_1},a^{N_2},a^{N_3}$.
+
+\head{Three branches.}
+Let $B_k(r,s,t)$ be the sum over all words of the largest of the three likelihoods after multiplying them by $r,s,t$, respectively. Conditioning on the first letter gives
+\begin{align*}
+ B_0(r,s,t)&=\max\{r,s,t\},\\
+ B_{k+1}(r,s,t)&=B_k(ar,s,t)+B_k(r,as,t)+B_k(r,s,at).
+\end{align*}
+The prior success probability of any rule at finding the heavy name is at most $B_k(1,1,1)/[3(a+2)^k]$. A mode attains this bound. A wrong choice costs $(a-1)/(a+2)$ in test accuracy, so
+\[
+ L_m(k)\ge \frac{a-1}{a+2}
+        \left(1-\frac{B_k(1,1,1)}{3(a+2)^k}\right)\qquad(m\ge3).
+\]
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$k$ &3&4&5&6&9&15\\
+$a$ &3&3&2&2&2&2\\
+\midrule
+$B_k(1,1,1)$&261&1377&1896&7944&557856&2565587328\\
+\bottomrule
+\end{tabular}
+\end{center}
+Lean evaluates the recurrence in binary integers. Each equality in \texttt{WitnessCounts.lean} reduces to reflexivity. Ignoring observations gives the lower bounds for the intermediate sizes.
+
+\head{A binary test for $n\ge16$.}
+Take the two laws on page~\pageref{mode} with gap $g=2/n$. For each word $x$, let $u_x$ be its probability under the law for which the rule is wrong, $v_x$ its probability under the other law. Writing $D=\sum_x u_x$ gives $\sum_x v_x=2-D$ and $u_xv_x=[(1-g^2)/4]^n$. Thus
+\[
+ D(2-D)\ge\left(\sum_x\sqrt{u_xv_x}\right)^2
+    =(1-g^2)^n\ge1-4/n\ge3/4 .
+\]
+Hence $D\ge1/2$, and the prior risk $gD/2$ is at least $1/(2n)$. This calculation needs only deterministic rules. Pairwise arithmetic and geometric means give the same estimate without roots in \texttt{WitnessAffinity.lean}.
+
+\secpage{From records to the entire curve}\label{discretecheck}
+The formal proof uses a single experiment for all $n$. An index $i$ drawn with mass $p_i$ gives a record $z_i=(x_i,y_i)$. A word $(i_0,\ldots,i_n)$ has weight $\prod_{j=0}^n p_{i_j}$. Position zero is the independent test. For a rule $F$ and comparison concept $h$ the summand before weighting is
+\[
+ \ind\{h(x_{i_0})=y_{i_0}\}
+  -\ind\{F(z_{i_1},\ldots,z_{i_n})(x_{i_0})=y_{i_0}\}.
+\]
+A bound is attainable if some $F$ has expectation at most that bound for every law, record map and $h$. This includes every discrete record law by taking the records themselves as indices. Repeated records are allowed. The value is the infimum of attainable bounds.
+
+\head{Why the finite proofs apply.}
+For one and two observations \texttt{CurveBridge.lean} converts the weighted lists of the small games to normalized laws and back. The proof at larger sizes concentrates the law on a single identifying input for the lower bound. Every finite subalphabet of concepts can be used there. An invalid prediction can be assigned any name without lowering success.
+
+For the upper bound choose one fixed default. Keep the names present on a finite support, the default, the comparator and three distinct concepts. This finite set serves only in the analysis. The rule always follows the mode of the valid observations or the default. The formal tie convention chooses a maximizing position from the vector of position scores alone. Both that convention and first occurrence commute with injective renaming and have the same Bayes success under the permutation prior. Hence their risks agree at each mass vector. The contribution from constant inputs cancels.
+
+\head{Passing to discrete laws.}
+For a finite set $D$ of indices, restrict all $n+1$ positions to $D$. If its mass is $M>0$, normalization gives the signed sum on this box at most $LM^{n+1}$ for every finite-law bound $L$. If $M=0$ the sum vanishes. The boxes exhaust the words since any finite set of words involves only finitely many indices. Their total weights tend to one. Each reward sum is nonnegative and bounded by the total mass, so the difference converges absolutely and its limit is at most $L$.
+
+The files starting with \texttt{Discrete} verify this last step for each fixed rule. Throughout, the indexing of concepts is injective. For arbitrary types the size condition groups all infinite sizes together. In the countable setting an identifying coordinate makes every infinite class here countably infinite.
+
+\secpage{How accurate must the reported values be?}\label{precision}
+Consider the two cases in Theorem~\ref{rate}, restricted to nonsingletons. Call a pair \emph{opposite} if every input identifies the concept in $A$, while some distinct concepts agree somewhere in $B$. A report can err by at most $\varepsilon$ in each entry. Errors may be chosen separately and adversely.
+
+\begin{theorem}\label{precisionthm}
+Suppose each label alphabet has size at most $q\ge2$, allowing $q=\infty$ with $1/q=0$. Put
+\[
+       D_q=\frac1{4q},\qquad G_q=\frac1{12}+\frac1{4q^2}.
+\]
+The following are minimum distances in supremum norm over opposite pairs.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Entries reported for a class $C$& Distance & First ambiguous error\\\midrule
+$E_C(1)$ alone or the whole curve & $D_q$ & $D_q/2$\\
+$E_{C^2}(1)$ alone or with the whole curve & $G_q$ & $G_q/2$\\
+$E_{C^2}(1)$ given an identical exact curve & $1/4$ & $1/8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row applies only for $q=\infty$. There the errors concern the square alone. All minima are attained with two inputs and a common alphabet.
+\end{theorem}
+
+\head{Lower bounds and decision rules.}
+At the first sample $A$ costs at most $a_q$ and $B$ costs at least $1/4$. For the square the corresponding endpoints are $a_{q^2}$ and $1/3$ by page~4. The gaps are exactly $D_q$ and $G_q$. In each case compare the single reported number to the midpoint of the two endpoints. Every error strictly below half the gap permits recovery when the gap is positive.
+
+\head{The effect of an exact marginal curve.}
+If the first two marginal values agree, Theorem~\ref{class} forces infinitely many available labels in $A$ and at least three concepts in $B$, with constant and identifying inputs only. Thus
+\[
+       E_{A^2}(1)=a_\infty=1/4,\qquad E_{B^2}(1)=1/2
+\]
+by~\eqref{sq}. Three concepts suffice for equality in the last row. This larger gap depends on having exact agreement. For instance, knowing just the exact first value $1/4$ permits two names on each side.
+
+\secpage{One pair for all sample sizes}\label{precisionproof}
+Use the same $q$ available labels on both sides. For $2\le m\le q$ finite take $A_m=\{ii:0\le i<m\}$ and $B_m=\{0i:0\le i<m\}$, writing the two outputs consecutively. At the first sample the difference is $D_q$.
+
+\head{The marginal curve.}
+When $q\ge3$, choose $m=3$. Theorem~\ref{ab} gives identical values for all $n\ge2$. This includes the case $q=\infty$, settling the last row as well. For $q=2$ take $m=2$. In fact, for any allowed $q$ the differences for this pair at all later sizes are
+\[
+  E_{B_2}(n)-E_{A_2}(n)=
+  \begin{cases}
+  4/27-1/8=5/216 & n=2,\\
+  27/256-(6\sqrt3-9)/16 & n=3,\\
+  0 & n\ge4 .
+  \end{cases}
+\]
+The second line is positive and less than $5/216$ by page~11 and $L_2(3)\ge7/81$. In particular these differences are smaller than $D_2=1/8$.
+
+\head{Including the square.}
+Take $m=2$ for every $q$. The square gap is exactly $G_q$ by~\eqref{sq}. It exceeds $D_q$ since $G_q-D_q=4(D_q-1/8)^2+1/48$, and dominates all later differences as $G_q\ge1/12$. In each row, averaging the two complete reports entry by entry gives an ambiguous report at half the stated distance. This proves Theorem~\ref{precisionthm}.
+
+\head{What if the first samples are missing?}
+For two available labels the minimum distance on $n\ge2$ is $5/216$, on $n\ge3$ it is the second line above, and on $n\ge4$ it is zero. Indeed $A$ must have two concepts. In $B$ use an agreeing pair and a point of disagreement. After $n$ copies of the shared record some target is missed on the other point. Giving that point mass $1/(n+1)$ forces $c_n$. With three or more labels the tail from $n=2$ can already coincide.
+
+\head{Formal scope.}
+The Lean theorem \texttt{precision} in \texttt{ProfileTheorem.lean} proves the minima and error thresholds, including the square on discrete laws, and the obstruction at $n=2$. For the two-name pair at $n\ge3$ it needs only the bound $2/27$. In the second risk comparison the variance term is favorable and the extra regret is at most $t^n(1-t)/2\le2/27$ for blank mass $t$. The exact tail calculation above uses the written proof on pages~11--12.
+\end{document}

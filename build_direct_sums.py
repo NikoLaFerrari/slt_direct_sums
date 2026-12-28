@@ -254,7 +254,8 @@ def paper_index(source):
         "<!-- Generated from tex/direct_sums.tex by build_direct_sums.py. -->",
         "# Direct sums in learning theory",
         "",
-        "[Overview](direct_sums.pdf) · [Collected papers](direct_sums_collected.pdf) · "
+        "[Six-paper audit](headline_audit.pdf) · [Overview](direct_sums.pdf) · "
+        "[Collected papers](direct_sums_collected.pdf) · "
         "[Master source](../tex/direct_sums.tex) · [Project guide](../README.md)",
         "",
         "The numbering follows the collected edition. Each title opens the PDF.",
@@ -273,8 +274,9 @@ def paper_index(source):
             lines.append(f"| {n} | [{title}]({stem}.pdf) | {link} |")
     lines.extend(["", "## Other documents", ""])
     if (PDF / "opencode_review.pdf").exists():
-        lines.append("- [Review from 24 December 2026](opencode_review.pdf) "
-                     "([source](../tex/opencode_review.tex))")
+        lines.append("- [Historical review from 24 December 2026](opencode_review.pdf) "
+                     "([source](../tex/opencode_review.tex)). See the "
+                     "[audit](headline_audit.pdf) for a correction on Q1.")
     if (PDF / "colt2024.pdf").exists():
         lines.append("- [Original COLT 2024 questions](colt2024.pdf)")
     return "\n".join(lines) + "\n"

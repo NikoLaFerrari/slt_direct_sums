@@ -1,0 +1,568 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[top=23mm,bottom=25mm,left=25mm,right=25mm,headheight=23pt,headsep=11mm,footskip=14mm]{geometry}
+\usepackage{amsmath,amsthm,tgpagella}
+\usepackage[scale=.96]{sourcesanspro}
+\usepackage{newpxmath}
+\usepackage[scaled=.85]{beramono}
+\usepackage{microtype,booktabs,array,xcolor,fancyhdr,tikz,enumitem}
+\usetikzlibrary{calc,arrows.meta}
+\definecolor{ink}{HTML}{152F43}
+\definecolor{sea}{HTML}{006955}
+\definecolor{iron}{HTML}{455F73}
+\definecolor{rust}{HTML}{954326}
+\definecolor{line}{HTML}{C8D6D9}
+\definecolor{wash}{HTML}{E6F3F0}
+\definecolor{cream}{HTML}{FAF0E4}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+   pdfdisplaydoctitle=true,bookmarksopen=true,bookmarksopenlevel=0,
+   pdfstartview=FitH,pdfpagemode=UseOutlines]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Six results on direct sums in learning theory},pdfsubject={Proof audit and reading guide for the COLT 2024 questions}}
+\newcommand{\DS}{\operatorname{DS}}
+\newcommand{\Gr}{\operatorname{Gdim}}
+\newcommand{\VC}{\operatorname{VC}}
+\newcommand{\Nd}{\operatorname{Ndim}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\AAa}{\mathcal A}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\code}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\go}[2]{\hyperlink{a.#1}{#2}}
+\newcommand{\subtitle}{}
+\newcommand{\pagetitle}[3]{\clearpage\renewcommand{\subtitle}{#2}%
+  \hypertarget{a.#1}{}\bookmark[dest=a.#1,level=0]{#3}%
+  {\sffamily\bfseries\color{sea}#2\par}\vspace{2.6mm}%
+  {\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont #3\par}\vspace{1.8mm}}
+\newcommand{\hd}[1]{\par\addvspace{2.1mm}{\sffamily\bfseries\color{sea}\large #1\par}\nobreak\vspace{-.45em}}
+\newcommand{\flag}[1]{\textbf{\textcolor{rust}{#1}}\enspace}
+\newcommand{\boxnote}[2][wash]{\par\begingroup\setlength{\fboxsep}{3.1mm}\noindent
+\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup}
+\newcommand{\guide}[1]{\par\vfill{\color{line}\hrule height .5pt}\vspace{2mm}
+{\sffamily\small\color{iron}#1\par}}
+\newcommand{\pp}[2]{\code{#1.pdf}, pp.\,#2}
+\newcommand{\case}[2]{\textbf{\textcolor{ink}{#1}}\enspace #2\par}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{iron}Direct sums in learning theory}
+\fancyhead[R]{\small\sffamily\color{iron}Proof audit\quad / \quad 28 December 2026}
+\fancyfoot[L]{\sffamily\small\go{index}{Six results}\quad{\color{line}/}\quad\color{iron}\subtitle}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .5pt\hfill}}
+\setlength{\parskip}{.46em}
+\setlength{\parindent}{0pt}
+\linespread{1.089}
+\setlength{\emergencystretch}{1.8em}
+\setlist{nosep,leftmargin=1.5em,itemsep=.25em}
+\raggedbottom
+\begin{document}
+\color{ink}
+\hypertarget{a.index}{}\bookmark[dest=a.index,level=0]{Six results}
+\thispagestyle{empty}
+{\sffamily\small\bfseries\color{sea}RESEARCH DRAFT\hfill 28 DECEMBER 2026\par}
+\vspace*{2cm}
+{\sffamily\bfseries\fontsize{31}{35}\selectfont Six results on direct sums\\[3pt] in learning theory\par}
+\vspace{4mm}
+{\sffamily\large\color{sea}A proof audit and reading guide\par}
+
+\vspace{7mm}
+\boxnote{\textbf{The clearest result is the exact interval for ordinary DS dimension.} It resolves the eight-position case and works for any finite list of positive dimensions. The audit also gives a \go{tags}{sharp separation for Borel learners}, a \go{detect}{three-draw test for agreement} and a \go{gproj}{stronger finite graph bound}. The asymptotic graph gap remains open.}
+
+\vspace{5mm}
+{\sffamily\bfseries\color{iron}READING ORDER\hfill PAGES\par}
+\newcommand{\jump}[4]{\par\addvspace{2.1mm}{\sffamily\bfseries\go{#1}{#2\hfill #3}}\par\nobreak\vspace{-.45em}#4\par}
+\jump{ds}{01 \quad Ordinary DS dimension \quad / \quad Q6}{2--3}
+{The upper endpoint of the interval is attained. Two factors of dimension three can have product dimension eight.}
+\jump{fixed}{02 \quad Fixed input law \quad / \quad Q1}{4--6}
+{Sample order supplies randomness. With uncountable labels even two complete marginal curves can hide the full factor $r$.}
+\jump{uniform}{03 \quad Uniform convergence \quad / \quad Q2}{7--9}
+{One value detects agreement. Even the whole curve can leave a gap that grows with the number of copies.}
+\jump{agnostic}{04 \quad Agnostic excess risk \quad / \quad Q3}{10--12}
+{Two sample sizes classify exact equality across the two growth regimes. Three concepts suffice for the largest ambiguity.}
+\jump{graph}{05 \quad Graph dimension \quad / \quad Q6}{13--15}
+{One dimension equal to one gives an exact formula. For unequal budgets a short correlation argument sharpens the finite bound.}
+\jump{pac}{06 \quad Realizable risk \quad / \quad Question preceding Q1}{16--18}
+{The optimal deterministic lower factor is one half from three copies on. For two copies it is strictly larger.}
+
+\guide{\go{checks}{What Lean proves, p.\,19}\quad / \quad \go{limits}{What warrants another review, p.\,20}\quad / \quad \go{refs}{Sources and files, p.\,21}}
+\pagetitle{ds}{01 \quad Question 6 \enspace / \enspace Ordinary DS dimension}{The exact interval for any number of factors}
+A \emph{pseudocube} is a finite nonempty set of rows of labels with the following property. At every row and every position there is another row that changes just that entry. We call such a change a move. The ordinary Daniely--Shalev-Shwartz dimension of a class is the largest length of a list of inputs whose table of predictions contains a pseudocube, or infinity if lengths are unbounded.
+
+\boxnote{For $r\ge1$ prescribed positive finite dimensions $d_j$, write $k_j=d_j-1$, $S=\sum_j k_j$ and $K=\max_j k_j$. Exactly the integers in the following interval occur as the dimension $m$ of the product.
+\[
+              \max\{K+1,S\}\ \le\ m\ \le\ r+2S-K.
+\]
+Every value has finite examples. A single countable class per dimension attains the upper endpoint simultaneously for all lists.}
+
+For two factors the upper bound is $a+b+\min(a,b)-1$. At $a=b=3$ it is eight, and one finite class attains eight in its square. The same marginal dimensions allow four, five, six and seven with suitable partners. The interval does not say that all of these values occur as squares.
+
+\hd{What forces the bounds}
+One can use a largest witness by itself. Alternatively freeze an input in each marginal witness. Use it as an anchor whenever another task moves. This gives $S$ positions. At the other end, in a table of dimension at most $d>0$ some row moves in at most $2d-1$ positions. Fix that row in a marginal projection of a product witness. On every other position the joint move must preserve the entire fixed row. Repeat, leaving a largest factor until last. This yields $K+1+\sum_{j\ne j_*}(2d_j-1)$.
+
+Wang's Lemma D.1, Theorem 6.2 and Proposition D.3 give the underlying bounds. The construction attaining the upper endpoint and filling the interval is the reason to read this paper.
+
+\hd{Why there are no gaps}
+Give factor $j$ all binary functions on $d_j$ inputs, and give $s$ factors an extra constant input. This realizes $\max\{K+1,S+s\}$. In a witness longer than $K+1$, every unanchored factor repeats some input. Each position needs a fresh input somewhere, which gives the upper count. The private positions give equality. For dimensions above $S+r$, keep one largest width $K$ and reduce the other widths to sum to $u$. Use the upper construction at those widths and replace the $S-K-u$ lost units by independent binary inputs on their respective factors. Each adds exactly one joint position, yielding $r+S+u$.
+
+\hd{A boundary that matters}
+A zero-dimensional total factor is a singleton. A partial factor of dimension zero can have many hypotheses. If a defined entry exists it can be fixed, since no input admits two defined labels. If no entry is defined, a product requiring fully defined traces has dimension zero even when its partner has arbitrarily large dimension.
+
+\guide{\pp{many_ds_products}{1--6, 11}\quad / \quad \go{dsproof}{How eight is attained}}
+
+\pagetitle{dsproof}{01 \quad Question 6 \enspace / \enspace Proof check}{How to make the extra positions move}
+The upper construction uses one private color input per factor. At level $i$ there are $t_i=\#\{j:k_j\ge i\}$ participating factors. Give them $t_i$ shared tags and $t_i-1$ shared slots. This accounts for $r+\sum_{i=1}^K(2t_i-1)=r+2S-K$ inputs. Other factors query a constant at those positions.
+
+\hd{The local operation}
+An edge at the root of a graph may occupy a tag alone. Moving to its other endpoint can fill any free slot without changing the tag. A nonroot endpoint admits another edge there. Each participant uses at most one tag and one slot. Both assignments are injective, and using a slot requires a tag. Keep at least $t_i-1$ tags occupied. If a slot is empty, some tag stands alone. If a lone tag must move while only $t_i-1$ are in use, transfer it to the blank participant at that same position.
+
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=5.1mm,font=\small\sffamily]
+\foreach \offset in {0,9}{
+ \foreach \x/\lab in {1/T_1,2/T_2,3/T_3,4/X_1,5/X_2}
+    \node[iron] at (\x+\offset,0){$\lab$};
+ \fill[wash] (\offset+1.53,-3.44) rectangle (\offset+2.47,-.55);
+ \foreach \y/\lab in {1/A,2/B,3/C}{
+    \node[iron] at (\offset,-\y){\lab};
+    \foreach \x in {1,2,3,4,5} \node[iron!65] at (\offset+\x,-\y){$\cdot$};}
+ \foreach \x/\lab in {1/u,4/x}
+       \node[fill=white,inner sep=1.5pt] at (\offset+\x,-1){$\lab$};
+}
+\node[sea,fill=wash] at (2,-2){$e$};
+\node[sea,fill=wash] at (11,-3){$f$};
+\draw[-{Stealth[length=2.3mm]},thick,sea] (5.9,-2)--(8.1,-2) node[midway,above]{$T_2$};
+\end{tikzpicture}
+\end{center}
+Rows are the participants. A dot denotes a blank. On this move two component labels change. Only the joint entry at $T_2$ changes. Requiring a single component to move would lose this construction.
+
+\hd{The main obstruction to a false positive}
+A marginal pseudocube retaining both a tag and a slot forces both endpoints of every retained edge. A tag move then forces another edge at each endpoint. With a color or another such pair one obtains a stable subset of a two-entry projection. The construction must exclude these subsets even at the roots. In the path construction, distinct sources have at most one common target. After the attached paths are removed, two different terminal copies therefore offer at most one cell per pair of copies. That cell has no alternative at its endpoint. The diagonal reduces to the old projection.
+
+\boxnote[cream]{\small\flag{Checked independently of the size formula}The C++ replay expanded $13\,239\,408$ marginal rows of the explicit square. All $35$ four-input projections on the seven nonconstant inputs peeled to empty. The moves on the product follow from local tests. The $43\,820\,481\,047\,616$ joint rows were counted, without expanding them.}
+
+\guide{\pp{many_ds_products}{7--11}\quad / \quad \code{explicit_eight.pdf}\quad / \quad \code{ds.many} and \code{ds.all_products}}
+\pagetitle{fixed}{02 \quad Question 1 \enspace / \enspace Fixed input law}{What the order of the sample is worth}
+Fix an input law $D$ and a class of Borel targets on standard Borel spaces. The $r$ columns are independent and may have different targets. Training consists of $n\ge1$ ordered rows. Prediction is jointly Borel and may be improper. An error in any coordinate loses the entire test. Denote deterministic minimax error by $D_r$ and randomized single-task error by $e$. Write $T_r(e)=1-(1-e)^r$.
+
+\boxnote{Suppose the class is separable for disagreement probability, as it is for countably many labels. Let $K$ count the distinct orders of one column of training inputs and $\kappa=\EE(1/K)$. For every $r\ge2$,
+\[
+                 T_r(e)\le D_r\le(1+\kappa^{r-1})T_r(e).
+\]
+For a fixed law other than a point mass the relative correction decays exponentially in $n$, uniformly in $r$.}
+
+\hd{Why the single task can be different}
+Suppose every target labels input 0 identically, while the label at 1 is an unknown bit. Give 1 mass $\delta$. Only training entirely at 0 and testing at 1 is ambiguous. Then $D_1=\delta(1-\delta)^n=2e$. For fixed $r\ge2$ and $0<\delta<1$, $D_r/(rD_1)\to1/2$ as $n\to\infty$.
+
+The order of quantifiers matters. Fix $r,n$ and let $\delta\downarrow0$. At each test with a single 1 and with all training inputs zero, choose the corresponding target bit to defeat the rule. The bits can be chosen simultaneously. These disjoint events give
+\[
+           D_r\ge r\delta(1-\delta)^{r(n+1)-1}.
+\]
+Thus $D_r/T_r(e)\to2$. The coefficient of $\kappa^{r-1}$ in the box is sharp uniformly over laws.
+
+\hd{The lower bound and its scope}
+An independent finite prior on each target gives a product posterior. Its most probable tuple has probability equal to the product of the column maxima. Wang's Proposition A.2 and Remark A.3 identify the resulting supremum with $T_r(e)$ here. The countable approximation uses that a change in target affects any fixed rule's risk by at most $(n+1)$ times the disagreement probability. Wang's Theorem A.5 gives a counterexample to the identity without separability. The \go{tags}{comparison on page 6} uses that example to study how much can be hidden even if both marginal curves are given.
+
+\guide{\pp{fixed_marginal}{1--9, 22--23}\quad / \quad \go{orders}{Rounding}\enspace /\enspace \go{checks}{Discrete theorem in Lean}}
+
+\pagetitle{orders}{02 \quad Question 1 \enspace / \enspace Proof check}{Where independence may be used}
+Average a single-task kernel over training orders and take its product. Conditional on the sorted labeled columns and test inputs, each original order is uniform among the distinct permutations. Ties are harmless since a fixed target gives equal labels on equal inputs. Together the orders give a uniform index among $M=\prod_i K_i$ possibilities.
+
+\hd{Round the whole vector at once}
+A predictive law can be replaced by $M$ guesses such that any label of mass $p$ appears at least $(M+1)p-1$ times. In a Borel embedding into the unit interval take the quantiles at $j/(M+1)$, $1\le j\le M$. The interval for any atom contains enough grid points, including when it ends at one. Use the order index to choose a guess. This increases each conditional error $L$ by at most $L/M$.
+
+If the individual conditional errors are $L_i$, the correct factorization is
+\[
+ \EE(L/M)=\kappa^r-\prod_i \EE[(1-L_i)/K_i]
+       \le \kappa^r-(\kappa-e)_+^r
+       \le \kappa^{r-1}T_r(e).
+\]
+The bound uses $\EE(L_i/K_i)\le\EE L_i$, taking a limit of nearly optimal rules. The last step follows by concavity of $T_r$. Swapping disjoint pairs of unequal training inputs gives $\kappa\le[(1+\PP(X=X'))/2]^{\lfloor n/2\rfloor}$ for independent $X,X'\sim D$.
+
+\boxnote[cream]{\flag{A failed shortcut}In the bit example take $\delta=1/2$ and $n=r=2$. With uniform guessing in ambiguous columns, $\EE(L/M)=23/256$ while $\EE L\cdot\EE(1/M)=279/4096$. A hard column can have very few orders.}
+
+\hd{How many inputs realize the limiting ratio?}
+With two distinguishable targets and two positive-mass inputs, positive risk forces agreement at one and disagreement at the other. On the ambiguous history the test is fixed. The limiting ratio to $rD_1$ is $1/2$. For the full interval split the disagreement mass between two inputs in proportions $t,1-t$ with $1/2\le t\le1$. The best deterministic maximum conditional error is $t$ and the randomized value is $1/2$. The limiting ratio is $1/(2t)$. This corrects the two-input claim in the 24 December review.
+
+\hd{Why a finite alphabet has so few exceptions}
+For $q$ labels and more than $q^2$ targets modulo null sets, some $q+1$ agree at a heaviest atom. Two of these also agree on a positive mass outside it. With no atom, start with any $q+1$. A pair with agreement probability $s$ exceeding the largest atom gives $e\ge(1-s)s^n/2$. Meanwhile $D_1-e\le\kappa$ and $\kappa^{1/n}$ tends to the largest atom mass. Hence $D_1/e$ tends to one exponentially. At exactly $q^2$ targets, take all functions on two unequally likely inputs. Their limiting improvement ratio is $1-1/q$.
+
+\guide{\pp{fixed_marginal}{10--15} gives the allocation formula for general finite classes and the sharp threshold at $|Y|^2$ targets.}
+
+\pagetitle{tags}{02 \quad Question 1 \enspace / \enspace Scope}{Two curves can hide the full factor}
+Here the learner is still jointly Borel. The target classes are nonseparable and the alphabet is uncountable. Give two inputs $a,b$ probabilities $q=2/3$, $p=1/3$. A target returns a tag at $a$ and a bit at $b$. Following Wang's Theorem A.5, tags are ordered by countable ordinal rank. A higher tag reveals the bit belonging to a lower rank. No Borel decoder recovers the bit from the tag itself on every tag of any tail of ranks.
+
+\boxnote{In $\mathcal C$ the bit is prescribed by rank. In the larger $\mathcal F$ either bit can accompany each tag. Put $\rho=pq^n$, $\tau=qp^n$, $h=p^{n+1}$ and $s=1-\tau$. Both classes have
+\[
+           D_1=\rho+\tau,\qquad e=\rho/2+\tau
+\]
+for every $n\ge1$. For $n\ge2$ the randomized product risks are
+\[
+  R_r(\mathcal F)=1-(1-e)^r,\quad
+  R_r(\mathcal C)=1-s^r+\frac{\rho}2\sum_{j=1}^r h^{j-1}s^{r-j}.
+\]
+As $n$ grows with $r\ge2$ and $re\to0$, their ratio is asymptotic to $r$, also for deterministic prediction. Take $r=n$ for example.}
+
+\hd{Why the product can save almost every guess}
+A column that sees only $b$ in training and needs $a$ at test can cost one missing tag. The chance of at least one such column is $1-s^r$. Among the columns with visible tags, the highest rank reveals every lower bit. If its bit remains unknown one shared fair guess suffices, even at a tie. The condition $q^n/(1-p^n)\le1/2$ bounds the contribution of tied ranks. Free bits instead give a product posterior under independent finite priors.
+
+\hd{Why the formula is sharp}
+After fixing the Borel rule, assign independent fair bits and many possible tags per bit. Choose tag supports from lowest rank group to highest. In decreasing rank order, column $j$ needs a guess if earlier columns all train and test at $b$, column $j$ trains only at $a$ and tests at $b$, and no later column needs an unseen tag. The probability is $h^{j-1}\rho s^{r-j}$. Its bit prediction probability is a Borel function of the tag after averaging everything visible. A uniform advantage over half would separate the two bit classes on a tail. This makes the choice of supports possible.
+
+\guide{\pp{fixed_marginal}{17--21}\quad / \quad The proof needs joint Borel prediction. It makes no claim for arbitrary tag lookup tables.}
+\pagetitle{uniform}{03 \quad Question 2 \enspace / \enspace Uniform convergence}{How much can a whole curve hide?}
+Use arbitrary laws on labeled observations, including dependence within a product row. For $S_f(x,y)=\one\{f(x)=y\}$ put
+\[
+  U_n(C)=\sup_P\EE\sup_{f\in C}|(P_n-P)S_f|.
+\]
+We can take all laws with finite support. The same supremum results in the ordinary measurable setting by resampling from a large empirical law. Conditional on $n$ distinct resampled indices, integrate out the other $M-n$ points. Jensen gives at least $1-n/M$ of the original deviation. The probability of distinct indices tends to one.
+
+\boxnote{Among pairs $C,D$ with identical positive curves at \emph{every} sample size, the largest possible ratio satisfies
+\[
+ \sup_{C,D}\frac{U_n(C^r)}{U_n(D^r)}
+   \asymp \sqrt{\min\{\log_2(2r),\ \max(1,n/r)\}}.
+\]
+One fixed countable pair with three labels witnesses this order. The finite supremum has the same order, with the pair allowed to depend on $r$.}
+
+\hd{Why the answer has this shape}
+For positive graph dimension $d$, the VC estimate gives $U_n\asymp\min(1,\sqrt{d/n})$. Among classes of positive dimension, equal curves force comparable dimensions or two infinite dimensions. There is one important exception to using dimension alone for products. If every pair of distinct concepts disagrees everywhere, the class still has this property in every power. Its dimension stays at one for a nonsingleton. A singleton with at least two labels also has order $1/\sqrt n$ in every power.
+
+Otherwise two concepts agree somewhere and differ elsewhere. For finite $d$,
+\[
+              rd/2\le\Gr(C^r)\le O(rd\log(2r)).
+\]
+For $d\ge2$, reserve one correct position of a shattered list as a common input and use the others separately in each factor. For $d=1$, use the agreeing input. The upper bound counts unions of $r$ marginal error sets using Sauer's inequality.
+
+\hd{What information is being priced}
+The next page explains why equal curves cannot cross this structural divide. Applying the VC estimate on the same side gives the displayed upper bound. An estimate from the exact curve can split the multiplicative uncertainty by taking a geometric mean. Its optimal worst-case factor is the fourth root of the expression inside the box's square root.
+
+\guide{\pp{uniform_ambiguity}{1--5}\quad / \quad \go{detect}{Detecting the two cases}\quad / \quad \go{invisible}{Exact equality}}
+
+\pagetitle{detect}{03 \quad Question 2 \enspace / \enspace Proof check}{One value detects agreement}
+The number $U_3$ is the largest expected uniform deviation over all labeled laws at sample size three. The distinction on \go{uniform}{page 7} needs only this one number, even with a small absolute error.
+
+\boxnote{\flag{Sharp three-draw test}Put $\eta_*=.000875963816441095868\ldots$ as defined below. Suppose $|u-U_3|<\eta_*$. Every pair of distinct concepts disagrees everywhere exactly when
+\[
+             u\le .325\qquad\text{or}\qquad
+             .335\le u\le .355\qquad\text{or}\qquad
+             |u-3/8|<\eta_*.
+\]}
+
+\hd{Why the last interval matters}
+With no agreement every row has at most one correct function. The observations fall into cells, with a possible blank. Recording a blank as an extra cell can only increase the score. For any number of cells of masses $p_i$ and counts $N_i$ in three draws,
+\[
+                 \EE\max_i |N_i/3-p_i|\le3/8.
+\]
+Four equal cells give the only discrete maximizer. A second way to approach $3/8$ puts half the mass in one cell and spreads the rest ever more thinly. With a genuinely atomless remainder this gives equality too. The new stability proof bounds the gap in both cases and uses just four variables elsewhere. A separate calculation retains the seven largest masses and charges each remaining cell according to how often it is drawn. With up to two functions $U_3\le .32$. With three it belongs to $[43/128,.35]$.
+
+\hd{The other side}
+Keep one representative of complementary columns. Two effective columns give the full square with $.33<U_3\le1/3$. Four or more force $U_3>.37676$. With three, either $.36<U_3\le.37324$, or $U_3>.37676$, or the possible rows are the three-cube with one edge missing, up to bit flips and permutations.
+
+\hd{Why the precision is exact}
+Use four labels on three inputs. Four constant functions give $3/8$. Instead take three functions with answers $(1,2,3)$, $(1,1,2)$ and $(1,2,1)$ at the successive inputs. They give a cube missing one edge. The optimum $\beta$ on these six rows is $.3767519276328821917\ldots$ by a quartic calculation. This is the closest pair. At error $\eta_*=(\beta-3/8)/2$ either class could report the midpoint.
+
+\boxnote[cream]{\flag{Scope}The input is an estimate of a supremum over laws. One observed triple is insufficient. Product rates also use the scale of $\limsup\sqrt n\, U_n$.}
+
+\guide{\pp{uniform_ambiguity}{25--44}\quad / \quad \code{search/three_draw_precision.py}\quad / \quad \code{audit_categorical.py}}
+
+\pagetitle{invisible}{03 \quad Question 2 \enspace / \enspace Sharpness}{Why the two curves agree exactly}
+Both versions now give nested pairs. Even in the finite version, one probability law attains the exact first value for both classes.
+
+\hd{The three kinds of predictor}
+A word $a\in[m]^d$ predicts $\one\{a_j=i\}$ on slot input $(j,i)$ and 2 elsewhere. The other predictors all give 2 on slot inputs. A comparison $q_\ell$ at $x_i$ returns 0, 1 or 2 as $i<\ell$, $i=\ell$ or $i>\ell$. It always returns 0 on $z_i$. Both classes contain the words and comparisons.
+
+The larger class also has $h_\ell$, which predicts the parity of $i$ at $x_i$ and $\one\{i=\ell\}$ at $z_i$. It can make any single mistake against zero on the $z$ inputs. In powers, a matching argument lets these predictors encode independent error subsets on order $r$ groups of order $\log r$ positions each.
+
+\hd{At one observation}
+Take $s=R+2$ new predictors and $M=2s+24$ comparisons to cover powers $r\le R$. Put $D=d(m-1)$. Omitting one alternative per slot leaves $D$ isolated word successes. Add all $M$ observations $(x_i,1)$. The uniform law gives $1-1/(D+M)$ and this is optimal. A new predictor can contribute on a side of small mass only if half the comparison positions together have small mass. Grouping by their parity and by nested sets proves the upper bound. With infinitely many comparisons the value is one.
+
+\hd{At every later sample size}
+Write $X$ for the largest absolute centered count among the words, $Y$ for the extra predictors and $q$ for mass outside the ordinary bit queries. Let $L=\min(n,\sqrt{nd})$. If the enlarged optimum exceeded the old one along an unbounded sequence of $d$, the gain would satisfy $\EE(Y-X)_+=o(qL)$. Reward external mass by $\epsilon qL$ and maximize the old objective with this mass capped at its old value. The maximizer still has positive external mass. Moving some back to one slot has gain per unit mass at most $\epsilon L$. The proof forces at least $cL$ for fixed $c>0$.
+
+\hd{Where the lower bound comes from}
+For sparse samples, if both signs could win near the ideal, almost every draw would be one of two nested observations per slot. Their cost beats the benchmark by $19/960$ in units of $n^2/d$, before vanishing errors. With $n/d$ bounded away from zero and infinity, splitting a Poisson count forces two substantial alternatives in many slots. With $n/d\to\infty$ a Gaussian comparison forces three. Conditioning on slot totals then controls the chance of a sign change.
+
+\boxnote[cream]{\flag{Stronger conclusion}For four alternatives and large $d$, requiring external mass $q$ costs order $L\min(q,n/d+nq^2)$ in counts. This holds for any added Boolean columns vanishing on ordinary rows if their worst two-draw deviation on the external rows stays uniformly below one. The dimension threshold is existential.}
+
+\guide{\pp{ternary_separation}{1--7} gives the examples, pp.\ 8--30 the proof, and pp.\ 32--39 the quantitative bound.}
+\pagetitle{agnostic}{04 \quad Question 3 \enspace / \enspace Agnostic risk}{Two rates and the exact boundary}
+On nonempty countable discrete spaces let $E_C(n)$ be the minimax expected excess over the best concept. The sample is ordered, the learner deterministic and possibly improper. A test error is any wrong coordinate. Product observations may have any joint law. A singleton has zero excess.
+
+\boxnote{For a nonsingleton there are two rates, up to absolute factors.
+\[
+ E_{C^r}(n)\asymp
+ \begin{cases}
+  E_C(n) &\text{if distinct concepts disagree everywhere},\\
+  E_C(\lceil n/r\rceil) &\text{if two distinct concepts agree somewhere}.
+ \end{cases}
+\]
+On a finite label alphabet, $E_C(1)<1/4$ picks out the first case. On a countably infinite alphabet the cases can agree at every sample size.}
+
+\hd{How much can be hidden?}
+The largest ratio of product risks for identical single-task curves has order $\sqrt{\min\{n,r\}}$. The following three-concept pair on two inputs suffices, with a countably infinite label alphabet.
+\[
+                   A=\{00,11,22\},\qquad B=\{00,01,02\}.
+\]
+Both curves start at $1/4,1/6$. Their squares start at $1/4$ and $1/2$. This square gap of $1/4$ holds for every opposite pair with the same marginal curve.
+
+\hd{Exactly when can different cases share a curve?}
+Call an input identifying if all concepts give different labels there. Across the two cases, matching the first two values is equivalent to matching the whole sequence. Each class must have the same number $m\ge3$ of concepts, possibly countably many. The first class must have infinitely many available labels. The second must have only identifying and constant inputs, with at least one of each. These conditions suffice.
+
+\hd{How much error can the report tolerate?}
+With at most $q\ge2$ labels, allowing $1/\infty=0$, the minimum distance between the two sets of marginal curves is $1/(4q)$ in supremum norm. Adding $E_{C^2}(1)$ raises the distance to $1/12+1/(4q^2)$. The square alone gives this gap, since it costs at most $a_{q^2}=(1-1/q^2)/4$ or at least $1/3$. The binary pair $\{00,11\}$ and $\{00,01\}$ on $q$ available labels attains it even with all marginal data. At half of either distance a midpoint can hide the difference. With private randomness that pair has identical marginal curves.
+
+\guide{\pp{agnostic_powers}{1--6, 13--16, 25--26}\quad / \quad \go{games}{Why just two samples?}\quad / \quad \go{wrate}{The rate theorem}}
+
+\pagetitle{games}{04 \quad Question 3 \enspace / \enspace Proof check}{Why two sample sizes suffice}
+Put $a_m=(m-1)/(4m)$, $a_\infty=1/4$, and let $L_m(n)$ be the minimax regret for predicting the most likely of $m$ symbols. An empirical mode, breaking ties by first occurrence, is minimax. A permutation prior on a fixed mass vector proves this by pairing swapped masses in the posterior. Consequently $L_m(1)=L_m(2)=a_m$.
+
+\hd{The test at one quarter}
+When every input identifies the concept, one sample costs $a_{|Y|}$. Even a label unused by the class can force a deterministic prediction. At $n\ge2$ the value is $L_m(n)$. When there are also constants and no other input types, it is
+\[
+                       \max\{L_m(n),n^n/(n+1)^{n+1}\}.
+\]
+The extra term comes from an all-blank sample. For $m\ge3$ it is dominated at $n\ge2$. If the mode after dropping blanks had regret above $L_m(n)$, comparison with uniform filling would bound that regret by $1/(2n)$. This settles $n\ge6$ by the explicit priors on page 23 of the paper. The exception with two names and a constant input costs $4/27$ at $n=2$.
+
+\hd{The two-draw shortcut}
+Let valid names have masses $w_i$ and blanks mass $t$. Use the first valid name and any fixed default. For $3\le m<\infty$ put $p_i=(1+t)w_i+t^2/m$. This probability vector gives, for any comparator $j$,
+\[
+ (1+t)\Big[w_j-(1+t)\sum_i w_i^2\Big]
+     =p_j-\sum_i p_i^2+\frac{t^2(1-t^2)}m\le(1+t)a_m .
+\]
+This proves the upper bound. When just two names are possible and every input identifies the concept, use the order of two distinct invalid records as a fair choice. On a repeated invalid record return its label. This keeps the value at $1/8$.
+
+\hd{Why other classes do not collide}
+An excess below $2/7$ puts severe constraints on predictions across two inputs. Their realized label pairs form a bipartite graph. Each edge must be predicted correctly in at least one direction. For a singly covered edge the three masses $3/7,3/7,1/7$ force a prediction back to one endpoint from any observation both endpoints miss. A fork forces a four-cycle. Three different nonconstant partitions would force three errors in nine trials on a single target. The remaining exceptional games are a binary path $\{00,10,01\}$ and a full binary square.
+
+\boxnote[cream]{\flag{Verified intervals}At two samples the path is in $[265/1536,37/200]\subset(1/6,3/16)$ and the square in $[63/320,199/1000]\subset(3/16,1/5)$. Neither interval contains any $a_m$.}
+
+For a fixed rule and comparator the excess is cubic in the masses. Subtract the excess from its proposed bound, then subtract a short list of weighted squares. All coefficients left over are nonnegative. Just 15 squares handle all comparators in both games. Lean checks the rules, these identities and the lower bounds from explicit laws. A second check covers the simplices in $645$ and $247$ pieces. The exact maxima use separate optimization arguments.
+
+\guide{\pp{agnostic_boundary}{1--14}\quad / \quad \pp{agnostic_powers}{5--14, 20--24}}
+
+\pagetitle{wrate}{04 \quad Question 3 \enspace / \enspace Dependencies}{What needs a general risk theorem?}
+\hd{The full comparison}
+Wang's Theorem 3.2 in the archived December preprint gives the nonsingleton estimate
+\[
+          E_C(n)\asymp \min\{1,\DS(C)/n+\sqrt{\Nd(C)/n}\}.
+\]
+Here $\Nd$ is the largest binary box dimension with a pair of labels chosen at each input. When two concepts agree somewhere, each dimension $k$ grows to order $rk$. For $k\ge2$ reserve one witnessing input and use the others on each axis. For $k=1$ the agreeing pair works. The DS upper bound follows from the \go{ds}{product interval}. A product box assigns each position to an axis separating its labels, giving the other upper bound. When all inputs identify the target, both dimensions stay one.
+
+\hd{What the audit checked in that input}
+The proof first builds weighted menus of labels. The mass of a fixed comparator first covered at stage $j$ is $O(2^{-j})$ in expectation, while the penalty there is at most $O(2^{3j/8})$. Their product is summable. The sequential game then replaces the comparator by progressively finer representatives. Only comparisons on defined coordinates count for the partial binary covering theorem. Erasure as an extra ordinary label would require a separate dimension argument.
+
+The proof bounds predictable variance for each fixed increment before paying for the finite set of possible increments. Using a path-dependent increment as though it were fixed would be invalid. A separate block of ordered examples supplies the final random choice. The dependency table records the two outside theorems checked against their stated hypotheses.
+
+\hd{An independent route for all the ambiguous pairs}
+If every input identifies the concept, even the product is a symbol problem and has risk of order $1/\sqrt n$. With identifying and constant inputs the product reduces to a word queried on a subset of its coordinates. To miss just one query in a shattered family while getting all the others right requires a private coordinate. Singleton queries attain the resulting graph dimension $r$.
+
+Thus ordinary binary VC theory on correctness sets gives the upper rate. Hide an independent majority bit at each singleton and query a uniform coordinate. With signal $\tfrac12\min(1,\sqrt{r/n})$, changing one bit gives sample total variation at most $1/\sqrt2$. This gives the matching lower rate. The identity of the two curves and the size of the gap for these pairs survive independently of the general rate theorem.
+
+\guide{\pp{agnostic_powers}{3--4, 15--19}\quad / \quad Wang, Appendix B.2, pp.\,16--20.}
+\pagetitle{graph}{05 \quad Question 6 \enspace / \enspace Graph dimension}{When one dimension is one}
+Fix a reference labeling on a list of positions. Each hypothesis gives a set of positions where it disagrees. Graph dimension is the supremum of the VC dimensions of the resulting families over such lists. Errors of a product are unions. Write $M(a,b)$ for the largest product dimension at budgets $a,b$.
+
+\boxnote{We need $\AAa,\BB\subseteq 2^{[n]}$ of VC dimensions at most $a,b$ such that $\{X\cup Y:X\in\AAa,\ Y\in\BB\}=2^{[n]}$. Conversely, binary indicators on the diagonal realize any such pair. Extra independent inputs can fill unused budgets. The exact answer at $a=1$ is
+\[
+                        M(1,b)=2b+1,\qquad b\ge0 .
+\]}
+
+\hd{Why $2b+2$ positions fail}
+Both families contain the empty set. When $\VC(\AAa)\le1$, the events $E_i=\{X\in\AAa:i\in X\}$ are laminar. Incomparable intersecting events would supply the three nonzero patterns on a pair. Group positions by their maximal nonempty event, taking one root for each and giving each inactive position its own group. Each nonempty $X$ lies in one group and contains its root.
+
+All sets of nonroots therefore come from $\BB$ alone. At most $b$ positions are nonroots, so more than half the positions are roots. The group sizes realize every subset sum. Indeed, sort them increasingly. At the first gap, if the earlier sizes total $S$ and $k$ remain, then $n\ge S+k(S+2)\ge 2(S+k)$, impossible since the number of groups is at most $S+k$. Split into two halves of size $b+1$. Prescribe in each half a pattern missed by $\BB$. No one $X$ can help in both halves.
+
+\hd{How one deletion covers $2b+1$ positions}
+Take $\AAa$ to be the empty set and singletons. Starting at height zero, predict one at nonnegative height and zero otherwise. Move up on a match, down on a miss. Let $\BB$ consist of words ending negative. On any $b+1$ selected positions prescribe at the $j$th the prediction that would be made after exactly $j-1$ matches. This forces at least $j$ matches through that position. The pattern is absent from $\BB$.
+
+If a target ends positive, change the one just after its last zero height to zero. The remaining path reflects across zero, so the new word belongs to $\BB$. A singleton restores the target. For example $1000110$ becomes $1000010$.
+
+\guide{\pp{graph_pairs}{2--6}\quad / \quad Lean checks the sharp bound for classifiers, including binary attainment. The fixed-class and interval results have written proofs.}
+
+\pagetitle{gproj}{05 \quad Question 6 \enspace / \enspace Unequal budgets}{A sharper finite projection count}
+Write $g(n,d)=\sum_{j=0}^d\binom nj$ and $p_v=2^{-(n-v)}g(n-v,b)$ for $0\le v\le n$, with $p_v=1$ thereafter. Let $\alpha$ be the fraction of all targets attained by unions. Erasing $v$ positions gives the second family free choices on those positions. Its new density is at most $p_v$ by the Sauer bound.
+
+\boxnote{For integers $m,t\ge1$, $mt\le n$, $K\ge0$ and $d=\lfloor 2K/m\rfloor$, the audited estimate is
+\[
+ \alpha\le 2^{-K}g(n,a)+
+        2p_{mt+a}\,g(t+a,d)\,\frac{\binom{n+a}a}{\binom{t+a}a}.
+\]
+This holds for arbitrary first components. The proof below replaces the earlier fiber estimate with a sharp inequality and counts overlaps explicitly.}
+
+\hd{Why small gains suffice}
+Discard targets containing a first component of size above $K$. Their fraction is bounded by the first term. In each remaining covered target start with a representation $X\cup V$. At each of $m$ steps erase another $t$ positions of the second family. The largest feasible second component $Y$ between $V$ and the target can increase in size by at most $K$ overall. At least half the steps gain at most $d$. The maximizing sets need not be nested.
+
+\hd{Where the sharper factor comes from}
+Fix the previous erasures and a new $t$-set $Q$. For a fixed $Y$, count the possible target differences by their shattered subsets $J$, each of size at most $a$. Group triples $(Q,Y,J)$ by $W=Q\cup J$ and the pattern outside $W$ and the previous erasures. Let $C$ be the corresponding second traces on $W$ and $\mathcal J$ all eligible $J$ in the group. For every $Z\in C$, one can add $Z\cap J$ after erasing $Q$. Thus $|Z\cap J|\le d$, even if $J$ overlaps $Q$.
+
+The downward closures of $C,\mathcal J$ intersect only in the first $d+1$ layers. Positive correlation of decreasing events on the uniform cube gives
+\[
+              |C|\,|\mathcal J|\le 2^{|W|}g(|W|,d).
+\]
+Equality is possible for the full cube and its bottom $d+1$ layers. For $u=|W\setminus Q|$, recover $Q$ by removing a $u$-subset of $J$. Summing over $u$ by Vandermonde's identity gives the displayed binomial ratio as an upper bound on the average factor. Choose a least costly $Q$ at each step. Double counting the small gains gives the factor two.
+
+\guide{\pp{graph_projections}{5--9}\quad / \quad The entire finite inequality is checked in Lean.}
+
+\pagetitle{glimit}{05 \quad Question 6 \enspace / \enspace What is open}{Two limits that remain unresolved}
+\hd{A small dimension against a large one}
+For $1\le a\le b$ and $a/b\to0$, a full cover requires
+\[
+           M(a,b)\le 2b+(\sqrt{2}+o(1))\sqrt{ab\log(b/a)} .
+\]
+To see the scale, work at $n>2b$ and set $L=\log(n/a)$, $H=(n-2b)^2/(2n)$. Counting pairs first gives $H\le a(L+1)$, hence $n\sim 2b$. In the preceding estimate choose $K$ a sufficiently large multiple of $aL$, $m=1+\lceil 2K\min(1,L/a)\rceil$ and $t=\lfloor\sqrt{an/L}/m\rfloor$. The discarded fraction is exponentially small. The logarithm of the binomial ratio is at most $aL/2+O(a\log L)$, while $\log g(t+a,d)=O(a)$. The binomial tail contributes at most $-H+O(a)$ to the logarithm when $H\ge aL/4$. Thus $H\le aL/2+O(a\log L)$.
+
+The companion periodic construction gives
+\[
+             M(a,b)\ge 2b+(2\sqrt{2}-o(1))\sqrt{ab}
+      \quad\text{if also }a/\sqrt b\to\infty .
+\]
+Its key restriction is the cost of combining many layouts. Each layout has per-group VC budget below half, and one shared walk enforces the half bound on their union. For $K$ layouts, at most $K-1$ groups can exceed the lower budget on a shattered set. Otherwise distinct groups could forbid one pattern per layout simultaneously. This leaves an error $O((b/a)^{3/2})$, which explains the extra hypothesis.
+
+\hd{Equal dimensions}
+Juxtaposition gives superadditivity, so $\gamma=\lim_d M(d,d)/d$ exists. The checked written bounds are
+\[
+      6.251<\frac{12\cdot51^6}{33\,776\,966\,594}\le\gamma
+                            <\frac{394}{47}<8.383 .
+\]
+The lower bound uses two pairs of six-position cost tables. After balancing the roles, choose one pair below density $29/51$ and the other above it. A grid with separate row and column budgets, repair of overflows and a small list of permutations converts mean cost into a full cover. For the upper bound count targets of size $k$. One assigned member has size at least $k/2$. Fixing it leaves only distinct traces outside that member, giving $\binom nk\le2g(n,d)g(n-\lceil k/2\rceil,d)$.
+
+\boxnote[cream]{\flag{Unresolved}The logarithmic gap for unequal budgets, boundedness of the excess at fixed $a=2$, and the exact diagonal limit all remain open in these papers.}
+
+\guide{\pp{graph_grid}{3--12}\quad / \quad \pp{graph_periodic}{4--16}\quad / \quad \pp{graph_unequal}{4--10}}
+\pagetitle{pac}{06 \quad Realizable PAC \enspace / \enspace Distribution free}{The best constant in the union bound}
+The unnumbered question on page 2 of the COLT paper allows the input law to vary with the sample size. Assume countable discrete inputs and labels, ordered independent rows and possibly dependent columns within a row. A law is realizable if every finite sample is almost surely consistent. Predictions may be improper.
+
+Let $R_n$ be deterministic minimax expected test error, $R_n^{\rm rnd}$ its privately randomized counterpart, and $\HH^r$ the product of $r$ copies. The limits $d=\lim_n nR_n(\HH)$ and $c=\lim_n nR_n^{\rm rnd}(\HH)$ exist in $[0,\infty]$.
+
+\boxnote{For $0<d<\infty$ the smallest possible limiting ratio at fixed $r\ge2$ is
+\[
+ b_r\ \le\ \lim_{n\to\infty}\frac{R_n(\HH^r)}{rR_n(\HH)}\ \le\ 1,
+ \qquad
+ b_2=0.5322712829541502\ldots,\qquad
+ b_r=\tfrac12\quad(r\ge3).
+\]
+The lower endpoints are attained by two binary targets $00,01$. The upper endpoint is attained by targets with a common first label and countably many different second labels. The randomized leading constant is exactly additive.}
+
+\hd{Why the two-target problem is extremal}
+Any two distinct hypotheses agreeing at one input contain the binary example upon restriction to that input and another where they differ. If every record identifies at most two hypotheses, the first training row reduces every column to two candidates. Map subsequent inputs to whether the candidates agree, and translate labels back and forth. This preserves realizability and loses just the initial row. The leading constants coincide.
+
+If three targets agree at one record, use a uniform prior on them with that record fixed. Another input may distinguish all three. Otherwise two inputs isolate different targets. With rate one at each distinguishing input in the experiment on the next page, their absence probabilities are $1/\mathrm e$. The Bayes cost is at least $2/(3\mathrm e)$ in both cases. Since $d\le c+1/(2\mathrm e)$ and $c$ is additive, the limiting ratio is at least $4/7$, strictly above either lower endpoint.
+
+\hd{Growth in the number of copies}
+If $r\to\infty$ with $r=o(n)$ the ratio tends to $c/d$. Neither the fixed-power result nor this limit controls saturation when $r$ is comparable with $n$.
+
+\guide{\pp{pac_constants}{1--2, 7--11, 28}\quad / \quad \go{poisson}{Why the limits exist}\quad / \quad \go{paccert}{How the decimals are checked}}
+
+\pagetitle{poisson}{06 \quad Realizable PAC \enspace / \enspace Reduction}{Why only the first answer is exceptional}
+Fix an anchor record $z$ and reveal it to the learner. Let $\nu$ be a finite nonnegative measure on the other records, consistent with the anchor on every finite restriction. An unknown intensity $\lambda=\nu(\text{all})$ determines a Poisson count of observations. Given the count, draw an ordered list independently from $\nu/\lambda$. The loss is test error integrated against $\nu$ without normalization.
+
+\boxnote{The supremum over anchors of the minimax cost with private randomness gives $c$. Requiring a deterministic answer on the empty list gives $d$. In particular
+\[
+                  c\le d\le c+1/(2\mathrm e).
+\]
+At an empty history choose a most probable answer at each test. Any lost answer had probability at most $1/2$. This costs at most $\lambda\mathrm e^{-\lambda}/2$.}
+
+\hd{Lower limit}
+It suffices first to use finitely many finitely supported measures. Allow missing answer mass and count it as wrong. The spaces of subprobabilities and of deterministic answers with this extra option are compact for coordinatewise convergence. Each fixed risk is continuous by summability. Finite intersection and truncating $\nu$ give the reduction. Then use ordinary laws $(1-\lambda/n)\delta_z+\nu/n$. The count of nonanchor draws converges in total variation to the Poisson count, uniformly on this finite list. On an empty list every training record is fixed.
+
+\hd{Upper limit}
+Select the first training record as anchor. Use a Poisson number of the remaining rows of mean $\mu=n-n^{2/3}$, conditioned to fit. Removing additional anchors gives the desired experiment by thinning before conditioning. Conditioning costs at most the reciprocal of $\PP\{\mathrm{Pois}(\mu)\le n-1\}=1-o(1)$. A constant sample needs no randomization for the $d$ rule. Otherwise there are at least $n$ orders, so rounding as in \go{orders}{Question 1} costs a relative factor of at most $1+1/n$.
+
+\hd{Why private randomness gives additivity}
+Use independent priors on column laws, draw one anchor for each, and test at most one coordinate per row. Give each task selection probability $(k-k^{2/3})/n$. Even after revealing anchors and selection indices, task $i$ has only its anchor and a binomial number of samples. With probability at least $1-k^{-1/3}$ this totals at most $k$. Average over the anchor as one observation. Summing over the disjoint test choices, then taking $n\to\infty$ before $k\to\infty$, gives the additive lower bound. The union bound gives the reverse.
+
+\guide{\pp{pac_constants}{3--9}\quad / \quad This part of the proof uses no numerical certificate.}
+
+\pagetitle{paccert}{06 \quad Realizable PAC \enspace / \enspace Proof check}{Two checks of the exceptional constant}
+For $r$ copies of $\{00,01\}$ a target is a hidden binary word. An observation asks for the bits on a subset $S$ and supplies their values. At the empty-subset anchor give each nonempty $S$ a rate $\lambda_S$. Counts are independent Poisson variables. At an empty history a deterministic answer is fixed for each test. These answers can be inconsistent with one another, as the model permits. Every other anchor reveals at least one bit. Fair guesses on the rest cost at most $(r-1)/(2\mathrm e)$, and the empty-list constraint adds at most $1/(2\mathrm e)$.
+
+\hd{Why two copies cost more}
+Normalize the singleton defaults to zero by renaming the hidden bits. Any joint default except $11$ costs more than $0.43$ in the anchored game, as seen from one singleton at rate $0.7$ and the pair at rate $0.5$. For the remaining default the exact argument equalizes five risks, isolates a root of 14 equations, verifies a matching prior and proves global optimality by interval subdivision. The resulting cost $C$ gives $b_2=\mathrm e C/2$.
+
+\boxnote{A separate rational calculation gives
+\[
+            0.5322712829541502<b_2<0.5322712829541503.
+\]
+It borrows candidate numbers from the first calculation. Every inequality in the second certificate is checked without assuming those numbers solve the equations.}
+
+\hd{The second calculation}
+For the lower bound, take five rational rows and their coordinate exchanges. Keep the forced empty answers. At each ambiguous history of lengths one through 24 sum the test-weighted masses of the two possible unknown bits. Even the better guess loses the smaller of these two weights. Drop all remaining losses.
+
+For the upper bound, fix rational rule probabilities. At singleton rates $x,y$ and pair rate $z$, multiply the loss by $\exp(x+y+z)$. The resulting series has nonnegative coefficients and is separately convex. On a box it lies below the interpolation of its corner values. The target multiple of $\exp(x+y+z)$ lies above its affine tangent at the center. Comparing these at all corners certified 40,281 boxes.
+
+\hd{Three copies suffice}
+At $r=3,4,5$ explicit guesses depend on the observation count, the test size and any known tested bits. A second calculation verified the rate inequalities for all 280 choices of a four-type support and a three-bit word, together with the four- and five-bit checks. Every $r\ge3$ is a sum of these block lengths. The union bound over blocks and randomized additivity give equality.
+
+\guide{\pp{pac_constants}{12--29}\quad / \quad Pages 30--32 give the extra arithmetic certificates.}
+\pagetitle{checks}{Verification \enspace / \enspace Lean 3.51.1}{What the formal proofs cover}
+
+The independent checker replayed \textbf{26 named results}. Six predate this audit. The 20 new exports cover DS (1), Q1 (2), Q2 (4), Q3 (11) and graph dimension (2). Several build on earlier results.
+
+\hd{Ordinary DS and the graph problem at budget one}
+The original proofs \code{ds.many} and \code{ds.all_products} cover the full positive interval, including fully defined partial traces, and simultaneous attainment. The two-factor proof \code{ds.main} includes the sharp square at three. The new \code{ds.partial_family.edges} handles zero and infinite dimensions. For graph dimension \code{ds.graph_pair} checks the two bounds for finite set systems. The classifier proof below imports it.
+
+\hd{The 19 proofs under \code{lean/audit/}}
+All names below have prefix \code{ds_audit.} and use pinned mathlib3 sources.
+
+\case{\go{fixed}{Q1}\quad \code{atomic.fixed_marginal}}{Any discrete input law, any target family and unrestricted prediction tables. From ordered i.i.d.\ draws, the proof gives randomized optima $t$ and $t^{r+1}$ in success, the sharper deterministic correction and $\kappa_n\le\kappa_2^{\lfloor n/2\rfloor}$. This includes finite minimax, rounding, infinite supports and attainment. With countable inputs and labels it covers the Borel experiment exactly. The example on \go{tags}{page 6} requires the additional Borel restriction.}
+
+\case{\go{detect}{Q2}\quad \code{uniform.one_draw}}{For an arbitrary law on finitely many Boolean rows, \code{first_value} is the expected largest absolute deviation at one draw. Its sharp upper bound for $m$ columns is $4/7$ at $m=2$, and $1-1/m$ at $m\ge3$. The theorem includes attaining laws. The three-draw test uses separate integer certificates.}
+
+\case{\go{invisible}{Q2}\quad \code{one.nested}, \code{sparse.nested_charges}, \code{transfer.tests}}{The first gives the exact common value and a maximizing law for the nested finite pair. The others cover the two signed cost bounds, arbitrary ties in a finite transfer of mass, the obstruction from pairs of draws and both example laws for the quantitative estimate. The equality for all $n\ge2$ still uses written limits.}
+
+\case{\go{games}{Q3}\quad \code{agnostic.curve.discrete_classification}}{For discrete laws across the two regimes, equality at $n=1,2$, equality at all $n\ge1$ and the structure on \go{agnostic}{page 10} are equivalent. The proof starts with ordered observations and an independent test and uses one index per concept. It covers the path and square intervals, both name calculations, the mode argument, all six integer witnesses and extension to infinite discrete supports. For $n\ge3$ even the attainable bounds agree. The theorem \code{agnostic.curve.precision} gives the square test, its exact values for classes with both constant and identifying inputs and both sharp error radii on discrete laws. The rates and exact two-draw game maxima use written proofs.}
+
+\case{\go{gproj}{Graph}\quad \code{graph.classifiers}}{For multiclass classifiers this proves the exact reduction to set systems, $M(1,b)=2b+1$ and the new finite projection inequality with denominators cleared. The proof includes binary attainment, repeated queries and partial coverage. The limits and grid construction need separate arguments.}
+
+\guide{See \code{lean/README.md} for the original proofs and \code{lean/audit/README.md} for the new proofs. The statement of each exported theorem is recorded with its axiom list.}
+\pagetitle{limits}{Assessment \enspace / \enspace Priorities}{What warrants another review}
+\boxnote{I found no counterexample to the six main statements under the hypotheses in this guide. Review confidence differs by argument. The best starting point for an independent reader is the DS paper. The most valuable additional scrutiny would target the all-sample identity in Question 2.}
+
+\hd{Where a hidden assumption would be most costly}
+\case{\go{invisible}{Q2, three-label construction}}{The finite transfer estimate now includes ties and arbitrarily small external atoms. The most delicate remaining step is the bound on sign changes when $n/d$ is arbitrarily large. Check the conditioning on slot totals, the regular slots and the two separate splits when both extreme alternatives are rare. In sparse samples check that discarded slots and repeated hits cost less than the $19/960$ margin.}
+\case{\go{wrate}{Q3, dependence on the general agnostic theorem}}{Separate the countable minimax model from arbitrary spaces. Recheck the sequential-to-batch step, especially which labels are visible and when the representative is selected. For the actual pairs with matching curves across regimes, the short proof on page 12 avoids this dependency.}
+\case{\go{paccert}{PAC, two copies}}{Check that every ambiguous history is represented in the prior lower bound, or explicitly discarded, and that box subdivision includes the faces. The second verification avoids solving the nonlinear system but shares the same proposed strategy. A change to proper prediction would require a new game.}
+
+\hd{Which readings changed}
+\begin{itemize}
+\item In the 24 December review, two inputs were credited with realizing the entire limiting ratio interval for two binary concepts. The two-input ratio with positive risk is $1/2$. Three inputs suffice for the interval.
+\item The earlier finite Q2 construction used a column bound conditional on $1-U_1<1/4$. A direct count now gives the exact value and preserves inclusion.
+\item In Q3 the distance between curves is twice the first ambiguous error. That error is $1/(8q)$ for $q$ labels. With one square value it rises to $1/24+1/(8q^2)$.
+\item In the DS extension, a partial factor without any defined entry blocks every positive witness. The usual deletion of a zero factor needs a usable input.
+\end{itemize}
+
+\hd{What remains open in this selection}
+The graph estimates leave a logarithmic gap for unequal dimensions and a gap in the diagonal constant. Q1 needs a qualification on the target family for the product formula. Page 6 shows what happens without it. Q2 and Q3 compare exact complete curves. Different observation models require their own precision and sample-size statements.
+
+\guide{\code{research/headline-audit.md} records the attempted counterexamples, checks on the proofs and version-specific comparisons.}
+\pagetitle{refs}{Provenance \enspace / \enspace 28 December 2026}{Sources and files}
+This is an internal audit of the direct-sums repository, starting at Git commit \code{1fa48f39b562}. The six main papers were selected for their mathematical conclusions and direct relevance to the questions. This report makes no priority claim. All page references in the guide use the standalone editions after review.
+
+\hd{Question sheet and dependencies}
+\case{S.~Hanneke, S.~Moran and T.~Waknine (COLT 2024)}{\href{https://proceedings.mlr.press/v247/hanneke24c.html}{\emph{Open Problem: Direct Sums in Learning Theory}}, PMLR 247. The unnumbered PAC question and Question 1 use different quantifiers on input laws. Questions 4 and 5 ask for PAC list width, even though Question 5 has a compression premise. These two questions are outside this selection.}
+\case{M.~Wang (December 2026 preprint)}{\emph{When Learning Tasks Meet: Direct Sums for Risk, List Width, and Dimension}. The archived version supplies earlier DS bounds, fixed-law minimax duality and the broad agnostic rate result. The comparison here uses the exact copy identified in the audit notes.}
+\case{Two inputs to the agnostic rate argument}{C.~Pabbaraju, \href{https://arxiv.org/pdf/2604.24749v5\#page=17}{arXiv:2604.24749v5}, Theorem 1 and Corollary 5.1, for a one-inclusion estimate. N.~Alon, S.~Hanneke, S.~Moran and T.~Waknine, \href{https://arxiv.org/pdf/2610.24336\#page=6}{arXiv:2610.24336}, Theorem 2.4, for a partial binary covering bound. These external results are used at theorem level.}
+
+\hd{Six entry points}
+The stem in each row gives the PDF under \code{pdf/} and its source under \code{tex/}. Supporting papers for the proofs are listed on the right.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+& Main paper & Selected supporting papers\\\midrule
+\go{ds}{01}&\code{many_ds_products}&\code{sharp_ds_products}, \code{explicit_eight}\\
+\go{fixed}{02}&\code{fixed_marginal}&Wang, Appendix A\\
+\go{uniform}{03}&\code{uniform_ambiguity}&\code{ternary_separation}, \code{uniform_saturation}\\
+\go{agnostic}{04}&\code{agnostic_powers}&\code{agnostic_boundary}, Wang, Appendix B\\
+\go{graph}{05}&\code{graph_projections}&\code{graph_pairs}, \code{graph_periodic}, \code{graph_grid}\\
+\go{pac}{06}&\code{pac_constants}&Two pairs of arithmetic certificates\\\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{Reproducing the audit}
+Start with \code{research/headline-audit.md} for assumptions, intermediate tests and the two reference fingerprints. In the same directory, \code{headline-audit-tests.log} records the arithmetic runs and \code{headline-lean.log} gives the checked theorem statements. The notes include instructions for both workflows.
+
+\guide{\go{index}{Return to the six results}\quad / \quad \code{direct_sums.pdf} gives the wider project overview and paper catalogue.}
+\end{document}

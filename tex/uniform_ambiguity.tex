@@ -8,7 +8,7 @@
 \definecolor{copper}{RGB}{150,61,23}
 \usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy]{hyperref}
 \hypersetup{pdftitle={The largest ambiguity in uniform convergence under powers},
-pdfsubject={Three statistics and a sharp gap for identical curves}}
+pdfsubject={A three-draw test and a sharp gap for identical curves}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{navy}The largest ambiguity in uniform convergence under powers}
 \fancyhead[R]{\small\color{navy}Research draft}
@@ -29,7 +29,7 @@ pdfsubject={Three statistics and a sharp gap for identical curves}}
 
 \begin{document}
 \thispagestyle{plain}
-{\color{teal}\small RESEARCH DRAFT\hfill 24 December 2026}\par\vspace{4mm}
+{\color{teal}\small RESEARCH DRAFT\hfill 28 December 2026}\par\vspace{4mm}
 {\color{navy}\LARGE\bfseries The largest ambiguity in uniform convergence under powers\par}
 \vspace{3mm}
 \newcommand{\E}{\mathbb E}
@@ -62,7 +62,14 @@ Uniformly over positive integers $n,r$, with absolute constants,
 \]
 One fixed pair with three labels witnesses the lower bound. If only finite classes and finite domains are allowed in the supremum, the same order holds.
 \end{theorem}
-The lower bound uses the equal-curve construction of the companion paper~\cite{ternary}. Our main task here is the upper bound. We identify the one structural distinction that could permit a larger gap, using only two small-sample values and a large-sample coefficient of the marginal curve. The proof includes finite inequalities certified by integer arithmetic.
+The lower bound uses the equal-curve construction of the companion paper~\cite{ternary}. The upper bound turns on whether two distinct concepts can agree anywhere. Already $U_3$, even to absolute error below $1/2000$, answers that question. Page~\pageref{precision} gives the exact tolerance. We give two proofs of the distinction, each with a finite part certified by integer arithmetic.
+
+\head{A sharp small-sample identity.}
+For a categorical law with cell probabilities $p_i$ and counts $N_i$ in three independent draws,
+\[
+           \sup_p \E\max_i |N_i/3-p_i|=3/8
+\]
+whenever at least four cells are available. Four equal cells give the only discrete maximizer. Pages~\pageref{stability}--\pageref{stablereplay} give a second proof and characterize all near maximizers.
 \secpage{Setup and the distinction to be detected}\label{model}
 For nonempty $C\subseteq Y^X$, each labeled observation $z=(x,y)$ gives a row with entries $S_f(z)=\bbone\{f(x)=y\}$, $f\in C$. We use
 \[
@@ -82,6 +89,8 @@ Call $C$ of type $\lp$ if every two distinct functions differ everywhere. Then e
 The three numbers $U_1(C),U_2(C),\sd(C)$ determine which of the two alternatives holds.
 \end{theorem}
 
+Theorem~\ref{single} on page~\pageref{drawtest} gives a stronger test using only $U_3$, proved independently of pages~\pageref{test}--\pageref{angularvalues}.
+
 The issue is that products of type $\lp$ stay of type $\lp$. Products of a class of type $\lgp$ can perform a separate binary choice for each copy at a private test point. An equal-curve example across the two types would give a much larger separation.
 
 \secpage{Deducing the sharp ratio}\label{rate}
@@ -99,7 +108,7 @@ A nonsingleton of type $\lp$ has $d=1$ in every power. If $C$ has type $\lgp$, t
 For the lower bound use a shattered list of $d$ points, keep the first correct and place the other $d-1$ on separate positions for each factor. Fill inactive coordinates from the first point. For $d=1$ use one disagreement input per factor with the agreement input elsewhere. For the upper bound, shattering $s\ge d$ positions requires $2^s\le (es/d)^{rd}$ by the marginal VC growth bound, since the product's errors are unions of the marginal error sets. This implies the stated upper bound.
 
 \begin{proof}[Upper bound in Theorem~\ref{top}]
-By Theorem~\ref{detect} both classes have the same type. The type $\lp$ ratio is bounded by an absolute constant. In type $\lgp$, equal curves make the two dimensions comparable by the classical estimate, or both infinite. In the finite case the ratio is at most an absolute constant times
+By Theorem~\ref{single} (or Theorem~\ref{detect}) the two classes have the same type. The type $\lp$ ratio is bounded by an absolute constant. In type $\lgp$, equal curves make the two dimensions comparable by the classical estimate, or both infinite. In the finite case the ratio is at most an absolute constant times
 \[
          \frac{\min\{1,\sqrt{rd\log_2(2r)/n}\}}
               {\min\{1,\sqrt{rd/n}\}}
@@ -125,14 +134,14 @@ Suppose an estimate may only use the marginal curve, $n$ and $r$, and its error 
 \[
                  \big(\min\{\log_2(2r),\max(1,n/r)\}\big)^{1/4}.
 \]
-Two possibilities at ratio $A$ force an error factor at least $\sqrt A$. Conversely use Theorem~\ref{detect}. In type $\lp$ use $n^{-1/2}$ and at infinite coefficient use one. In the remaining case $\sd^2\asymp d$. Put $v=\sd\sqrt{r/n}$. Use the geometric mean of
+Two possibilities at ratio $A$ force an error factor at least $\sqrt A$. Conversely use $U_3$ and Theorem~\ref{single}. In type $\lp$ use $n^{-1/2}$ and at infinite coefficient use one. In the remaining case $\sd^2\asymp d$. Put $v=\sd\sqrt{r/n}$. Use the geometric mean of
 \[
                          \min(1,v),\qquad
                          \min(1,v\sqrt{\log_2(2r)}).
 \]
-The two-sided bounds on page~\pageref{rate} prove the guarantee. The assertion concerns information in the curve. It presumes exact values and places no running time bound on the estimator.
+The two-sided bounds on page~\pageref{rate} prove the guarantee. The assertion concerns information in the curve. One may use $U_3$ to the precision on page~\pageref{drawtest} and $\sigma$ up to absolute factors. No running time bound is asserted.
 
-\secpage{A test using three statistics}\label{test}
+\secpage{An independent test using three statistics}\label{test}
 Put $A_m$ equal to the maximum of
 \[
          \E\|Z\|_\infty,\qquad
@@ -334,7 +343,7 @@ where $c_3=\sqrt2/\pi^{3/2}$ and $c_4=3c_3/4$. The grid estimate on page~\pagere
 A special case remains when all singleton rows are present but only one pair can agree. In finite dimension we need a strict comparison to the optimum with a blank.
 
 \begin{lemma}\label{strict}
-For $m\ge3$, the rows $0,e_1,\ldots,e_m,e_1+e_2$ admit a law with Gaussian value strictly greater than $A_m$.
+For $m\ge3$, the rows $0,e_1,\ldots,e_m,e_1+e_2$ admit a law with Gaussian value strictly greater than $A_m$. In fact, after placing two positive masses of an optimizer on the first two cells, transfer $u$ from each of these cells to the blank and the pair row, adding $u$ at each destination. At every threshold $t>0$, the probability that the absolute maximum exceeds $t$ increases strictly with $u$ on $[0,p_1p_2]$.
 \end{lemma}
 \begin{proof}
 Choose an optimizer $p$ for $A_m$. At least three cells have positive mass. With at most two and total mass $s$, the identity $\max(|x|,|y|)=(|x+y|+|x-y|)/2$ bounds the expectation above by
@@ -344,30 +353,41 @@ Choose an optimizer $p$ for $A_m$. At least three cells have positive mass. With
 \]
 Three equal cells already give $1/\sqrt\pi$, since the three centered entries sum to zero and their largest absolute value is half the sum of their absolute values.
 
-Relabel to make the first two cells positive and discard zero coordinates. Move mass $u$ from each of $e_1,e_2$ to $0$ and $e_1+e_2$, adding $u$ at each destination. This preserves $p$ and changes the covariance to
+Relabel to make the first two cells positive and discard zero coordinates. The transfer preserves the column means. For $0<u\le p_1p_2$ the new covariance
 \[
        \Sigma_u=\SD(p)-pp^{\mathsf T}
-                    +u(e_1 e_2^{\mathsf T}+e_2 e_1^{\mathsf T}).
+                    +u(e_1 e_2^{\mathsf T}+e_2 e_1^{\mathsf T})
 \]
-It is positive definite on the active coordinates for all sufficiently small $u>0$, since the blank and every active singleton have positive probability there.
+is positive definite since the blank and all active singletons have positive mass. Denote its leading block of size two by $D_u$. For $0<u<p_1p_2$ the off-diagonal entry of $D_u$ is negative. Thus $D_u^{-1}$ has strictly positive entries.
 
-For $Z_u\sim N(0,\Sigma_u)$ let $B_u(t;x,y)$ be the density of its first two coordinates at $(x,y)$ times the conditional probability of all the remaining coordinates lying in $[-t,t]$. We will show that the derivative of $\E\|Z_u\|_\infty$ is positive near zero.
+\head{The two corner densities.}
+For $Z_u\sim N(0,\Sigma_u)$ let $B_u(t;x,y)$ be the marginal density of the first two coordinates at $(x,y)$ times the conditional probability of all the others lying in $[-t,t]$. We will compare opposite-sign to same-sign corners directly, at every interior $u$. This also handles an optimizer with no blank, for which $\Sigma_0$ is singular.
 \end{proof}
 
-\secpage{The sign of the change in Gaussian risk}\label{derivative}
+\secpage{A strict comparison at every threshold}\label{derivative}
 \begin{proof}[Completion of Lemma~\ref{strict}]
-For $u>0$ differentiation of the Gaussian density in $u$ gives its mixed derivative in the first two coordinates. This follows by differentiation of the density formula or of its Fourier transform. Integrate over the centered box, use central symmetry at the four corners in the first two variables and then integrate over the threshold. This yields
+Fix $0<u<p_1p_2$ and $t>0$. The derivative in $u$ of the normal density equals its mixed spatial derivative in the first two variables. Indeed, writing $Q=\Sigma_u^{-1}$, both derivatives equal the density times $(Qz)_1(Qz)_2-Q_{12}$. Integrate on the fixed box and use central symmetry to get
 \[
-   \frac{d}{du}\E\|Z_u\|_\infty
-        =2\int_0^\infty\big(B_u(t;t,-t)-B_u(t;t,t)\big)\,dt .
+ \frac{d}{du}\PP\{\|Z_u\|_\infty\le t\}
+      = 2\big(B_u(t;t,t)-B_u(t;t,-t)\big).
 \]
-The density differentiation on a finite box is ordinary. For integration over $t$ the boundary terms are dominated by $C e^{-c t^2}$ uniformly down to $u=0$, since the first two coordinates have a positive definite covariance even at zero. This uses the third active cell.
+The marginal density at $(t,-t)$ is strictly larger than at $(t,t)$ since $(D_u^{-1})_{12}>0$.
 
-For fixed $t>0$ both boundary terms converge as $u\downarrow0$. The conditional normal means and covariances are continuous. Even in the case of three positive cells and no blank, the remaining coordinate at $u=0$ is fixed at $0$ or $-2t$, away from the boundary. Otherwise the remaining active coordinates have positive conditional variances.
+\head{The other coordinates.}
+Put $(a,b)=(p_1,p_2)D_u^{-1}$, so $a,b>0$. The covariance between the remaining coordinates and the first two is $-p_{\rm rest}(p_1,p_2)$. Conditional on $(x,y)$ the remaining normal vector has mean
+\[
+                      -p_{\rm rest}(a x+b y)
+\]
+and positive definite covariance independent of $(x,y)$. Since $|a-b|\le a+b$, the shift along this line is smaller in magnitude at $(t,-t)$. Its conditional box probability is at least as large.
 
-At zero one can obtain the law by conditioning independent centered normals of variances $p_i$, and one extra variable of variance $1-\sum p_i$ if positive, to have sum zero. This gives the covariance $\Sigma_0$ by Gaussian conditioning. The first two unconditioned densities have the same product at the two corners. The remaining factor in $B_0$ is proportional to a convolution at $0$ in the first case and at $2t$ in the second. Its factors are centered normal densities restricted to $[-t,t]$ for the remaining active cells and the unrestricted blank density if present.
+To justify the last assertion, a centered normal gives an even, nonincreasing probability of a symmetric convex box as the mean moves out along a ray. Write the density as an integral of indicators of centered ellipsoids $E$. Fix the box $K$ and a translation $v$. For $A=K\cap(E+v)$ and $0\le c\le1$,
+\[
+   \tfrac{1+c}{2} A + \tfrac{1-c}{2}(-A)
+            \subset K\cap(E+cv).
+\]
+The Brunn--Minkowski inequality bounds the volume on the left below by that of $A$ whenever $A$ is nonempty. Integrating gives the assertion.
 
-This convolution is strictly larger at zero. Write the densities as integrals of indicators of centered intervals. Convolutions of those indicators are even and nonincreasing on $[0,\infty)$ by iterating the interval overlap formula. For a positive measure of choices the sum of their radii is below $2t$ and each radius is positive, giving strict inequality. Thus the limit of the derivative is positive. Continuity at zero proves the lemma.
+The conditional probabilities are positive. Thus $B_u(t;t,-t)>B_u(t;t,t)$ and the box probability decreases strictly. It is continuous at both endpoints by weak convergence, since every active coordinate has positive variance and the box boundary has probability zero. Integrating the strict tail comparison gives the strict increase in expected maximum.
 \end{proof}
 
 \secpage{Reducing all possible rows to a few cases}\label{reduce}
@@ -500,9 +520,14 @@ In each case this is strictly above $16/25$. This finishes the finite inequaliti
 
 \secpage{What the conclusion uses}\label{checks}
 \head{Two-sided result.}
-The classification and the upper bound in this paper are independent of any proposed pair witnessing a large difference in rates. The lower bound in Theorem~\ref{top} uses the equal-curve theorem in~\cite{ternary}. Its parameters controlling the dimension are existential. Small examples alone would not ensure equality of the marginal curves for arbitrarily large samples.
+The classification and the upper bound in this paper are independent of any proposed pair witnessing a large difference in rates. The lower bound in Theorem~\ref{top} uses the equal-curve theorem in~\cite{ternary}. Its ordinary slots may each use four alternatives. The dimension threshold remains existential. Small examples alone would not ensure equality of the marginal curves for arbitrarily large samples.
 
 The threshold $16/25$ is an intermediate separator. We have not optimized the supremum of the Gaussian coefficient over all singleton experiments. Nor do we assert that these three marginal statistics recover the star number or the exact product dimension.
+
+Pages~\pageref{crosscheck}--\pageref{angularvalues} give an independent computation of the Gaussian separation.
+
+\head{One observation in Lean.}
+For a finite law on arbitrary Boolean rows the theorem \texttt{ds\_audit.uniform.one\_draw} in \texttt{lean/audit/UniformOne.lean} proves the sharp upper bounds of Lemma~\ref{uone} for $m\ge2$ and exhibits attaining laws. The three-draw proof on pages~\pageref{drawtest}--\pageref{replay3} uses separate checks.
 
 \head{Reproduction.}
 Run the following command at the project root.
@@ -525,5 +550,672 @@ The simplex and integration inequalities are computer-assisted parts of the proo
 \bibitem{ternary} Companion paper. \emph{Three labels suffice to hide the uniform convergence rate of a product}. File \texttt{ternary\_separation.pdf}.
 \end{thebibliography}
 \endgroup
-\end{document}
+\secpage{A second calculation of the Gaussian bounds}\label{crosscheck}
+Here is an independent way to check both sides of the comparison at $16/25$. It uses the same four laws and the same rectangle inequality. The numerical methods and the representation of the lower integrals change. All rounding below can be reproduced by running
+\begin{verbatim}
+python3 -B search/audit_gaussian.py
+\end{verbatim}
 
+\head{Upper bound.}
+Use $V(z)=F(\beta z)^4$ with $\beta=23/10$ in the tangent argument on page~\pageref{gaussup}. This replaces $c(t)$ by $\beta t/(1+t^2)$ and the prefactor in $C$ by $1/\beta$. The tail bounds and the estimate for $t\le1/100$ on page~\pageref{tangent} still apply, since $F(\beta t y/(1+t^2))\le 3ty$.
+
+Use the same monotone upper sums with $N=1536$, $M=768$. Partition the range $[.01,1]$ in units of $10^{-4}$. Starting at $a=100$, take successive right endpoints $\min(10000,a+\max(1,\lfloor a/160\rfloor))$. Round arguments of $F$ upward to the grid $j/N$ in the sum for $R$. For $C$ use lower bounds on both $F$ and $L$ in the expression $1-F^4(1+4L)$.
+
+\head{A different enclosure for the normal integral.}
+At $0\le x\le10$ bound $F(x)$ from below and above by the sums at $k=179$ and $k=180$ respectively,
+\[
+   \sqrt{2/\pi}\, x \sum_{l=0}^k
+              \frac{(-x^2/2)^l}{l!\,(2l+1)} .
+\]
+This follows by integrating the signed Taylor remainder of the exponential. Enclose each unsigned power divided by its factorial recursively on scale $10^{54}$, rounding outwards before applying the sign. Store final function bounds on scale $10^{17}$. For $1/2\le u\le1$ sum $(1-u)^j/j$ for $1\le j\le64$ to bound $-\log u$, allowing a remainder of $2^{-64}/65$. Double smaller arguments and use the same series for $\log 2$.
+
+The $815$ parameter intervals give $C<0.430124$ and $\sup_t R(t)<0.206327$. Their sum is below $0.636451$. This gives enough separation even without using the finer margin on page~\pageref{elementary}.
+
+\secpage{Lower bounds from the boundaries of cones}\label{angles}
+Let $G$ be a standard normal vector in dimension $d$ and let $V_*$ contain the rows of $B$ and their negatives from page~\pageref{gausslow}. Write $p(v,w)$ for the fraction of directions in $(v-w)^\perp$ on which $v$ and $w$ jointly maximize the linear form $u\mapsto u\cdot x$ over $u\in V_*$. Then
+\[
+  \E\max_{v\in V_*} v\cdot G
+       =\frac{1}{\sqrt{2\pi}}\sum_{\{v,w\}\subset V_*}
+                                      \|v-w\|_2\,p(v,w).
+\]
+To see this, integrate $-v\cdot\nabla\phi_d(x)$ on the cone where $v$ wins, with $\phi_d$ the standard Gaussian density. On a common face the two outward normals are $(w-v)/\|v-w\|_2$ and its negative. Adding the boundary terms gives the indicated length. The integral of the density on this face is $p(v,w)/\sqrt{2\pi}$. Truncate at a large radius and use Gaussian decay on the outer sphere. Each signed row in these four applications is exposed, as checked below, so triple ties have zero surface measure.
+
+\head{Rational coordinates.}
+Choose $d$ independent coordinates of $BG$ with covariance $D$. Express each signed coordinate as a linear form $v$ in these coordinates by solving the covariance equations. Check the full covariance matrix by multiplication. In these coordinates the squared length of a difference of forms uses $D$, and the inner product on directions uses $D^{-1}$. These two metrics come from transposing and inverting the same change of basis.
+
+In the new coordinates consider the polytope cut out by $v\cdot x\le1$ for every signed form $v$. It is bounded since the forms contain the signed coordinate vectors. Enumerate all intersections of $d$ independent equalities and retain just the feasible points. For each form, the average of its tight vertices makes every other inequality strict, verifying exposure. For each pair, the common tight vertices give a section of the tie cone at winning value one. Every nonzero direction can be scaled to this level since the forms span and come in opposite pairs.
+
+\secpage{Angular calculations and replay values}\label{angularvalues}
+In rank three a section with at least two vertices is a segment. Divide the angle between its two rays by $2\pi$. In rank four each contributing section here is a quadrilateral. Its four edges are recovered by imposing one more equality. Join each edge to the vertex average of the quadrilateral and project radially. The four spherical triangles have disjoint interiors. Add their areas and divide by $4\pi$. Sections with fewer than $d-1$ vertices have zero weight.
+
+For a spherical triangle the area on the unit sphere is the sum of its angles minus $\pi$, by the spherical excess formula. At the ray through $z$, calculate the angle between the other rays $u,w$ after projecting both orthogonally to $z^\perp$. In the metric $H=D^{-1}$ the required inner product is
+\[
+            u^\top H w-\frac{(u^\top H z)(z^\top H w)}{z^\top H z}.
+\]
+Thus every cosine used here is $a/\sqrt b$ for rationals $a,b$ with $a^2<b$.
+
+\head{Enclosing angles.}
+Reflect obtuse angles using $\pi-\theta$. For $0\le c=\cos\theta\le1$ use
+\[
+        \theta=4\arctan\!\left(\frac{\sqrt{1-c}}{\sqrt2+\sqrt{1+c}}\right).
+\]
+The argument lies below $1/2$, so twenty and twenty-one terms of the alternating series bound the arctangent. Apply the same two counts to $\pi=8\arctan(\sqrt2-1)$. Use integer square roots and round outwards on scale $10^{14}$. For a lower bound on each area, take lower angles and an upper value of $\pi$ in the subtraction.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Law & Rank & Contributing pairs & Lower bound\\\midrule
+I & 3 & 12 & $0.663193$\\
+II & 3 & 12 & $0.642649$\\
+III & 3 & 18 & $0.644369$\\
+IV & 4 & 24 & $0.654029$\\\bottomrule
+\end{tabular}
+\end{center}
+This second calculation tests the Gaussian separation. The proof of exact equality at every sample size for the lower-bound pair is a separate argument in~\cite{ternary}.
+\secpage{A test using only three draws}\label{drawtest}
+Here is a second proof of the distinction needed on page~\pageref{rate}. It avoids any limiting statistic. The input is one number, the supremum of the \emph{expected} deviation for three observations. A single observed triple does not supply that number.
+
+\begin{theorem}\label{single}
+If $|u-U_3(C)|<1/2000$, then every pair of distinct concepts disagrees everywhere if and only if
+\[
+  \boxed{\quad u\le .325\quad\text{or}\quad
+        .334\le u\le .355\quad\text{or}\quad .3745\le u\le .3755.\quad}
+\]
+For type $\lp$ with at least four concepts, $U_3(C)=3/8$.
+\end{theorem}
+
+For type $\lgp$ count one representative per pair of complementary correctness columns. Denote the number of remaining columns by $m$. Agreement of distinct concepts survives this reduction. Indeed complementation can occur only for binary labels, where any two different representatives agree somewhere and differ elsewhere. Complementary columns have identical absolute deviations. For type $\lp$ use the original size as $m$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Type & Size & Bounds on $U_3$\\\midrule
+$\lp$ & $m\le 2$ & $[0,.32]$\\
+      & $m=3$ & $[43/128,.35]$\\
+      & $m\ge4$ & $\{3/8\}$\\\midrule
+$\lgp$ & $m=2$ & $(.33,1/3]$\\
+      & $m=3$ & $(.36,.374]$ or $>.3765$\\
+      & $m\ge4$ & $>.3765$\\\bottomrule
+\end{tabular}
+\end{center}
+The displayed test follows by comparing the intervals. We prove the table over finitely supported laws, which suffice by page~\pageref{model}.
+
+\head{Consequences.}
+The two types have $U_3$ values at distance at least $.001$. The exact gap appears on page~\pageref{precision}. Together with $\sigma$ up to absolute factors, this distinction suffices for the optimal estimate on page~\pageref{lower}. A large value of $U_3$ by itself does not give a dimension estimate here.
+
+\secpage{Laws witnessing the gaps}\label{rowtable}
+A word is a correctness row, with the successive bits indexing concepts. In each line put probabilities proportional to the listed weights on the rows in order. Absolute deviations allow arbitrary column flips and permutations. Projection to fewer columns only lowers the score.
+
+\newcommand{\rowtest}[4]{#1 & \texttt{#2} & \texttt{#3} & $#4$\\}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Law & Rows & Weights & Value\\\midrule
+\rowtest{P3}{100 010 001}{1 1 2}{43/128}
+\rowtest{P4}{1000 0100 0010 0001}{1 1 1 1}{3/8}
+\midrule
+\rowtest{S}{00 01 10 11}{1 1 2 2}{107/324}
+\rowtest{L}{100 010 001 110}{2 2 3 2}{788/2187}
+\midrule
+\rowtest{A}{111 100 010 001}{1 1 1 2}{243/625}
+\rowtest{B}{100 010 001 110 101 000}{3 5 5 5 5 3}{86071/228488}
+\rowtest{C}{1100 1010 0100 0010 0001}{2 2 1 1 2}{777/2048}
+\rowtest{D}{1000 0100 0010 0001 1100}{7 7 8 8 2}{12345/32768}
+\rowtest{E}{1100 0011 1010 0101 0000}{1 1 1 2 1}{55/144}
+\rowtest{F}{1100 0010 0001 1010 0101 0000}{2 1 1 1 1 1}{907/2401}
+\midrule
+\rowtest{X1}{1000 0110 0100 1010 0010 1101}{1 1 1 1 1 2}{908/2401}
+\rowtest{X2}{1000 0110 0100 1011 0010 1101}{1 1 1 1 1 1}{125/324}
+\rowtest{X3}{1000 0110 0100 1011 0011 1100}{1 1 1 1 2 1}{132/343}
+\rowtest{X4}{1000 0110 0100 1011 0011 1101}{1 1 1 1 1 1}{41/108}
+\rowtest{X5}{1000 0111 0100 1011 0010 1101}{1 1 1 2 1 2}{393/1024}
+\bottomrule
+\end{tabular}
+\end{center}
+The value for rows $z_i$ and weights $w_i$ of total $D$ is the following rational number, with ordered indices including repetitions.
+\[
+ \frac{1}{3D^4}\sum_{i,j,k}w_iw_jw_k\,
+   \left\|D(z_i+z_j+z_k)-3\sum_b w_bz_b\right\|_\infty .
+\]
+P3 and P4 give the required lower bounds for type $\lp$ even without a blank. S exceeds $.33$ and L exceeds $.36$. Every other line exceeds $.3765$.
+
+For type $\lgp$ with two effective columns, the available rows are exactly the square S. For three columns we will use the two upper bounds
+\begin{align*}
+ \{000,100,010,001,011\}&\qquad U_3\le .374,\\
+ \{100,010,001,011,101,110\}&\qquad U_3\le .374.
+\end{align*}
+Here $U_3$ on a set of rows means the supremum over all laws on that set. All finite upper checks are specified on pages~\pageref{polar}--\pageref{replay3}.
+
+\secpage{The cube on three concepts}\label{cube3}
+Consider three effective concepts including an agreeing pair. We claim the projected rows always contain L up to column flips and permutations.
+
+\head{Finding L.}
+If one input separates all three, the three singleton rows and a pair row are present. The same holds if all three nonconstant binary partitions occur. Otherwise at least two different binary partitions must occur, since the functions are distinct. Their rows can be written
+\[
+                         110,\quad 001,\quad 101,\quad 010.
+\]
+If there are at least three labels then a blank is available at either input. Flipping the first column now gives all rows of L. With two labels the last two columns would be complementary unless the constant partition also occurred. In the latter case the rows include three antipodal pairs of cube vertices. By flipping columns one can make the missing pair $000,111$. The six remaining rows include L.
+
+\head{Only two small upper bounds are needed.}
+For a set of available rows in the three-cube, call the other vertices missing. If all four vertices of one parity occur, we have A up to a flip. If two opposite vertices are missing, the available set is contained in the six-row set on page~\pageref{rowtable} up to flips.
+
+Suppose neither condition holds. At least one vertex of each parity is missing. Any two missing vertices of different parity are adjacent, since their distance is odd and cannot be three.
+
+\begin{itemize}
+\item With exactly two vertices missing we have B up to cube symmetry.
+\item With at least three missing, select two of one parity and one of the other. The three form a path of length two. Flips and permutations send them to $110,111,101$ in path order. The available rows are contained in the five-row set on page~\pageref{rowtable}.
+\end{itemize}
+
+Consequently type $\lgp$ with three effective columns lies in $(.36,.374]$ or above $.3765$. The argument in the second part uses only the geometry of the cube. It applies without requiring every subset of cube vertices to occur as a correctness system.
+
+\secpage{Four effective concepts force a larger value}\label{cube4}
+For $m\ge4$ choose four representatives including an agreeing pair. It suffices to find one of the large laws on these four or on a projection. We first suppose no three of the four ever share a label.
+
+\head{No triple agreement.}
+Join concepts that can agree. If the edges form a matching, every singleton row is available, since a concept can be separated from its only possible mate. An edge then gives D.
+
+Otherwise take incident edges $12$ and $13$ and an input witnessing each. Each input partitions the four into either a pair and two singletons or two pairs.
+\begin{itemize}
+\item Two inputs of the first kind give C.
+\item One of each kind gives F, including a blank from the input with two pairs. There must be at least three labels.
+\item Two of the second kind with at least three labels give E.
+\end{itemize}
+With two labels every input splits the four into two pairs. Two such partitions alone would leave complementary columns, and one alone would leave equal columns. Thus all three occur, giving all six rows of weight two. Flipping the fourth bit gives X5.
+
+\head{Some triple agrees.}
+On these three columns, a separating input gives A together with the common row. Otherwise the common partition and two nonconstant binary partitions give three antipodal pairs, as on page~\pageref{cube3}. After flips on these columns choose representatives of the six rows in the order
+\[
+                        100,\ 011,\ 010,\ 101,\ 001,\ 110 .
+\]
+Look at the six bits contributed by the fourth column. Within at least one consecutive pair the bits differ. Indeed, at the common input choose the common label, and also the fourth label if different or any other label otherwise. This gives opposite bits on the fourth column at that pair.
+
+\secpage{Checking the fourth column}\label{fourth}
+Permuting the first three columns permutes the three row pairs. Flipping all three columns interchanges the members of all pairs simultaneously. We can also complement the six bits of the fourth column. Up to these operations the possibilities with at least one mixed pair are
+\[
+\begin{array}{c|l|l}
+ \text{Mixed pairs}&\text{Fourth bits}&\text{Law or case}\\\hline
+ 1 & 000001,\ 000111 & \text{X1, X4}\\
+ 2 & 000101,\ 000110 & \text{X2, X3}\\
+ 3 & 010101,\ 010110 & \text{X5, copy up to a flip}.
+\end{array}
+\]
+For one mixed pair distinguish whether the two constant pairs agree. For two or three mixed pairs distinguish whether their orientations all agree. This gives the list without searching over input spaces.
+
+In the last case the fourth column copies one of the first three on the six rows, up to a flip. The columns are effective, so another observation breaks this relation. If it projects to $000$ or $111$, one full parity occurs on the first three columns, giving A. Otherwise replace the representative for the affected row. This changes exactly one bit. At least two pairs are still mixed and the number of ones is now even, excluding every copy up to a flip. This finishes the lower bound for four or more effective columns.
+
+\head{A separate check from the definition.}
+For each $m=2,3,4$ and $q=2,\ldots,m+1$ form all row sets produced by a single input, by assigning $q$ labels to $m$ columns in all ways. Include the blank whenever a label is unused. Take every nonempty union of these sets. More labels do not change the possibilities. Keep systems with an agreement and with columns distinct even after allowing complements.
+
+The numbers retained, in order of increasing $q$, are $1,1$ for two columns, $5,21,21$ for three and $159,3499,3891,3891$ for four. Checking containment after flips and projections confirms all three cases of type $\lgp$. For four columns even the shorter list A--F and X3 suffices. The file \texttt{search/three\_draw\_rows.py} performs this check and reads the rational laws directly from page~\pageref{rowtable} of the source.
+
+\secpage{Reducing an arbitrary number of cells}\label{head3}
+It remains to show that for \emph{any} categorical law with cell masses $p_i$ and counts $N_i$ in three draws,
+\[
+              \E \max_i |N_i/3-p_i|\ \le\ 3/8.
+\]
+We work with finite laws and allow padding by zero cells. Treating the blank as another cell only increases the maximum. For at most three concepts we use separate upper checks with an actual blank.
+
+Write $x_1\ge\cdots\ge x_6$ for the largest six masses. The other cells have total mass $t=1-\sum_i x_i$. We call the first six the head and the rest the tail. Put
+\[
+ b_i=\max_{j\ne i}x_j,\qquad
+ B_i=\max(1/3,x_i-1/3,b_i),\qquad B=\max(1/3,x_1).
+\]
+Indices $i,j,k$ in the next formulas run over the head. Let
+\[
+ H=\sum_{i,j,k}x_ix_jx_k
+        \left\|(e_i+e_j+e_k)/3-x\right\|_\infty,\qquad
+ L_{ij}(v)=\max\left(\left\|(e_i+e_j)/3-x\right\|_\infty,1/3-v\right).
+\]
+When all draws are in the head the contribution is $H$, since an unobserved head cell dominates every unobserved tail cell. With one tail draw in a cell of mass $v$, the score is $L_{ij}(v)$.
+
+\head{Two tail draws.}
+For a head draw $i$ and distinct tail draws the score is at most $B_i$. If the two tail draws hit the same cell of mass $v$, the score is $\max(2/3-v,b_i)$. Indeed $2/3-v\ge 1/3$ and $2/3-v\ge x_i-1/3$.
+
+Sum over tail cells using one specified tail draw to select its cell. For each such cell of mass $v$, divide its contribution by $v$. The total from one and two tail draws after this division is
+\[
+              3\sum_{i,j}x_ix_j L_{ij}(v)
+         + 3\sum_i x_i\left[(t-v)B_i+v\max(2/3-v,b_i)\right].
+\]
+The two possible tail positions in the second case have a fixed order. The factor three chooses the head position.
+
+\secpage{One variable for the entire tail}\label{tail3}
+\head{Three tail draws.}
+Start with the upper bound $B$ on the score for distinct draws. If a tail cell of mass $v$ is drawn exactly twice, its event has probability $3v^2(t-v)$ and score $\max(2/3-v,x_1)$. The excess over $B$ is bounded above by \emph{each} of
+\[
+                    R_1=1/3-v,\qquad R_2=(2/3-v-x_1)_+ .
+\]
+Indeed the excess is their minimum. On three draws of that cell the score is $1-v$. The events specifying the repeated cell are disjoint.
+
+Thus for either choice $R=R_1,R_2$ the contribution from three tail draws is at most
+\[
+ \begin{aligned}
+   &t^3 B+\sum_v\big\{3v^2(t-v)R+v^3(1-v-B)\big\}\\
+   &\hspace{12mm}=\sum_v v\big\{(t-v)(t+v)B+3v(t-v)R+v^2(1-v)\big\}.
+ \end{aligned}
+\]
+Here and below a sum over $v$ counts each tail cell separately.
+
+\head{The reduction.}
+Combine this expression with page~\pageref{head3} and bound the weighted sum by the total mass times a maximum. Outside the region on the next page, it suffices to bound the following expression by $3/8$ for a suitable choice of $R$ at each point of the ordered simplex
+\[
+ x_1\ge\cdots\ge x_6\ge v\ge0,\qquad \sum_i x_i+v\le 1.
+\]
+\begin{align*}
+ F_R(x,v)={}&H+3t\sum_{i,j}x_ix_jL_{ij}(v)\\
+    &+3t\sum_i x_i\big[(t-v)B_i+v\max(2/3-v,b_i)\big]\\
+    &+t(t-v)(t+v)B+3tv(t-v)R+tv^2(1-v).
+\end{align*}
+More precisely the original expectation is bounded by the maximum over $v$ of $\min(F_{R_1},F_{R_2})$ for these head masses. This order of minimum and maximum is valid because the bound on the repeated-cell term can be chosen separately for every $v$. At $t=0$ the expression is just $H$. In the region on the next page we bound the original expectation directly.
+
+\secpage{The region near a cell of mass one half}\label{core3}
+Let $x=x_1$ and suppose
+\[
+                 x-x_2\ge 1/3,\qquad x+x_2\le2/3 .
+\]
+Write $p_i$ for the remaining masses in decreasing order, $i\ge2$, and $A_i=\sum_{2\le j<i}p_j$. All $p_i\le1/6$.
+
+\head{An exact formula.}
+According as the largest cell is hit zero, one, two or three times, start from scores $x,1/3,1/3,1-x$. Their mean is
+\[
+       2x(1-x)(1-x+x^2)=3/8-\delta^2-2\delta^4,\qquad
+       \delta=1/2-x.
+\]
+With no hit, a pair in cell $i$ gives excess $2/3-p_i-x$ and a triple gives $1-p_i-x$. With one hit, a repeat in $i$ gives excess $1/3-p_i$, while distinct $j<i$ cost $p_i$. With two hits the other draw $i$ costs $p_i$. The two assumptions ensure these comparisons of maxima, including $1/3-p_i\ge x-1/3$ and $1/3-p_i\ge 2/3-x$.
+
+Multiplying by the probabilities gives the total correction to the mean,
+\begin{align*}
+ \sum_{i\ge2}p_i^2\big[&3(1-x-p_i)(2/3-x-p_i)+p_i(1-p_i-x)\\
+                      &+x(1-3p_i)-3x^2-6xA_i\big]\\
+ =\sum_{i\ge2}p_i^2\big[&4\delta-(4-2x-2p_i)p_i-6xA_i\big].
+\end{align*}
+If $\delta\le0$ this is nonpositive. Otherwise $4-2x-2p_i\ge8/3$ and $6x\ge2$. Each positive term has $p_i<3\delta/2$ and $A_i<2\delta$. Ending with the last such term shows their total cell mass is at most $7\delta/2$. Per unit mass each contributes at most
+\[
+                   \max_{p\ge0}p(4\delta-8p/3)=3\delta^2/2 .
+\]
+The correction is at most $21\delta^3/4\le\delta^2$ since $\delta\le1/6$. This proves the claimed bound in this region.
+
+\secpage{Certifying the quartic inequalities}\label{polar}
+This page gives the upper-bound algorithm. It uses only integer arithmetic after clearing denominators. The same test applies to a fixed finite set of rows with freely varying probabilities and to the ordered simplex on page~\pageref{tail3}.
+
+\head{A local certificate.}
+On a simplex with vertices $V_1,\ldots,V_N$ every objective here is a sum of terms
+\[
+             a(p)b(p)c(p)f(p),
+\]
+where $a,b,c$ are nonnegative affine functions and $f$ is convex. For fixed rows use the three draw probabilities and the maximum absolute deviation of that triple. In $F_R$ use the displayed factors, including $t-v$ and $t+v$. On each simplex choose $R_1$ if the mean of $x_1$ at the vertices is at most $1/3$, and $R_2$ otherwise. Both choices work across the entire simplex.
+
+For a quadruple of vertices $(W_1,W_2,W_3,W_4)$ form the coefficient
+\[
+  \frac1{24}\sum_{\pi\in S_4}
+     \ \sum_{\text{terms}}
+      a(W_{\pi(1)}) b(W_{\pi(2)}) c(W_{\pi(3)}) f(W_{\pi(4)}).
+\]
+Check all unordered quadruples allowing repetitions. If every coefficient is at most the desired threshold, so is the objective. Indeed take four independent vertices with means $p$ using barycentric weights. Their expected coefficient is an upper bound by convexity in the last slot and independence in the first three.
+
+\head{Subdivision.}
+If the entire simplex lies in the region on page~\pageref{core3}, use that direct proof for the cell problem. Otherwise test the coefficients. On failure bisect a longest edge among the vertices of a maximizing quadruple, replacing one endpoint at a time by the midpoint to obtain two covering simplices. Distances use the ordinary probability vector for a fixed row set, and just the seven coordinates $x_1,\ldots,x_6,v$ on the ordered simplex. Take the lexicographically first sorted quadruple, then the first pair of distinct indices in increasing order, to break ties. Children inherit the original vertex slots.
+
+\secpage{Initial simplices and replay}\label{replay3}
+\head{Small row sets.}
+For each of the first four lines below start with vertices the point masses in the indicated order. The upper bounds for two and three cells include an optional blank, with no extra coordinate for its deviation.
+
+For the six nonconstant rows order them $100,010,001,011,101,110$. By permuting columns and simultaneously flipping all of them if necessary, put a largest mass on the first row and make the second mass at least the third. For each of the $60$ compatible decreasing orders, start a simplex at the uniform laws on its successive nonempty prefixes. These cover by the barycentric formula on page~\pageref{two}.
+
+\head{Arbitrarily many cells.}
+Start with the origin and the seven uniform laws on successive prefixes of $(x_1,\ldots,x_6,v)$. The origin takes any leftover barycentric mass. On each simplex accepted by the direct argument, the conclusion concerns \emph{every} tail distribution with those head masses. On every other accepted simplex the coefficient bound applies to each trial mass in it. Thus the split between the two kinds of leaves causes no loss of uniformity in $v$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Rows or problem & Bound & Coefficients\rlap{$^{*}$} & Direct\rlap{$^{*}$} & Depth\\\midrule
+\texttt{00 01 10}& $.32$ & 37 & 0 & 7\\
+\texttt{000 100 010 001}& $.35$ & 341 & 0 & 12\\
+\texttt{00 01 10 11}& $1/3$ & 533 & 0 & 14\\
+\texttt{000 100 010 001 011}& $.374$ & 2\,100 & 0 & 16\\
+Six nonconstant triples & $.374$ & 5\,017 & 0 & 15\\
+Arbitrary cells & $3/8$ & 10\,070 & 10 & 34\\\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize $^{*}$Numbers of terminal simplices by proof method. Depth is the maximum.}
+\end{center}
+These computations complete the proof of Theorem~\ref{single}. From the project root run
+\begin{verbatim}
+python3 -B search/three_draw_rows.py
+python3 -B search/three_draw_bounds.py
+\end{verbatim}
+A second check in \texttt{search/audit\_three\_draw.cpp} uses seven head cells in the same argument and the full simplex even for six rows. It recovers the symmetrized coefficients by fourth differences of the homogeneous quartic with the last factor interpolated at vertices. It checks $22\,270$ polynomial and $146$ direct leaves for arbitrary cells. To run both implementations use
+\begin{verbatim}
+python3 -B search/check_headlines.py q2
+\end{verbatim}
+\secpage{How to approach the categorical maximum}\label{stability}
+Why does the proof need special care near a cell of mass one half when four equal cells attain $3/8$? There are two ways to approach the maximum. Only one gives equality on a discrete space.
+
+Let $p_1\ge p_2\ge\cdots$ be the atom masses, padded by zeros. Write $x,y,z,w$ for the first four, $t=1-x-y-z-w$ and $\delta=1/2-x$. For a law $P$ on a standard Borel space let
+\[
+  g=\frac38-\E\sup_u \big|N_u/3-P\{u\}\big|
+\]
+where $N_u$ counts the occurrences of $u$ in three independent draws. Define
+\begin{align*}
+ A&=\sum_{1\le i<j\le4}(p_i-p_j)^2+t^3+\sum_{i>4}p_i^2,\\
+ B&=\delta^2+\sum_{i\ge2}p_i^2\sum_{j=2}^i p_j .
+\end{align*}
+
+\begin{theorem}\label{nearcat}
+The following estimates hold for every $P$.
+\[
+\begin{array}{ll}
+ x\le1/3,\quad y+z+w\ge 2/3 & A/8\le g\le 3A,\\[2pt]
+ |\delta|+y\le 1/6 & B/16\le g\le 6B,\\[2pt]
+ \text{everywhere else} & g\ge 1/30\,000 .
+\end{array}
+\]
+Equality at $3/8$ occurs exactly for four atoms of mass $1/4$ each, or one atom of mass $1/2$ and an atomless remainder.
+\end{theorem}
+
+\head{Two kinds of convergence.}
+A sequence of laws approaches the maximum if and only if $\min(A,B)\to0$. Indeed small $A$ puts the first four masses close to $1/4$. Small $B$ gives $x\to1/2$ and $y\to0$, since $B\ge y^3$. Conversely these last two limits imply $B\to0$, since its sum is at most $y$. The two kinds can alternate. For example one atom of mass $1/2$ and $k$ equal atoms sharing the remaining half give $B=(k+1)/(16k^2)$.
+
+\head{Scope.}
+This concerns the full categorical score. Promoting a blank to a new cell may increase that score in the application on page~\pageref{drawtest}. The equality classification concerns the cell problem itself.
+
+\secpage{The two neighborhoods}\label{neighborhoods}
+First work with finitely many cells. When $x\le1/3$, use $1/3$ as the baseline score. Three draws in cell $i$ give score $1-p_i$. Two draws there and one elsewhere give $2/3-p_i$. Their total correction to the baseline is
+\[
+            R(p_i)=p_i^2(1-10p_i/3+2p_i^2).
+\]
+On distinct indices $i<j<k$, let $b$ be the largest mass missed. The score is $\max(b,1/3-p_k)$, so subtract $6p_ip_jp_k\min(p_k,1/3-b)$. Put $h=(x,y,z,w)$ and write
+\[
+ H=\sum_{i=1}^4R(p_i)-6\sum_{1\le i<j<k\le4}
+             p_ip_jp_k\min(p_k,1/3-b).
+\]
+For these triples $b$ is the unused member of $h$. Later corrections are assigned to the largest index in each triple.
+
+\head{Four large cells.}
+Suppose $y+z+w\ge2/3$. Every pair in $h$ has sum at least $1/3$ and $t\le1/3-x$. With $M=\sum_{i<j\le4}(p_i-p_j)^2+t^3$ a single polynomial check on page~\pageref{stablereplay} gives
+\[
+                 M/8\le 1/24-H\le M/4 .
+\]
+For each remaining mass $u=p_i$, the minimum in every new triple is $u$. Put $D_i=1-6\sum_{j<k<i}p_jp_k$. The correction from $u$ is exactly $u^2(D_i-10u/3+2u^2)$. Here $-2\le D_i\le-1/2$. Indeed the first four masses have sum $s\ge8/9$, so $6\sum_{j<k\le4}p_jp_k\ge 3s(s-x)\ge16/9$. Since $u\le1/5$, the cost lies between $u^2/2$ and $3u^2$. This proves the first line.
+
+\head{One large cell.}
+For $|\delta|+y\le1/6$ use the exact formula on page~\pageref{core3}. With $A_i=\sum_{2\le j<i}p_j$, write $T=B-\delta^2$. To retain at least $T/16$ in the gap, the possible rebate is bounded by the positive terms of
+\[
+            \sum_{i\ge2}p_i^2(4\delta-13p_i/5-19A_i/10).
+\]
+This follows from $4-2x-2p_i\ge8/3$ and $6x\ge2$. For $\delta>0$ these terms have total cell mass at most $(20/13+40/19)\delta$ by stopping at the last one. Per unit mass each gives at most $20\delta^2/13$. The rebate is at most $45\delta^3/8\le15\delta^2/16$. For $\delta\le0$ it vanishes. Conversely $4|\delta|\sum_{i\ge2}p_i^2\le2\delta^2+2T$ by Cauchy--Schwarz. This gives both bounds in the second line.
+
+\secpage{A telescoping bound for small atoms}\label{potential}
+We still have to exclude near equality outside the two neighborhoods. Assume $x\le 1/3$ and $x+w\le 1/3$. Each new cell $u=p_i$, $i\ge5$, has $u\le1/6$. As on the preceding page, the correction is $u^2(D_i-10u/3+2u^2)$. Let $s$ be the sum of all earlier masses. Then
+\[
+ D_{i+1}=D_i-6su,\qquad s\ge4u,\qquad D_i\ge1-3s^2+3su .
+\]
+The last inequality uses $\sum_{j<i} p_j^2\ge su$.
+
+\begin{lemma}\label{tel}
+For each such cell,
+\[
+  58u^2(D_i-10u/3+2u^2)\le (D_i)_+^3-(D_{i+1})_+^3.
+\]
+\end{lemma}
+\begin{proof}
+Assume the left side is positive and put $r=u/D_i$. Then $0<r<1/3$.
+For $s\ge1/2$ the normalized right side is at least $1-(1-3r)^3$. Thus $58r^2(1-3r)$ suffices on the left. With $v=1-3r$ the difference has the sign of $9-49v+67v^2$, which has negative discriminant.
+
+For $s<1/2$ use $u\le1/8$ and $10/3-2u\ge37/12$. Then $6sr<1$. After division by $rD_i^3$ it suffices to show
+\[
+  Q(r)=ar^2-br+18s\ge0,\quad
+  a=216s^3+1073/6,\qquad b=108s^2+58.
+\]
+For $s\ge h=13/30$, $72sa-b^2$ is positive. Its value at $h$ is $133/625$, and its derivative $12876-25056s+15552s^3$ is positive through $1/2$.
+
+For $s\le h$ we have $r\le s/(4-9s^2)$ by the lower bound on $D_i$ and $u\le s/4$. Also $b(4-9s^2)-2sa$ is decreasing and positive at $h$, so $Q$ is decreasing up to this endpoint. Substitution and multiplication by $(4-9s^2)^2/s$ give
+\[
+        56+\tfrac{1073}{6}s-1206s^2+2646s^4 .
+\]
+Set $s=hv/(1+v)$ and multiply by $(1+v)^4$. The new coefficients are
+\[
+  56,\qquad \frac{54269}{180},\qquad \frac{102607}{300},\qquad
+  \frac{1069}{300},\qquad \frac{15017}{45000}.
+\]
+All are positive. This covers $h$ as well by continuity.
+\end{proof}
+The total correction beyond the fourth mass is therefore at most $(D_5)_+^3/58$.
+
+\secpage{When an unobserved cell can set the score}\label{otherheads}
+Keep $x\le1/3$. Write $a=1/3-x$, $b=1/3-y$, $c=1/3-z$. We use the four-variable polynomial $H$ on page~\pageref{neighborhoods}, resolving its minima by the inequalities for each line. It remains to bound the sum of corrections after the fourth cell. We can assume $w>0$ whenever there is such a cell.
+
+\head{Only the largest cell can interfere.}
+Suppose $a\le w\le b$. In each new triple with smallest mass $u=p_i$, the loss from the baseline is $u$ if the largest cell occurs, and at least $ua/w$ otherwise. Write $s_i=\sum_{2\le j<i}p_j$. The correction from $u$ is at most
+\[
+ u^2(E_i-10u/3+2u^2),\qquad
+ E_i=1-6xs_i-6(a/w)\sum_{2\le j<k<i}p_jp_k .
+\]
+Since $s_i\ge3w$, we have $E_i-E_{i+1}\ge6u(x+3a)\ge2u$. Also $u\le1/6$ and
+\[
+  36u^2(E_i-3u)\le (E_i)_+^3-(E_{i+1})_+^3 .
+\]
+For $E_i>3u$ use $(E_{i+1})_+\le E_i-2u$. The difference after expansion is bounded below by $u(6E_i^2-48E_iu+116u^2)\ge0$. Thus the total correction is at most $(E_5)_+^3/36$. Use
+\[
+                    E_5\le 1-6x(y+z+w)-6a(2y+z)
+\]
+since $yz/w\ge y$.
+
+\head{Two or more cells can interfere.}
+Suppose $b\le w$. Keep only losses on triples involving $u$ and two of the first four masses. If their largest missed mass is $x$, the loss is at least $ua/w$. For $y,z$ replace $a$ by $b,\min(c,w)$ respectively. This gives a correction at most $u^2(D-10u/3+2u^2)$ with
+\[
+ D=1-6\left[x\ell+2xb+(2y+z)a\right],\qquad
+ \ell=\begin{cases} y & w\le c,\\ c & w\ge c.\end{cases}
+\]
+Indeed $xy\min(c,w)/w\ge x\ell$, $x(z+w)/w\ge2x$ and $(yz+yw+zw)/w\ge2y+z$. At equality $w=c$ either bound is valid. Since $u\le1/5$, $10/3-2u\ge35/12$. Completing the square gives an upper bound $3uD^2/35$, hence $3tD^2/35$ in total.
+
+\secpage{Four variables suffice for the gap}\label{lowtable}
+Here are all the polynomial tests with $x\ge y\ge z\ge w\ge0$. Assume $x\le1/3$. In the table $h_1=x+w$, $h_2=y+w$, $h_3=z+w$ and $h_4=y+z+w$. Define
+\begin{align*}
+ D_0 &=1-6\big[xy+(x+y)(z+w)+zw\big],\\
+ D_1 &=1-6\big[x(y+z+w)+(2y+z)a\big].
+\end{align*}
+For each of the first four lines the certificate verifies
+\[
+       H+\text{listed upper bound}\ \le\ 1/24-1/30\,000 .
+\]
+Thus the full score has the required gap. The last line uses both inequalities for $M$ on page~\pageref{neighborhoods}. Its condition includes the total mass constraint $t\ge0$, automatic in the other lines.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+ & Region & Tail bound or check\\\midrule
+A & $h_1\le 1/3$ & $(D_0)_+^3/58$\\
+B & $h_2\le 1/3\le h_1$ & $(D_1)_+^3/36$\\
+C & $h_3\le 1/3\le h_2$ & $3tD^2/35$ with $\ell=y$\\
+D & $1/3\le h_3$, $h_4\le 2/3$ & $3tD^2/35$ with $\ell=c$\\
+E & $2/3\le h_4$, $t\ge0$ & $M/8\le1/24-H\le M/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{A large first mass.}
+Now suppose $x\ge1/3$. Outside the second neighborhood use the two closed regions
+\[
+ \begin{array}{ll}
+ \text{F}& x-y\le1/3,\\
+ \text{G}& x-y\ge1/3,\quad x+y\ge2/3 .
+ \end{array}
+\]
+Here the four variables are $x,y,z,v$ with $x\ge y\ge z\ge v\ge0$ and $x+y+z+v\le1$. Use the bound $F_{R_2}$ of page~\pageref{tail3} with just three head cells and test it against $11249/30000$. The tail mass in that formula is now $1-x-y-z$.
+
+One change is necessary. A triple in the head can now hit every head cell. In its contribution take the maximum of the head score and $z$. This covers any unobserved cell. With at most two head hits an unobserved head cell is already available. All other estimates on pages~\pageref{head3}--\pageref{tail3} still apply, since $v\le1/4$.
+
+\secpage{A short certificate for stability}\label{stablereplay}
+Each region has four variables. List its vertices by solving every choice of four independent tight inequalities and checking feasibility. Take the lexicographically least vertex and cone to every facet missing it. Repeat inside each face until reaching simplices. This covers the region since a ray from the chosen vertex through an interior point reaches an opposite facet.
+
+On each simplex substitute its barycentric linear forms, homogenizing constants by the sum of the weights. Clear positive denominators. In A and B test the residual both with zero correction and with the ordinary signed cube. In F and G replace each convex score by the affine interpolation of its vertex values as on page~\pageref{polar}.
+
+Accept a simplex when every monomial coefficient in every residual is nonnegative. For the first failed polynomial divide each coefficient by its multinomial coefficient. Take a minimizing monomial and bisect a longest edge among its vertices as on page~\pageref{polar}. Recompute the polynomials in both children.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Region & A & B & C & D & E & F & G\\\midrule
+Vertices & 5&5&5&6&5&9&7\\
+Initial simplices & 1&1&1&2&1&5&3\\
+Terminal simplices & 59&11&4&11&1&231&7\\
+Greatest depth & 10&6&3&9&0&9&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves the finite result with 324 terminal simplices. The two regional estimates apply throughout their closed regions. For a second check outside them, the seven-cell version of the earlier argument gives $11249/30000$ on $27\,783$ polynomial pieces and leaves $157$ pieces inside the two neighborhoods for the direct estimates.
+
+\head{General laws.}
+Keep the first $k$ atoms. Divide all remaining mass among $k$ equal new cells. The probability of a collision in three draws outside the retained set is at most $3p_{k+1}$ for the old law and $3/k$ for the new one. Couple the retained draws. Away from collisions the scores differ by at most $p_{k+1}+1/k$. Both $A,B$ converge as well, since the tail sums of squares are bounded by the largest discarded mass. To pass a bound at a boundary, preserve the masses that occur in the defining conditions and use sufficiently many small new cells. If fewer positive atoms exist, the four-large-cell region is possible only for three atoms of mass $1/3$ and no remainder. The one-large-cell case with $y=0$ follows by distributing the remainder, with endpoint cases obtained by a limit from the interior.
+\begin{verbatim}
+python3 -B search/audit_categorical.py
+python3 -B search/three_draw_bounds.py --stability
+\end{verbatim}
+\secpage{Exactly how accurate must the three-draw value be?}\label{precision}
+Let $\beta$ be the largest expected uniform deviation at three draws over all laws on the six rows
+\[
+           \mathcal B=\{\mathtt{100},\mathtt{010},\mathtt{001},
+                          \mathtt{110},\mathtt{101},\mathtt{000}\}.
+\]
+This is the three-cube with one edge removed. Put $\eta_*=(\beta-3/8)/2$. Pages~\pageref{polybox}--\pageref{precisioncheck} specify $\beta$ by a unique critical point of a polynomial in two variables and prove
+\[
+          0.000875963816441095868340282886
+                <\eta_*<0.000875963816441095868340282887.
+\]
+
+\begin{theorem}\label{precisiontheorem}
+The smallest distance between the $U_3$ values of classes of opposite types is $2\eta_*$. If $|u-U_3(C)|<\eta_*$, then $C$ has type $\lp$ exactly when
+\[
+     \boxed{\quad u\le .325\quad\text{or}\quad
+        .335\le u\le .355\quad\text{or}\quad |u-3/8|<\eta_*.\quad}
+\]
+If errors of size $\eta_*$ are allowed, no test of $u$ alone always succeeds.
+\end{theorem}
+
+\head{An indistinguishable pair at the boundary.}
+Use the same three inputs and four labels on both sides. Take the four constant hypotheses for type $\lp$. For type $\lgp$, take the following three targets.
+\begin{center}
+\begin{tabular}{@{}c|ccc@{}}
+Input & $f_1$ & $f_2$ & $f_3$\\\hline
+1 & 1 & 2 & 3\\
+2 & 1 & 1 & 2\\
+3 & 1 & 2 & 1
+\end{tabular}
+\end{center}
+As the input and proposed label vary, the correctness rows of the second class are precisely $\mathcal B$. Its value is therefore $\beta$. The first class has value $3/8$ by Theorem~\ref{single}. Reporting the midpoint is consistent with both classes at absolute error $\eta_*$.
+
+\head{Which precision is meant?}
+The tolerance concerns an approximation to the population supremum $U_3$. It does not imply that one sample of size three lets us estimate that number. The simpler rule on page~\pageref{drawtest} works with any absolute error below $1/2000$.
+
+\secpage{Why the missing edge is the closest case}\label{precisecases}
+\begin{proof}[Proof of Theorem~\ref{precisiontheorem}, given the calculation of $\beta$]
+Retain the upper and lower bounds on page~\pageref{drawtest} for type $\lp$ and for two effective concepts of type $\lgp$. For the other cases of type $\lgp$ the following refinement suffices.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Effective columns & Possible values\\\midrule
+Three & $(.36,.37324]$, $\{\beta\}$ or $(.37676,1]$\\
+Four or more & $(.37676,1]$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Three columns.}
+If the available vertices contain a parity class, law A gives more than $.37676$. With two adjacent vertices missing and no others, they give exactly $\mathcal B$ up to column flips and permutations. Otherwise the proof on page~\pageref{cube3} puts them inside one of the two small sets on page~\pageref{rowtable}. Refining the quartic certificates gives the upper bound $.37324$ on both sets. The lower bound from L is unchanged.
+
+\head{Four or more columns.}
+In the proof on pages~\pageref{cube4}--\pageref{fourth}, laws A, C, E, F and X1--X5 already give more than $.37676$. For D on
+\[
+                  1000,\quad0100,\quad0010,\quad0001,\quad1100
+\]
+use weights $10,10,12,11,3$. Substitution gives $421739/1119364>.37676$. This covers every case there. In particular we need A alone among the projected three-column high laws. Law B is never required for this step.
+
+\head{Compare the gaps.}
+The five-row and six-row upper bounds and the numerical enclosure of $\beta$ follow below. We have
+\[
+    3/8-.37324=.37676-3/8=.00176>\beta-3/8.
+\]
+At the smaller values the nearest gaps are bounded below by
+\[
+       .33-.32,\qquad 43/128-1/3,\qquad .36-.35 .
+\]
+Each is larger. Thus equality in the distance forces at least four concepts of type $\lp$ on one side and exactly three effective concepts giving a cube minus an edge on the other. The displayed rule now follows by enlarging each interval by the error tolerance. For the middle interval use $1/3+\eta_*<.335<43/128-\eta_*$. The preceding example proves optimality.
+\end{proof}
+
+\secpage{The score polynomial on the critical region}\label{polybox}
+In the displayed order of $\mathcal B$ on page~\pageref{precision}, take the six probabilities
+\[
+             \tfrac12(a+u,\ b-v,\ c-w,\ b+v,\ c+w,\ a-u),
+             \qquad a=1-b-c .
+\]
+Write $d=(u,v,w)$. The last two column means are $b,c$. The first is $(1+u+v+w)/2$. The critical region is
+\[
+        1/3\le b,c\le5/12,\qquad \|d\|_\infty\le1/32 .
+\]
+The global certificate on page~\pageref{precisioncheck} bounds the score outside this box by $.37675$. Inside it we can interchange the last two columns, so take $b\le c$.
+
+\head{Which coordinate wins?}
+Each signed deviation is affine. Choose the largest one at $(b,c,d)=(.36,.39,0)$ separately for every ordered triple. The same choice remains maximal throughout this half-box. This takes only 40 count vectors and 24 vertices to verify. Equivalently, if either of the last two columns has count three it wins. With both counts one the first column wins. In the remaining cases the first column wins for count zero or three in that column, and otherwise the larger of the last two deviations wins.
+
+Let $F$ be $48$ times the expected score using these choices. It is a quartic. Complementing the first bit reverses $d$ and preserves the score. Thus
+\[
+    F=G(b,c)+\tfrac12 d^{\mathsf T} L(b,c)d+J(d),
+\]
+where $L$ is the Hessian in $d$ at zero, $J$ is homogeneous quartic and
+\begin{align*}
+ G={}&6+36c+144bc-108c^2\\
+ &+42b^3-180b^2c-72bc^2+150c^3\\
+ &-48b^4-36b^3c+108b^2c^2-108bc^3-84c^4 .
+\end{align*}
+
+\head{Two negative Hessians.}
+For each leading principal minor of $-G''-I$ and $-L-I$ expand at $b=c=3/8$. From the constant term subtract each absolute nonconstant coefficient times $(1/24)^{\text{degree}}$. This gives, respectively,
+\[
+    \tfrac{385}4,\quad\tfrac{703823}{64},
+    \qquad
+    \tfrac{61}2,\quad\tfrac{8073}{32},\quad\tfrac{578239}{512}.
+\]
+All are positive. The absolute coefficient sum of $J$ is $342$, so $|J(d)|\le(342/32^2)\|d\|_2^2$. By Sylvester's criterion, $G''$ and $L$ are bounded above by $-I$. Since $342/32^2<1/2$, the maximum requires $d=0$ and $G$ is strictly concave.
+
+\secpage{The sharp threshold and its certificates}\label{precisioncheck}
+At the rational point
+\[
+            p=10^{-18}(378377117034794351,384193971491464109)
+\]
+direct substitution gives $\|\nabla G(p)\|_2<10^{-16}$. On the triangle $1/3\le b\le c\le5/12$ the preceding Hessian bound gives
+\[
+       G(q)\le G(p)+\nabla G(p)\cdot(q-p)-\tfrac12\|q-p\|_2^2.
+\]
+The maximizer lies within $2\cdot10^{-16}$ of $p$, strictly inside the triangle. Thus it is the unique solution there to $G_b=G_c=0$. Its value divided by $48$ lies in
+\[
+       \left[G(p)/48,\ G(p)/48+\|\nabla G(p)\|_2^2/96\right].
+\]
+The lower endpoint exceeds $.37675$. Consequently the following global check proves that this is the maximum over \emph{all} laws on $\mathcal B$. In particular
+\[
+  \boxed{\quad .376751927632882191736680565772
+          <\beta<.376751927632882191736680565773.\quad}
+\]
+The two maximizing laws differ only by interchange of the last two columns.
+
+\head{Global calculation.}
+Use the coefficient test on page~\pageref{polar} for the two small upper bounds on page~\pageref{rowtable} with the improved bound $.37324$. For $\mathcal B$ test against $.37675$, stopping at any simplex inside the box. If the maximizing quadruple is already inside, include all vertices outside the box when selecting an edge. For $\mathcal B$ the first implementation starts from $180$ ordered simplices, one per orbit of decreasing row orders under complementation of column one and interchange of the last two columns. The second uses the entire simplex without symmetry.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Check & Five rows & Six nonconstant rows & $\mathcal B$\\\midrule
+Polarization & $2\,205$ & $8\,461$ & $15\,355+545$\\
+Fourth differences & $1\,424$ & $249\,086$ & $75\,206+3\,010$\\\bottomrule
+\end{tabular}
+\end{center}
+Entries count terminal simplices. The added terms for $\mathcal B$ count leaves inside the box. The remaining leaves certify the outer bound.
+\begin{verbatim}
+python3 -B search/three_draw_bounds.py --precision
+python3 -B search/three_draw_precision.py
+python3 -B search/check_headlines.py q2
+\end{verbatim}
+The second command derives $F$ from the ordered triples, checks the linear choices and both Hessians, then encloses the root value by exact arithmetic.
+\end{document}
