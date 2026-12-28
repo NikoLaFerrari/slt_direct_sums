@@ -15,7 +15,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 CACHE = PROJECT / "build" / "headline-audit"
-LEAN = PROJECT / "research" / "slt-result-20261223-1148-CET" / "lean-3.51.1-linux.tar.gz"
+LEAN = PROJECT / "lean" / "lean-3.51.1-linux.tar.gz"
 LEAN_SHA = "34c6e65d90f6b9161b2b5acdfb24baf8f3d59ec20d5090ba9688bf8a9b0765aa"
 MATHLIB_SHA = "bff93aff8e652abae578de63af358e870c9ec2f45812ce12533e49070cf727a6"
 REVISION = "65a1391a0106c9204fe45bc73a039f056558cb83"

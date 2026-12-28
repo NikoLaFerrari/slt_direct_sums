@@ -272,13 +272,11 @@ def paper_index(source):
             title = title.replace("--", "–").replace("|", r"\|")
             link = f"[TeX](../tex/{stem}.tex)" if (TEX / (stem + ".tex")).exists() else "—"
             lines.append(f"| {n} | [{title}]({stem}.pdf) | {link} |")
-    lines.extend(["", "## Other documents", ""])
-    if (PDF / "opencode_review.pdf").exists():
-        lines.append("- [Historical review from 24 December 2026](opencode_review.pdf) "
-                     "([source](../tex/opencode_review.tex)). See the "
-                     "[audit](headline_audit.pdf) for a correction on Q1.")
+    lines.extend(["", "## References", ""])
     if (PDF / "colt2024.pdf").exists():
         lines.append("- [Original COLT 2024 questions](colt2024.pdf)")
+    if (PDF / "wang_direct_sums.pdf").exists():
+        lines.append("- [Molei Wang, *When Learning Tasks Meet*](wang_direct_sums.pdf)")
     return "\n".join(lines) + "\n"
 
 

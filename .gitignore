@@ -24,30 +24,9 @@ __pycache__/
 /tex/*.pdf
 /pdf/*.log
 
-# Large verification inputs live in a private release.
+# Large verification inputs live in the proof release.
 /search/*.tar.xz
 
-# Keep one standalone offline replay and the unique pause material.
+# Old drafts, scratch programs and checkpoints are available in the tagged archive.
+/research/workbench/
 /research/slt-result-*/
-!/research/slt-result-20261223-1148-CET/
-!/research/slt-result-20261225-1129-CET/
-!/research/slt-result-20261226-1012-CET/
-/research/slt-result-20261225-1129-CET/*
-/research/slt-result-20261226-1012-CET/*
-!/research/slt-result-20261225-1129-CET/continuation/
-!/research/slt-result-20261226-1012-CET/continuation/
-
-# Track exploratory sources and notes. Solver dumps and duplicate trees stay local.
-/research/workbench/*
-!/research/workbench/*.md
-!/research/workbench/*.tex
-!/research/workbench/*.py
-!/research/workbench/*.cpp
-!/research/workbench/*.hpp
-!/research/workbench/*.inc
-!/research/workbench/*.lean
-!/research/workbench/*.sh
-!/research/workbench/baseline/
-
-# Stored under triLP_generic.py in Git to coexist with trilp.py on other filesystems.
-/research/workbench/triLP.py

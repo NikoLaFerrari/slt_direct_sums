@@ -18,7 +18,7 @@ $$
 \max(a,b,a+b-2) \le \mathop{\mathrm{DS}}(F \otimes G) \le a+b+\min(a,b)-1.
 $$
 
-[Molei Wang’s preprint](research/slt-result-20261223-1148-CET/refs/direct_sums_preprint.pdf) established the two-factor bounds. This project gives finite constructions for the upper bound and every intermediate value, then extends the theorem to any finite number of factors.
+[Molei Wang’s preprint](pdf/wang_direct_sums.pdf) established the two-factor bounds. This project gives finite constructions for the upper bound and every intermediate value, then extends the theorem to any finite number of factors.
 
 [Eight-input example](pdf/explicit_eight.pdf) · [Two-factor proof](pdf/sharp_ds_products.pdf) · [General theorem](pdf/many_ds_products.pdf) · [Two factors in Lean](lean/Spectrum.lean#L39) · [Many factors in Lean](lean/Many.lean#L46)
 
@@ -68,7 +68,7 @@ On x86-64 Linux, the core proofs run offline using the included Lean 3.51.1 arch
 
 ```sh
 mkdir -p build
-tar -xzf research/slt-result-20261223-1148-CET/lean-3.51.1-linux.tar.gz -C build
+tar -xzf lean/lean-3.51.1-linux.tar.gz -C build
 bin="$PWD/build/lean-3.51.1-linux/bin"
 bash lean/check.sh "$bin"
 bash lean/check_many.sh "$bin"

@@ -1,6 +1,0 @@
-Lean (version 3.51.1, commit cce7990ea86a, Release)
-axiom classical.choice : Π {α : Sort u}, nonempty α -> α
-axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
-axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
-theorem ds.hidden_count : Π {I U W : Type}, Π {n : nat}, ds.size W n -> (Π D : list (I -> nat), Π x : I -> W -> U, Π y : U -> I -> nat, ds.marks.blank I ∈ D -> ds.marks.holds D y -> ds.marks.tested x -> function.injective (ds.marks.letters x y) -> n <= list.length D)
-checked 454 declarations

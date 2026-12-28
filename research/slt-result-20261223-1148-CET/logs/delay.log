@@ -1,5 +1,0 @@
-t=2, 50 marginal rows, DS=2, 15 proper projections have no minimum-degree-three core
-t=3, 75 marginal rows, DS=2, 98 proper projections have no minimum-degree-three core
-t=4, 100 marginal rows, DS=2, 465 proper projections have no minimum-degree-three core
-r=3, 7 positions, 6,912 joint rows, 1,152 orbits, 8,064 representative move tests
-r=5, 11 positions, 4,976,640 joint rows, 41,472 orbits, 456,192 representative move tests

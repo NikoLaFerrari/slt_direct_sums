@@ -1,9 +1,0 @@
-k=2: 123 functions, 165 triple projections empty
-k=3: 171 functions, 455 triple projections empty
-k=4: 219 functions, 969 triple projections empty
-98 reduced square alignments checked
-Both endpoint releases forced by direct peeling
-k=2: 10,800 local move tests for 120,394,874,880 seven-factor rows
-With a binary square on two more positions: 481,579,499,520 rows
-20000 integer bounds checked
-All checks passed.

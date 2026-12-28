@@ -1,6 +1,0 @@
-4096 binary training grids with every truth-preserving list
-624 votes where each individual candidate has a miss
-12 excluded-pair and true-label combinations
-4096 repeated assignment maxima
-100 joint two-task spectra checked against word enumeration
-All checks passed.

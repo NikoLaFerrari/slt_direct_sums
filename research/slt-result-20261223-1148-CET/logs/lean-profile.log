@@ -1,6 +1,0 @@
-Lean (version 3.51.1, commit cce7990ea86a, Release)
-axiom classical.choice : Π {α : Sort u}, nonempty α -> α
-axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
-axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
-theorem ds.compression_profile : Π {I : Type}, ds.listed I -> (Π {A X : I -> Type}, Π f : (Π i : I, A i -> X i), Π T : (Π i : I, list (A i) -> Prop), Π z : (Π i : I, A i), ds.profile.base T z -> (Π b : (I -> Prop) -> nat, (Π P : I -> Prop, ds.records.least (ds.records.bounded (ds.profile.subquery f P) (ds.profile.subtask T P)) (b P)) -> b (λ _x : I, false) = has_one.one /\ ((Π P Q : I -> Prop, (Π i : I, P i -> Q i) -> b P <= b Q) /\ (Π P : I -> Prop, Exists (λ D : list (I -> nat), ds.profile.witness b (b P) D /\ (ds.profile.supported P D /\ ds.profile.downset D))))))
-checked 555 declarations

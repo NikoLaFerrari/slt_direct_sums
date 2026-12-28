@@ -34,7 +34,7 @@ Each export was replayed by `leanchecker`. The only reported axioms were `classi
 
 ## Replay
 
-From the repository root on x86-64 Linux, use Python 3.12 or newer. The archive of Lean 3.51.1 with the checker already lives under `research/slt-result-20261223-1148-CET/`. An installed copy can be supplied with `--bin /path/to/lean-3.51.1-linux/bin`. This override makes the choice of toolchain the caller's responsibility.
+From the repository root on x86-64 Linux, use Python 3.12 or newer. The [bundled Lean 3.51.1 archive](../lean-3.51.1-linux.tar.gz) includes the checker. An installed copy can be supplied with `--bin /path/to/lean-3.51.1-linux/bin`. This override makes the choice of toolchain the caller's responsibility.
 
 ```sh
 # Fastest offline path when the local export cache is present

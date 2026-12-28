@@ -3797,7 +3797,7 @@ The compression developments use an abstract record model. The necessary project
 \seealso{\go{tests}{Reproduction guide}\enspace /\enspace \go{sources}{Sources and conventions}}
 
 \pg{tests}{Verification}{Reproducing the checks}
-The archived replay verifies a SHA-256 manifest, unpacks Lean, runs the eight original scripts and selected Python tests, and checks the manifest again. That snapshot is dated 23 December. Run later checks separately from the project directory.
+The replay checks the original SHA-256 digests of the 23 December inputs before and after the eight Lean checks and selected Python tests. For the later checks, unpack the bundled Lean toolchain in the build directory as shown in the project README. Run these commands from the project root.
 
 {\footnotesize\begin{verbatim}
 python3 research/slt-replay-1148.py --full
@@ -3806,9 +3806,9 @@ python3 -B search/finite_covers.py
 python3 -B search/positive_supports.py
 python3 -B search/triangle_free.py
 python3 -B search/rank_pilot.py
-bash lean/check_finite_covers.sh research/workbench/certlean/bin
-bash lean/check_shared_cuts.sh research/workbench/certlean/bin
-bash lean/check_spare.sh research/workbench/certlean/bin
+bash lean/check_finite_covers.sh build/lean-3.51.1-linux/bin
+bash lean/check_shared_cuts.sh build/lean-3.51.1-linux/bin
+bash lean/check_spare.sh build/lean-3.51.1-linux/bin
 \end{verbatim}}
 
 \hd{The eight-input instance}
@@ -3879,7 +3879,7 @@ The first upper bound at one graph dimension used a balanced cut across laminar 
 {\footnotesize\begin{verbatim}
 python3 -B search/fixed_marginal.py
 python3 -B search/graph_pairs.py
-bash lean/check_graph_pair.sh research/workbench/certlean/bin
+bash lean/check_graph_pair.sh build/lean-3.51.1-linux/bin
 \end{verbatim}}
 The first script verifies 46 schedules covering 996,628 histories and checks 243 allocation problems by matching. The second checks 699,050 words of lengths up to 19, missing patterns, repeated coordinates and explicit finite witnesses. The Lean proof and the separate checker cover the finite union formulation at dimensions $1,b$ for every $b$.
 
@@ -4268,7 +4268,7 @@ Three deletions give a separate distinction. A table on 15 positions at cap five
 
 \hd{Replay}
 {\small\begin{verbatim}
-bash lean/check_two_deletions.sh research/workbench/certlean/bin
+bash lean/check_two_deletions.sh build/lean-3.51.1-linux/bin
 python3 -B search/score_limits.py
 \end{verbatim}}
 The Lean replay checked 476 declarations. The script checks unions and projections for seven examples. It compares minimum scores with direct enumeration and tests the invariant through length five, including 33,867 tables and 1,065,509 word prefixes. The general balancing argument is a written proof.
@@ -4282,7 +4282,7 @@ The \go{gforced}{one-deletion theorem} applies to every family of VC dimension a
 \hd{Two levels of verification}
 The \go{gshort}{choice dichotomy}, a certificate using only small overlaps and the two-family obstruction have formal proofs. The \go{goblocks}{product and group consequences} are written arguments. In particular every cover at marginal dimensions $1,d$ on $2d+1$ positions with $d\le5$ forces some first-component position for some target.
 {\small\begin{verbatim}
-bash lean/check_odd_choices.sh research/workbench/certlean/bin
+bash lean/check_odd_choices.sh build/lean-3.51.1-linux/bin
 python3 -B search/odd_choices.py
 \end{verbatim}}
 The Lean checker replayed 510 declarations. The direct computation through the two levels of triples on five positions considered $2^{30}$ assignments by eliminating partial choices as soon as the two-position rule failed. Exactly 625,696 full assignments satisfied both rules, with 206,420 agreements on larger overlaps. The test also checks the walk through $d=8$.

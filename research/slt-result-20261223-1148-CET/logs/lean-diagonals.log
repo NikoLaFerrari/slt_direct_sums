@@ -1,6 +1,0 @@
-Lean (version 3.51.1, commit cce7990ea86a, Release)
-axiom propext : Π {a b : Prop}, (a <-> b) -> a = b
-axiom classical.choice : Π {α : Sort u}, nonempty α -> α
-axiom quot.sound : Π {α : Sort u}, Π {r : α -> α -> Prop}, Π {a b : α}, r a b -> quot.mk r a = quot.mk r b
-theorem ds.diagonal_tables : Π {T W P K : Type}, Π R : T -> T -> Prop, ds.listed T -> ds.listed W -> W -> K -> ds.listed K -> (Π i j : T, R i j -> ¬R j i) -> ds.symbols.two_palettes W K -> ds.listed P -> Exists (λ A : Type, Exists (λ X : Type, ds.listed A /\ (nonempty A /\ (ds.listed X /\ Exists (λ x : A -> T -> W -> X, ds.symbols.selects R P x /\ ds.symbols.system K x)))))
-checked 308 declarations

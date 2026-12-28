@@ -239,9 +239,9 @@ Every $b$-set is shattered and every $(b+1)$-set misses precisely one pattern. T
 \secpage{Reproduction and scope}\label{checks}
 
 \head{Formal proof.}
-From the project directory, with the included Lean 3.51.1 toolchain, run
+Unpack Lean as shown in the README, then run from the project root
 \begin{verbatim}
-bash lean/check_two_deletions.sh research/workbench/certlean/bin
+bash lean/check_two_deletions.sh build/lean-3.51.1-linux/bin
 \end{verbatim}
 The script rebuilds \texttt{GraphWalk.lean} and \texttt{TwoDeletions.lean} in a fresh directory. The separate checker replays \texttt{ds.two\_deletions} and its dependencies, 476 declarations in this run. The only axioms listed are propositional extensionality, the quotient axiom and classical choice.
 

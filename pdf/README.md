@@ -165,7 +165,7 @@ The numbering follows the collected edition. Each title opens the PDF.
 | ---: | --- | --- |
 | 85 | [Six results on direct sums in learning theory](headline_audit.pdf) | [TeX](../tex/headline_audit.tex) |
 
-## Other documents
+## References
 
-- [Historical review from 24 December 2026](opencode_review.pdf) ([source](../tex/opencode_review.tex)). See the [audit](headline_audit.pdf) for a correction on Q1.
 - [Original COLT 2024 questions](colt2024.pdf)
+- [Molei Wang, *When Learning Tasks Meet*](wang_direct_sums.pdf)

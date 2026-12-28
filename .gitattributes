@@ -2,5 +2,7 @@
 *.gz binary
 *.xz binary
 *.sh text eol=lf
-# Preserve byte-for-byte verification of the offline replay.
-/research/slt-result-20261223-1148-CET/** -text
+# The offline checks compare source and data files byte for byte.
+*.lean text eol=lf
+*.py text eol=lf
+*.dat text eol=lf

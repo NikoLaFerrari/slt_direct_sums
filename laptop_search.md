@@ -10,6 +10,8 @@ Use the [living overview](pdf/direct_sums.pdf) or the [collected edition](pdf/di
 
 For ordinary DS dimensions three and three, the sharp product dimension is **eight**. An eight-input witness requires **five or more joint labels at an input with two noninjective projections**, **at least four nonbinary positions in each factor** and **at least 2,560 rows**. No four-label profile survives. [Original COLT problem, Question 6](https://proceedings.mlr.press/v247/hanneke24c.html) · [Wang preprint, Theorems 6.2 and 7.1](https://github.com/Lixiaoyiao/learning-theory-lean/blob/main/papers/01_direct_sums_learning_theory.pdf)
 
+The [early eight-input reduction](eight_point_reduction.md) explains the 1,280-row bound that preceded the stronger restrictions.
+
 ## The sharp product formula
 
 [The ten-page proof](pdf/sharp_ds_products.pdf) and [LaTeX source](tex/sharp_ds_products.tex) give a construction attaining Wang's upper bound for **all positive finite ordinary DS dimensions**. The resulting range of attainable product dimensions is every integer from `max(a,b,a+b−2)` to `a+b+min(a,b)−1`. In particular **M(3,3) = 8**. A single finite class of dimension three on eight inputs attains the maximum in its square.
